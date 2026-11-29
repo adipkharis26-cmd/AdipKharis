@@ -1,0 +1,117 @@
+{
+  "ep": "oh15",
+  "slug": "rambut-setahun-everest",
+  "format": "benar-bohong",
+  "alur": "tangga",
+  "jawaban": "BENAR",
+  "seri": "Ukur Pakai Barang Sehari-hari",
+  "judul": "Rambut Setahun Disambung, Lebih Tinggi dari Everest? 💇 | OHHIYAA!",
+  "objek": [
+    "rambut"
+  ],
+  "patokan": [
+    "burj-khalifa",
+    "everest"
+  ],
+  "vo": [
+    "Katanya, semua helai rambut di kepalamu, kalau tumbuh setahun lalu disambung, bisa lebih tinggi dari Gunung Everest.",
+    "Benar, atau bohong? Ketik di komentar!",
+    "Rambut tumbuh sekitar lima belas senti setahun. Dan kulit kepala punya paling sedikit delapan puluh ribu helai, itu angka batas bawahnya.",
+    "Sambung... lewat Burj Khalifa... lewat puncak Everest... dan terus naik...",
+    "Dan... benar! Dua belas kilometer, sekitar satu koma empat kali Everest! Ohhiyaa!",
+    "Itu cuma satu kepala, dalam satu tahun saja. Jadi kalau ada yang bilang, rambutmu setahun lebih tinggi dari Everest, benar atau bohong?"
+  ],
+  "layar": [
+    "Kepala/rambut mainan + Gunung Everest mainan; kartu klaim 'KATANYA… rambut setahun disambung > Everest'",
+    "tebak(BENAR / BOHONG?) 3-2-1",
+    "Satu helai rambut + penggaris (±15 cm/tahun); angka ±80.000 HELAI; kumpulan helai bertambah",
+    "Menara rambut naik melewati Burj Khalifa (828 m) → Everest (8.849 m) → terus naik",
+    "jawab('BENAR!'); angka ±12 KM; OHHIYAA!",
+    "Ohi + helai rambut; chip 'Benar atau bohong?' (loop ke klaim)"
+  ],
+  "hitungan": [
+    "Laju tumbuh ±15 cm/tahun (±6 inci; dikutip dari American Academy of Dermatology)",
+    "Jumlah helai: 80.000–120.000 (StatPearls/NCBI); dipakai batas bawah 80.000 agar konservatif",
+    "Total: 80.000 × 15 cm = 1.200.000 cm = 12.000 m = 12 km",
+    "Pembanding: ÷ Burj Khalifa 828 m = ±14,5×; ÷ Everest 8.849 m = ±1,36×"
+  ],
+  "asumsi": [
+    "Semua helai dianggap tumbuh bersamaan dengan laju rata-rata; kenyataannya sebagian helai sedang fase istirahat dan laju tiap orang berbeda — itu sebabnya dipakai batas bawah jumlah helai",
+    "Panjang disambung ujung ke ujung lalu 'ditegakkan' sebagai ilustrasi, bukan tinggi fisik"
+  ],
+  "keaslian": {
+    "sumber_primer": [
+      "American Academy of Dermatology — rambut tumbuh ±1/2 inci per bulan (±6 inci/tahun ≈ 15 cm), dikutip lewat Dyson Insights & USA Today",
+      "StatPearls (NCBI NBK513312) — rambut kulit kepala sehat ±80.000–120.000 helai",
+      "Emaar/CTBUH — Burj Khalifa 828 m; Survei Nepal–China 2020 — Everest 8.848,86 m"
+    ],
+    "sudut_baru": "Objek baru (rambut/tubuh manusia, belum pernah dipakai), pertanyaan skala per orang bukan per Indonesia, dan klaim BENAR yang terasa mustahil; tangga Burj Khalifa → Everest tanpa Monas/pesawat/garis Kármán.",
+    "web_cek": "WebSearch 'rambut kepala satu tahun disambung semua helai panjang kilometer lebih tinggi Everest' → hanya artikel rekor rambut terpanjang & tinggi Everest; tidak ada video/judul/visual identik."
+  },
+  "deskripsi": {
+    "pembuka": "Katanya semua helai rambut di kepalamu, kalau tumbuh setahun lalu disambung, bisa lebih tinggi dari Everest. Benar? 💇",
+    "hitungan": "±15 cm/tahun (AAD) × minimal 80.000 helai (StatPearls/NCBI) = ±12 km — Everest 'cuma' 8,85 km.",
+    "cta": "Tadi kamu jawab BENAR atau BOHONG? 👇",
+    "hashtag": "#shorts #ohhiyaa #rambut #faktaunik #indonesia #tahukahkamu"
+  },
+  "thumb": [
+    {
+      "nama": "A",
+      "alasan": "Rambut mainan raksasa di samping Gunung Everest mainan; klaim sebagai pertanyaan tanpa jawaban",
+      "frame": 3.0,
+      "zoom": 1.15,
+      "fokus": [
+        540,
+        1050
+      ],
+      "teks": [
+        {
+          "t": "RAMBUTMU = EVEREST?",
+          "warna": "putih"
+        },
+        {
+          "t": "BENAR ATAU BOHONG?",
+          "kotak": "pink"
+        }
+      ],
+      "stiker": [
+        {
+          "e": "1f5fb",
+          "x": 880,
+          "y": 1320,
+          "s": 200,
+          "rot": 0.15
+        }
+      ]
+    },
+    {
+      "nama": "B",
+      "alasan": "Varian cadangan: angka 80.000 helai tanpa hasil akhir",
+      "frame": 19.0,
+      "zoom": 1.05,
+      "fokus": [
+        540,
+        1000
+      ],
+      "teks": [
+        {
+          "t": "80.000 HELAI × 1 TAHUN",
+          "warna": "putih"
+        },
+        {
+          "t": "SETINGGI APA?",
+          "kotak": "pink"
+        }
+      ],
+      "stiker": [
+        {
+          "e": "1f914",
+          "x": 880,
+          "y": 1320,
+          "s": 200,
+          "rot": -0.12
+        }
+      ]
+    }
+  ]
+}

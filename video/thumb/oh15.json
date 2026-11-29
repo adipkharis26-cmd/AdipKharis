@@ -1,0 +1,71 @@
+{
+  "ep": "oh15",
+  "catatan": "Thumbnail oh15. Jangan tampilkan jawaban.",
+  "varian": [
+    {
+      "nama": "A",
+      "alasan": "Rambut mainan raksasa di samping Gunung Everest mainan; klaim sebagai pertanyaan tanpa jawaban",
+      "latar": {
+        "frame": 3.0,
+        "zoom": 1.15,
+        "fokus": [
+          540,
+          1050
+        ]
+      },
+      "y": 360,
+      "teks": [
+        {
+          "t": "RAMBUTMU = EVEREST?",
+          "warna": "putih"
+        },
+        {
+          "t": "BENAR ATAU BOHONG?",
+          "kotak": "pink"
+        }
+      ],
+      "stiker": [
+        {
+          "e": "1f5fb",
+          "x": 880,
+          "y": 1320,
+          "s": 200,
+          "rot": 0.15
+        }
+      ]
+    },
+    {
+      "nama": "B",
+      "alasan": "Varian cadangan: angka 80.000 helai tanpa hasil akhir",
+      "latar": {
+        "frame": 19.0,
+        "zoom": 1.05,
+        "fokus": [
+          540,
+          1000
+        ]
+      },
+      "y": 360,
+      "teks": [
+        {
+          "t": "80.000 HELAI × 1 TAHUN",
+          "warna": "putih"
+        },
+        {
+          "t": "SETINGGI APA?",
+          "kotak": "pink"
+        }
+      ],
+      "stiker": [
+        {
+          "e": "1f914",
+          "x": 880,
+          "y": 1320,
+          "s": 200,
+          "rot": -0.12
+        }
+      ]
+    }
+  ],
+  "thumbPilihan": "A"
+}

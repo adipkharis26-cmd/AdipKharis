@@ -215,6 +215,19 @@
       ],
       "format": "urutkan",
       "alur": "urut"
+    },
+    {
+      "ep": "oh15",
+      "judul": "Rambut Setahun Disambung, Lebih Tinggi dari Everest? 💇",
+      "objek": [
+        "rambut"
+      ],
+      "patokan": [
+        "burj-khalifa",
+        "everest"
+      ],
+      "format": "benar-bohong",
+      "alur": "tangga"
     }
   ]
 }
