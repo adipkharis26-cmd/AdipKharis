@@ -85,13 +85,13 @@ for k in range(3): cloth(T["kalah"] - 0.1 + k * 0.05, 0.07)                     
 crickets(["sumpah"], 0.05); crackle(["sumpah"], 0.35, 0.1); cloth(T["sumpah"], 0.1)
 # ---- tidur, badai, petir ----
 crickets(["tidur"], 0.04)
-a, b = span(["badai", "tidur2"])
+a, b = span(["badai"])
 add(fade(hp(noise(b - a), 0.6) * 0.06 + lp(noise(b - a), 0.02) * 0.25), a)                                        # hujan + angin badai
 boom(T["bolt"], 1.0)
 n = int(0.25 * SR); add(hp(noise(0.25), 0.4) * env(n, 0.001, 0.06) * 0.5, T["bolt"])                               # retakan petir
 for k in np.arange(T["bolt"] + 0.2, SH["badai"][1], 0.05):
     if rng.random() < 0.5: n = int(0.02 * SR); add(hp(noise(0.02), 0.45) * env(n, 0.0005, 0.006) * 0.16, k)   # api
-add(lp(noise(2.5), 0.008) * env(int(2.5 * SR), 0.2, 1.0) * 0.5, SH["tidur2"][0])                                    # gemuruh jauh
+add(lp(noise(2.5), 0.008) * env(int(2.5 * SR), 0.2, 1.0) * 0.5, SH["badai"][0] + 1.2)  # gemuruh jauh
 # ---- bangun, jalan subuh, bisikan ----
 crickets(["bangun", "jalan2", "bisik"], 0.04); steps(["jalan2"], 0.98, 0.6); crackle(["jalan2", "bisik"], 0.3, 0.1)
 cloth(T["bangun"], 0.1)

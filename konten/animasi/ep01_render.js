@@ -20,7 +20,7 @@ const { chromium } = require('playwright'); const fs=require('fs');
     console.log('frame',N,'bentrok kartu ayat+subtitle:',clash,list.slice(0,5));}
   else if(mode==='frames'){fs.mkdirSync('frames',{recursive:true});
     const from=+(process.argv[3]||0);
-    for(let i=from;i<N;i++){await p.evaluate(t=>renderAt(t),i/FPS);await p.screenshot({path:`frames/f${String(i).padStart(4,'0')}.jpg`,type:'jpeg',quality:92});if(i%300===0)console.log('frame',i,'/',N)}
+    const to=+(process.argv[4]||N);for(let i=from;i<Math.min(N,to);i++){await p.evaluate(t=>renderAt(t),i/FPS);await p.screenshot({path:`frames/f${String(i).padStart(4,'0')}.jpg`,type:'jpeg',quality:92});if(i%300===0)console.log('frame',i,'/',N)}
     console.log('done',N);}
   else{fs.mkdirSync('sheet',{recursive:true});
     let ts=process.argv.slice(3).map(Number);
