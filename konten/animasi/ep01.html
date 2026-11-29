@@ -345,16 +345,16 @@ const nrm=x=>x.toLowerCase().replace(/[^a-z0-9\-']/g,'');
 const findSeq=(...tk)=>{let from=0;if(typeof tk[0]==='number')from=tk.shift();for(let i=from;i<words.length;i++){if(tk.every((k,j)=>words[i+j]&&nrm(words[i+j][0])===nrm(k)))return i}throw new Error('kata tidak ditemukan: '+tk.join(' '))};
 const I={};
 I.subuh=findSeq('Subuh-subuh');I.diem=findSeq('diem-diem');I.bisik=findSeq('bisik-bisik');I.tapi=findSeq('Tapi','pas');I.kebun2=findSeq('kebunnya','udah');
-I.hitam=findSeq('hitam','seperti');I.gulita=findSeq(I.hitam,'gulita');I.salam=findSeq('Assalamualaikum');I.kita=findSeq('Kita','mundur');
-I.setiap=findSeq('Setiap','musim');I.manggil=findSeq('manggil');I.kasih=findSeq('kasih','langsung');I.bapak=findSeq('Bapaknya','meninggal');I.wari=findSeq('diwarisin');
-I.dan=findSeq('Dan','tahun');I.disini=findSeq('Di','sinilah');I.kalau1=findSeq('Kalau','dibagi');I.berkurang=findSeq('berkurang');I.kalau2=findSeq('Kalau','nggak','dibagi');
-I.masuk=findSeq(I.kalau2,'masuk','kantong');I.cuma=findSeq('Cuma','satu');I.ngingetin=findSeq(I.cuma,'ngingetin');I.kalah=findSeq('kalah','suara');I.akhirnya=findSeq('Akhirnya');
+I.hitam=findSeq('hitam','seperti');I.gulita=findSeq(I.hitam,'gulita');I.salam=findSeq('Assalamualaikum');I.kita=findSeq('Dulu','kebun');
+I.setiap=findSeq('Tiap','panen');I.bapak=findSeq('Bapaknya','meninggal');I.wari=findSeq('diwarisin');
+I.dan=findSeq('Panen','tahun');I.disini=findSeq('dan','mulailah');I.kalau1=findSeq('Kalau','dibagi');I.berkurang=findSeq('berkurang');I.kalau2=findSeq('Kalau','nggak');
+I.masuk=findSeq(I.kalau2,'masuk','kantong');I.cuma=findSeq('Cuma','satu');I.ngingetin=findSeq(I.cuma,'nggak','setuju');I.kalah=findSeq('kalah','suara');I.akhirnya=findSeq('Mereka','bersumpah');
 I.sumpah=findSeq('bersumpah');I.tanpa=findSeq('tanpa','ngucap');I.malam=findSeq('Malam','itu');I.ditimpa=findSeq('kebunnya','ditimpa');I.bencana=findSeq('bencana');
-I.ntahu=findSeq('Mereka','nggak','tahu');I.subuh2=findSeq('Subuh','mereka','saling');I.bangun=findSeq('bangunin');I.jalan2=findSeq(I.subuh2,'jalan','pelan-pelan');
+I.subuh2=findSeq('Subuh','mereka','saling');I.bangun=findSeq('bangunin');I.jalan2=findSeq(I.subuh2,'jalan','sambil');
 I.bisikan=findSeq('Bisikan','itu');I.alq=findSeq(I.bisikan,"Al-Qur'an");I.a24=findSeq('Pada','hari','ini');I.a24e=findSeq(I.a24,'kebunmu');
-I.begitu=findSeq('Begitu','nyampe');I.bengong=findSeq('bengong');I.sampai=findSeq('Sampai','ada','yang','bilang');I.salah=findSeq(I.sampai,'Kayaknya');I.nggaks=findSeq('Nggak','salah','jalan');
-I.itu=findSeq(I.nggaks,'Itu','kebun');I.saudara=findSeq('Saudara','yang');I.bukankah=findSeq('Bukankah');I.dankali=findSeq('Dan','kali','ini');I.maha=findSeq('Mahasuci');I.zalim=findSeq('zalim');
-I.sekarang=findSeq('Sekarang','coba');I.gajian=findSeq('Gajian');I.thr=findSeq('THR');I.bonus=findSeq('bonus');I.danbis=findSeq(I.bonus,'dan','bisikan');I.ini=findSeq(I.danbis,'Ini','kan');
+I.begitu=findSeq('Begitu','nyampe');I.bengong=findSeq('bengong');I.sampai=findSeq('Kayaknya','kita');I.nggaks=findSeq(I.sampai,'Nggak','Itu');
+I.itu=findSeq(I.nggaks,'Itu','kebun');I.saudara=findSeq('Saudara','yang');I.bukankah=findSeq('Bukankah');I.dankali=findSeq('Kali','ini');I.maha=findSeq('Mahasuci');I.zalim=findSeq('zalim');
+I.sekarang=findSeq('Sekarang','kita');I.gajian=findSeq('Gajian');I.thr=findSeq('THR');I.bonus=findSeq('bonus');I.danbis=findSeq(I.bonus,'dan','bisikan');I.ini=findSeq(I.danbis,'Ini','kan');
 I.padahal=findSeq('Padahal');I.hak=findSeq(I.padahal,'hak','orang');I.jadi=findSeq('Jadi','coba','jujur');I.tiap=findSeq(I.jadi,'tiap');I.akhir=words.length-1;
 
 const c0=i=>st(i)-0.08;
@@ -375,7 +375,6 @@ const SH=[
  ['sumpah',c0(I.akhirnya),'SUMPAH MALAM ITU','tanpa insya Allah'],
  ['tidur',c0(I.malam),'SAAT MEREKA TIDUR'],
  ['badai',c0(I.ditimpa)],
- ['tidur2',c0(I.ntahu)],
  ['bangun',c0(I.subuh2),'SUBUH, DIAM-DIAM'],
  ['jalan2',c0(I.jalan2)],
  ['bisik',c0(I.bisikan)],

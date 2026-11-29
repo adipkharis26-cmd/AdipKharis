@@ -4,7 +4,7 @@
 import base64, json, re, subprocess, sys, urllib.request
 
 VOICE = "z74Ral4W13U7aC4c0rKy"
-src = open("../episode_01_pemilik_kebun/naskah_v5.md").read()
+src = open("../episode_01_pemilik_kebun/naskah_v6.md").read()
 TEXT = re.search(r"## Narasi.*?```\n(.*?)```", src, re.S).group(1).strip()
 PAUSE_AFTER = ["gulita.", "kebunmu."]   # kartu ayat: butuh jeda baca >= 1.1 dtk sesudah kata ini
 MIN_GAP = 1.15
