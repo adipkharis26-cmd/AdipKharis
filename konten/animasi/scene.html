@@ -2,6 +2,7 @@
 <html><head><meta charset="utf-8">
 <style>
 @font-face{font-family:Disp;src:url("file:///usr/share/fonts/opentype/inter/InterDisplay-Black.otf")}
+@font-face{font-family:Quran;src:url("fonts/AmiriQuran-Regular.ttf")}
 @font-face{font-family:Body;src:url("file:///usr/share/fonts/opentype/inter/Inter-ExtraBold.otf")}
 html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
 canvas{position:absolute;left:0;top:0}
@@ -9,13 +10,18 @@ canvas{position:absolute;left:0;top:0}
   padding:26px 54px 22px;text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.18);opacity:0;white-space:nowrap}
 #card .t{font-family:Disp;font-size:62px;color:#2d1d10;letter-spacing:.5px;line-height:1.05}
 #card .s{font-family:Body;font-size:32px;color:#a0602a;margin-top:10px}
+#card.ayat{white-space:normal;width:880px;padding:22px 40px 26px}
+#card.ayat .t{font-size:34px;color:#a0602a;letter-spacing:1px}
+#card .a{font-family:Quran;font-size:54px;line-height:2.15;color:#2d1d10;direction:rtl;margin-top:22px;padding-top:6px}
+#card .i{font-family:Body;font-size:34px;line-height:1.35;color:#2d1d10;margin-top:6px}
 #sub{position:absolute;left:60px;right:60px;top:1300px;text-align:center;font-family:Disp;font-size:66px;line-height:1.15;color:#fff;
   -webkit-text-stroke:14px #1a0f06;paint-order:stroke fill}
 #sub b{color:#ffd65c;font-weight:inherit}
 #vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.28) 100%)}
 </style></head><body>
-<div id="vig"></div><div id="card"><div class="t"></div><div class="s"></div></div><div id="sub"></div>
+<div id="vig"></div><div id="card"><div class="t"></div><div class="a"></div><div class="i"></div><div class="s"></div></div><div id="sub"></div>
 <script src="words.js"></script>
+<script src="ayat.js"></script>
 <script src="node_modules/three/build/three.min.js"></script>
 <script>
 const W=1080,H=1920, LEAD=0.2;
@@ -135,8 +141,9 @@ function makeChar(o){
   rrect(0.58,0.84,0.27,o.robe,0,0.88,0.01,P.body,0.026);
   rrect(0.585,0.08,0.02,o.belt,0,0.86,0.014,P.body,0);
   // arms
-  P.arms=[-1,1].map(sd=>{const p=new THREE.Group();p.position.set(sd*0.24,1.13,0.02);P.body.add(p);
+  P.arms=[-1,1].map(sd=>{const p=new THREE.Group();p.position.set(sd*0.24,1.13,0.04);P.body.add(p);
     rrect(0.05,0.42,0.025,SKIN,0,-0.2,0,p,0.018);circ(0.05,SKIN,0,-0.42,0.002,p,0.016);p.rotation.z=sd*0.25;return p});
+  P.finger=rrect(0.03,0.11,0.015,SKIN,0.05,-0.45,0.004,P.arms[0],0.014);P.finger.rotation.z=-2.05;P.finger.visible=false;
   // head
   P.head=new THREE.Group();P.head.position.set(0,1.45,0.03);P.body.add(P.head);
   circ(0.29,SKIN,0,0,0,P.head,0.026);
@@ -189,7 +196,7 @@ rrect(0.36,0.26,0.05,0xb98a45,0,0,0,basket,0.02);
 for(let i=0;i<4;i++){const l=rrect(0.34,0.018,0.005,0x8a5f2c,0,-0.09+i*0.06,0.003,basket,0)}
 rrect(0.4,0.05,0.02,0x8a5f2c,0,0.13,0.004,basket,0.016);
 const lamp=new THREE.Group();scene.add(lamp);
-circ(0.08,0xb5652e,0,0,0,lamp,0.018,1.4,0.6);const flame=circ(0.045,0xffc23a,0.09,0.06,0.003,lamp,0,0.7,1.2);circ(0.025,0xfff3b0,0.09,0.055,0.004,lamp,0,0.6,1);
+circ(0.08,0xb5652e,0,0,0,lamp,0.018,1.4,0.6);const flame=circ(0.045,0xffc23a,0.09,0.06,0.003,lamp,0,0.7,1.2);circ(0.025,0xfff3b0,0.09,0.055,0.004,lamp,0,0.6,1);flame.userData.sy=flame.scale.y;
 
 function tint(c){charMats.forEach(m=>m.color.copy(m.userData.base).multiply(c))}
 
@@ -197,11 +204,14 @@ function tint(c){charMats.forEach(m=>m.color.copy(m.userData.base).multiply(c))}
 const words=WORDS.map(w=>[w[0],w[1]+LEAD,w[2]+LEAD]);
 const chunks=[[0,2],[3,5],[6,8],[9,9],[10,10],[11,14],[15,17],[18,19],[20,23]];
 const HL=new Set(['lebat-lebatnya.','diem-diem,','miskin','item']);
-const cards=[[0.3,3.1,'KEBUN LAGI LEBAT','QS Al-Qalam : 17–33'],[3.4,8.3,'JANJIAN SUBUH','QS Al-Qalam : 17 & 24'],[9.6,11.9,'HANGUS SEMALAM','QS Al-Qalam : 19–20']];
+const getCards=()=>[[0.3,T.s2-0.1,'KEBUN LAGI LEBAT','QS Al-Qalam : 17–33'],[T.s2+0.15,st(11)-0.1,AYAT.c17],[st(11),T.s3a-0.1,AYAT.c24],[T.s3b+0.15,T.end-0.05,AYAT.c20]];
 const card=document.getElementById('card'),sub=document.getElementById('sub');
 function overlays(t){
-  let c=cards.find(c=>t>=c[0]&&t<c[1]);
-  if(c){card.querySelector('.t').textContent=c[2];card.querySelector('.s').textContent=c[3];
+  let c=getCards().find(c=>t>=c[0]&&t<c[1]);
+  if(c){const ay=typeof c[2]==='object';card.className=ay?'ayat':'';
+    card.querySelector('.t').textContent=ay?c[2].ref:c[2];card.querySelector('.s').textContent=ay?'':c[3];
+    card.querySelector('.a').textContent=ay?c[2].ar:'';card.querySelector('.i').textContent=ay?c[2].id:'';
+    card.querySelector('.a').style.display=card.querySelector('.i').style.display=ay?'block':'none';card.querySelector('.s').style.display=ay?'none':'block';
     const a=Math.min(1,(t-c[0])/0.25,(c[1]-t)/0.25);card.style.opacity=a;card.style.transform=`translateX(-50%) translateY(${(1-a)*-24}px)`}else card.style.opacity=0;
   let html='';for(const [a,b] of chunks){const s=words[a][1],e=words[b][2]+0.15;if(t>=s&&t<e){
     const p=clamp((t-s)/0.12,0,1);sub.style.transform=`scale(${1.12-0.12*ease(p)})`;
@@ -210,7 +220,9 @@ function overlays(t){
 }
 
 // ---------- timeline ----------
-const T={s2:3.25,s3a:8.45,s3b:9.42,shock:10.15,end:12};
+const st=i=>words[i][1],en=i=>words[i][2];
+const T={s2:st(6)-0.12,s3a:st(18)-0.08,s3b:st(20)-0.06,shock:st(22),end:en(23)+0.85};
+window.TIMELINE=T;
 function setShot(kind){
   if(kind==='day'){skyMat.map=skies.day;hemi.intensity=1.0;hemi.color.set(0xffffff);sun.intensity=1.25;sun.color.set(0xfff4e0);scene.fog=new THREE.Fog(0xd8f2fb,30,120);lush.visible=true;burned.visible=false;ash.visible=false;tint(new THREE.Color(1,1,1));lampLight.intensity=0;lamp.visible=false}
   if(kind==='pre'){skyMat.map=skies.pre;hemi.intensity=0.55;hemi.color.set(0x8f9be0);hemi.groundColor.set(0x40384a);sun.intensity=0.35;sun.color.set(0x8fa0ff);scene.fog=new THREE.Fog(0x3a3d6e,8,40);lush.visible=false;burned.visible=true;ash.visible=true;tint(new THREE.Color(0.62,0.62,0.85));lampLight.intensity=2.2;lamp.visible=true}
@@ -225,7 +237,7 @@ function renderAt(t){
   if(kind!==lastShot){setShot(kind);lastShot=kind}
   foliage.forEach((f,i)=>{f.rotation.z=Math.sin(t*1.3+i)*0.03;f.rotation.x=Math.sin(t*1.1+i*2)*0.02});
   smoke.forEach(s=>{const life=3.2,a=((t+s.userData.off)%life)/life;s.position.set(s.userData.x+Math.sin(a*4+s.userData.off)*0.25,0.4+a*3.2,s.userData.z);
-    s.scale.setScalar(0.5+a*1.6);s.material.opacity=(shot==='s1'?0:1)*Math.sin(a*Math.PI)*0.55});
+    s.scale.setScalar(0.5+a*1.6);s.material.opacity=((shot==='s1'||shot==='s2')?0:1)*Math.sin(a*Math.PI)*0.55});
   dust.forEach(d=>d.material.opacity=0);
   basket.visible=true;
   if(shot==='s1'){
@@ -241,28 +253,28 @@ function renderAt(t){
   }
   if(shot==='s2'){
     const u=(t-T.s2)/(T.s3a-T.s2);
-    const z=lerp(11.2,6.4,u);
-    camTo(V(1.3,1.55,z-5.0),V(0.9,1.5,z-4.3),V(0.25,0.95,z+0.3),V(0.25,1.0,z+0.3),ease(u));
+    const z=lerp(13.0,10.0,u);
+    camTo(V(-0.8,1.55,z-5.6),V(-0.55,1.5,z-4.9),V(-0.3,0.95,z+0.3),V(-0.3,1.0,z+0.3),ease(u));
     const ph=(t-T.s2)*7.5;
-    const off=[[-0.55,0],[0.05,-0.12],[0.62,0.02],[1.05,1.1]];
+    const off=[[0.35,0],[-0.22,-0.12],[-0.76,0.02],[-1.2,1.0]];
     cast.forEach((P,i)=>{P.root.position.set(off[i][0],0,z+off[i][1]+(i===3?0.0:0));billboard(P)});
-    const shh=clamp((t-(WORDS[10][1]+LEAD))/0.2,0,1)*clamp(((WORDS[10][2]+LEAD+0.5)-t)/0.2,0,1);
-    const glance=t>WORDS[13][1]+LEAD && t<WORDS[17][2]+LEAD;
-    pose(cast[0],{walk:1,phase:ph,t,lean:0.12,armR:-0.2});setExpr(cast[0],'sly',t,0.4);look(cast[0],glance?-0.9:0.6,0.1);
-    pose(cast[1],{walk:1,phase:ph+1.4,t,lean:-0.06,armL:lerp(-0.25-Math.sin(ph+1.4)*0.35,-2.75,shh)});setExpr(cast[1],'sly',t,1.1);look(cast[1],glance?-0.9:-0.7,0.1);
+    const shh=clamp((t-st(10)+0.1)/0.25,0,1)*clamp(((en(10)+0.45)-t)/0.25,0,1);
+    const glance=t>st(13)&&t<en(17);
+    pose(cast[0],{walk:1,phase:ph,t,lean:0.12,armL:0.62+Math.sin(ph)*0.05});setExpr(cast[0],'sly',t,0.4);look(cast[0],glance?-0.9:0.6,0.1);
+    pose(cast[1],{walk:1,phase:ph+1.4,t,lean:-0.06,armL:lerp(-0.25-Math.sin(ph+1.4)*0.35,2.05,ease(shh))});cast[1].finger.visible=shh>0.6;setExpr(cast[1],'sly',t,1.1);look(cast[1],glance?-0.9:-0.7,0.1);
     pose(cast[2],{walk:1,phase:ph+2.6,t,lean:-0.14});setExpr(cast[2],'sly',t,2.3);look(cast[2],glance?-0.9:-0.8,0.2);
     pose(cast[3],{walk:0.8,phase:ph+0.7,t});setExpr(cast[3],'worry',t,1.9);look(cast[3],-0.8,0);
-    cast[3].head.rotation.z=Math.sin(t*6)*0.08*clamp((t-5)/0.4,0,1);
+    cast[3].head.rotation.z=Math.sin(t*6)*0.08*clamp((t-st(10))/0.4,0,1);
     // lampu dipegang kakak tertua
-    const hp=new THREE.Vector3();cast[0].arms[1].localToWorld(hp.set(0,-0.5,0.05));lamp.position.copy(hp);billboardObj(lamp);
-    lampLight.position.copy(hp).add(V(0,0.1,0.3));lampLight.intensity=2.0+Math.sin(t*23)*0.25+Math.sin(t*7)*0.2;flame.scale.y=1.2*(1+Math.sin(t*25)*0.12);
+    const hp=new THREE.Vector3();cast[0].arms[0].localToWorld(hp.set(0,-0.47,0.08));lamp.position.copy(hp);lamp.scale.setScalar(1.8);billboardObj(lamp);
+    lampLight.position.copy(hp).add(V(0,0.1,0.3));lampLight.intensity=2.0+Math.sin(t*23)*0.25+Math.sin(t*7)*0.2;flame.scale.y=flame.userData.sy*(1+Math.sin(t*25)*0.12);
     const bp=new THREE.Vector3();cast[2].arms[0].localToWorld(bp.set(0,-0.5,0.05));basket.position.copy(bp);billboardObj(basket);
   } else cast[3].head.rotation.z=0;
   if(shot==='s3a'){
     const u=(t-T.s3a)/(T.s3b-T.s3a);
-    camTo(V(0.55,1.5,1.2),V(0.5,1.5,1.6),V(0.25,0.95,5.7),V(0.25,1.0,5.7),ease(u));
+    camTo(V(-0.25,1.5,1.0),V(-0.2,1.5,1.4),V(-0.1,0.95,5.7),V(-0.1,1.0,5.7),ease(u));
     const stop=clamp(u*2.2,0,1);
-    const pos=[[-0.55,5.55],[0.05,5.45],[0.62,5.55],[1.15,6.4]];
+    const pos=[[0.55,5.55],[-0.05,5.45],[-0.62,5.55],[-1.25,6.4]];
     cast.forEach((P,i)=>{P.root.position.set(pos[i][0],0,pos[i][1]+ (1-stop)*0.6);billboard(P)});
     const ph=(t-T.s3a)*7.5;
     [0,1,2].forEach(i=>{pose(cast[i],{walk:1-stop,phase:ph+i,t});setExpr(cast[i],'happy',t,i);look(cast[i],0,0.2)});
@@ -271,8 +283,8 @@ function renderAt(t){
   }
   if(shot==='s3b'){
     const u=(t-T.s3b)/(T.end-T.s3b);
-    camTo(V(3.4,4.6,10.4),V(2.7,3.9,9.2),V(0.5,0.5,2.2),V(0.6,0.7,3.0),ease(u));
-    const pos=[[-0.3,5.1],[0.35,5.0],[1.0,5.1],[2.1,4.6]];
+    camTo(V(3.6,5.6,12.8),V(3.1,5.1,11.9),V(0.9,0.5,2.6),V(0.95,0.65,3.2),ease(u));
+    const pos=[[0.0,5.15],[0.65,5.05],[1.3,5.15],[2.15,4.5]];
     cast.forEach((P,i)=>{P.root.position.set(pos[i][0],0,pos[i][1]);billboard(P)});
     const k=t-T.shock;
     [0,1,2].forEach(i=>{
@@ -294,5 +306,5 @@ function renderAt(t){
   renderer.render(scene,camera);
 }
 function billboardObj(o,keepZ){const d=camera.position.clone().sub(o.position);const rz=o.rotation.z;o.rotation.set(0,Math.atan2(d.x,d.z),keepZ?rz:0)}
-window.renderAt=renderAt;
+window.renderAt=renderAt;window.getT=()=>T;window.getCards=getCards;
 </script></body></html>
