@@ -1,0 +1,338 @@
+{
+ "format": "shorts",
+ "episode": "shorts16",
+ "title": "Jam Kosong",
+ "fps": 30,
+ "voiceMode": "dialogue",
+ "gapSeconds": 0.2,
+ "sceneLead": 0.3,
+ "sceneGap": 0,
+ "tail": 0.2,
+ "hook": {
+  "lines": [
+   "\"JAM KOSONG,",
+   "WOI!\""
+  ],
+  "keywords": [
+   "KOSONG,",
+   "WOI!\""
+  ],
+  "seconds": 1.6
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "location": "kelas",
+   "music": "music-warung-comedy",
+   "cast": {
+    "ucok": {
+     "mark": "A",
+     "facing": 1
+    },
+    "ujang": {
+     "mark": "B",
+     "facing": 1
+    },
+    "nadia": {
+     "mark": "C",
+     "facing": -1
+    },
+    "buWati": {
+     "mark": "D",
+     "facing": -1
+    }
+   },
+   "lines": [
+    {
+     "id": "l001",
+     "speaker": "ucok",
+     "emotion": "laugh",
+     "listener": "neutral",
+     "shot": "crash",
+     "action": "laugh",
+     "text": "Jam kosong, woi! Bu Wati nggak masuk!",
+     "say": "[shouting, thrilled] Jam kosong, woi! [laughs] Bu Wati nggak masuk!",
+     "sfx": [
+      {
+       "id": "pop",
+       "at": 0.1
+      }
+     ]
+    },
+    {
+     "id": "l002",
+     "speaker": "ujang",
+     "emotion": "deadpan",
+     "listener": "laugh",
+     "shot": "two",
+     "action": "gesture",
+     "text": "Tas Ibu masih di meja.",
+     "say": "[flat] Tas Ibu masih di meja.",
+     "to": "ucok",
+     "ref": [
+      "tas"
+     ]
+    },
+    {
+     "id": "l003",
+     "speaker": "ucok",
+     "emotion": "laugh",
+     "listener": "deadpan",
+     "shot": "two",
+     "action": "gesture",
+     "text": "Itu tasnya doang! Orangnya nggak ada!",
+     "say": "Itu tasnya doang! [excited] Orangnya nggak ada!",
+     "to": "ujang"
+    },
+    {
+     "id": "l004",
+     "speaker": "nadia",
+     "emotion": "smug",
+     "listener": "laugh",
+     "shot": "medium",
+     "action": "hold",
+     "text": "Ibu titip tugas. Halaman 45 sampai 90.",
+     "say": "[calm, crisp] Ibu titip tugas. [beat] Halaman 45 sampai 90.",
+     "to": "ucok",
+     "hold": {
+      "nadia": "book"
+     },
+     "ref": [
+      "buku"
+     ]
+    },
+    {
+     "id": "l005",
+     "speaker": "ucok",
+     "emotion": "shock",
+     "listener": "smug",
+     "shot": "two",
+     "action": "shock",
+     "text": "Sembilan puluh?! Ini jam kosong apa kerja paksa?!",
+     "say": "[outraged] Sembilan puluh?! Ini jam kosong apa kerja paksa?!",
+     "to": "nadia"
+    },
+    {
+     "id": "l006",
+     "speaker": "nadia",
+     "emotion": "smug",
+     "listener": "shock",
+     "shot": "close",
+     "action": "hold",
+     "text": "Yang ribut, Ibu suruh catat.",
+     "say": "[calm] Yang ribut, Ibu suruh catat.",
+     "to": "ucok",
+     "closeStyle": "single",
+     "hold": {
+      "nadia": [
+       "book",
+       {
+        "item": "pen",
+        "hand": "back"
+       }
+      ]
+     }
+    },
+    {
+     "id": "l007",
+     "speaker": "ucok",
+     "emotion": "embarrassed",
+     "listener": "smug",
+     "shot": "two",
+     "action": "gesture",
+     "text": "...Aku nggak ribut, ya. Aku cuma bersemangat.",
+     "say": "[whispering, nervous] ...Aku nggak ribut, ya. Aku cuma bersemangat.",
+     "to": "nadia"
+    },
+    {
+     "id": "l008",
+     "speaker": "nadia",
+     "emotion": "smug",
+     "listener": "embarrassed",
+     "shot": "medium",
+     "action": "write",
+     "text": "Bersemangat. Ucok. Dua kali.",
+     "say": "[writing, dry] Bersemangat. [beat] Ucok. Dua kali.",
+     "to": "ucok"
+    },
+    {
+     "id": "l009",
+     "speaker": "ucok",
+     "emotion": "pleading",
+     "listener": "smug",
+     "shot": "two",
+     "action": "plead",
+     "text": "Nad, huruf kecil aja nulisnya. Macam mana pulak?",
+     "say": "[pleading] Nad, huruf kecil aja nulisnya. [hesitant] Macam mana pulak?",
+     "to": "nadia"
+    },
+    {
+     "id": "l010",
+     "speaker": "ujang",
+     "emotion": "deadpan",
+     "listener": "pleading",
+     "shot": "two",
+     "action": "pocket",
+     "text": "Udah gue duga.",
+     "say": "[sighs] Udah gue duga.",
+     "to": "ucok"
+    },
+    {
+     "id": "l011",
+     "speaker": "nadia",
+     "emotion": "suspicious",
+     "listener": "deadpan",
+     "shot": "medium",
+     "action": "write",
+     "text": "Ujang. Ngomong juga, kan.",
+     "say": "[calm] Ujang. [beat] Ngomong juga, kan.",
+     "to": "ujang"
+    },
+    {
+     "id": "l012",
+     "speaker": "ujang",
+     "emotion": "defeated",
+     "listener": "suspicious",
+     "shot": "close",
+     "action": "slump",
+     "text": "...Gue cuma bilang udah gue duga.",
+     "say": "[flat, hesitant] ...Gue cuma bilang udah gue duga.",
+     "to": "nadia",
+     "closeStyle": "single"
+    },
+    {
+     "id": "l013",
+     "speaker": "ucok",
+     "emotion": "pleading",
+     "listener": "defeated",
+     "shot": "two",
+     "action": "plead",
+     "text": "Kirim ke ketua kelasmu yang suka catat-catat namamu!",
+     "say": "[to camera, bitter] Kirim ke ketua kelasmu yang suka catat-catat namamu!",
+     "cta": {
+      "kind": "kirim",
+      "text": "KIRIM ke KETUA KELAS!",
+      "keywords": [
+       "KIRIM",
+       "KETUA",
+       "KELAS!"
+      ],
+      "reveal": "nadia"
+     }
+    },
+    {
+     "id": "l014",
+     "speaker": "ucok",
+     "emotion": "defeated",
+     "listener": "smug",
+     "shot": "two",
+     "action": "slump",
+     "text": "Oke, oke. Diam. Aku kerjakan sembilan puluh.",
+     "say": "[defeated] Oke, oke. Diam. [sighs] Aku kerjakan sembilan puluh.",
+     "to": "nadia"
+    },
+    {
+     "id": "l015",
+     "speaker": "buWati",
+     "emotion": "neutral",
+     "listener": "shock",
+     "shot": "wide",
+     "action": "hold",
+     "text": "Siapa bilang jam kosong?",
+     "say": "[calm, slow, terrifying] Siapa bilang jam kosong?",
+     "move": {
+      "who": "buWati",
+      "from": "offR",
+      "to": "D",
+      "at": 0
+     },
+     "hold": {
+      "buWati": "book"
+     },
+     "sfx": [
+      {
+       "id": "dun_dun_dun",
+       "at": "end"
+      }
+     ],
+     "reactions": {
+      "ucok": [
+       "shock",
+       "shock"
+      ],
+      "ujang": [
+       "deadpan",
+       "idle"
+      ],
+      "nadia": [
+       "surprised",
+       "idle"
+      ]
+     }
+    },
+    {
+     "id": "l016",
+     "speaker": "ucok",
+     "emotion": "shock",
+     "listener": "neutral",
+     "shot": "medium",
+     "action": "shock",
+     "text": "Tasnya... Ibu kan nggak ada...",
+     "say": "[tiny, scared] Tasnya... Ibu kan nggak ada...",
+     "to": "buWati"
+    },
+    {
+     "id": "l017",
+     "speaker": "buWati",
+     "emotion": "smug",
+     "listener": "shock",
+     "shot": "two",
+     "action": "point",
+     "text": "Ibu cuma ambil spidol. Nadia, catatannya.",
+     "say": "[calm] Ibu cuma ambil spidol. [beat] Nadia, catatannya.",
+     "to": "nadia"
+    },
+    {
+     "id": "l018",
+     "speaker": "nadia",
+     "emotion": "smug",
+     "listener": "neutral",
+     "shot": "medium",
+     "action": "hold",
+     "text": "Ucok, Bu. Bersemangat dua kali.",
+     "say": "[polite, deadpan] Ucok, Bu. [beat] Bersemangat dua kali.",
+     "to": "buWati"
+    },
+    {
+     "id": "l019",
+     "speaker": "buWati",
+     "emotion": "smug",
+     "listener": "defeated",
+     "shot": "close",
+     "action": "point",
+     "text": "Bagus. Ucok, tambah halaman 91 sampai 100.",
+     "say": "[gently] Bagus. [beat, pleasant] Ucok, tambah halaman 91 sampai 100.",
+     "to": "ucok",
+     "closeStyle": "single"
+    },
+    {
+     "id": "l020",
+     "speaker": "ujang",
+     "emotion": "deadpan",
+     "listener": "defeated",
+     "shot": "wide",
+     "action": "gesture",
+     "text": "Jam kosong, woi.",
+     "say": "[flat, mocking] Jam kosong, woi.",
+     "to": "ucok",
+     "reactions": {
+      "ucok": [
+       "defeated",
+       "slump"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

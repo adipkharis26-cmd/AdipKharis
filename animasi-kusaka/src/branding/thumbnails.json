@@ -1,933 +1,970 @@
 {
-  "eps01-A": {
-    "episode": 1,
-    "bg": "warung",
-    "burst": "#e63946",
-    "text": [
-      "DOMPETKU",
-      "MANA?!"
-    ],
-    "textX": 920,
-    "textY": 150,
-    "textSize": 140,
-    "actors": [
-      {
-        "id": "nadia",
-        "emotion": "surprised",
-        "action": "idle",
-        "x": 1120,
-        "y": 1200,
-        "scale": 0.95,
-        "facing": -1
-      },
-      {
-        "id": "kusaka",
-        "emotion": "shock",
-        "action": "shock",
-        "x": 360,
-        "y": 1390,
-        "scale": 1.7,
-        "facing": 1
-      }
-    ],
-    "prop": "wallet",
-    "propX": 900,
-    "propY": 480,
-    "border": true
+ "eps01-A": {
+  "episode": 1,
+  "bg": "warung",
+  "burst": "#e63946",
+  "text": [
+   "DOMPETKU",
+   "MANA?!"
+  ],
+  "textX": 920,
+  "textY": 150,
+  "textSize": 140,
+  "actors": [
+   {
+    "id": "nadia",
+    "emotion": "surprised",
+    "action": "idle",
+    "x": 1120,
+    "y": 1200,
+    "scale": 0.95,
+    "facing": -1
+   },
+   {
+    "id": "kusaka",
+    "emotion": "shock",
+    "action": "shock",
+    "x": 360,
+    "y": 1390,
+    "scale": 1.7,
+    "facing": 1
+   }
+  ],
+  "prop": "wallet",
+  "propX": 900,
+  "propY": 480,
+  "border": true
+ },
+ "eps01-B": {
+  "episode": 1,
+  "bg": "warung",
+  "burst": "#2f7fd8",
+  "text": [
+   "KALAH SAMA",
+   "KAKEL?!"
+  ],
+  "textX": 640,
+  "textY": 110,
+  "textSize": 120,
+  "actors": [
+   {
+    "id": "kusaka",
+    "emotion": "pleading",
+    "action": "plead",
+    "x": 320,
+    "y": 1250,
+    "scale": 1.35,
+    "facing": 1
+   },
+   {
+    "id": "bimo",
+    "emotion": "smug",
+    "action": "thumbsup",
+    "x": 940,
+    "y": 1250,
+    "scale": 1.25,
+    "facing": -1
+   }
+  ],
+  "prop": null,
+  "border": true
+ },
+ "eps01-C": {
+  "episode": 1,
+  "bg": "gerbang",
+  "burst": "#ffd23f",
+  "text": [
+   "SENIN",
+   "TERSIAL!"
+  ],
+  "textX": 900,
+  "textY": 150,
+  "textSize": 140,
+  "actors": [
+   {
+    "id": "pakDarto",
+    "emotion": "shock",
+    "action": "point",
+    "x": 1060,
+    "y": 1330,
+    "scale": 1.15,
+    "facing": -1
+   },
+   {
+    "id": "kusaka",
+    "emotion": "shock",
+    "action": "shock",
+    "x": 380,
+    "y": 1390,
+    "scale": 1.7,
+    "facing": 1
+   }
+  ],
+  "prop": null,
+  "border": true
+ },
+ "eps02-A": {
+  "episode": 2,
+  "bg": "kamar",
+  "burst": "#e63946",
+  "text": [
+   "DOMPETKU",
+   "DISANDERA!"
+  ],
+  "textX": 880,
+  "textY": 130,
+  "textSize": 120,
+  "actors": [
+   {
+    "id": "kusaka",
+    "emotion": "shock",
+    "action": "shock",
+    "x": 330,
+    "y": 1390,
+    "scale": 1.7,
+    "facing": 1
+   },
+   {
+    "id": "dinda",
+    "emotion": "smug",
+    "action": "peace",
+    "x": 1060,
+    "y": 1180,
+    "scale": 1.15,
+    "facing": -1
+   }
+  ],
+  "prop": "wallet",
+  "propX": 860,
+  "propY": 470,
+  "border": true
+ },
+ "eps02-B": {
+  "episode": 2,
+  "bg": "ruangTamu",
+  "burst": "#6c3fc4",
+  "text": [
+   "NILAIKU",
+   "35..."
+  ],
+  "textX": 930,
+  "textY": 120,
+  "textSize": 150,
+  "actors": [
+   {
+    "id": "ibu",
+    "emotion": "shock",
+    "action": "shock",
+    "x": 1000,
+    "y": 1330,
+    "scale": 1.45,
+    "facing": -1
+   },
+   {
+    "id": "kusaka",
+    "emotion": "embarrassed",
+    "action": "plead",
+    "x": 330,
+    "y": 1300,
+    "scale": 1.4,
+    "facing": 1
+   }
+  ],
+  "prop": null,
+  "border": true
+ },
+ "eps02-C": {
+  "episode": 2,
+  "bg": "ruangTamu",
+  "burst": "#f08a24",
+  "text": [
+   "IBU,",
+   "MAAF..."
+  ],
+  "textX": 930,
+  "textY": 120,
+  "textSize": 150,
+  "actors": [
+   {
+    "id": "kusaka",
+    "emotion": "pleading",
+    "action": "plead",
+    "x": 360,
+    "y": 1360,
+    "scale": 1.6,
+    "facing": 1
+   },
+   {
+    "id": "ibu",
+    "emotion": "surprised",
+    "action": "idle",
+    "x": 1060,
+    "y": 1250,
+    "scale": 1.2,
+    "facing": -1
+   }
+  ],
+  "prop": null,
+  "border": true
+ },
+ "eps03-A": {
+  "episode": 3,
+  "bg": "lapanganUpacara",
+  "burst": "#e63946",
+  "pattern": "halftone",
+  "text": [
+   "BENDERA",
+   "TERBALIK!"
+  ],
+  "textX": 330,
+  "textY": 120,
+  "textSize": 130,
+  "textRot": -5,
+  "prop": "flagUpsideDown",
+  "propX": 860,
+  "propY": 120,
+  "propScale": 0.85,
+  "callout": {
+   "x": 1010,
+   "y": 215,
+   "rx": 175,
+   "ry": 120,
+   "arrow": {
+    "x": 820,
+    "y": 600
+   }
   },
-  "eps01-B": {
-    "episode": 1,
-    "bg": "warung",
-    "burst": "#2f7fd8",
-    "text": [
-      "KALAH SAMA",
-      "KAKEL?!"
-    ],
-    "textX": 640,
-    "textY": 110,
-    "textSize": 120,
-    "actors": [
-      {
-        "id": "kusaka",
-        "emotion": "pleading",
-        "action": "plead",
-        "x": 320,
-        "y": 1250,
-        "scale": 1.35,
-        "facing": 1
-      },
-      {
-        "id": "bimo",
-        "emotion": "smug",
-        "action": "thumbsup",
-        "x": 940,
-        "y": 1250,
-        "scale": 1.25,
-        "facing": -1
-      }
-    ],
-    "prop": null,
-    "border": true
+  "actors": [
+   {
+    "id": "kusaka",
+    "emotion": "shock",
+    "action": "shock",
+    "x": 420,
+    "y": 1390,
+    "scale": 1.7,
+    "facing": 1
+   },
+   {
+    "id": "pakDarto",
+    "emotion": "shock",
+    "action": "point",
+    "x": 1060,
+    "y": 1360,
+    "scale": 1.0,
+    "facing": -1
+   }
+  ]
+ },
+ "eps03-B": {
+  "episode": 3,
+  "bg": "gerbang",
+  "split": {
+   "bg": "kelasBelakang",
+   "angle": 16
   },
-  "eps01-C": {
-    "episode": 1,
-    "bg": "gerbang",
-    "burst": "#ffd23f",
-    "text": [
-      "SENIN",
-      "TERSIAL!"
-    ],
-    "textX": 900,
-    "textY": 150,
-    "textSize": 140,
-    "actors": [
-      {
-        "id": "pakDarto",
-        "emotion": "shock",
-        "action": "point",
-        "x": 1060,
-        "y": 1330,
-        "scale": 1.15,
-        "facing": -1
-      },
-      {
-        "id": "kusaka",
-        "emotion": "shock",
-        "action": "shock",
-        "x": 380,
-        "y": 1390,
-        "scale": 1.7,
-        "facing": 1
-      }
-    ],
-    "prop": null,
-    "border": true
+  "burst": "#2aa6a0",
+  "pattern": "speed",
+  "text": [
+   "TELAT",
+   "LAGI?!"
+  ],
+  "textX": 950,
+  "textY": 120,
+  "textSize": 150,
+  "textRot": 3,
+  "actors": [
+   {
+    "id": "kusaka",
+    "emotion": "pleading",
+    "action": "plead",
+    "x": 250,
+    "y": 1330,
+    "scale": 1.5,
+    "facing": 1
+   },
+   {
+    "id": "mangUdin",
+    "emotion": "smug",
+    "action": "point",
+    "x": 1070,
+    "y": 1300,
+    "scale": 1.2,
+    "facing": -1
+   }
+  ],
+  "prop": null
+ },
+ "eps03-C": {
+  "episode": 3,
+  "bg": "ruangGuru",
+  "burst": "#6c3fc4",
+  "pattern": "stripes",
+  "text": [
+   "SATU SEKOLAH",
+   "TAHU!"
+  ],
+  "textX": 640,
+  "textY": 115,
+  "textSize": 118,
+  "textRot": -2,
+  "callout": {
+   "x": 230,
+   "y": 560,
+   "rx": 150,
+   "ry": 170
   },
-  "eps02-A": {
-    "episode": 2,
-    "bg": "kamar",
-    "burst": "#e63946",
-    "text": [
-      "DOMPETKU",
-      "DISANDERA!"
-    ],
-    "textX": 880,
-    "textY": 130,
-    "textSize": 120,
-    "actors": [
-      {
-        "id": "kusaka",
-        "emotion": "shock",
-        "action": "shock",
-        "x": 330,
-        "y": 1390,
-        "scale": 1.7,
-        "facing": 1
-      },
-      {
-        "id": "dinda",
-        "emotion": "smug",
-        "action": "peace",
-        "x": 1060,
-        "y": 1180,
-        "scale": 1.15,
-        "facing": -1
-      }
-    ],
-    "prop": "wallet",
-    "propX": 860,
-    "propY": 470,
-    "border": true
+  "actors": [
+   {
+    "id": "kusaka",
+    "emotion": "embarrassed",
+    "action": "crossed",
+    "x": 230,
+    "y": 1060,
+    "scale": 0.95,
+    "facing": 1
+   },
+   {
+    "id": "buWati",
+    "emotion": "embarrassed",
+    "action": "phone",
+    "x": 720,
+    "y": 1330,
+    "scale": 1.25,
+    "facing": -1
+   },
+   {
+    "id": "pakJoko",
+    "emotion": "laugh",
+    "action": "phone",
+    "x": 1050,
+    "y": 1330,
+    "scale": 1.25,
+    "facing": -1
+   },
+   {
+    "id": "mangUdin",
+    "emotion": "laugh",
+    "action": "phone",
+    "x": 1330,
+    "y": 1330,
+    "scale": 1.0,
+    "facing": -1
+   }
+  ],
+  "prop": null
+ },
+ "eps04-A": {
+  "episode": 4,
+  "bg": "mejaGuru",
+  "burst": "#2f7fd8",
+  "pattern": "grid",
+  "text": [
+   "PR",
+   "SEGUNUNG!"
+  ],
+  "textX": 330,
+  "textY": 150,
+  "textSize": 150,
+  "textRot": -6,
+  "prop": "bookStack",
+  "propX": 930,
+  "propY": 735,
+  "propScale": 1.08,
+  "actors": [
+   {
+    "id": "kusaka",
+    "emotion": "shock",
+    "action": "shock",
+    "x": 360,
+    "y": 1400,
+    "scale": 1.6,
+    "facing": 1
+   }
+  ]
+ },
+ "eps04-B": {
+  "episode": 4,
+  "bg": "warung",
+  "burst": "#f28c28",
+  "pattern": "rays",
+  "text": [
+   "BU WATI",
+   "KETAHUAN!"
+  ],
+  "textX": 780,
+  "textY": 115,
+  "textSize": 118,
+  "textRot": 3,
+  "prop": "phoneDrama",
+  "propX": 640,
+  "propY": 430,
+  "propScale": 0.75,
+  "callout": {
+   "x": 645,
+   "y": 430,
+   "rx": 135,
+   "ry": 190
   },
-  "eps02-B": {
-    "episode": 2,
-    "bg": "ruangTamu",
-    "burst": "#6c3fc4",
-    "text": [
-      "NILAIKU",
-      "35..."
-    ],
-    "textX": 930,
-    "textY": 120,
-    "textSize": 150,
-    "actors": [
-      {
-        "id": "ibu",
-        "emotion": "shock",
-        "action": "shock",
-        "x": 1000,
-        "y": 1330,
-        "scale": 1.45,
-        "facing": -1
-      },
-      {
-        "id": "kusaka",
-        "emotion": "embarrassed",
-        "action": "plead",
-        "x": 330,
-        "y": 1300,
-        "scale": 1.4,
-        "facing": 1
-      }
-    ],
-    "prop": null,
-    "border": true
+  "actors": [
+   {
+    "id": "kusaka",
+    "emotion": "shock",
+    "action": "point",
+    "x": 230,
+    "y": 1380,
+    "scale": 1.55,
+    "facing": 1
+   },
+   {
+    "id": "buWati",
+    "emotion": "embarrassed",
+    "action": "phone",
+    "x": 1060,
+    "y": 1210,
+    "scale": 1.15,
+    "facing": -1
+   }
+  ]
+ },
+ "eps04-C": {
+  "episode": 4,
+  "bg": "kelasJendela",
+  "split": {
+   "bg": "lapanganBasket",
+   "angle": -14
   },
-  "eps02-C": {
-    "episode": 2,
-    "bg": "ruangTamu",
-    "burst": "#f08a24",
-    "text": [
-      "IBU,",
-      "MAAF..."
-    ],
-    "textX": 930,
-    "textY": 120,
-    "textSize": 150,
-    "actors": [
-      {
-        "id": "kusaka",
-        "emotion": "pleading",
-        "action": "plead",
-        "x": 360,
-        "y": 1360,
-        "scale": 1.6,
-        "facing": 1
-      },
-      {
-        "id": "ibu",
-        "emotion": "surprised",
-        "action": "idle",
-        "x": 1060,
-        "y": 1250,
-        "scale": 1.2,
-        "facing": -1
-      }
-    ],
-    "prop": null,
-    "border": true
+  "burst": "#e85d9a",
+  "pattern": "speed",
+  "text": [
+   "BELAJAR",
+   "BARENG?!"
+  ],
+  "textX": 50,
+  "textY": 135,
+  "textSize": 135,
+  "textRot": -5,
+  "textAlign": "start",
+  "actors": [
+   {
+    "id": "nadia",
+    "emotion": "smug",
+    "action": "point",
+    "x": 300,
+    "y": 1300,
+    "scale": 1.25,
+    "facing": 1
+   },
+   {
+    "id": "kusaka",
+    "emotion": "laugh",
+    "action": "thumbsup",
+    "x": 680,
+    "y": 1400,
+    "scale": 1.45,
+    "facing": -1
+   },
+   {
+    "id": "bimo",
+    "emotion": "smug",
+    "action": "wave",
+    "x": 1090,
+    "y": 1260,
+    "scale": 1.15,
+    "facing": -1
+   }
+  ],
+  "prop": null
+ },
+ "shorts04-A": {
+  "episode": 4,
+  "size": "9x16",
+  "bg": "ruangTamu",
+  "bgX": 1150,
+  "burst": "#3c8d5a",
+  "pattern": "halftone",
+  "text": [
+   "X ITU",
+   "MANTAN?!"
+  ],
+  "textX": 540,
+  "textY": 230,
+  "textSize": 200,
+  "textRot": -5,
+  "callout": {
+   "x": 740,
+   "y": 830,
+   "rx": 300,
+   "ry": 320,
+   "arrow": {
+    "x": 1040,
+    "y": 440
+   }
   },
-  "eps03-A": {
-    "episode": 3,
-    "bg": "lapanganUpacara",
-    "burst": "#e63946",
-    "pattern": "halftone",
-    "text": [
-      "BENDERA",
-      "TERBALIK!"
-    ],
-    "textX": 330,
-    "textY": 120,
-    "textSize": 130,
-    "textRot": -5,
-    "prop": "flagUpsideDown",
-    "propX": 860,
-    "propY": 120,
-    "propScale": 0.85,
-    "callout": {
-      "x": 1010,
-      "y": 215,
-      "rx": 175,
-      "ry": 120,
-      "arrow": {
-        "x": 820,
-        "y": 600
-      }
-    },
-    "actors": [
-      {
-        "id": "kusaka",
-        "emotion": "shock",
-        "action": "shock",
-        "x": 420,
-        "y": 1390,
-        "scale": 1.7,
-        "facing": 1
-      },
-      {
-        "id": "pakDarto",
-        "emotion": "shock",
-        "action": "point",
-        "x": 1060,
-        "y": 1360,
-        "scale": 1.0,
-        "facing": -1
-      }
-    ]
-  },
-  "eps03-B": {
-    "episode": 3,
-    "bg": "gerbang",
-    "split": {
-      "bg": "kelasBelakang",
-      "angle": 16
-    },
-    "burst": "#2aa6a0",
-    "pattern": "speed",
-    "text": [
-      "TELAT",
-      "LAGI?!"
-    ],
-    "textX": 950,
-    "textY": 120,
-    "textSize": 150,
-    "textRot": 3,
-    "actors": [
-      {
-        "id": "kusaka",
-        "emotion": "pleading",
-        "action": "plead",
-        "x": 250,
-        "y": 1330,
-        "scale": 1.5,
-        "facing": 1
-      },
-      {
-        "id": "mangUdin",
-        "emotion": "smug",
-        "action": "point",
-        "x": 1070,
-        "y": 1300,
-        "scale": 1.2,
-        "facing": -1
-      }
-    ],
-    "prop": null
-  },
-  "eps03-C": {
-    "episode": 3,
-    "bg": "ruangGuru",
-    "burst": "#6c3fc4",
-    "pattern": "stripes",
-    "text": [
-      "SATU SEKOLAH",
-      "TAHU!"
-    ],
-    "textX": 640,
-    "textY": 115,
-    "textSize": 118,
-    "textRot": -2,
-    "callout": {
-      "x": 230,
-      "y": 560,
-      "rx": 150,
-      "ry": 170
-    },
-    "actors": [
-      {
-        "id": "kusaka",
-        "emotion": "embarrassed",
-        "action": "crossed",
-        "x": 230,
-        "y": 1060,
-        "scale": 0.95,
-        "facing": 1
-      },
-      {
-        "id": "buWati",
-        "emotion": "embarrassed",
-        "action": "phone",
-        "x": 720,
-        "y": 1330,
-        "scale": 1.25,
-        "facing": -1
-      },
-      {
-        "id": "pakJoko",
-        "emotion": "laugh",
-        "action": "phone",
-        "x": 1050,
-        "y": 1330,
-        "scale": 1.25,
-        "facing": -1
-      },
-      {
-        "id": "mangUdin",
-        "emotion": "laugh",
-        "action": "phone",
-        "x": 1330,
-        "y": 1330,
-        "scale": 1.0,
-        "facing": -1
-      }
-    ],
-    "prop": null
-  },
-  "eps04-A": {
-    "episode": 4,
-    "bg": "mejaGuru",
-    "burst": "#2f7fd8",
-    "pattern": "grid",
-    "text": [
-      "PR",
-      "SEGUNUNG!"
-    ],
-    "textX": 330,
-    "textY": 150,
-    "textSize": 150,
-    "textRot": -6,
-    "prop": "bookStack",
-    "propX": 930,
-    "propY": 735,
-    "propScale": 1.08,
-    "actors": [
-      {
-        "id": "kusaka",
-        "emotion": "shock",
-        "action": "shock",
-        "x": 360,
-        "y": 1400,
-        "scale": 1.6,
-        "facing": 1
-      }
-    ]
-  },
-  "eps04-B": {
-    "episode": 4,
-    "bg": "warung",
-    "burst": "#f28c28",
-    "pattern": "rays",
-    "text": [
-      "BU WATI",
-      "KETAHUAN!"
-    ],
-    "textX": 780,
-    "textY": 115,
-    "textSize": 118,
-    "textRot": 3,
-    "prop": "phoneDrama",
-    "propX": 640,
-    "propY": 430,
-    "propScale": 0.75,
-    "callout": {
-      "x": 645,
-      "y": 430,
-      "rx": 135,
-      "ry": 190
-    },
-    "actors": [
-      {
-        "id": "kusaka",
-        "emotion": "shock",
-        "action": "point",
-        "x": 230,
-        "y": 1380,
-        "scale": 1.55,
-        "facing": 1
-      },
-      {
-        "id": "buWati",
-        "emotion": "embarrassed",
-        "action": "phone",
-        "x": 1060,
-        "y": 1210,
-        "scale": 1.15,
-        "facing": -1
-      }
-    ]
-  },
-  "eps04-C": {
-    "episode": 4,
-    "bg": "kelasJendela",
-    "split": {
-      "bg": "lapanganBasket",
-      "angle": -14
-    },
-    "burst": "#e85d9a",
-    "pattern": "speed",
-    "text": [
-      "BELAJAR",
-      "BARENG?!"
-    ],
-    "textX": 50,
-    "textY": 135,
-    "textSize": 135,
-    "textRot": -5,
-    "textAlign": "start",
-    "actors": [
-      {
-        "id": "nadia",
-        "emotion": "smug",
-        "action": "point",
-        "x": 300,
-        "y": 1300,
-        "scale": 1.25,
-        "facing": 1
-      },
-      {
-        "id": "kusaka",
-        "emotion": "laugh",
-        "action": "thumbsup",
-        "x": 680,
-        "y": 1400,
-        "scale": 1.45,
-        "facing": -1
-      },
-      {
-        "id": "bimo",
-        "emotion": "smug",
-        "action": "wave",
-        "x": 1090,
-        "y": 1260,
-        "scale": 1.15,
-        "facing": -1
-      }
-    ],
-    "prop": null
-  },
-  "shorts04-A": {
-    "episode": 4,
-    "size": "9x16",
-    "bg": "ruangTamu",
-    "bgX": 1150,
-    "burst": "#3c8d5a",
-    "pattern": "halftone",
-    "text": [
-      "X ITU",
-      "MANTAN?!"
-    ],
-    "textX": 540,
-    "textY": 230,
-    "textSize": 200,
-    "textRot": -5,
-    "callout": {
-      "x": 740,
-      "y": 830,
-      "rx": 300,
-      "ry": 320,
-      "arrow": {
-        "x": 1040,
-        "y": 440
-      }
-    },
-    "actors": [
-      {
-        "id": "bapak",
-        "emotion": "smug",
-        "action": "chin",
-        "x": 740,
-        "y": 2560,
-        "scale": 2.6,
-        "facing": -1
-      },
-      {
-        "id": "kusaka",
-        "emotion": "shock",
-        "action": "shock",
-        "x": 330,
-        "y": 2880,
-        "scale": 2.5,
-        "facing": 1
-      }
-    ],
-    "prop": null
-  },
-  "shorts05-A": {
-    "episode": 5,
-    "size": "9x16",
-    "bg": "kamar",
-    "bgX": 980,
-    "burst": "#6c3fc4",
-    "pattern": "speed",
-    "text": [
-      "SATU MATCH",
-      "LAGI?!"
-    ],
-    "textX": 540,
-    "textY": 230,
-    "textSize": 180,
-    "textRot": -4,
-    "actors": [
-      {
-        "id": "raka",
-        "emotion": "shock",
-        "action": "point",
-        "x": 790,
-        "y": 1480,
-        "scale": 1.8,
-        "facing": -1
-      },
-      {
-        "id": "kusaka",
-        "emotion": "embarrassed",
-        "action": "phone",
-        "x": 380,
-        "y": 2820,
-        "scale": 2.5,
-        "facing": 1
-      }
-    ],
-    "prop": null
-  },
-  "shorts06-A": {
-    "episode": 6,
-    "size": "9x16",
-    "bg": "kos",
-    "bgX": 1000,
-    "burst": "#1b2240",
-    "pattern": "rays",
-    "text": [
-      "MALAM",
-      "JUMAT?!"
-    ],
-    "textX": 540,
-    "textY": 230,
-    "textSize": 200,
-    "textRot": -4,
-    "actors": [
-      {
-        "id": "buWati",
-        "emotion": "smug",
-        "action": "phone",
-        "x": 820,
-        "y": 1500,
-        "scale": 1.6,
-        "facing": -1
-      },
-      {
-        "id": "kusaka",
-        "emotion": "shock",
-        "action": "shock",
-        "x": 360,
-        "y": 2860,
-        "scale": 2.5,
-        "facing": 1
-      }
-    ],
-    "prop": null
-  },
-  "shorts07-A": {
-    "episode": 7,
-    "size": "9x16",
-    "bg": "kelas",
-    "bgX": 960,
-    "burst": "#1f6f78",
-    "pattern": "grid",
-    "text": [
-      "JANGAN",
-      "DIHAPUS!"
-    ],
-    "textX": 540,
-    "textY": 230,
-    "textSize": 200,
-    "textRot": -4,
-    "actors": [
-      {
-        "id": "buWati",
-        "emotion": "smug",
-        "action": "erase",
-        "x": 800,
-        "y": 1520,
-        "scale": 1.7,
-        "facing": -1
-      },
-      {
-        "id": "ucok",
-        "emotion": "shock",
-        "action": "plead",
-        "x": 350,
-        "y": 2860,
-        "scale": 2.5,
-        "facing": 1
-      }
-    ],
-    "prop": null
-  },
-  "shorts08-A": {
-    "episode": 8,
-    "size": "9x16",
-    "bg": "warung",
-    "bgX": 900,
-    "burst": "#e8742a",
-    "pattern": "stripes",
-    "text": [
-      "MAKAN",
-      "BERAPA?!"
-    ],
-    "textX": 540,
-    "textY": 230,
-    "textSize": 200,
-    "textRot": 4,
-    "actors": [
-      {
-        "id": "buIjah",
-        "emotion": "suspicious",
-        "action": "point",
-        "x": 760,
-        "y": 1520,
-        "scale": 1.7,
-        "facing": -1
-      },
-      {
-        "id": "kusaka",
-        "emotion": "embarrassed",
-        "action": "plead",
-        "x": 340,
-        "y": 2860,
-        "scale": 2.5,
-        "facing": 1
-      }
-    ],
-    "prop": null,
-    "wear": "seragam"
-  },
-  "shorts09-A": {
-    "episode": 9,
-    "size": "9x16",
-    "bg": "pasar",
-    "bgX": 960,
-    "burst": "#2f9e6a",
-    "pattern": "speed",
-    "text": [
-      "KATANYA",
-      "CUMA CABAI?!"
-    ],
-    "textX": 540,
-    "textY": 230,
-    "textSize": 170,
-    "textRot": -3,
-    "actors": [
-      {
-        "id": "ibu",
-        "emotion": "smug",
-        "action": "gesture",
-        "x": 800,
-        "y": 1520,
-        "scale": 1.7,
-        "facing": -1
-      },
-      {
-        "id": "dinda",
-        "emotion": "shock",
-        "action": "shock",
-        "x": 340,
-        "y": 2860,
-        "scale": 2.6,
-        "facing": 1
-      }
-    ],
-    "prop": null
-  },
-  "shorts10-A": {
-    "episode": 10,
-    "size": "9x16",
-    "bg": "lapanganUpacara",
-    "bgX": 1000,
-    "burst": "#c0392b",
-    "pattern": "halftone",
-    "text": [
-      "TOPI",
-      "ALAMI?!"
-    ],
-    "textX": 540,
-    "textY": 230,
-    "textSize": 210,
-    "textRot": -5,
-    "actors": [
-      {
-        "id": "pakDarto",
-        "emotion": "suspicious",
-        "action": "crossed",
-        "x": 790,
-        "y": 1520,
-        "scale": 1.7,
-        "facing": -1
-      },
-      {
-        "id": "ucok",
-        "emotion": "smug",
-        "action": "thumbsup",
-        "x": 360,
-        "y": 2860,
-        "scale": 2.5,
-        "facing": 1
-      }
-    ],
-    "prop": null
-  },
-  "shorts11-A": {
-    "episode": 11,
-    "size": "9x16",
-    "bg": "gerbang",
-    "bgX": 900,
-    "burst": "#f0a020",
-    "pattern": "rays",
-    "text": [
-      "SOGOK",
-      "BAKWAN?!"
-    ],
-    "textX": 540,
-    "textY": 230,
-    "textSize": 200,
-    "textRot": 4,
-    "actors": [
-      {
-        "id": "mangUdin",
-        "emotion": "laugh",
-        "action": "eat",
-        "x": 330,
-        "y": 1430,
-        "scale": 1.35,
-        "facing": 1
-      },
-      {
-        "id": "kusaka",
-        "emotion": "defeated",
-        "action": "pushup",
-        "x": 1010,
-        "y": 1860,
-        "scale": 1.55,
-        "facing": -1
-      }
-    ],
-    "prop": null
-  },
-  "shorts12-A": {
-    "episode": 12,
-    "size": "9x16",
-    "bg": "halte",
-    "bgX": 700,
-    "burst": "#7b5cd6",
-    "pattern": "stripes",
-    "text": [
-      "ANGKOT",
-      "TERAKHIR?!"
-    ],
-    "textX": 540,
-    "textY": 230,
-    "textSize": 190,
-    "textRot": -4,
-    "actors": [
-      {
-        "id": "bapak",
-        "emotion": "laugh",
-        "action": "thumbsup",
-        "x": 760,
-        "y": 1640,
-        "scale": 1.45,
-        "facing": -1
-      },
-      {
-        "id": "dinda",
-        "emotion": "shock",
-        "action": "point",
-        "x": 330,
-        "y": 2700,
-        "scale": 2.4,
-        "facing": 1
-      }
-    ],
-    "prop": null
-  },
-  "shorts13-A": {
-    "episode": 13,
-    "size": "9x16",
-    "bg": "kelasJendela",
-    "bgX": 900,
-    "burst": "#e8577e",
-    "pattern": "grid",
-    "text": [
-      "KOK KAMERA",
-      "DEPAN?!"
-    ],
-    "textX": 540,
-    "textY": 230,
-    "textSize": 180,
-    "textRot": 3,
-    "actors": [
-      {
-        "id": "nadia",
-        "emotion": "shock",
-        "action": "point",
-        "x": 330,
-        "y": 1560,
-        "scale": 1.5,
-        "facing": 1
-      },
-      {
-        "id": "sasa",
-        "emotion": "smug",
-        "action": "photo",
-        "x": 760,
-        "y": 2700,
-        "scale": 2.3,
-        "facing": -1
-      }
-    ],
-    "prop": null
-  },
-  "shorts14-A": {
-    "episode": 14,
-    "size": "9x16",
-    "bg": "warung",
-    "bgX": 600,
-    "burst": "#2aa6a0",
-    "pattern": "speed",
-    "text": [
-      "AIR PANAS",
-      "DICATAT?!"
-    ],
-    "textX": 540,
-    "textY": 230,
-    "textSize": 180,
-    "textRot": -3,
-    "actors": [
-      {
-        "id": "buIjah",
-        "emotion": "smug",
-        "action": "write",
-        "x": 330,
-        "y": 1560,
-        "scale": 1.5,
-        "facing": 1
-      },
-      {
-        "id": "tara",
-        "emotion": "shock",
-        "action": "shock",
-        "x": 780,
-        "y": 2700,
-        "scale": 2.4,
-        "facing": -1
-      }
-    ],
-    "prop": null
-  },
-  "shorts15-A": {
-    "episode": 15,
-    "size": "9x16",
-    "bg": "kelas",
-    "bgX": 900,
-    "burst": "#f3a03c",
-    "pattern": "halftone",
-    "text": [
-      "KERTAS",
-      "SEPEREMPAT?!"
-    ],
-    "textX": 540,
-    "textY": 230,
-    "textSize": 170,
-    "textRot": -4,
-    "actors": [
-      {
-        "id": "buWati",
-        "emotion": "smug",
-        "action": "point",
-        "x": 760,
-        "y": 1580,
-        "scale": 1.45,
-        "facing": -1
-      },
-      {
-        "id": "kusaka",
-        "emotion": "shock",
-        "action": "shock",
-        "x": 330,
-        "y": 2700,
-        "scale": 2.4,
-        "facing": 1
-      }
-    ],
-    "prop": null
-  }
+  "actors": [
+   {
+    "id": "bapak",
+    "emotion": "smug",
+    "action": "chin",
+    "x": 740,
+    "y": 2560,
+    "scale": 2.6,
+    "facing": -1
+   },
+   {
+    "id": "kusaka",
+    "emotion": "shock",
+    "action": "shock",
+    "x": 330,
+    "y": 2880,
+    "scale": 2.5,
+    "facing": 1
+   }
+  ],
+  "prop": null
+ },
+ "shorts05-A": {
+  "episode": 5,
+  "size": "9x16",
+  "bg": "kamar",
+  "bgX": 980,
+  "burst": "#6c3fc4",
+  "pattern": "speed",
+  "text": [
+   "SATU MATCH",
+   "LAGI?!"
+  ],
+  "textX": 540,
+  "textY": 230,
+  "textSize": 180,
+  "textRot": -4,
+  "actors": [
+   {
+    "id": "raka",
+    "emotion": "shock",
+    "action": "point",
+    "x": 790,
+    "y": 1480,
+    "scale": 1.8,
+    "facing": -1
+   },
+   {
+    "id": "kusaka",
+    "emotion": "embarrassed",
+    "action": "phone",
+    "x": 380,
+    "y": 2820,
+    "scale": 2.5,
+    "facing": 1
+   }
+  ],
+  "prop": null
+ },
+ "shorts06-A": {
+  "episode": 6,
+  "size": "9x16",
+  "bg": "kos",
+  "bgX": 1000,
+  "burst": "#1b2240",
+  "pattern": "rays",
+  "text": [
+   "MALAM",
+   "JUMAT?!"
+  ],
+  "textX": 540,
+  "textY": 230,
+  "textSize": 200,
+  "textRot": -4,
+  "actors": [
+   {
+    "id": "buWati",
+    "emotion": "smug",
+    "action": "phone",
+    "x": 820,
+    "y": 1500,
+    "scale": 1.6,
+    "facing": -1
+   },
+   {
+    "id": "kusaka",
+    "emotion": "shock",
+    "action": "shock",
+    "x": 360,
+    "y": 2860,
+    "scale": 2.5,
+    "facing": 1
+   }
+  ],
+  "prop": null
+ },
+ "shorts07-A": {
+  "episode": 7,
+  "size": "9x16",
+  "bg": "kelas",
+  "bgX": 960,
+  "burst": "#1f6f78",
+  "pattern": "grid",
+  "text": [
+   "JANGAN",
+   "DIHAPUS!"
+  ],
+  "textX": 540,
+  "textY": 230,
+  "textSize": 200,
+  "textRot": -4,
+  "actors": [
+   {
+    "id": "buWati",
+    "emotion": "smug",
+    "action": "erase",
+    "x": 800,
+    "y": 1520,
+    "scale": 1.7,
+    "facing": -1
+   },
+   {
+    "id": "ucok",
+    "emotion": "shock",
+    "action": "plead",
+    "x": 350,
+    "y": 2860,
+    "scale": 2.5,
+    "facing": 1
+   }
+  ],
+  "prop": null
+ },
+ "shorts08-A": {
+  "episode": 8,
+  "size": "9x16",
+  "bg": "warung",
+  "bgX": 900,
+  "burst": "#e8742a",
+  "pattern": "stripes",
+  "text": [
+   "MAKAN",
+   "BERAPA?!"
+  ],
+  "textX": 540,
+  "textY": 230,
+  "textSize": 200,
+  "textRot": 4,
+  "actors": [
+   {
+    "id": "buIjah",
+    "emotion": "suspicious",
+    "action": "point",
+    "x": 760,
+    "y": 1520,
+    "scale": 1.7,
+    "facing": -1
+   },
+   {
+    "id": "kusaka",
+    "emotion": "embarrassed",
+    "action": "plead",
+    "x": 340,
+    "y": 2860,
+    "scale": 2.5,
+    "facing": 1
+   }
+  ],
+  "prop": null,
+  "wear": "seragam"
+ },
+ "shorts09-A": {
+  "episode": 9,
+  "size": "9x16",
+  "bg": "pasar",
+  "bgX": 960,
+  "burst": "#2f9e6a",
+  "pattern": "speed",
+  "text": [
+   "KATANYA",
+   "CUMA CABAI?!"
+  ],
+  "textX": 540,
+  "textY": 230,
+  "textSize": 170,
+  "textRot": -3,
+  "actors": [
+   {
+    "id": "ibu",
+    "emotion": "smug",
+    "action": "gesture",
+    "x": 800,
+    "y": 1520,
+    "scale": 1.7,
+    "facing": -1
+   },
+   {
+    "id": "dinda",
+    "emotion": "shock",
+    "action": "shock",
+    "x": 340,
+    "y": 2860,
+    "scale": 2.6,
+    "facing": 1
+   }
+  ],
+  "prop": null
+ },
+ "shorts10-A": {
+  "episode": 10,
+  "size": "9x16",
+  "bg": "lapanganUpacara",
+  "bgX": 1000,
+  "burst": "#c0392b",
+  "pattern": "halftone",
+  "text": [
+   "TOPI",
+   "ALAMI?!"
+  ],
+  "textX": 540,
+  "textY": 230,
+  "textSize": 210,
+  "textRot": -5,
+  "actors": [
+   {
+    "id": "pakDarto",
+    "emotion": "suspicious",
+    "action": "crossed",
+    "x": 790,
+    "y": 1520,
+    "scale": 1.7,
+    "facing": -1
+   },
+   {
+    "id": "ucok",
+    "emotion": "smug",
+    "action": "thumbsup",
+    "x": 360,
+    "y": 2860,
+    "scale": 2.5,
+    "facing": 1
+   }
+  ],
+  "prop": null
+ },
+ "shorts11-A": {
+  "episode": 11,
+  "size": "9x16",
+  "bg": "gerbang",
+  "bgX": 900,
+  "burst": "#f0a020",
+  "pattern": "rays",
+  "text": [
+   "SOGOK",
+   "BAKWAN?!"
+  ],
+  "textX": 540,
+  "textY": 230,
+  "textSize": 200,
+  "textRot": 4,
+  "actors": [
+   {
+    "id": "mangUdin",
+    "emotion": "laugh",
+    "action": "eat",
+    "x": 330,
+    "y": 1430,
+    "scale": 1.35,
+    "facing": 1
+   },
+   {
+    "id": "kusaka",
+    "emotion": "defeated",
+    "action": "pushup",
+    "x": 1010,
+    "y": 1860,
+    "scale": 1.55,
+    "facing": -1
+   }
+  ],
+  "prop": null
+ },
+ "shorts12-A": {
+  "episode": 12,
+  "size": "9x16",
+  "bg": "halte",
+  "bgX": 700,
+  "burst": "#7b5cd6",
+  "pattern": "stripes",
+  "text": [
+   "ANGKOT",
+   "TERAKHIR?!"
+  ],
+  "textX": 540,
+  "textY": 230,
+  "textSize": 190,
+  "textRot": -4,
+  "actors": [
+   {
+    "id": "bapak",
+    "emotion": "laugh",
+    "action": "thumbsup",
+    "x": 760,
+    "y": 1640,
+    "scale": 1.45,
+    "facing": -1
+   },
+   {
+    "id": "dinda",
+    "emotion": "shock",
+    "action": "point",
+    "x": 330,
+    "y": 2700,
+    "scale": 2.4,
+    "facing": 1
+   }
+  ],
+  "prop": null
+ },
+ "shorts13-A": {
+  "episode": 13,
+  "size": "9x16",
+  "bg": "kelasJendela",
+  "bgX": 900,
+  "burst": "#e8577e",
+  "pattern": "grid",
+  "text": [
+   "KOK KAMERA",
+   "DEPAN?!"
+  ],
+  "textX": 540,
+  "textY": 230,
+  "textSize": 180,
+  "textRot": 3,
+  "actors": [
+   {
+    "id": "nadia",
+    "emotion": "shock",
+    "action": "point",
+    "x": 330,
+    "y": 1560,
+    "scale": 1.5,
+    "facing": 1
+   },
+   {
+    "id": "sasa",
+    "emotion": "smug",
+    "action": "photo",
+    "x": 760,
+    "y": 2700,
+    "scale": 2.3,
+    "facing": -1
+   }
+  ],
+  "prop": null
+ },
+ "shorts14-A": {
+  "episode": 14,
+  "size": "9x16",
+  "bg": "warung",
+  "bgX": 600,
+  "burst": "#2aa6a0",
+  "pattern": "speed",
+  "text": [
+   "AIR PANAS",
+   "DICATAT?!"
+  ],
+  "textX": 540,
+  "textY": 230,
+  "textSize": 180,
+  "textRot": -3,
+  "actors": [
+   {
+    "id": "buIjah",
+    "emotion": "smug",
+    "action": "write",
+    "x": 330,
+    "y": 1560,
+    "scale": 1.5,
+    "facing": 1
+   },
+   {
+    "id": "tara",
+    "emotion": "shock",
+    "action": "shock",
+    "x": 780,
+    "y": 2700,
+    "scale": 2.4,
+    "facing": -1
+   }
+  ],
+  "prop": null
+ },
+ "shorts15-A": {
+  "episode": 15,
+  "size": "9x16",
+  "bg": "kelas",
+  "bgX": 900,
+  "burst": "#f3a03c",
+  "pattern": "halftone",
+  "text": [
+   "KERTAS",
+   "SEPEREMPAT?!"
+  ],
+  "textX": 540,
+  "textY": 230,
+  "textSize": 170,
+  "textRot": -4,
+  "actors": [
+   {
+    "id": "buWati",
+    "emotion": "smug",
+    "action": "point",
+    "x": 760,
+    "y": 1580,
+    "scale": 1.45,
+    "facing": -1
+   },
+   {
+    "id": "kusaka",
+    "emotion": "shock",
+    "action": "shock",
+    "x": 330,
+    "y": 2700,
+    "scale": 2.4,
+    "facing": 1
+   }
+  ],
+  "prop": null
+ },
+ "shorts16-A": {
+  "episode": 16,
+  "size": "9x16",
+  "bg": "kelas",
+  "bgX": 700,
+  "burst": "#4aa3df",
+  "pattern": "rays",
+  "text": [
+   "JAM KOSONG?",
+   "NGGAK TUH!"
+  ],
+  "textX": 540,
+  "textY": 230,
+  "textSize": 160,
+  "textRot": 3,
+  "actors": [
+   {
+    "id": "buWati",
+    "emotion": "smug",
+    "action": "point",
+    "x": 800,
+    "y": 1500,
+    "scale": 1.3,
+    "facing": -1
+   },
+   {
+    "id": "ucok",
+    "emotion": "shock",
+    "action": "shock",
+    "x": 330,
+    "y": 2700,
+    "scale": 2.4,
+    "facing": 1
+   }
+  ],
+  "prop": null
+ }
 }
