@@ -1,0 +1,27 @@
+{
+  "ep": "tl18",
+  "judul": "Rumah Tanpa Jendela, Tapi Hangat!",
+  "thumbPilihan": "A",
+  "varian": [
+    {
+      "nama": "A",
+      "alasan": "Sama dengan frame 0 v4: wajah Dimas kaget gemetar di malam dingin. Teks memancing pertanyaan (kenapa rumah ini hangat?) tanpa mengulang judul.",
+      "latar": { "frame": 1.0, "zoom": 1.1, "fokus": [520, 960], "saturasi": 1.2, "terang": 1.25 },
+      "y": 300, "ukuran": 140,
+      "teks": [
+        { "t": "MALAM DINGIN MENUSUK", "warna": "putih", "besar": 0.85 },
+        { "t": "KOK DI SINI HANGAT?", "kotak": "merah", "besar": 1.0 }
+      ]
+    },
+    {
+      "nama": "B",
+      "alasan": "Objek utama: api unggun di tengah honai. Teks memancing rasa ingin tahu soal rahasia rumah tanpa jendela.",
+      "latar": { "frame": 7.5, "zoom": 1.15, "fokus": [540, 1000], "saturasi": 1.2, "terang": 1.15 },
+      "y": 290, "ukuran": 150,
+      "teks": [
+        { "t": "TANPA JENDELA", "warna": "kuning" },
+        { "t": "TAPI HANGAT?!", "kotak": "merah", "besar": 1.0 }
+      ]
+    }
+  ]
+}
