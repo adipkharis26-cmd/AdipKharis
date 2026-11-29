@@ -1,0 +1,40 @@
+PAKET UPLOAD · EPISODE 01 · Kebun yang Hangus dalam Semalam
+File video: episode_01_final.mp4 (1:48, 1080x1920)
+Salin tiap bagian di bawah garis ke kolom yang sesuai di YouTube Studio.
+
+==== JUDUL (pilih satu untuk uji A/B; maks 100 karakter) ====
+A: Kebun Ini Hangus dalam Semalam, Gara-gara Satu Bisikan
+B: Kisah Al-Qur'an: Pemilik Kebun yang Lupa Hak Orang Miskin
+
+==== DESKRIPSI (salin semua) ====
+Subuh-subuh mereka berangkat panen sambil berbisik. Sampai di kebun, semuanya sudah hitam seperti malam yang gelap gulita.
+
+Kisah ini ada di QS. Al-Qalam ayat 17–33. Ayat yang ditampilkan di video: QS. Al-Qalam 20 (potongan) dan 24. Teks Arab dan terjemahan mengikuti Kemenag RI.
+
+Coba jujur: tiap rezeki datang, bisikan apa yang paling sering kamu dengar di kepala sendiri? Tulis di komentar.
+
+SUMBER
+- Teks Arab & terjemahan: Qur'an Kemenag RI (dataset quran-json)
+- Tafsir: Tafsir Kemenag RI, QS. Al-Qalam 17–33
+
+CATATAN AKURASI
+- Langsung dari ayat: sumpah memetik pagi hari tanpa "insya Allah" (17–18), bencana saat mereka tidur (19), saling memanggil dan berbisik (21–24), "kayaknya kita salah jalan" (26), "bukankah sudah kubilang…" dan "Mahasuci Tuhan kami…" (28–29).
+- Dari Tafsir Kemenag: ayah mereka orang saleh yang membagi hasil panen kepada fakir miskin; satu saudara yang mengingatkan; bencana berupa petir yang membakar kebun.
+- Rekonstruksi visual (tidak disebut ayat): rupa kebun, jumlah dan wujud tokoh, desa, rumah.
+- Bagian gajian/THR/bonus adalah refleksi pembuat video, bukan isi tafsir.
+- Tidak ada hadis yang dipakai. Tidak ada sosok Nabi atau malaikat yang ditampilkan.
+- Visual adalah animasi ilustratif buatan kode, bukan rekaman peristiwa.
+
+#shorts #kisahquran #alqalam #sedekah #hakorangmiskin #kisahislami
+
+==== TAG (satu baris, pisah koma) ====
+kisah al quran, surah al qalam, pemilik kebun, kisah pemilik kebun, kebun hangus, sedekah, hak orang miskin, zakat, kisah islami, shorts islami, animasi islami, al qalam 17-33
+
+==== KOMENTAR PIN (tulis setelah video tayang, lalu pin) ====
+Jujur ya: tiap kali gajian atau THR cair, bisikan apa yang paling sering muncul di kepalamu? 👇
+
+==== SETELAN YOUTUBE STUDIO ====
+- Audiens: bukan konten anak-anak.
+- "Altered or synthetic content": centang (suara narator sintetis ElevenLabs; visual animasi buatan kode).
+- Kategori: Pendidikan atau Orang & Blog.
+- Bahasa video: Indonesia.
