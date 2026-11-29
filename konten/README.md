@@ -9,6 +9,7 @@ Kit produksi Shorts kisah Al-Qur'an dengan gaya cerita mengikuti video referensi
 | `03_ide_seri.md` | Daftar episode berikutnya + rentang ayat yang sudah dicek |
 | `episode_01_pemilik_kebun/naskah.md` | Naskah VO berlabel sumber, shot list, prompt visual, metadata upload |
 | `episode_01_pemilik_kebun/ayat_QS68_17-33.md` | Teks Arab + terjemahan & Tafsir Kemenag (hasil tool) |
+| `episode_01_pemilik_kebun/preview/` | Frame 3D mentah (`A0x_*.jpg`) + mockup dengan kartu judul & subtitle (`mock_A0x.jpg`) |
 | `tools/ambil_ayat.py` | Pengambil ayat/terjemahan/tafsir Kemenag, sehingga ayat tidak pernah diketik manual |
 
 Mulai episode baru:
@@ -16,4 +17,3 @@ Mulai episode baru:
 mkdir konten/episode_02_dua_kebun
 python konten/tools/ambil_ayat.py 18:32-44 --tafsir --out konten/episode_02_dua_kebun/ayat_QS18_32-44.md
 ```
-| `episode_01_pemilik_kebun/preview/` | Frame 3D mentah (`A0x_*.jpg`) + mockup dengan kartu judul & subtitle (`mock_A0x.jpg`) |
