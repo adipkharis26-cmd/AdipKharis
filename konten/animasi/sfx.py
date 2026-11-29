@@ -46,7 +46,7 @@ for k in np.arange(a, b, 0.52):
     for r in range(3):
         n = int(0.018 * SR); tt = np.arange(n) / SR
         add(np.sin(2 * np.pi * 4700 * tt) * env(n, 0.002, 0.005) * 0.045, k + r * 0.045)     # jangkrik
-step = np.pi / 7.5
+step = np.pi / 4.0
 s = a + 0.05
 while s < b + 0.6:
     n = int(0.06 * SR); add(lp(noise(0.06), 0.08) * env(n, 0.002, 0.016) * 0.75, s)       # langkah
@@ -55,8 +55,8 @@ for k in np.arange(a, b, 0.07):
     if rng.random() < 0.35:
         n = int(0.012 * SR); add(hp(noise(0.012), 0.5) * env(n, 0.0005, 0.003) * 0.12, k)   # api lampu berderak
 n = int(0.55 * SR)
-add(hp(noise(0.55), 0.35) * np.sin(np.linspace(0, np.pi, n)) ** 0.7 * 0.16, st(10) - 0.05)    # "ssst"
-for k in [a + 0.2, st(13)]:
+add(hp(noise(0.55), 0.35) * np.sin(np.linspace(0, np.pi, n)) ** 0.7 * 0.16, T["shh"] - 0.05)    # "ssst"
+for k in [a + 0.2, T["bisik"]]:
     n = int(0.35 * SR); add(lp(hp(noise(0.35), 0.15), 0.4) * np.sin(np.linspace(0, np.pi, n)) * 0.08, k)  # gesekan kain
 
 # ---------- SHOT 3: pagi berasap ----------
@@ -79,10 +79,17 @@ def whoosh(at, length=0.35, g=0.5):
     for k in range(n): acc += a_[k] * (x[k] - acc); y[k] = acc
     add(y * np.sin(np.linspace(0, np.pi, n)) * g, at - length * 0.6)
 whoosh(T["s2"]); whoosh(T["s3a"], 0.25, 0.3); whoosh(T["s3b"], 0.4, 0.6)
-for cs in TL["cards"]:
+for cs in TL["titleCards"]:
     n = int(0.07 * SR); tt = np.arange(n) / SR
     add(np.sin(2 * np.pi * (900 - 3000 * tt) * tt) * env(n, 0.002, 0.02) * 0.18, cs)       # pop kartu
 
+a0, a1 = T["ay24"]
+g = np.ones(N); i0, i1 = int(a0 * SR), min(N, int(a1 * SR)); r = int(0.4 * SR)
+g[i0:i1] = 0.35; g[i0:i0 + r] = np.linspace(1, 0.35, r); g[max(i0, i1 - r):i1] = np.linspace(0.35, 1, i1 - max(i0, i1 - r))
+out *= g
+for at in [T["ay24"][0], T["ay20"][0]]:
+    n = int(1.6 * SR); tt = np.arange(n) / SR
+    add((np.sin(2 * np.pi * 784 * tt) + 0.5 * np.sin(2 * np.pi * 1176 * tt)) * env(n, 0.01, 0.5) * 0.06, at)   # chime kartu ayat
 out = np.clip(out, -1, 1)
 with wave.open("sfx.wav", "w") as f:
     f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR)

@@ -8,7 +8,8 @@ Kit produksi Shorts kisah Al-Qur'an dengan gaya cerita mengikuti video referensi
 | `02_panduan_produksi.md` | Aturan sumber, gaya animasi 3D anti AI-slop, kebijakan YouTube, strategi anti view-stuck, checklist |
 | `03_ide_seri.md` | Daftar episode berikutnya + rentang ayat yang sudah dicek |
 | `04_registri_anti_berulang.md` | Registri latar/shot/palet/sound per episode, supaya tidak ada yang berulang |
-| `episode_01_pemilik_kebun/naskah_v4.md` | Naskah terbaru (alur mengalir, benang merah "bisikan", penutup relate Indonesia) |
+| `episode_01_pemilik_kebun/naskah_v5.md` | **Naskah final Ep01**: 2 kartu ayat (68:20, 68:24) dibacakan karaoke, alur mengalir, penutup relate Indonesia |
+| `PROMPT_SESI_BERIKUTNYA.md` | Prompt siap-tempel untuk sesi baru: render full Ep01 + lanjut Ep02 |
 | `animasi/` | Mesin animasi 3D toon + tokoh boneka 2D + SFX (lihat README di dalamnya) |
 | `episode_01_pemilik_kebun/naskah.md` | Naskah VO berlabel sumber, shot list, prompt visual, metadata upload |
 | `episode_01_pemilik_kebun/ayat_QS68_17-33.md` | Teks Arab + terjemahan & Tafsir Kemenag (hasil tool) |

@@ -10,10 +10,15 @@ canvas{position:absolute;left:0;top:0}
   padding:26px 54px 22px;text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.18);opacity:0;white-space:nowrap}
 #card .t{font-family:Disp;font-size:62px;color:#2d1d10;letter-spacing:.5px;line-height:1.05}
 #card .s{font-family:Body;font-size:32px;color:#a0602a;margin-top:10px}
-#card.ayat{white-space:normal;width:880px;padding:22px 40px 26px}
+#card.ayat{white-space:normal;width:900px;padding:22px 44px 30px}
+#card.ayat.mid{top:560px}
+#card .i span{transition:none;border-radius:8px;padding:0 4px;margin:0 -2px}
+#card .i span.next{color:#a8998a}
+#card .i span.now{background:#ffd65c;color:#2d1d10}
+#card .i span.done{color:#2d1d10}
 #card.ayat .t{font-size:34px;color:#a0602a;letter-spacing:1px}
 #card .a{font-family:Quran;font-size:54px;line-height:2.15;color:#2d1d10;direction:rtl;margin-top:22px;padding-top:6px}
-#card .i{font-family:Body;font-size:34px;line-height:1.35;color:#2d1d10;margin-top:6px}
+#card .i{font-family:Body;font-size:40px;line-height:1.42;color:#2d1d10;margin-top:4px}
 #sub{position:absolute;left:60px;right:60px;top:1300px;text-align:center;font-family:Disp;font-size:66px;line-height:1.15;color:#fff;
   -webkit-text-stroke:14px #1a0f06;paint-order:stroke fill}
 #sub b{color:#ffd65c;font-weight:inherit}
@@ -202,27 +207,51 @@ function tint(c){charMats.forEach(m=>m.color.copy(m.userData.base).multiply(c))}
 
 // ---------- overlays ----------
 const words=WORDS.map(w=>[w[0],w[1]+LEAD,w[2]+LEAD]);
-const chunks=[[0,2],[3,5],[6,8],[9,9],[10,10],[11,14],[15,17],[18,19],[20,23]];
-const HL=new Set(['lebat-lebatnya.','diem-diem,','miskin','item']);
-const getCards=()=>[[0.3,T.s2-0.1,'KEBUN LAGI LEBAT','QS Al-Qalam : 17–33'],[T.s2+0.15,st(11)-0.1,AYAT.c17],[st(11),T.s3a-0.1,AYAT.c24],[T.s3b+0.15,T.end-0.05,AYAT.c20]];
+const st=i=>words[i][1],en=i=>words[i][2];
+const findSeq=(...tk)=>{const n=x=>x.toLowerCase().replace(/[^a-z0-9\-']/g,'');for(let i=0;i<words.length;i++){if(tk.every((k,j)=>words[i+j]&&n(words[i+j][0])===n(k)))return i}throw new Error('kata tidak ditemukan: '+tk.join(' '))};
+// indeks kata kunci dicari dari teks, bukan angka tetap
+const I={subuh:findSeq('Subuh-subuh'),diem:findSeq('diem-diem,'),bisik:findSeq('bisik-bisik.'),alq:findSeq("Al-Qur'an..."),
+  a24:findSeq('Pada','hari','ini,'),a24e:findSeq('kebunmu.'),tapi:findSeq('Tapi','pas'),kebun2:findSeq('kebunnya','udah'),hitam:findSeq('hitam,'),gulita:findSeq('gulita.')};
+const T={s2:st(I.subuh)-0.12,s3a:st(I.tapi)-0.08,s3b:st(I.kebun2)-0.06,shock:st(I.hitam),end:en(I.gulita)+1.5,
+  shh:st(I.diem),bisik:st(I.bisik),ay24:[st(I.alq),Math.min(en(I.a24e)+1.1,st(I.tapi)-0.12)],ay20:[st(I.hitam)-0.25,en(I.gulita)+1.4]};
+window.TIMELINE=T;
+// kartu: [mulai, selesai, data, rentang kata yang dibacakan, posisi]
+const getCards=()=>[
+  [0.3,T.s2-0.1,'KEBUN LAGI LEBAT','QS Al-Qalam : 17–33'],
+  [T.s2+0.15,T.ay24[0]-0.15,'BERANGKAT SUBUH','diam-diam, sambil berbisik'],
+  [T.ay24[0],T.ay24[1],AYAT.c24,[I.a24,I.a24e],'top'],
+  [T.ay20[0],T.ay20[1],AYAT.c20,[I.hitam,I.gulita],'top']];
+const onCard=new Set();[[I.alq,I.a24e],[I.hitam,I.gulita]].forEach(([a,b])=>{for(let i=a;i<=b;i++)onCard.add(i)});
+// subtitle otomatis: maks 4 kata, putus di tanda baca, lewati kata yang sedang tampil di kartu ayat
+const chunks=[];{let cur=[];words.forEach((w,i)=>{if(onCard.has(i)){if(cur.length)chunks.push(cur);cur=[];return}cur.push(i);if(cur.length>=4||/[.,!?…]$/.test(w[0])){chunks.push(cur);cur=[]}});if(cur.length)chunks.push(cur)}
+const HL=new Set(['lebat-lebatnya.','diem-diem,','bisik-bisik.']);
 const card=document.getElementById('card'),sub=document.getElementById('sub');
+let cardKey='';
 function overlays(t){
-  let c=getCards().find(c=>t>=c[0]&&t<c[1]);
-  if(c){const ay=typeof c[2]==='object';card.className=ay?'ayat':'';
-    card.querySelector('.t').textContent=ay?c[2].ref:c[2];card.querySelector('.s').textContent=ay?'':c[3];
-    card.querySelector('.a').textContent=ay?c[2].ar:'';card.querySelector('.i').textContent=ay?c[2].id:'';
-    card.querySelector('.a').style.display=card.querySelector('.i').style.display=ay?'block':'none';card.querySelector('.s').style.display=ay?'none':'block';
-    const a=Math.min(1,(t-c[0])/0.25,(c[1]-t)/0.25);card.style.opacity=a;card.style.transform=`translateX(-50%) translateY(${(1-a)*-24}px)`}else card.style.opacity=0;
-  let html='';for(const [a,b] of chunks){const s=words[a][1],e=words[b][2]+0.15;if(t>=s&&t<e){
-    const p=clamp((t-s)/0.12,0,1);sub.style.transform=`scale(${1.12-0.12*ease(p)})`;
-    html=words.slice(a,b+1).map(w=>HL.has(w[0])?`<b>${w[0]}</b>`:w[0]).join(' ');break}}
+  const c=getCards().find(c=>t>=c[0]&&t<c[1]);
+  if(c){const ay=typeof c[2]==='object';
+    if(cardKey!==c[0]+''){cardKey=c[0]+'';card.className=ay?('ayat '+(c[4]||'')):'';
+      card.querySelector('.t').textContent=ay?c[2].ref:c[2];card.querySelector('.s').textContent=ay?'':c[3];
+      card.querySelector('.a').textContent=ay?c[2].ar:'';
+      card.querySelector('.i').innerHTML=ay?('“'+(c[2].pre||'')+c[2].id.split(' ').map((w,k)=>`<span data-k="${k}">${w}</span>`).join(' ')+(c[2].post||'')+'”'):'';
+      card.querySelector('.a').style.display=card.querySelector('.i').style.display=ay?'block':'none';card.querySelector('.s').style.display=ay?'none':'block';}
+    if(ay){const [a,b]=c[3];const spans=[...card.querySelectorAll('.i span')];const n=spans.length,m=b-a+1;
+      spans.forEach((sp,k)=>{const wi=a+Math.min(m-1,Math.floor(k*m/n));sp.className=t<st(wi)?'next':(t<en(wi)+0.05?'now':'done')})}
+    const a=Math.min(1,(t-c[0])/0.3,(c[1]-t)/0.3);card.style.opacity=a;
+    card.style.transform=`translateX(-50%) translateY(${(1-a)*-24}px) scale(${0.96+0.04*a})`}
+  else{card.style.opacity=0;cardKey=''}
+  // redupkan latar saat ayat dibacakan (kecuali momen reveal visual)
+  const d=clamp(Math.min((t-T.ay24[0])/0.4,(T.ay24[1]-t)/0.4),0,1);
+  renderer.domElement.style.filter=d>0?`brightness(${1-0.45*d}) saturate(${1-0.3*d}) blur(${2.5*d}px)`:'none';
+  // subtitle (tidak pernah tampil bersamaan dengan kartu ayat)
+  const ayatOn=c&&typeof c[2]==='object';
+  let html='';if(!ayatOn)for(const ch of chunks){const s0=st(ch[0]),e0=en(ch[ch.length-1])+0.15;if(t>=s0&&t<e0){
+    const p=clamp((t-s0)/0.12,0,1);sub.style.transform=`scale(${1.12-0.12*ease(p)})`;
+    html=ch.map(i=>HL.has(words[i][0])?`<b>${words[i][0]}</b>`:words[i][0]).join(' ');break}}
   sub.innerHTML=html;
 }
 
 // ---------- timeline ----------
-const st=i=>words[i][1],en=i=>words[i][2];
-const T={s2:st(6)-0.12,s3a:st(18)-0.08,s3b:st(20)-0.06,shock:st(22),end:en(23)+0.85};
-window.TIMELINE=T;
 function setShot(kind){
   if(kind==='day'){skyMat.map=skies.day;hemi.intensity=1.0;hemi.color.set(0xffffff);sun.intensity=1.25;sun.color.set(0xfff4e0);scene.fog=new THREE.Fog(0xd8f2fb,30,120);lush.visible=true;burned.visible=false;ash.visible=false;tint(new THREE.Color(1,1,1));lampLight.intensity=0;lamp.visible=false}
   if(kind==='pre'){skyMat.map=skies.pre;hemi.intensity=0.55;hemi.color.set(0x8f9be0);hemi.groundColor.set(0x40384a);sun.intensity=0.35;sun.color.set(0x8fa0ff);scene.fog=new THREE.Fog(0x3a3d6e,8,40);lush.visible=false;burned.visible=true;ash.visible=true;tint(new THREE.Color(0.62,0.62,0.85));lampLight.intensity=2.2;lamp.visible=true}
@@ -253,18 +282,19 @@ function renderAt(t){
   }
   if(shot==='s2'){
     const u=(t-T.s2)/(T.s3a-T.s2);
-    const z=lerp(13.0,10.0,u);
-    camTo(V(-0.8,1.55,z-5.6),V(-0.55,1.5,z-4.9),V(-0.3,0.95,z+0.3),V(-0.3,1.0,z+0.3),ease(u));
-    const ph=(t-T.s2)*7.5;
+    const z=lerp(14.0,10.0,u);
+    const pin=ease(clamp((t-T.ay24[0])/1.6,0,1));
+    camTo(V(-0.8,1.55,z-5.6),V(-0.55,1.6,z-4.1),V(-0.3,0.95,z+0.3),V(-0.28,1.05,z+0.2),pin);
+    const ph=(t-T.s2)*4.0;
     const off=[[0.35,0],[-0.22,-0.12],[-0.76,0.02],[-1.2,1.0]];
     cast.forEach((P,i)=>{P.root.position.set(off[i][0],0,z+off[i][1]+(i===3?0.0:0));billboard(P)});
-    const shh=clamp((t-st(10)+0.1)/0.25,0,1)*clamp(((en(10)+0.45)-t)/0.25,0,1);
-    const glance=t>st(13)&&t<en(17);
+    const shh=clamp((t-st(I.diem)+0.1)/0.25,0,1)*clamp(((en(I.diem)+0.45)-t)/0.25,0,1);
+    const glance=t>st(I.bisik)&&t<T.ay24[0]+0.6;
     pose(cast[0],{walk:1,phase:ph,t,lean:0.12,armL:0.62+Math.sin(ph)*0.05});setExpr(cast[0],'sly',t,0.4);look(cast[0],glance?-0.9:0.6,0.1);
     pose(cast[1],{walk:1,phase:ph+1.4,t,lean:-0.06,armL:lerp(-0.25-Math.sin(ph+1.4)*0.35,2.05,ease(shh))});cast[1].finger.visible=shh>0.6;setExpr(cast[1],'sly',t,1.1);look(cast[1],glance?-0.9:-0.7,0.1);
     pose(cast[2],{walk:1,phase:ph+2.6,t,lean:-0.14});setExpr(cast[2],'sly',t,2.3);look(cast[2],glance?-0.9:-0.8,0.2);
     pose(cast[3],{walk:0.8,phase:ph+0.7,t});setExpr(cast[3],'worry',t,1.9);look(cast[3],-0.8,0);
-    cast[3].head.rotation.z=Math.sin(t*6)*0.08*clamp((t-st(10))/0.4,0,1);
+    cast[3].head.rotation.z=Math.sin(t*6)*0.08*clamp((t-st(I.diem))/0.4,0,1);
     // lampu dipegang kakak tertua
     const hp=new THREE.Vector3();cast[0].arms[0].localToWorld(hp.set(0,-0.47,0.08));lamp.position.copy(hp);lamp.scale.setScalar(1.8);billboardObj(lamp);
     lampLight.position.copy(hp).add(V(0,0.1,0.3));lampLight.intensity=2.0+Math.sin(t*23)*0.25+Math.sin(t*7)*0.2;flame.scale.y=flame.userData.sy*(1+Math.sin(t*25)*0.12);

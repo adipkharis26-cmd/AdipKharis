@@ -30,3 +30,11 @@ ffmpeg -framerate 30 -i frames/f%04d.jpg -i vo.mp3 -i sfx.wav -filter_complex "[
 - Tokoh terpotong di shot kaget.
 - Tanda waqaf menabrak label kartu ayat, dan font mushaf belum dipastikan termuat sebelum render.
 - Kenyaringan -16 LUFS, sekarang -14,9 LUFS (loudnorm 2 tahap).
+
+## Preview v3: kenyamanan menonton
+- Narator membacakan arti ayat sama persis dengan kartu, dengan highlight karaoke per kata (`ayat.js` + timestamp kata).
+- Kartu ayat dan subtitle tidak pernah tampil bersamaan (cek otomatis per frame: 0 bentrok).
+- Latar diredupkan dan SFX dikecilkan saat ayat inti dibacakan. Chime lembut saat kartu ayat masuk.
+- Jeda baca 0,9 detik disisipkan ke VO setelah ayat 24. Caranya: potong `vo.mp3` di titik akhir kata + 0,22 detik, sisipkan `anullsrc`, lalu geser timestamp kata sesudahnya.
+- Semua indeks kata dicari dengan `findSeq(...)` dari teks, bukan angka tetap.
+- `vo_preview_v3.mp3` + `words.json` = narasi preview (Hanif, eleven_v4) yang sudah disisipi jeda.
