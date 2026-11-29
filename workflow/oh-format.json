@@ -236,6 +236,12 @@
       "format": "urutkan",
       "alur": "urut",
       "jawaban": "123"
+    },
+    {
+      "ep": "oh15",
+      "format": "benar-bohong",
+      "alur": "tangga",
+      "jawaban": "BENAR"
     }
   ]
 }
