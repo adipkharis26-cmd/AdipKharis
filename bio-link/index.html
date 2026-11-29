@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#BFEBDD">
+<meta name="description" content="Rahasia sains di balik warisan nenek moyang. Tonton Ternyata Leluhur di YouTube, Instagram, dan TikTok.">
+<title>Ternyata Leluhur</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+/* Satu layar: logo stupa emas di cap kerajaan, tagline, tiga label kertas berjahit di atas latar batik kawung teal. */
+:root {
+  --bg1: #F2FFFA;
+  --bg2: #BFEBDD;
+  --gold: #F2A900;
+  --paper: #FFFFFF;
+  --ink: #06302B;
+  --terra: #0E8F7E;
+  --muted: #1F5F55;
+  --font: 'Baloo 2', 'Trebuchet MS', system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; font-family: var(--font); color: var(--ink);
+  background: var(--bg2);
+  background-image:
+    radial-gradient(120% 80% at 50% 0%, var(--bg1) 0%, transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%230E8F7E' stroke-opacity='.16' stroke-width='1.5'%3E%3Cellipse cx='32' cy='16' rx='8' ry='16'/%3E%3Cellipse cx='32' cy='48' rx='8' ry='16'/%3E%3Cellipse cx='16' cy='32' rx='16' ry='8'/%3E%3Cellipse cx='48' cy='32' rx='16' ry='8'/%3E%3C/g%3E%3C/svg%3E");
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 16px;
+  display: flex; align-items: center; justify-content: center;
+}
+body::after { content: ""; position: fixed; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 50% 45%, transparent 60%, rgba(14,143,126,.18) 100%); }
+main {
+  position: relative; z-index: 1; width: 100%; max-width: 420px; min-width: 0;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  gap: clamp(10px, 2.4vh, 22px);
+}
+.seal { width: clamp(120px, 24vh, 190px); aspect-ratio: 1; filter: drop-shadow(0 10px 18px rgba(6,48,43,.28)); }
+h1 { margin: 0; font-weight: 800; font-size: clamp(2rem, 5.6vh, 2.9rem); line-height: 1; letter-spacing: .01em; color: var(--ink); text-wrap: balance; }
+h1 span { color: var(--terra); position: relative; white-space: nowrap; }
+h1 span::after { content: ""; position: absolute; left: -2%; right: -2%; bottom: -.12em; height: .13em; border-radius: 99px; background: var(--gold); transform: rotate(-1.2deg); }
+.tag { margin: 0; max-width: 28ch; font-size: clamp(1rem, 2.5vh, 1.2rem); font-weight: 500; line-height: 1.3; color: var(--muted); text-wrap: balance; }
+nav { width: 100%; display: flex; flex-direction: column; gap: clamp(8px, 1.8vh, 14px); margin-top: clamp(2px, 1vh, 10px); }
+.btn {
+  display: flex; align-items: center; gap: 14px; min-width: 0; width: 100%;
+  padding: clamp(10px, 1.8vh, 14px) 18px; border-radius: 18px; text-decoration: none; text-align: left;
+  background: var(--paper); color: var(--ink); border: 3px solid var(--ink);
+  box-shadow: 0 5px 0 var(--ink), inset 0 0 0 3px var(--paper), inset 0 0 0 4.5px rgba(6,48,43,.25);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--ink), inset 0 0 0 3px var(--paper), inset 0 0 0 4.5px rgba(6,48,43,.25); }
+.btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink), inset 0 0 0 3px var(--paper), inset 0 0 0 4.5px rgba(6,48,43,.25); }
+.btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.ico { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--terra); color: #fff; display: grid; place-items: center; border: 2.5px solid var(--ink); }
+.ico svg { width: 20px; height: 20px; fill: currentColor; }
+.txt { min-width: 0; display: flex; flex-direction: column; line-height: 1.05; }
+.txt b { font-weight: 800; font-size: 1.2rem; }
+.txt small { font-weight: 500; font-size: .86rem; color: #3F6F66; }
+.go { margin-left: auto; flex: none; font-weight: 800; font-size: 1.5rem; color: var(--terra); }
+.foot { margin: 0; font-size: .78rem; font-weight: 500; color: var(--muted); opacity: .85; }
+@media (max-height: 560px) { .foot, .tag { display: none; } }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head><body>
+
+<main>
+  <svg class="seal" viewBox="0 0 200 200" role="img" aria-label="Logo Ternyata Leluhur: stupa emas dalam cap kerajaan">
+    <defs>
+      <radialGradient id="sg" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="#1B8576"/><stop offset="1" stop-color="#0A3B35"/></radialGradient>
+      <linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6D77A"/><stop offset="1" stop-color="#D49E2F"/></linearGradient>
+    </defs>
+    <circle cx="100" cy="100" r="96" fill="#06302B"/>
+    <circle cx="100" cy="100" r="90" fill="url(#sg)" stroke="#F2A900" stroke-width="4"/>
+    <circle cx="100" cy="100" r="78" fill="none" stroke="#F2A900" stroke-width="1.6" stroke-dasharray="3 6" stroke-linecap="round" opacity=".8"/>
+    <g fill="url(#gd)" stroke="#06302B" stroke-width="3" stroke-linejoin="round">
+      <rect x="62" y="140" width="76" height="12" rx="3"/>
+      <rect x="70" y="128" width="60" height="13" rx="3"/>
+      <path d="M78 128 C78 96 92 80 100 80 C108 80 122 96 122 128 Z"/>
+      <rect x="88" y="66" width="24" height="14" rx="3"/>
+      <path d="M92 66 L100 40 L108 66 Z"/>
+    </g>
+    <path d="M100 118 C93 118 90 124 90 128 L110 128 C110 124 107 118 100 118 Z" fill="#06302B"/>
+    <circle cx="100" cy="34" r="3.5" fill="#F2A900"/>
+  </svg>
+
+  <h1>Ternyata <span>Leluhur</span></h1>
+  <p class="tag">Rahasia sains di balik warisan nenek moyang</p>
+
+  <nav aria-label="Tautan channel">
+    <a class="btn" id="yt" href="https://youtube.com/@ternyataleluhurya" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg></span>
+      <span class="txt"><b>YouTube</b><small>Tonton ceritanya</small></span><span class="go" aria-hidden="true">›</span>
+    </a>
+    <a class="btn" id="ig" href="https://www.instagram.com/kusaka.design.id" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.3-3.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg></span>
+      <span class="txt"><b>Instagram</b><small>Reels dan cuplikan</small></span><span class="go" aria-hidden="true">›</span>
+    </a>
+    <a class="btn" id="tt" href="https://www.tiktok.com/@ternyataleluhur_ya" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.2v13.3a2.9 2.9 0 1 1-2-2.8V9.2a6.1 6.1 0 1 0 5.2 6V8.6a7.4 7.4 0 0 0 4.2 1.3V6.7a4.3 4.3 0 0 1-4.2-4.7Z"/></svg></span>
+      <span class="txt"><b>TikTok</b><small>Cerita pendek tiap hari</small></span><span class="go" aria-hidden="true">›</span>
+    </a>
+  </nav>
+
+  <p class="foot">Tokoh fiksi, fakta bersumber</p>
+</main>
+
+</body></html>
