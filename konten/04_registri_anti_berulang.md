@@ -6,7 +6,7 @@ Isi tabel ini setiap kali episode selesai. Sebelum menulis shot list episode bar
 
 | Ep | Kisah | Lokasi & set | Waktu/cahaya | Shot pembuka | Gerak kamera khas | Palet dominan | Sound signature | Desain tokoh |
 |---|---|---|---|---|---|---|---|---|
-| 01 | Pemilik kebun (QS 68:17–33) | Kebun delima berdinding bata + desa bata + jalan desa | Siang → menjelang subuh (ungu, lampu minyak) → pagi berasap | Kamera terbang turun dari udara ke kebun | Tracking mundur di depan rombongan yang berjalan | Hijau daun, merah delima, ungu subuh, hitam arang | Jangkrik + "sst" + dentum kaget | 4 saudara: sorban merah/kuning/cokelat + saudara bijak bersorban putih bertongkat |
+| 01 | Pemilik kebun (QS 68:17–33) | Kebun delima berdinding bata + desa bata + jalan desa + rumah saudara + halaman malam; zaman kini: kamar kos & trotoar kota | Siang → menjelang subuh (ungu, lampu minyak) → pagi berasap | Kamera terbang turun dari udara ke kebun | Tracking mundur di depan rombongan yang berjalan; crane naik; orbit; kilas balik sepia | Hijau daun, merah delima, ungu subuh, hitam arang | Jangkrik + "sst" + dentum kaget + petir/hujan + notifikasi HP | 4 saudara: sorban merah/kuning/cokelat + saudara bijak bersorban putih bertongkat |
 
 ## Kandidat episode berikutnya (latar sudah dibuat berbeda)
 
