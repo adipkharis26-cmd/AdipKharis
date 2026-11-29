@@ -24,6 +24,7 @@ KEADAAN (24 Nov 2026):
   api unggun rapat, telaga, mamut). workflow/charizch-agent.html = salinan versi live v28.
 - TL14 rumah lanting (skill v4): SELESAI 24 Nov 2026 (MP4 73,4 dtk, thumb A utama). Belum diunggah; uji v4:
   minta owner screenshot "Ditonton vs digeser" + retensi 48 jam setelah tayang, bandingkan TL13.
+- TL18 honai Papua (rumah bulat tanpa jendela, skill v4, non-bencana atas perintah owner 29 Nov): SELESAI 29 Nov 2026 (MP4 73,5 dtk, thumb A utama). Belum diunggah.
 - TL17 bambu tebing sungai Semende (skill v4): SELESAI 27 Nov 2026 (MP4 69,8 dtk, thumb A utama). Belum diunggah.
 - TL16 rumah Sasak gempa Lombok (skill v4): SELESAI 25 Nov 2026 (MP4 74,4 dtk, thumb A utama). Belum diunggah.
 - TL15 leuit Baduy (skill v4): SELESAI 25 Nov 2026 (MP4 77,5 dtk, thumb A utama). Belum diunggah.
