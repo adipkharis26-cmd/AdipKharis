@@ -52,3 +52,6 @@ thumbnails/*
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Token Google Drive (drive_sync/buat_token.py)
+data/drive_token.json

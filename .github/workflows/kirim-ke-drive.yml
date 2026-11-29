@@ -1,0 +1,76 @@
+# Kirim video .mp4 dari SEMUA branch ke Google Drive; Zapier lalu mengunggahnya ke YouTube.
+# Panduan lengkap: drive_sync/PANDUAN.md
+# CATATAN: jadwal (schedule) hanya dijalankan GitHub dari file ini di branch default (main).
+name: Kirim ke Drive (Zapier)
+
+on:
+  schedule:
+    - cron: "41 */4 * * *"   # tiap 4 jam; tiap jalan mengirim DRIVE_BATAS video (default 1)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "lihat = uji tanpa kirim · kirim = unggah ke Drive · tandai = anggap semua video sekarang sudah tayang"
+        type: choice
+        options: [lihat, kirim, tandai]
+        default: lihat
+      batas:
+        description: "Jumlah video per jalan (kosong = pakai variabel DRIVE_BATAS / 1)"
+        required: false
+
+concurrency:
+  group: kirim-ke-drive
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  kirim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      DRIVE_TOKEN_JSON: ${{ secrets.DRIVE_TOKEN_JSON }}
+      DRIVE_FOLDER: ${{ vars.DRIVE_FOLDER }}
+      DRIVE_FOLDER_PER_BRANCH: ${{ vars.DRIVE_FOLDER_PER_BRANCH }}
+      DRIVE_POLA: ${{ vars.DRIVE_POLA }}
+      DRIVE_BRANCH_ABAIKAN: ${{ vars.DRIVE_BRANCH_ABAIKAN }}
+      DRIVE_DESKRIPSI_DEFAULT: ${{ vars.DRIVE_DESKRIPSI_DEFAULT }}
+      DRIVE_BATAS: ${{ inputs.batas || vars.DRIVE_BATAS || '1' }}
+      DRIVE_STATE_FILE: data/drive-state/terkirim.json
+      # Jadwal otomatis baru mengirim setelah variabel DRIVE_AKTIF = 1 (sebelum itu hanya 'lihat').
+      MODE: ${{ inputs.mode || (vars.DRIVE_AKTIF == '1' && 'kirim' || 'lihat') }}
+    steps:
+      - name: Ambil semua branch (tanpa isi video)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none          # video hanya diunduh saat akan dikirim
+
+      - name: Ambil state
+        run: |
+          if git ls-remote --exit-code --heads origin drive-state >/dev/null; then
+            git fetch -q --depth 1 origin drive-state && git worktree add -q --detach data/drive-state FETCH_HEAD
+          else
+            git worktree add -q --detach data/drive-state && cd data/drive-state && git checkout -q --orphan state-baru && git rm -rfq .
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pasang pustaka Google
+        if: env.MODE == 'kirim'
+        run: pip install -q google-api-python-client google-auth
+
+      - name: Jalankan
+        run: python drive_sync/kirim_ke_drive.py "$MODE"
+
+      - name: Simpan state
+        if: always() && env.MODE != 'lihat'
+        run: |
+          cd data/drive-state
+          git add -A
+          if ! git diff --cached --quiet; then
+            git -c user.name="drive-bot" -c user.email="drive-bot@users.noreply.github.com" commit -qm "drive-state $(date -u +%FT%TZ)"
+            git push -q origin HEAD:refs/heads/drive-state
+          fi
