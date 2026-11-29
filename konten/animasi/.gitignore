@@ -1,2 +1,6 @@
 node_modules/
 frames/
+sheet/
+timeline.json
+sfx.wav
+test_*.jpg
