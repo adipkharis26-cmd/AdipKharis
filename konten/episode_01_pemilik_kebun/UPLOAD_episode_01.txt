@@ -1,6 +1,6 @@
 PAKET UPLOAD · EPISODE 01 · Kebun yang Hangus dalam Semalam
 File video: episode_01_final.mp4 (1:48, 1080x1920)
-Salin tiap bagian di bawah garis ke kolom yang sesuai di YouTube Studio.
+Tiga bagian siap salin: JUDUL, DESKRIPSI, TAG.
 
 ==== JUDUL (maks 100 karakter) ====
 Kebun Ini Hangus dalam Semalam, Gara-gara Satu Bisikan
@@ -28,12 +28,3 @@ CATATAN AKURASI
 
 ==== TAG (satu baris, pisah koma) ====
 kisah al quran, surah al qalam, pemilik kebun, kisah pemilik kebun, kebun hangus, sedekah, hak orang miskin, zakat, kisah islami, shorts islami, animasi islami, al qalam 17-33
-
-==== KOMENTAR PIN (tulis setelah video tayang, lalu pin) ====
-Jujur ya: tiap kali gajian atau THR cair, bisikan apa yang paling sering muncul di kepalamu? 👇
-
-==== SETELAN YOUTUBE STUDIO ====
-- Audiens: bukan konten anak-anak.
-- "Altered or synthetic content": centang (suara narator sintetis ElevenLabs; visual animasi buatan kode).
-- Kategori: Pendidikan atau Orang & Blog.
-- Bahasa video: Indonesia.

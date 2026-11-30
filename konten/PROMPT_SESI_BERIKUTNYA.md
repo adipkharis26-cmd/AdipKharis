@@ -65,7 +65,7 @@ Kamu melanjutkan produksi seri YouTube Shorts kisah Al-Qur'an berbahasa Indonesi
    - Shot yang sudah ada di scene.html: kebun lebat siang, jalan subuh, tiba di gerbang, reveal kebun hangus.
    - Shot baru yang perlu dibangun (masing-masing beda sudut dan lokasi): ayah membagi panen ke antrean orang miskin; saudara-saudara menghitung di rumah; sumpah malam di bawah lampu minyak; badai/kilat di atas kebun saat malam (petir mengikuti Tafsir Kemenag); saudara bijak bicara; mereka berlutut di abu; adegan zaman sekarang di Indonesia untuk bagian relate (misalnya notifikasi gajian/THR di HP, latar kota/kantor/kos, dengan gaya toon yang sama dan tokoh modern bukan tokoh kisah).
    - Ending loop kembali ke shot pembuka.
-   - Kirim set gambar dulu. Setelah saya setujui, render VO penuh, video final, dan metadata upload (judul A/B, deskripsi + catatan akurasi + sumber, tag, komentar pin).
+   - Kirim set gambar dulu. Setelah saya setujui, render VO penuh, video final, dan paket upload 3 bagian saja: 1 JUDUL, DESKRIPSI (+ sumber + catatan akurasi), dan TAG. Tulis di `UPLOAD_episode_XX.txt` sebelah mp4 dan tampilkan siap salin di balasan, di bawah mp4.
 2. EPISODE 02: pilih dari `konten/04_registri_anti_berulang.md` (usulan: Dua pemilik kebun, QS Al-Kahf 32–44).
    - Semua latar, shot pembuka, palet, sound, dan desain tokoh harus BEDA dari Ep01.
    - Tulis naskah dulu, lalu minta persetujuan saya sebelum render VO.

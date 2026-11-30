@@ -1,6 +1,6 @@
 PAKET UPLOAD · EPISODE 02 · Dua Pemilik Kebun Anggur
 File video: episode_02_final.mp4 (1:34, 1080x1920)
-Salin tiap bagian di bawah garis ke kolom yang sesuai di YouTube Studio.
+Tiga bagian siap salin: JUDUL, DESKRIPSI, TAG.
 
 ==== JUDUL (maks 100 karakter) ====
 Satu Kalimat yang Tak Pernah Dia Ucapkan di Kebunnya, Lalu Semuanya Roboh
@@ -30,12 +30,3 @@ CATATAN AKURASI
 
 ==== TAG (satu baris, pisah koma) ====
 kisah al quran, surah al kahf, dua pemilik kebun, kebun anggur, masya allah, la quwwata illa billah, syukur, kesombongan, kisah islami, shorts islami, animasi islami, al kahf 32-44
-
-==== KOMENTAR PIN (tulis setelah video tayang, lalu pin) ====
-Jujur ya: pas lagi di puncak (usaha ramai, gaji naik, cicilan lunas), kalimat apa yang paling cepat keluar dari mulutmu? "Masya Allah" atau "hartaku"? 👇
-
-==== SETELAN YOUTUBE STUDIO ====
-- Audiens: bukan konten anak-anak.
-- "Altered or synthetic content": centang (suara narator sintetis ElevenLabs; visual animasi buatan kode).
-- Kategori: Pendidikan atau Orang & Blog.
-- Bahasa video: Indonesia.
