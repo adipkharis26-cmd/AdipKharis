@@ -2,9 +2,8 @@ PAKET UPLOAD · EPISODE 01 · Kebun yang Hangus dalam Semalam
 File video: episode_01_final.mp4 (1:48, 1080x1920)
 Salin tiap bagian di bawah garis ke kolom yang sesuai di YouTube Studio.
 
-==== JUDUL (pilih satu untuk uji A/B; maks 100 karakter) ====
-A: Kebun Ini Hangus dalam Semalam, Gara-gara Satu Bisikan
-B: Kisah Al-Qur'an: Pemilik Kebun yang Lupa Hak Orang Miskin
+==== JUDUL (maks 100 karakter) ====
+Kebun Ini Hangus dalam Semalam, Gara-gara Satu Bisikan
 
 ==== DESKRIPSI (salin semua) ====
 Subuh-subuh mereka berangkat panen sambil berbisik. Sampai di kebun, semuanya sudah hitam seperti malam yang gelap gulita.
