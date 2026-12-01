@@ -177,7 +177,7 @@ def all_activities():
         ("d1", "b2", "Tidak", ""), ("b2", "a2", "", ""), ("d1", "b3", "Ya", "side"), ("b3", "e", "", "")]),
         "Referensi - Activity Diagram Login")
 
-    save(activity("Activity Diagram Catat Pengeluaran", ["Pencatat", "Sistem"], {
+    save(activity("Activity Diagram Catat Pengeluaran", ["Pemilik Kebun", "Sistem"], {
         "s": (P, 0, "start", ""), "a1": (P, 1, "act", "Membuka menu Catat Pengeluaran"),
         "b1": (S, 2, "act", "Menampilkan formulir pengeluaran"),
         "a2": (P, 3, "act", "Mengisi tanggal, jenis biaya, jumlah, sifat biaya, dan tujuan biaya"),
@@ -189,7 +189,7 @@ def all_activities():
         ("d1", "b2", "Tidak", ""), ("b2", "a2", "", ""), ("d1", "b3", "Ya", "side"), ("b3", "b4", "", ""),
         ("b4", "e", "", "")]), "Referensi - Activity Diagram Catat Pengeluaran")
 
-    save(activity("Activity Diagram Update Harga Harian", ["Pemilik", "Sistem"], {
+    save(activity("Activity Diagram Update Harga Harian", ["Pemilik Kebun", "Sistem"], {
         "s": (P, 0, "start", ""), "a1": (P, 1, "act", "Membuka menu Harga Harian"),
         "b1": (S, 2, "act", "Menampilkan harga terakhir setiap komoditas"),
         "a2": (P, 3, "act", "Mengisi harga dari pengepul hari ini"), "a3": (P, 4, "act", "Menekan tombol Simpan"),
@@ -201,7 +201,7 @@ def all_activities():
         ("b2", "b3", "", ""), ("b3", "d1", "", ""), ("d1", "b4", "Tidak", ""), ("d1", "b5", "Ya", "side"),
         ("b4", "e", "", "inner"), ("b5", "e", "", "")]), "Referensi - Activity Diagram Update Harga Harian")
 
-    save(activity("Activity Diagram Lihat Laporan Laba Rugi", ["Pemilik", "Sistem"], {
+    save(activity("Activity Diagram Lihat Laporan Laba Rugi", ["Pemilik Kebun", "Sistem"], {
         "s": (P, 0, "start", ""), "a1": (P, 1, "act", "Membuka menu Laporan"),
         "a2": (P, 2, "act", "Memilih komoditas dan periode"),
         "b1": (S, 3, "act", "Mengambil data pengeluaran, panen, dan penjualan"),
@@ -217,10 +217,10 @@ def all_activities():
 
 # ------------------------------------------------------------------ use case
 def use_case():
-    W, H = 1500, 1300
+    W, H = 1500, 1340
     img = Image.new("RGB", (W, H), "white")
     d = ImageDraw.Draw(img)
-    bx0, by0, bx1, by1 = 330, 20, 1480, 1280
+    bx0, by0, bx1, by1 = 330, 20, 1480, 1320
     d.rectangle([bx0, by0, bx1, by1], outline="black", width=LW)
     text_center(d, (bx0 + bx1) / 2, 62, "Sistem Informasi Manajemen Keuangan Usaha Tani Lahan Tegal Miring", FB, 1000)
 
@@ -233,11 +233,8 @@ def use_case():
         d.text((x, y + 108), name, font=FB, fill="black", anchor="mm")
         return x, y
 
-    pc = actor(140, 300, "Pencatat")
-    pm = actor(140, 880, "Pemilik")
-    # generalisasi Pemilik -> Pencatat
-    d.line([140, 880 - 95, 140, 300 + 130], fill="black", width=LW)
-    arrow_head(d, 140, 880 - 95, 140, 300 + 130, hollow=True, size=26)
+    pc = actor(140, 280, "Admin")
+    pm = actor(140, 900, "Pemilik Kebun")
 
     uc = {}
     def ell(key, cx, cy, txt, w=330, h=86):
@@ -246,14 +243,14 @@ def use_case():
         uc[key] = (cx, cy, w / 2, h / 2)
 
     X = 640
-    for key, txt, y in [("login", "Login", 140), ("keluar", "Catat Pengeluaran", 250), ("panen", "Catat Hasil Panen", 360),
-                        ("jual", "Catat Penjualan ke Pengepul", 470), ("petak", "Kelola Petak Lahan", 610),
-                        ("musim", "Kelola Musim Tanam", 715), ("harga", "Update Harga Harian", 820),
-                        ("user", "Kelola Pengguna", 925), ("dash", "Lihat Dashboard", 1050),
-                        ("lap", "Lihat Laporan Laba Rugi", 1170)]:
+    for key, txt, y in [("user", "Kelola Pengguna", 150), ("petak", "Kelola Petak Lahan", 260), ("login", "Login", 410),
+                        ("keluar", "Catat Pengeluaran", 560), ("panen", "Catat Hasil Panen", 665),
+                        ("jual", "Catat Penjualan ke Pengepul", 770), ("harga", "Update Harga Harian", 875),
+                        ("musim", "Kelola Musim Tanam", 980), ("dash", "Lihat Dashboard", 1085),
+                        ("lap", "Lihat Laporan Laba Rugi", 1190)]:
         ell(key, X, y, txt)
-    ell("hitung", 1210, 960, "Hitung HPP, R/C, dan Alokasi Biaya Bersama", w=420, h=110)
-    ell("cetak", 1210, 1210, "Cetak Laporan", w=300)
+    ell("hitung", 1210, 1020, "Hitung HPP, R/C, dan Alokasi Biaya Bersama", w=420, h=110)
+    ell("cetak", 1210, 1255, "Cetak Laporan", w=300)
 
     def edge_to(src, key):
         cx, cy, rw, rh = uc[key]
@@ -261,9 +258,9 @@ def use_case():
         a = math.atan2(sy - cy, sx - cx)
         d.line([sx + 50, sy - 20, cx + rw * math.cos(a), cy + rh * math.sin(a)], fill="black", width=LW)
 
-    for k in ("login", "keluar", "panen", "jual"):
+    for k in ("user", "petak", "login"):
         edge_to(pc, k)
-    for k in ("petak", "musim", "harga", "user", "dash", "lap"):
+    for k in ("login", "keluar", "panen", "jual", "harga", "musim", "dash", "lap"):
         edge_to(pm, k)
 
     def dashed(k1, k2, label):

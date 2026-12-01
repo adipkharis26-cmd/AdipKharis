@@ -85,36 +85,34 @@ def use_case():
     uc = "ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.5;fontSize=13;"
     # garis asosiasi menempel ke sisi kiri elips agar tidak memotong elips lain
     assoc = "endArrow=none;entryX=0;entryY=0.5;entryDx=0;entryDy=0;"
-    d.vertex("Sistem Informasi Manajemen Keuangan Usaha Tani<br>Lahan Tegal Miring", 210, 10, 640, 900,
+    d.vertex("Sistem Informasi Manajemen Keuangan Usaha Tani<br>Lahan Tegal Miring", 210, 10, 640, 940,
              "rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=none;verticalAlign=top;fontSize=14;fontStyle=1;strokeWidth=1.5;")
-    pencatat = d.vertex("Pencatat", 90, 175, 40, 80, actor)
-    pemilik = d.vertex("Pemilik", 90, 600, 40, 80, actor)
-    # generalisasi: lewat sisi kiri agar tidak menimpa label "Pencatat"
-    d.edge(pemilik, pencatat, "endArrow=block;endFill=0;endSize=14;edgeStyle=orthogonalEdgeStyle;"
-           "exitX=0;exitY=0.25;entryX=0;entryY=0.5;", points=[(40, 620), (40, 215)])
+    admin = d.vertex("Admin", 90, 105, 40, 80, actor)
+    pemilik = d.vertex("Pemilik Kebun", 90, 600, 40, 80, actor)
 
     X, W, H = 270, 240, 58
     rows = {}
     for key, label, y in [
-        ("login", "Login", 70), ("keluar", "Catat Pengeluaran", 150), ("panen", "Catat Hasil Panen", 230),
-        ("jual", "Catat Penjualan ke Pengepul", 310), ("petak", "Kelola Petak Lahan", 430),
-        ("musim", "Kelola Musim Tanam", 505), ("harga", "Update Harga Harian", 580),
-        ("user", "Kelola Pengguna", 655), ("dash", "Lihat Dashboard", 730), ("lap", "Lihat Laporan Laba Rugi", 805),
+        ("user", "Kelola Pengguna", 85), ("petak", "Kelola Petak Lahan", 165),
+        ("login", "Login", 270),
+        ("keluar", "Catat Pengeluaran", 385), ("panen", "Catat Hasil Panen", 460), ("jual", "Catat Penjualan ke Pengepul", 535),
+        ("harga", "Update Harga Harian", 610), ("musim", "Kelola Musim Tanam", 685),
+        ("dash", "Lihat Dashboard", 760), ("lap", "Lihat Laporan Laba Rugi", 835),
     ]:
         rows[key] = d.vertex(label, X, y, W, H, uc)
-    hitung = d.vertex("Hitung HPP, R/C, dan<br>Alokasi Biaya Bersama", 590, 735, 240, 66, uc)
-    cetak = d.vertex("Cetak Laporan", 610, 600, 200, H, uc)
+    hitung = d.vertex("Hitung HPP, R/C, dan<br>Alokasi Biaya Bersama", 590, 770, 240, 66, uc)
+    cetak = d.vertex("Cetak Laporan", 610, 680, 200, H, uc)
 
-    for k in ("login", "keluar", "panen", "jual"):
-        d.edge(pencatat, rows[k], assoc)
-    for k in ("petak", "musim", "harga", "user", "dash", "lap"):
+    for k in ("user", "petak", "login"):
+        d.edge(admin, rows[k], assoc)
+    for k in ("login", "keluar", "panen", "jual", "harga", "musim", "dash", "lap"):
         d.edge(pemilik, rows[k], assoc)
     dashed = "dashed=1;endArrow=open;endSize=10;"
     d.edge(rows["dash"], hitung, dashed + "exitX=1;exitY=0.5;", "«include»")
     d.edge(rows["lap"], hitung, dashed + "exitX=1;exitY=0.5;", "«include»")
     # extend: dari Cetak Laporan ke Lihat Laporan, lewat sisi kanan (tidak menembus elips lain)
     d.edge(cetak, rows["lap"], dashed + "edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=1;entryY=0.5;",
-           "«extend»", points=[(840, 629), (840, 834)])
+           "«extend»", points=[(840, 709), (840, 864)])
     d.save("02-use-case.drawio")
 
 
@@ -169,7 +167,7 @@ class Activity:
 
 
 def activity_pengeluaran():
-    a = Activity("Activity Catat Pengeluaran", "Pencatat", 760)
+    a = Activity("Activity Catat Pengeluaran", "Pemilik Kebun", 760)
     s = a.start(0, 80)
     n1 = a.act(0, 140, "Membuka menu Catat Pengeluaran")
     n2 = a.act(1, 140, "Menampilkan formulir pengeluaran")
@@ -191,7 +189,7 @@ def activity_pengeluaran():
 
 
 def activity_harga():
-    a = Activity("Activity Update Harga Harian", "Pemilik", 760)
+    a = Activity("Activity Update Harga Harian", "Pemilik Kebun", 760)
     s = a.start(0, 80)
     n1 = a.act(0, 140, "Membuka menu Harga Harian")
     n2 = a.act(1, 140, "Menampilkan harga terakhir setiap komoditas")
@@ -213,7 +211,7 @@ def activity_harga():
 
 
 def activity_laporan():
-    a = Activity("Activity Lihat Laporan Laba Rugi", "Pemilik", 860)
+    a = Activity("Activity Lihat Laporan Laba Rugi", "Pemilik Kebun", 860)
     s = a.start(0, 80)
     n1 = a.act(0, 140, "Membuka menu Laporan")
     n2 = a.act(0, 220, "Memilih komoditas dan periode (musim tanam atau tahun)", h=64)

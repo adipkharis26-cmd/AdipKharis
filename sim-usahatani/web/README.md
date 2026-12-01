@@ -31,23 +31,25 @@ python -m venv .venv
 
 Buka **http://localhost:5000**. Dari HP yang tersambung ke WiFi yang sama: **http://IP-laptop:5000** (lihat IP dengan `ipconfig` di Windows).
 
-**Akun contoh** (kata sandi `tani123`): `bapak` (Pemilik) dan `pencatat` (Pencatat).
+**Akun contoh** (kata sandi `tani123`): `bapak` (Pemilik Kebun) dan `admin` (Admin).
 
 Basis data SQLite dibuat otomatis di `data/tani.db` beserta **data contoh ilustrasi** (angka sama dengan desain Figma). Hapus file itu untuk mulai ulang.
 
 ## Pemetaan ke laporan
 
-| Use case (BAB IV) | Halaman | Peran |
+| Use case (BAB IV) | Halaman | Aktor |
 |---|---|---|
-| Login | `/login` | semua |
-| Catat Pengeluaran | `/catat` (tab Biaya) | Pencatat, Pemilik |
-| Catat Hasil Panen | `/catat/panen` | Pencatat, Pemilik |
-| Catat Penjualan ke Pengepul | `/catat/jual` | Pencatat, Pemilik |
-| Update Harga Harian | `/harga` | Pemilik |
-| Lihat Dashboard | `/` | Pemilik |
-| Lihat Laporan Laba Rugi (+ Cetak) | `/laporan` → tombol Unduh PDF (dialog cetak browser) | Pemilik |
-| Kelola Musim Tanam / Petak / Pengguna | `/musim`, `/petak`, `/pengguna` | Pemilik |
-| Hitung HPP, R/C, Alokasi Biaya Bersama | `hitung.py` (rumus 2.1–2.8) | sistem |
+| Login | `/login` | Admin, Pemilik Kebun |
+| Kelola Pengguna | `/pengguna` | Admin |
+| Kelola Petak Lahan | `/petak` | Admin |
+| Catat Pengeluaran | `/catat` | Pemilik Kebun |
+| Catat Hasil Panen | `/catat/panen` | Pemilik Kebun |
+| Catat Penjualan ke Pengepul | `/catat/jual` | Pemilik Kebun |
+| Update Harga Harian | `/harga` | Pemilik Kebun |
+| Kelola Musim Tanam | `/musim` | Pemilik Kebun |
+| Lihat Dashboard | `/` | Pemilik Kebun |
+| Lihat Laporan Laba Rugi (+ Cetak) | `/laporan` → tombol Unduh PDF (dialog cetak browser) | Pemilik Kebun |
+| Hitung HPP, R/C, Alokasi Biaya Bersama | `hitung.py` (rumus 2.1–2.8) | otomatis oleh sistem |
 
 ## Tes otomatis
 
@@ -55,7 +57,7 @@ Basis data SQLite dibuat otomatis di `data/tani.db` beserta **data contoh ilustr
 python -m pytest -q
 ```
 
-Menguji (24 tes) rumus (2.1)–(2.8) dengan angka contoh (TR Rp8.040.000, TC Rp6.240.000, HPP Rp5.200, R/C 1,29, biaya bersama terbagi habis Rp600.000) serta alur login, hak akses, validasi "data lengkap?", update harga, dan laporan.
+Menguji (27 tes) rumus (2.1)–(2.8) dengan angka contoh (TR Rp8.040.000, TC Rp6.240.000, HPP Rp5.200, R/C 1,29, biaya bersama terbagi habis Rp600.000) serta alur login, hak akses, validasi "data lengkap?", update harga, dan laporan.
 
 ## Struktur
 
@@ -76,4 +78,6 @@ Catatan keamanan: ganti `SIM_SECRET` (variabel lingkungan) dan kata sandi contoh
 - Setiap formulir dilindungi token CSRF.
 - Kunci sesi dibuat acak otomatis di `data/secret.key` (tidak ikut git), atau dari variabel `SIM_SECRET`.
 - Semua isian divalidasi (tanggal, angka, pilihan, ID musim/petak/pengguna); input rusak ditolak dengan pesan, bukan error.
-- Menghapus pencatat tidak menghapus catatannya.
+- Dua peran: **Admin** (akun & luas petak) dan **Pemilik Kebun** (semua pekerjaan harian). Admin tidak bisa membuka catatan keuangan; Pemilik Kebun tidak bisa membuka pengaturan akun.
+- Menghapus akun tidak menghapus catatan yang pernah dibuatnya, dan satu-satunya akun Pemilik Kebun tidak bisa dihapus.
+- Database dari versi lama (peran `pencatat`) otomatis dimigrasikan: akun lama menjadi Pemilik Kebun dan akun `admin` dibuat bila belum ada.

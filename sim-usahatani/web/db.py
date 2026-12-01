@@ -13,7 +13,7 @@ DB_PATH = os.environ.get("SIM_DB", os.path.join(os.path.dirname(os.path.abspath(
 SKEMA = """
 CREATE TABLE IF NOT EXISTS pengguna (
   id INTEGER PRIMARY KEY, username TEXT UNIQUE NOT NULL, nama TEXT NOT NULL,
-  password_hash TEXT NOT NULL, peran TEXT NOT NULL CHECK (peran IN ('pemilik','pencatat'))
+  password_hash TEXT NOT NULL, peran TEXT NOT NULL CHECK (peran IN ('admin','pemilik'))
 );
 CREATE TABLE IF NOT EXISTS petak (
   id INTEGER PRIMARY KEY, nama TEXT NOT NULL, luas_m2 REAL NOT NULL CHECK (luas_m2 > 0)
@@ -55,8 +55,36 @@ def connect(path=None):
     return conn
 
 
+def migrasi_peran(conn):
+    """Database lama punya peran 'pencatat'. Peran itu dihapus: akunnya menjadi Pemilik Kebun,
+    dan satu akun Admin dibuat bila belum ada. Mengikuti prosedur ubah-tabel resmi SQLite."""
+    row = conn.execute("SELECT sql FROM sqlite_master WHERE type='table' AND name='pengguna'").fetchone()
+    if not row or "'pencatat'" not in row[0]:
+        return
+    conn.commit()
+    conn.execute("PRAGMA foreign_keys = OFF")
+    conn.executescript("""
+        BEGIN;
+        CREATE TABLE pengguna_baru (
+          id INTEGER PRIMARY KEY, username TEXT UNIQUE NOT NULL, nama TEXT NOT NULL,
+          password_hash TEXT NOT NULL, peran TEXT NOT NULL CHECK (peran IN ('admin','pemilik'))
+        );
+        INSERT INTO pengguna_baru SELECT id, username, nama, password_hash,
+          CASE peran WHEN 'pencatat' THEN 'pemilik' ELSE peran END FROM pengguna;
+        DROP TABLE pengguna;
+        ALTER TABLE pengguna_baru RENAME TO pengguna;
+        COMMIT;
+    """)
+    conn.execute("PRAGMA foreign_keys = ON")
+    if conn.execute("SELECT COUNT(*) FROM pengguna WHERE peran='admin'").fetchone()[0] == 0:
+        conn.execute("INSERT OR IGNORE INTO pengguna (username,nama,password_hash,peran) VALUES (?,?,?,'admin')",
+                     ("admin", "Admin (Penyiap Sistem)", generate_password_hash("tani123")))
+    conn.commit()
+
+
 def init(conn, contoh=True):
     conn.executescript(SKEMA)
+    migrasi_peran(conn)
     if contoh and conn.execute("SELECT COUNT(*) FROM pengguna").fetchone()[0] == 0:
         isi_contoh(conn)
     conn.commit()
@@ -64,7 +92,8 @@ def init(conn, contoh=True):
 
 def isi_contoh(conn):
     ex = conn.execute
-    for u, n, p in [("bapak", "Bapak (Pemilik)", "pemilik"), ("pencatat", "Ibu (Pencatat)", "pencatat")]:
+    # id 1 = Pemilik Kebun (data contoh dicatat oleh akun ini), id 2 = Admin
+    for u, n, p in [("bapak", "Bapak (Pemilik Kebun)", "pemilik"), ("admin", "Admin (Penyiap Sistem)", "admin")]:
         ex("INSERT INTO pengguna (username,nama,password_hash,peran) VALUES (?,?,?,?)",
            (u, n, generate_password_hash("tani123"), p))
     ex("INSERT INTO petak (id,nama,luas_m2) VALUES (1,'Petak utama',1800),(2,'Petak pisang',200)")

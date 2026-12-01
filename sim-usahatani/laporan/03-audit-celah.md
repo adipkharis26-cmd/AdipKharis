@@ -23,7 +23,7 @@ Status: ✅ sudah diperbaiki di draf · ⏳ menunggu data/keputusan · 📌 dike
 |---|---|---|---|
 | 11 | Jumlah rumusan masalah = jumlah tujuan = jumlah poin kesimpulan | 3 rumusan, 3 tujuan, nanti 3 kesimpulan | ✅ / 📌 |
 | 12 | Kata "mobile" masih tersisa | Dihapus dari judul, rumusan, dan tujuan | ✅ |
-| 13 | Aktor di batasan masalah = aktor di use case | Pemilik dan Pencatat; siapa pencatatnya dikonfirmasi ke bapak (pertanyaan no. 31) | ⏳ / 📌 |
+| 13 | Aktor di batasan masalah = aktor di use case | Admin dan Pemilik Kebun (peran Pencatat dihapus karena tidak ada di kenyataan; siapa yang membantu mencatat tetap dikonfirmasi ke bapak, pertanyaan no. 31) | ⏳ / 📌 |
 | 13b | Kopi masih disebut di dokumen lama | Kopi dihapus dari objek; jurnal kopi hanya dipakai untuk konsep umum | ✅ |
 | 14 | Setiap fitur di BAB IV harus punya dasar di BAB I atau II | Setiap fitur dipetakan ke rumusan masalah | 📌 |
 | 15 | Metode Prototyping harus punya **evaluasi** | BAB III: evaluasi prototipe oleh pemilik lahan setiap iterasi (catatan revisi) | 📌 |

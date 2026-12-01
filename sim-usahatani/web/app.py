@@ -2,7 +2,7 @@
 
 Jalankan:  python app.py   lalu buka http://localhost:5000
 Dari HP (satu WiFi): buka http://<IP-laptop>:5000
-Akun contoh: bapak / tani123 (Pemilik), pencatat / tani123 (Pencatat)
+Akun contoh: bapak / tani123 (Pemilik Kebun), admin / tani123 (Admin)
 """
 import os
 import secrets
@@ -171,7 +171,7 @@ def login():
             session.clear()
             session["uid"] = u["id"]
             csrf_token()
-            return redirect(url_for("beranda" if u["peran"] == "pemilik" else "catat_menu"))
+            return redirect(url_for("beranda" if u["peran"] == "pemilik" else "kelola_pengguna"))
         flash("Nama pengguna atau kata sandi salah.", "galat")
     return render_template("login.html")
 
@@ -187,7 +187,7 @@ def keluar():
 @perlu_login()
 def beranda():
     if g.user["peran"] != "pemilik":
-        return redirect(url_for("catat_menu"))
+        return redirect(url_for("kelola_pengguna"))
     c = conn()
     aktif = musim_aktif()
     berjalan = next((m for m in aktif if m["komoditas"] != "pisang"), None)
@@ -212,7 +212,7 @@ def num(s):
 
 
 @app.route("/catat/menu")
-@perlu_login()
+@perlu_login("pemilik")
 def catat_menu():
     return render_template("catat_menu.html")
 
@@ -223,7 +223,7 @@ def _musim_pilihan(c):
 
 
 @app.route("/catat", methods=["GET", "POST"])
-@perlu_login()
+@perlu_login("pemilik")
 def catat():
     c = conn()
     if request.method == "POST":
@@ -250,7 +250,7 @@ def catat():
 
 
 @app.route("/catat/panen", methods=["GET", "POST"])
-@perlu_login()
+@perlu_login("pemilik")
 def catat_panen():
     c = conn()
     if request.method == "POST":
@@ -271,7 +271,7 @@ def catat_panen():
 
 
 @app.route("/catat/jual", methods=["GET", "POST"])
-@perlu_login()
+@perlu_login("pemilik")
 def catat_jual():
     c = conn()
     if request.method == "POST":
@@ -375,7 +375,7 @@ def kelola_musim():
 
 
 @app.route("/petak", methods=["GET", "POST"])
-@perlu_login("pemilik")
+@perlu_login("admin")
 def kelola_petak():
     c = conn()
     if request.method == "POST":
@@ -390,17 +390,20 @@ def kelola_petak():
 
 
 @app.route("/pengguna", methods=["GET", "POST"])
-@perlu_login("pemilik")
+@perlu_login("admin")
 def kelola_pengguna():
     c = conn()
     if request.method == "POST":
         f = request.form
         if f.get("aksi") == "hapus":
             uid = ke_int(f.get("id"))
+            target = c.execute("SELECT * FROM pengguna WHERE id=?", (uid,)).fetchone() if uid is not None else None
             if uid == g.user["id"]:
                 flash("Akun sendiri tidak bisa dihapus.", "galat")
-            elif uid is None or not c.execute("SELECT 1 FROM pengguna WHERE id=?", (uid,)).fetchone():
+            elif target is None:
                 flash("Pengguna tidak ditemukan.", "galat")
+            elif target["peran"] == "pemilik" and c.execute("SELECT COUNT(*) FROM pengguna WHERE peran='pemilik'").fetchone()[0] <= 1:
+                flash("Minimal harus ada satu akun Pemilik Kebun.", "galat")
             else:
                 # catatan yang pernah dibuat tetap disimpan; hanya nama pencatatnya dikosongkan
                 for tabel in ("biaya", "panen", "penjualan"):
@@ -412,9 +415,9 @@ def kelola_pengguna():
         elif c.execute("SELECT 1 FROM pengguna WHERE username=?", (f["username"].strip(),)).fetchone():
             flash("Nama pengguna sudah dipakai.", "galat")
         else:
-            c.execute("INSERT INTO pengguna (username,nama,password_hash,peran) VALUES (?,?,?,'pencatat')",
+            c.execute("INSERT INTO pengguna (username,nama,password_hash,peran) VALUES (?,?,?,'pemilik')",
                       (f["username"].strip(), f["nama"].strip(), generate_password_hash(f["password"])))
-            flash("Pencatat baru ditambahkan.", "sukses")
+            flash("Akun Pemilik Kebun baru ditambahkan.", "sukses")
         c.commit()
         return redirect(url_for("kelola_pengguna"))
     return render_template("pengguna.html", daftar=c.execute("SELECT * FROM pengguna ORDER BY peran, nama").fetchall())
@@ -422,7 +425,7 @@ def kelola_pengguna():
 
 @app.errorhandler(403)
 def dilarang(_):
-    return render_template("pesan.html", judul="Tidak ada akses", isi="Halaman ini khusus untuk Pemilik."), 403
+    return render_template("pesan.html", judul="Tidak ada akses", isi="Halaman ini tidak tersedia untuk akun Anda."), 403
 
 
 @app.errorhandler(400)

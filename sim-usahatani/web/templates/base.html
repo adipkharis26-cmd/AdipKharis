@@ -15,10 +15,14 @@
 {% set aktif = aktif|default('') %}
 {% set pemilik = g.user and g.user['peran'] == 'pemilik' %}
 {# (kunci, endpoint, label pendek HP, label komputer, ikon) #}
-{% set menu = ([('beranda','beranda','Beranda','Beranda','beranda')] if pemilik else [])
-   + [('catat','catat_menu','Catat','Catat','catat')]
-   + ([('harga','harga','Harga','Harga Hari Ini','harga'), ('laporan','laporan','Laporan','Laporan','laporan')] if pemilik else [])
-   + [('akun','akun','Akun','Akun','akun')] %}
+{% if pemilik %}
+  {% set menu = [('beranda','beranda','Beranda','Beranda','beranda'), ('catat','catat_menu','Catat','Catat','catat'),
+                 ('harga','harga','Harga','Harga Hari Ini','harga'), ('laporan','laporan','Laporan','Laporan','laporan'),
+                 ('akun','akun','Akun','Akun','akun')] %}
+{% else %}
+  {% set menu = [('pengguna','kelola_pengguna','Pengguna','Pengguna','orang'), ('petak','kelola_petak','Petak','Petak lahan','lahan'),
+                 ('akun','akun','Akun','Akun','akun')] %}
+{% endif %}
 <div class="app">
   <nav class="samping" aria-label="Menu utama">
     <div class="merek"><span class="logo">{{ ikon('tunas', '#fff') }}</span>Catatan Tani</div>

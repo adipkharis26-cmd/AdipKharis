@@ -6,7 +6,7 @@
 
 1. **Masalah:** Bapak menanam padi dan jagung bergantian di lahan tegal, plus sedikit pisang. Pengeluaran tidak dicatat rinci, jadi bapak tidak tahu musim mana yang paling untung, dan tidak punya pegangan saat pengepul menawar harga.
 2. **Kenapa sulit:** ada 3 hal yang bikin hitungan manual ribet — biaya per musim harus dipisah, ada biaya yang dipakai bersama (pajak, alat), dan tenaga keluarga tidak dibayar tapi tetap "biaya".
-3. **Solusi:** web yang bisa dibuka di HP. Pencatat mengisi pengeluaran, panen, dan penjualan. Pemilik mengisi harga harian dari pengepul. Sistem menghitung otomatis HPP, R/C, dan laba rugi.
+3. **Solusi:** web yang bisa dibuka di HP. Pemilik Kebun mengisi pengeluaran, panen, penjualan, dan harga harian dari pengepul. Sistem menghitung otomatis HPP, R/C, dan laba rugi.
 4. **Bedanya dengan penelitian lain:** penelitian lain fokus satu komoditas atau kelompok tani. Ini fokus **satu lahan, banyak komoditas, tanam bergiliran**, dan **membandingkan harga harian dengan HPP**.
 5. **Metode:** prototyping — rancangan dibuat cepat, dicoba bapak, diperbaiki, sampai cocok.
 
@@ -40,8 +40,8 @@ Kalau dosen tanya *"kenapa dibagi T, bukan 12?"* → jawab: kalau dibagi 12, bia
 
 ## 4. Cara menjelaskan Use Case Diagram
 
-- **Aktor** = orang yang memakai sistem (gambar orang lidi). Ada 2: Pencatat dan Pemilik.
-- **Panah segitiga kosong dari Pemilik ke Pencatat** = generalisasi: "Pemilik bisa semua yang Pencatat bisa, plus menu pengelolaan."
+- **Aktor** = orang yang memakai sistem (gambar orang lidi). Ada 2: Admin dan Pemilik Kebun.
+- **Admin** = yang menyiapkan sistem (akun & luas petak, jarang dipakai). **Pemilik Kebun** = yang memakai sehari-hari. Tidak ada garis generalisasi: tugas keduanya terpisah, jadi diagram mudah dibaca.
 - **Elips** = fungsi sistem. **Kotak besar** = batas sistem.
 - **«include»** = pasti dijalankan. Buka laporan → sistem **pasti** menghitung HPP & R/C.
 - **«extend»** = pilihan. Buka laporan → **boleh** dicetak, boleh tidak.
@@ -51,7 +51,7 @@ Kalau dosen tanya *"kenapa dibagi T, bukan 12?"* → jawab: kalau dibagi 12, bia
 
 - **Bulatan hitam** = mulai. **Bulatan hitam bercincin** = selesai.
 - **Kotak sudut bulat** = satu langkah/aksi. **Belah ketupat** = keputusan (Ya/Tidak).
-- **Lajur kiri** = yang dilakukan orang (Pencatat/Pemilik). **Lajur kanan** = yang dilakukan sistem.
+- **Lajur kiri** = yang dilakukan orang (Admin/Pemilik Kebun). **Lajur kanan** = yang dilakukan sistem.
 - Kenapa 4? → **Login** sebagai pintu masuk, lalu 3 diagram yang masing-masing menjawab **satu rumusan masalah**: (1) catat pengeluaran, (2) update harga harian, (3) laporan laba rugi. Use case lain alurnya mirip (isi formulir → simpan), jadi tidak perlu digambar semua.
 - Poin menarik untuk ditunjukkan: di activity harga harian, sistem **langsung membandingkan harga dengan HPP** dan memberi peringatan kalau harga di bawah modal — ini inti "manajemen"-nya.
 
@@ -74,7 +74,8 @@ Kalau dosen tanya *"kenapa dibagi T, bukan 12?"* → jawab: kalau dibagi 12, bia
 | Apa bedanya dengan aplikasi pencatatan biasa? | Ada unsur **manajemen**: informasi untuk keputusan — musim mana lebih untung, dan apakah harga pengepul hari ini sudah di atas modal. |
 | Tenaga bapak dihitung? | Ya, sebagai biaya diperhitungkan. Karena itu ada dua R/C: atas biaya tunai dan atas biaya total. |
 | Kalau di lahan tidak ada sinyal? | Sudah dibatasi di batasan masalah: input butuh internet; mode offline di luar cakupan. Bisa dicatat setelah ada sinyal. |
-| Kenapa ada dua aktor, padahal usaha keluarga? | Pemilik bisa menugaskan anggota keluarga mencatat di lahan tanpa memberi akses mengubah data induk dan pengguna. |
+| Kenapa ada Admin, padahal usaha keluarga? | Supaya menu bapak singkat. Pengaturan yang jarang berubah (akun, luas petak) diurus Admin, yaitu penyiap sistem, sedangkan bapak hanya mengerjakan pencatatan dan membaca laporan. Admin tidak bisa melihat atau mengubah catatan keuangan. |
+| Kenapa tidak ada peran Pencatat? | Di lapangan bapak sendiri yang mencatat, ibu hanya sesekali membantu. Anggota keluarga yang membantu bisa diberi akun Pemilik Kebun oleh Admin, jadi tidak perlu peran tersendiri. |
 
 ## 6. Tips saat presentasi
 

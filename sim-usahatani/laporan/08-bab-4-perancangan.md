@@ -2,18 +2,18 @@
 
 ## 4.1 Diagram Use Case
 
-Use case diagram menggambarkan siapa saja pengguna sistem dan fungsi apa saja yang dapat mereka jalankan. Sistem ini memiliki dua aktor, yaitu Pencatat dan Pemilik, seperti terlihat pada Gambar 4.1.
+Use case diagram menggambarkan siapa saja pengguna sistem dan fungsi apa saja yang dapat mereka jalankan. Sistem ini memiliki dua aktor, yaitu Admin dan Pemilik Kebun, seperti terlihat pada Gambar 4.1.
 
 ::gambar assets/02-use-case.png | Gambar 4.1 Use Case Diagram Sistem Informasi Manajemen Keuangan Usaha Tani
 
-Aktor Pemilik dihubungkan ke Pencatat dengan garis generalisasi (panah segitiga kosong). Artinya, Pemilik dapat menjalankan semua fungsi Pencatat dan memiliki fungsi tambahan untuk pengelolaan dan pelaporan. Penjelasan setiap aktor disajikan pada Tabel 4.1.
+Pembagian tugas kedua aktor dibuat tegas. Admin hanya menyiapkan dan merawat sistem, yaitu mengatur akun dan data petak lahan yang jarang berubah. Seluruh pekerjaan harian di kebun, mulai dari mencatat sampai membaca laporan, dilakukan oleh Pemilik Kebun. Dengan begitu menu yang dilihat pemilik tetap singkat dan mudah dipahami. Penjelasan setiap aktor disajikan pada Tabel 4.1.
 
 ::tabel Tabel 4.1 Deskripsi Aktor
 
 | No | Aktor | Peran | Deskripsi |
 |---|---|---|---|
-| 1 | Pencatat | Pengguna lapangan | Mencatat pengeluaran, hasil panen, dan penjualan langsung dari lahan melalui ponsel. |
-| 2 | Pemilik | Pengelola usaha tani | Mengelola data petak, musim tanam, harga harian, dan pengguna, serta melihat dashboard dan laporan laba rugi. |
+| 1 | Admin | Penyiap sistem | Mengelola akun pengguna dan data petak lahan. Tidak melihat maupun mengubah catatan keuangan kebun. |
+| 2 | Pemilik Kebun | Pengelola usaha tani | Mencatat pengeluaran, hasil panen, dan penjualan, mengatur musim tanam dan harga harian, serta melihat dashboard dan laporan untung rugi. |
 
 Penjelasan setiap use case disajikan pada Tabel 4.2.
 
@@ -21,18 +21,18 @@ Penjelasan setiap use case disajikan pada Tabel 4.2.
 
 | No | Use Case | Aktor | Deskripsi |
 |---|---|---|---|
-| 1 | Login | Pencatat, Pemilik | Masuk ke sistem menggunakan nama pengguna dan kata sandi. |
-| 2 | Catat Pengeluaran | Pencatat, Pemilik | Mencatat biaya seperti benih, pupuk, pestisida, dan upah buruh. Setiap biaya diberi jenis (tunai atau diperhitungkan) dan dikaitkan ke musim tanam, petak pisang, atau biaya bersama. |
-| 3 | Catat Hasil Panen | Pencatat, Pemilik | Mencatat jumlah panen (kg) pada musim tanam atau petak pisang. |
-| 4 | Catat Penjualan ke Pengepul | Pencatat, Pemilik | Mencatat jumlah yang dijual, harga per kg, dan nama pengepul. |
-| 5 | Kelola Petak Lahan | Pemilik | Mengisi luas petak utama dan petak pisang sebagai dasar pembagian biaya bersama. |
-| 6 | Kelola Musim Tanam | Pemilik | Membuka musim tanam baru (padi atau jagung) beserta tanggal mulai, lalu menutupnya setelah panen. |
-| 7 | Update Harga Harian | Pemilik | Memasukkan harga beli dari pengepul pada hari itu untuk setiap komoditas. |
-| 8 | Kelola Pengguna | Pemilik | Menambah, mengubah, atau menghapus akun Pencatat. |
-| 9 | Lihat Dashboard | Pemilik | Melihat ringkasan biaya musim berjalan, harga hari ini, dan selisihnya dengan HPP. |
-| 10 | Lihat Laporan Laba Rugi | Pemilik | Melihat penerimaan, biaya, pendapatan, R/C ratio, dan HPP per komoditas atau per musim tanam. |
+| 1 | Login | Admin, Pemilik Kebun | Masuk ke sistem menggunakan nama pengguna dan kata sandi. Setelah masuk, menu yang tampil menyesuaikan aktor. |
+| 2 | Kelola Pengguna | Admin | Menambah akun Pemilik Kebun dan menghapus akun yang tidak dipakai. Catatan yang pernah dibuat suatu akun tetap tersimpan setelah akunnya dihapus. |
+| 3 | Kelola Petak Lahan | Admin | Mengisi luas petak utama dan petak pisang sebagai dasar pembagian biaya bersama. |
+| 4 | Catat Pengeluaran | Pemilik Kebun | Mencatat biaya seperti benih, pupuk, obat hama, dan upah buruh. Setiap biaya diberi sifat (dibayar uang atau tenaga sendiri) dan dikaitkan ke musim tanam, kebun pisang, atau seluruh lahan. |
+| 5 | Catat Hasil Panen | Pemilik Kebun | Mencatat jumlah panen (kg) pada musim tanam atau kebun pisang. |
+| 6 | Catat Penjualan ke Pengepul | Pemilik Kebun | Mencatat jumlah yang dijual, harga per kg, dan nama pengepul. |
+| 7 | Update Harga Harian | Pemilik Kebun | Memasukkan harga dari pengepul pada hari itu untuk setiap komoditas. |
+| 8 | Kelola Musim Tanam | Pemilik Kebun | Membuka musim tanam baru (padi atau jagung) beserta tanggal mulai, lalu menutupnya setelah panen. |
+| 9 | Lihat Dashboard | Pemilik Kebun | Melihat ringkasan biaya musim berjalan, harga hari ini, dan selisihnya dengan HPP. |
+| 10 | Lihat Laporan Laba Rugi | Pemilik Kebun | Melihat penerimaan, biaya, pendapatan, R/C ratio, dan HPP per komoditas atau per musim tanam. |
 | 11 | Hitung HPP, R/C, dan Alokasi Biaya Bersama | Sistem (include) | Proses otomatis yang selalu dijalankan saat dashboard atau laporan dibuka, menggunakan rumus (2.1)–(2.8). |
-| 12 | Cetak Laporan | Pemilik (extend) | Fungsi pilihan untuk mengunduh laporan laba rugi dalam bentuk PDF. |
+| 12 | Cetak Laporan | Pemilik Kebun (extend) | Fungsi pilihan untuk mengunduh laporan laba rugi dalam bentuk PDF. |
 
 Relasi «include» menunjukkan proses yang **selalu** dijalankan, sedangkan «extend» menunjukkan proses **pilihan**. Perhitungan HPP dan R/C selalu dilakukan setiap kali dashboard atau laporan dibuka, sedangkan mencetak laporan hanya dilakukan apabila pemilik membutuhkannya.
 
@@ -46,7 +46,7 @@ Login menjadi langkah awal sebelum pengguna dapat memakai fungsi lain di dalam s
 
 ::gambar assets/06-activity-login.png | Gambar 4.2 Activity Diagram Login
 
-Pengguna membuka halaman login lalu memasukkan nama pengguna dan kata sandi. Sistem mencocokkan data tersebut dengan data yang tersimpan. Bila tidak cocok, sistem memberi tahu bahwa login gagal dan pengguna diminta mengisi ulang. Bila cocok, sistem membuka dashboard yang menunya disesuaikan dengan peran pengguna, yaitu Pemilik atau Pencatat.
+Pengguna membuka halaman login lalu memasukkan nama pengguna dan kata sandi. Sistem mencocokkan data tersebut dengan data yang tersimpan. Bila tidak cocok, sistem memberi tahu bahwa login gagal dan pengguna diminta mengisi ulang. Bila cocok, sistem membuka dashboard yang menunya disesuaikan dengan peran pengguna, yaitu Admin atau Pemilik Kebun.
 
 ### 4.2.2 Activity Diagram Catat Pengeluaran
 
@@ -54,7 +54,7 @@ Diagram ini menjawab rumusan masalah pertama tentang pencatatan transaksi per ko
 
 ::gambar assets/03-activity-catat-pengeluaran.png | Gambar 4.3 Activity Diagram Catat Pengeluaran
 
-Alur dimulai ketika pencatat memilih menu Catat Pengeluaran dan sistem menyiapkan formulir isian. Pencatat kemudian melengkapi tanggal, jenis biaya, nominal, sifat biaya (tunai atau diperhitungkan), serta tujuan pembebanannya, yakni musim tanam, petak pisang, atau biaya bersama. Saat tombol Simpan ditekan, sistem memeriksa apakah semua isian sudah terisi. Isian yang belum lengkap membuat sistem menampilkan pemberitahuan dan pencatat kembali ke formulir, sedangkan isian yang lengkap langsung disimpan lalu sistem menampilkan pesan berhasil.
+Alur dimulai ketika pemilik memilih menu Catat Pengeluaran dan sistem menyiapkan formulir isian. Pemilik kemudian melengkapi tanggal, jenis biaya, nominal, sifat biaya (tunai atau diperhitungkan), serta tujuan pembebanannya, yakni musim tanam, petak pisang, atau biaya bersama. Saat tombol Simpan ditekan, sistem memeriksa apakah semua isian sudah terisi. Isian yang belum lengkap membuat sistem menampilkan pemberitahuan dan pemilik kembali ke formulir, sedangkan isian yang lengkap langsung disimpan lalu sistem menampilkan pesan berhasil.
 
 ### 4.2.3 Activity Diagram Update Harga Harian
 

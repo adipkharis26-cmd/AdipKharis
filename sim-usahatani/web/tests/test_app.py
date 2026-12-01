@@ -76,14 +76,25 @@ def test_login_gagal_dan_berhasil(klien):
     assert "Harga pengepul hari ini" in r.get_data(as_text=True)
 
 
-def test_pencatat_tidak_bisa_buka_laporan(klien):
-    masuk(klien, "pencatat")
+def test_admin_tidak_bisa_buka_halaman_pemilik(klien):
+    r = masuk(klien, "admin")
+    assert "Kelola Pengguna" in r.get_data(as_text=True)      # admin mendarat di Kelola Pengguna
+    for hal in ("/laporan", "/harga", "/catat", "/catat/menu", "/musim", "/"):
+        r = klien.get(hal)
+        assert r.status_code in (403, 302), hal
     assert klien.get("/laporan").status_code == 403
-    assert klien.get("/catat").status_code == 200
+    assert klien.get("/pengguna").status_code == 200 and klien.get("/petak").status_code == 200
+
+
+def test_pemilik_tidak_bisa_buka_halaman_admin(klien):
+    masuk(klien, "bapak")
+    assert klien.get("/pengguna").status_code == 403
+    assert klien.get("/petak").status_code == 403
+    assert klien.get("/musim").status_code == 200
 
 
 def test_catat_biaya_validasi_dan_simpan(klien):
-    masuk(klien, "pencatat")
+    masuk(klien, "bapak")
     r = kirim(klien, "/catat", {"tanggal": "2026-11-28", "jumlah": "", "sifat": "tunai", "tujuan": "2"}, follow_redirects=True)
     assert "belum lengkap" in r.get_data(as_text=True)
     r = kirim(klien, "/catat", {"tanggal": "2026-11-28", "jenis": "Pupuk", "jumlah": "250.000", "sifat": "tunai", "tujuan": "2"}, follow_redirects=True)
@@ -121,7 +132,7 @@ INPUT_RUSAK = [
 @pytest.mark.parametrize("path,data", INPUT_RUSAK)
 def test_input_rusak_ditolak_tanpa_error(klien, path, data):
     import db
-    masuk(klien)
+    masuk(klien, "admin" if path == "/pengguna" else "bapak")
     c = db.connect()
     sebelum = [c.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] for t in ("biaya", "panen", "penjualan", "musim", "harga_harian")]
     r = kirim(klien, path, data, follow_redirects=True)
@@ -129,19 +140,57 @@ def test_input_rusak_ditolak_tanpa_error(klien, path, data):
     assert "tidak valid" in r.get_data(as_text=True) or "tidak ditemukan" in r.get_data(as_text=True) or "tidak boleh" in r.get_data(as_text=True)
     sesudah = [c.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] for t in ("biaya", "panen", "penjualan", "musim", "harga_harian")]
     assert sebelum == sesudah                       # tidak ada data rusak yang tersimpan
-    for hal in ("/", "/catat", "/harga", "/laporan", "/musim"):
+    halaman = ("/pengguna", "/petak", "/akun") if path == "/pengguna" else ("/", "/catat", "/harga", "/laporan", "/musim")
+    for hal in halaman:
         assert klien.get(hal).status_code == 200
 
 
-def test_hapus_pencatat_yang_punya_catatan(klien):
+def test_hapus_pemilik_yang_punya_catatan(klien):
     import db
-    masuk(klien, "pencatat")
+    masuk(klien, "admin")
+    r = kirim(klien, "/pengguna", {"nama": "Ibu", "username": "ibu", "password": "rahasia1"}, follow_redirects=True)
+    assert "Akun Pemilik Kebun baru ditambahkan" in r.get_data(as_text=True)
+    klien.get("/keluar")
+    kirim(klien, "/login", {"username": "ibu", "password": "rahasia1"})
     kirim(klien, "/catat", {"tanggal": "2026-11-28", "jenis": "Pupuk", "jumlah": "1000", "sifat": "tunai", "tujuan": "2"})
-    masuk(klien)
-    r = kirim(klien, "/pengguna", {"aksi": "hapus", "id": "2"}, follow_redirects=True)
-    assert r.status_code == 200 and "Pengguna dihapus" in r.get_data(as_text=True)
+    klien.get("/keluar")
+    masuk(klien, "admin")
     c = db.connect()
+    uid = c.execute("SELECT id FROM pengguna WHERE username='ibu'").fetchone()["id"]
+    r = kirim(klien, "/pengguna", {"aksi": "hapus", "id": str(uid)}, follow_redirects=True)
+    assert r.status_code == 200 and "Pengguna dihapus" in r.get_data(as_text=True)
     assert c.execute("SELECT COUNT(*) FROM biaya WHERE jumlah=1000").fetchone()[0] == 1  # catatan tetap ada
+
+
+def test_tidak_boleh_hapus_satu_satunya_pemilik(klien):
+    import db
+    masuk(klien, "admin")
+    r = kirim(klien, "/pengguna", {"aksi": "hapus", "id": "1"}, follow_redirects=True)
+    assert "Minimal harus ada satu akun Pemilik Kebun" in r.get_data(as_text=True)
+    assert db.connect().execute("SELECT COUNT(*) FROM pengguna WHERE peran='pemilik'").fetchone()[0] == 1
+
+
+def test_migrasi_database_lama_dengan_peran_pencatat(tmp_path):
+    """Database dari versi sebelumnya (peran 'pencatat') harus tetap bisa dipakai tanpa kehilangan catatan."""
+    import sqlite3
+    import db
+    path = str(tmp_path / "lama.db")
+    c = sqlite3.connect(path)
+    c.executescript(db.SKEMA.replace("CHECK (peran IN ('admin','pemilik'))", "CHECK (peran IN ('pemilik','pencatat'))"))
+    c.execute("INSERT INTO pengguna VALUES (1,'bapak','Bapak','x','pemilik')")
+    c.execute("INSERT INTO pengguna VALUES (2,'pencatat','Ibu','x','pencatat')")
+    c.execute("INSERT INTO petak VALUES (1,'Petak utama',1800)")
+    c.execute("INSERT INTO musim (id,komoditas,petak_id,mulai,lama_bulan) VALUES (1,'padi',1,'2026-06-01',4)")
+    c.execute("INSERT INTO biaya (tanggal,jenis,jumlah,sifat,musim_id,dicatat_oleh) VALUES ('2026-06-02','Pupuk',5000,'tunai',1,2)")
+    c.commit(); c.close()
+    k = db.connect(path)
+    db.init(k, contoh=False)
+    peran = {r["username"]: r["peran"] for r in k.execute("SELECT * FROM pengguna")}
+    assert peran == {"bapak": "pemilik", "pencatat": "pemilik", "admin": "admin"}
+    assert k.execute("SELECT COUNT(*) FROM biaya").fetchone()[0] == 1
+    k.execute("PRAGMA foreign_key_check")
+    assert k.execute("PRAGMA foreign_key_check").fetchall() == []
+    db.init(k, contoh=False)  # dijalankan dua kali: aman
 
 
 def test_tanpa_token_csrf_ditolak(klien):

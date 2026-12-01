@@ -51,7 +51,7 @@ Prototyping adalah metode pengembangan sistem yang membuat rancangan awal secara
 
 UML merupakan notasi standar untuk menggambarkan kebutuhan dan jalannya sistem sebelum dibuat, sehingga pengembang dan pengguna memiliki gambaran yang sama sejak awal perancangan (Setiaji & Sastra, 2021). Penelitian ini menggunakan dua diagram berikut.
 
-1. **Use case diagram**, yang menggambarkan interaksi antara aktor (Pemilik dan Pencatat) dengan fungsi-fungsi sistem.
+1. **Use case diagram**, yang menggambarkan interaksi antara aktor (Admin dan Pemilik Kebun) dengan fungsi-fungsi sistem.
 2. **Activity diagram**, yang menggambarkan urutan aktivitas dalam setiap fungsi, mulai dari input data hingga laporan ditampilkan.
 
 ### 2.1.7 Web Responsif

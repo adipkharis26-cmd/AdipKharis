@@ -42,5 +42,5 @@ Berdasarkan permasalahan tersebut, penulis merancang Sistem Informasi Manajemen 
 4. Biaya bersama dibagi berdasarkan luas petak dan lama musim tanam.
 5. Upah buruh harian dihitung sebagai biaya tunai, sedangkan tenaga kerja keluarga dihitung sebagai biaya yang diperhitungkan.
 6. Harga jual harian diinput manual oleh pemilik berdasarkan informasi dari pengepul.
-7. Pengguna sistem terdiri atas Pemilik dan Pencatat; sistem diakses melalui peramban dan memerlukan koneksi internet.
+7. Pengguna sistem terdiri atas dua aktor, yaitu Admin dan Pemilik Kebun; sistem diakses melalui peramban dan memerlukan koneksi internet.
 8. Penelitian dibatasi sampai tahap perancangan berupa use case diagram, activity diagram, dan desain antarmuka menggunakan Figma.
