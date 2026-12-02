@@ -15,6 +15,8 @@ Kit produksi Shorts kisah Al-Qur'an dengan gaya cerita mengikuti video referensi
 | `episode_02_dua_kebun/` | Ep02 (QS 18:32–44): `naskah.md`, `ayat_QS18_32-44.md`, `metadata_upload.md` |
 | `animasi/ep02.html` + `vo_ep02.py` + `sfx_ep02.py` | Scene, VO sekali-render, dan SFX Ep02 (render: `EP=ep02 node ep01_render.js ...`) |
 | `05_riset_strategi_retensi.md` | Riset algoritma Shorts, diagnosis data Ep01, strategi hook/panjang/ritme + rencana uji |
+| `episode_03_qarun/` | Ep03 (QS 28:76–82): `naskah.md`, `ayat_QS28_76-82.md`, `UPLOAD_episode_03.txt` |
+| `animasi/ep03.html` + `vo_ep03.py` + `sfx_ep03.py` | Scene, VO, SFX Ep03 (render: `EP=ep03 node ep01_render.js ...`; mix: `mix_audio.py`) |
 | `PROMPT_SESI_BERIKUTNYA.md` | Prompt siap-tempel untuk sesi baru: render full Ep01 + lanjut Ep02 |
 | `animasi/` | Mesin animasi 3D toon + tokoh boneka 2D + SFX (lihat README di dalamnya) |
 | `episode_01_pemilik_kebun/naskah.md` | Naskah VO berlabel sumber, shot list, prompt visual, metadata upload |
