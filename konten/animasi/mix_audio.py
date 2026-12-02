@@ -15,7 +15,7 @@ def run(extra, final=False):
     return subprocess.run(cmd, capture_output=True, text=True).stderr
 j = json.loads(re.search(r"\{.*?\}", run("loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json"), re.S).group(0))
 ln = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}"
-      f":measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true,volume=1.1dB,alimiter=limit=0.84:level=disabled")
+      f":measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true,volume=1.1dB,alimiter=limit=0.72:attack=3:release=40:level=disabled")
 run(ln, True)
 m = subprocess.run(["ffmpeg", "-hide_banner", "-i", out, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
 s = m[m.rfind("Summary"):]
