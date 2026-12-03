@@ -1,0 +1,7 @@
+grup,kelas,merek_tipe,warna,lokasi_sesi,split,keterangan
+RAM-01,ram,Kingston DDR4 8GB DIMM,hijau,S1;S2,,contoh baris - hapus/ganti
+RAM-02,ram,SK Hynix DDR3 4GB SO-DIMM,hijau,S1;S3,,
+SSD-01,ssd_sata,Samsung 870 EVO 250GB,hitam,S2;S4,,
+HDD-01,hdd,Seagate 2.5in 500GB,perak,S2;S4,,
+MIX-01,campuran,RAM-01+SSD-01+HDD-01,-,S5,,split harus sama dgn semua objek di dalamnya
+BG-01,background,meja kayu lab,-,S1,,

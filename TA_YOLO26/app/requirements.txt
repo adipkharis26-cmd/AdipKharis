@@ -1,0 +1,12 @@
+# Aplikasi HardwareScan (laptop / VS Code)
+ultralytics>=8.4.0      # YOLO26 tersedia mulai Ultralytics 8.4.0
+streamlit>=1.50
+opencv-python>=4.9
+pandas>=2.0
+openpyxl>=3.1
+numpy>=1.26
+pyyaml>=6.0
+lap>=0.5.12             # dibutuhkan untuk tracking ByteTrack (mode video)
+imageio-ffmpeg>=0.5     # konversi video hasil ke H.264 agar bisa diputar di browser
+# Catatan: torch ikut terpasang otomatis bersama ultralytics.
+# Punya GPU NVIDIA di laptop? Pasang torch versi CUDA dari https://pytorch.org sebelum perintah di atas.

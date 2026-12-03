@@ -1,0 +1,18 @@
+# Data mentah & hasil olahan (unggah ke Google Drive/Roboflow, bukan GitHub)
+raw/
+export_roboflow/
+dataset_final/
+*.zip
+runs/
+# Aplikasi
+app/riwayat.db
+__pycache__/
+.venv/
+# Model COCO cadangan yang terunduh otomatis
+yolo26n.pt
+yolo26s.pt
+# CATATAN: app/models/best.pt (±20 MB) BOLEH di-commit agar penguji bisa langsung menjalankan aplikasi.
+# Root .gitignore mengabaikan *.jpg/*.png/*.mp4; izinkan gambar hasil & dokumentasi proyek ini
+!hasil/**
+!docs/**
+!laporan/**

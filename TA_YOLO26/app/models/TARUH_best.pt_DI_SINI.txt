@@ -1,0 +1,3 @@
+Salin file best.pt hasil training dari Google Drive:
+  MyDrive/TA_YOLO26/runs/<nama_eksperimen_terbaik>/weights/best.pt
+ke folder ini (app/models/best.pt). Aplikasi otomatis memilih best.pt.

@@ -1,0 +1,17 @@
+# Konfigurasi dataset HardwareScan untuk YOLO26 (Ultralytics)
+# 'path' akan ditimpa otomatis oleh notebook Colab sesuai lokasi ekstrak dataset.
+path: /content/dataset
+train: images/train
+val: images/val
+test: images/test
+
+# Urutan kelas ALFABETIS (sama dengan urutan ekspor Roboflow). Jangan diubah.
+names:
+  0: cpu_cooler
+  1: hdd
+  2: processor
+  3: psu
+  4: ram
+  5: ssd_m2
+  6: ssd_sata
+  7: vga
