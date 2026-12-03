@@ -22,6 +22,17 @@ Proyek ini adalah kerangka lengkap Tugas Akhir sesuai dokumen tugas "Pengembanga
 
 ---
 
+## 0b. Buka langsung di Google Colab (klik)
+
+| Notebook | Untuk apa | Butuh dataset sendiri? |
+|---|---|---|
+| [Coba Cepat — foto, kamera, video](https://colab.research.google.com/github/adipkharis26-cmd/AdipKharis/blob/claude/jolly-wozniak-b2qj60/TA_YOLO26/notebooks/TA_YOLO26_Coba_Cepat_Colab.ipynb) | Mencoba YOLO26 sekarang (model bawaan COCO) | Tidak |
+| [Training HardwareScan](https://colab.research.google.com/github/adipkharis26-cmd/AdipKharis/blob/claude/jolly-wozniak-b2qj60/TA_YOLO26/notebooks/TA_YOLO26_Training_Colab.ipynb) | Melatih model 8 kelas komponen hardware | Ya (`dataset.zip` di Drive) |
+
+Setelah terbuka: **File → Save a copy in Drive** agar perubahan tersimpan, lalu **Runtime → Change runtime type → T4 GPU**.
+
+---
+
 ## 1. Struktur folder
 
 ```
@@ -44,6 +55,7 @@ TA_YOLO26/
 │   ├── evaluasi_test.py              ← Precision/Recall/F1/mAP pada data TEST
 │   └── benchmark_fps.py              ← ukur FPS
 ├── notebooks/
+│   ├── TA_YOLO26_Coba_Cepat_Colab.ipynb ← coba foto/kamera/video tanpa dataset
 │   └── TA_YOLO26_Training_Colab.ipynb ← training di Google Colab
 ├── app/
 │   ├── app.py                        ← aplikasi Streamlit HardwareScan
