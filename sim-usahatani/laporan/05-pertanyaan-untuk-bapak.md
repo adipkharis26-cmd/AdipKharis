@@ -1,5 +1,8 @@
 # Draf Pertanyaan Wawancara untuk Bapak (Pemilik Lahan)
 
+> **Yang dibawa ke bapak: `output/Lembar_Pengumpulan_Data_Bapak.docx`** (bahasa lebih sederhana, ada kolom isian, 4 halaman).
+> Daftar 33 pertanyaan di bawah tetap dipakai sebagai Lampiran 1 laporan **sampai** data terkumpul; setelah itu Lampiran 1 diganti dengan lembar yang benar-benar dipakai.
+
 Tujuan: melengkapi bagian **[isi nanti]** di BAB I dan menjadi dasar kebutuhan sistem (BAB III–IV).
 Tips: catat jawaban apa adanya, sertakan tanggal wawancara. Kalau bapak tidak ingat angka pasti, minta perkiraan saja.
 
