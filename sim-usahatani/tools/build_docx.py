@@ -269,7 +269,7 @@ def render_bab(doc, blocks, toc_entries):
                 with _Img.open(os.path.join(ROOT, found)) as _im:
                     _w, _h = _im.size
                 if _h > _w:  # gambar tegak (layar HP): batasi tinggi
-                    p.add_run().add_picture(os.path.join(ROOT, found), height=Cm(11))
+                    p.add_run().add_picture(os.path.join(ROOT, found), height=Cm(9 if cap.strip().startswith('Gambar L2') else 11))
                 else:
                     p.add_run().add_picture(os.path.join(ROOT, found), width=Cm(14))
             else:
@@ -333,8 +333,12 @@ def render_bab(doc, blocks, toc_entries):
             ncol = len(rows[0])
             if ncol == 6:
                 widths = [Cm(1.0), Cm(2.4), Cm(2.6), Cm(2.2), Cm(2.8), Cm(3.0)]
+            elif ncol == 4 and rows[0][-1] == "Gambar":
+                widths = [Cm(1.0), Cm(3.8), Cm(8.6), Cm(1.8)]
             elif ncol == 4:
                 widths = [Cm(1.0), Cm(3.6), Cm(2.6), Cm(6.8)]
+            elif ncol == 2:
+                widths = [Cm(4.5), Cm(8.5)]
             else:
                 widths = [Cm(1.0)] + [Cm(13.0 / (ncol - 1))] * (ncol - 1)
             if True:
@@ -436,6 +440,14 @@ def build(pages=None):
             continue
         blocks.append((kind, lvl, text))
     render_bab(doc, blocks, [])
+
+    # Lampiran 2: activity diagram lainnya; Lampiran 3: daftar istilah
+    for judul_l, berkas in [("Lampiran 2. Activity Diagram Use Case Lainnya", "13-lampiran-activity.md"),
+                            ("Lampiran 3. Daftar Istilah", "14-lampiran-istilah.md")]:
+        page_break(doc)
+        p = para(doc, "", WD_ALIGN_PARAGRAPH.LEFT, space_after=6)
+        p.add_run(judul_l).bold = True
+        render_bab(doc, parse_bab(os.path.join(LAPORAN, berkas)), [])
 
     # Sisipkan daftar isi di bagian romawi
     tmp = Document()

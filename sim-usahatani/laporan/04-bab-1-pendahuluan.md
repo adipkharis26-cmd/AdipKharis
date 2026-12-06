@@ -43,4 +43,4 @@ Berdasarkan permasalahan tersebut, penulis merancang Sistem Informasi Manajemen 
 5. Upah buruh harian dihitung sebagai biaya tunai, sedangkan tenaga kerja keluarga dihitung sebagai biaya yang diperhitungkan.
 6. Harga jual harian diinput manual oleh pemilik berdasarkan informasi dari pengepul.
 7. Pengguna sistem terdiri atas dua aktor, yaitu Admin dan Pemilik Kebun; sistem diakses melalui peramban dan memerlukan koneksi internet.
-8. Penelitian dibatasi sampai tahap perancangan berupa use case diagram, activity diagram, dan desain antarmuka menggunakan Figma.
+8. Penelitian dibatasi pada perancangan berupa use case diagram, activity diagram, dan desain antarmuka di Figma, ditambah purwarupa web sederhana sebagai bukti rancangan dapat dijalankan. Sistem belum diuji pada banyak pengguna.

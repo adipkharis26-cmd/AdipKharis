@@ -7,7 +7,7 @@ Penelitian ini menggunakan metode prototyping karena rancangan dapat diperlihatk
 ::gambar assets/01-tahapan-prototyping.png | Gambar 3.1 Tahapan Metode Prototyping
 
 1. **Identifikasi kebutuhan.** Penulis mengumpulkan kebutuhan melalui observasi lahan dan wawancara dengan pemilik. Hasilnya berupa daftar kebutuhan, misalnya pencatatan transaksi per musim tanam, pencatatan harga dari pengepul, dan laporan laba rugi per komoditas.
-2. **Perancangan prototipe.** Kebutuhan dimodelkan dalam use case diagram dan activity diagram, kemudian diwujudkan menjadi desain antarmuka interaktif menggunakan Figma.
+2. **Perancangan prototipe.** Kebutuhan dimodelkan dalam use case diagram dan activity diagram, kemudian diwujudkan menjadi desain antarmuka di Figma dan purwarupa web sederhana (Flask dan SQLite).
 3. **Evaluasi prototipe.** Pemilik lahan mencoba prototipe di ponsel, lalu memberi penilaian mengenai kemudahan penggunaan, kelengkapan menu, dan kejelasan informasi.
 4. **Perbaikan prototipe.** Masukan dari pemilik digunakan untuk merevisi rancangan. Tahap evaluasi dan perbaikan diulang sampai rancangan dinyatakan sesuai, dengan batas paling banyak tiga kali putaran.
 5. **Rancangan final.** Rancangan yang telah disetujui didokumentasikan pada BAB IV sebagai hasil penelitian.
