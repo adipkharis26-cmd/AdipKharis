@@ -78,6 +78,13 @@ Ditambahkan di sebelah kanan layar HP yang ada, memakai komponen dan gaya yang s
 - **v2 - Akun Admin** (31:856), **v2 - Kelola Pengguna** (31:879), **v2 - Kelola Petak Lahan** (31:910).
 - **v2 - Cetak Laporan** (31:927): pratinjau PDF dengan tombol Unduh PDF.
 
+**Versi komputer (1280×800, menu samping)** untuk semua layar di atas, di halaman yang sama:
+- Catatan Sebelumnya 37:792, Ubah Catatan 37:884, Hapus Catatan (konfirmasi) 37:984.
+- Catat Hasil Panen 37:1052, Catat Hasil Dijual 37:1131.
+- Akun Pemilik 37:1216, Kelola Musim Tanam 38:1000, Akun Admin 38:1062.
+- Kelola Pengguna 38:1117, Kelola Petak Lahan 38:1175, Cetak Laporan 38:1229.
+- Sebelumnya sudah ada: Dashboard, Catat Biaya, Harga Hari Ini, Laporan.
+
 ## 3. Konsistensi dengan diagram
 
 | Layar | Use case | Activity |
