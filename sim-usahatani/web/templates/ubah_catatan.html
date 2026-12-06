@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% set aktif = 'catat' %}
+{% block judul %}Ubah {{ judul }}{% endblock %}
+{% block isi %}
+<h1 class="tanya">Ubah catatan: {{ judul }}</h1>
+<p class="kecil">Catatan sekarang: {{ ringkas(jenis, b) }}</p>
+<form method="post" novalidate>
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <label class="isian">Tanggal<input type="date" name="tanggal" value="{{ isi.get('tanggal', '') }}" required></label>
+  {% if jenis == 'biaya' %}
+  <label class="isian">Untuk apa uangnya?<select name="jenis">{% for j in jenis_biaya %}<option {{ 'selected' if isi.get('jenis') == j }}>{{ j }}</option>{% endfor %}</select></label>
+  <label class="isian">Jumlah (Rp)<input name="jumlah" inputmode="numeric" value="{{ isi.get('jumlah', '')|int if isi.get('jumlah') != '' and isi.get('jumlah') is number else isi.get('jumlah', '') }}"></label>
+  <label class="isian">Cara bayar<select name="sifat">
+    <option value="tunai" {{ 'selected' if isi.get('sifat') == 'tunai' }}>Bayar pakai uang</option>
+    <option value="diperhitungkan" {{ 'selected' if isi.get('sifat') == 'diperhitungkan' }}>Tidak bayar uang</option></select></label>
+  <label class="isian">Untuk tanaman<select name="tujuan">
+    <option value="bersama" {{ 'selected' if isi.get('tujuan') == 'bersama' }}>Semua lahan</option>
+    {% for m in musim %}<option value="{{ m['id'] }}" {{ 'selected' if isi.get('tujuan')|string == m['id']|string }}>{{ m['komoditas']|capitalize }}{% if m['selesai'] %} (musim {{ m['mulai']|tgl }}, selesai){% endif %}</option>{% endfor %}</select></label>
+  <label class="isian">Keterangan<input name="keterangan" value="{{ isi.get('keterangan') or '' }}"></label>
+  {% elif jenis == 'harga' %}
+  <label class="isian">Tanaman<select name="komoditas">{% for k in komoditas %}<option value="{{ k }}" {{ 'selected' if isi.get('komoditas') == k }}>{{ k|capitalize }}</option>{% endfor %}</select></label>
+  <label class="isian">Harga per kg (Rp)<input name="harga" inputmode="numeric" value="{{ isi.get('harga', '')|int if isi.get('harga') != '' and isi.get('harga') is number else isi.get('harga', '') }}"></label>
+  {% else %}
+  <label class="isian">Tanaman<select name="musim_id">{% for m in musim %}<option value="{{ m['id'] }}" {{ 'selected' if isi.get('musim_id')|string == m['id']|string }}>{{ m['komoditas']|capitalize }}{% if m['selesai'] %} (musim {{ m['mulai']|tgl }}, selesai){% endif %}</option>{% endfor %}</select></label>
+  <label class="isian">Jumlah (kg)<input name="kg" inputmode="numeric" value="{{ isi.get('kg', '')|int if isi.get('kg') != '' and isi.get('kg') is number else isi.get('kg', '') }}"></label>
+  {% if jenis == 'jual' %}
+  <label class="isian">Harga per kg (Rp)<input name="harga" inputmode="numeric" value="{{ isi.get('harga', '')|int if isi.get('harga') != '' and isi.get('harga') is number else isi.get('harga', '') }}"></label>
+  <label class="isian">Nama pengepul<input name="pengepul" value="{{ isi.get('pengepul') or '' }}"></label>
+  {% endif %}
+  {% endif %}
+  <button type="submit" class="tombol besar penuh">Simpan perubahan</button>
+  <a class="tombol lembut besar penuh" href="{{ url_for('catatan') }}">Batal</a>
+</form>
+{% endblock %}

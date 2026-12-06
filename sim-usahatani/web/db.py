@@ -28,20 +28,20 @@ CREATE TABLE IF NOT EXISTS biaya (
   id INTEGER PRIMARY KEY, tanggal TEXT NOT NULL, jenis TEXT NOT NULL, jumlah REAL NOT NULL CHECK (jumlah > 0),
   sifat TEXT NOT NULL CHECK (sifat IN ('tunai','diperhitungkan')),
   musim_id INTEGER REFERENCES musim(id),          -- NULL = biaya bersama
-  keterangan TEXT, dicatat_oleh INTEGER REFERENCES pengguna(id)
+  keterangan TEXT, dicatat_oleh INTEGER REFERENCES pengguna(id), diubah TEXT
 );
 CREATE TABLE IF NOT EXISTS panen (
   id INTEGER PRIMARY KEY, musim_id INTEGER NOT NULL REFERENCES musim(id), tanggal TEXT NOT NULL,
-  kg REAL NOT NULL CHECK (kg > 0), dicatat_oleh INTEGER REFERENCES pengguna(id)
+  kg REAL NOT NULL CHECK (kg > 0), dicatat_oleh INTEGER REFERENCES pengguna(id), diubah TEXT
 );
 CREATE TABLE IF NOT EXISTS penjualan (
   id INTEGER PRIMARY KEY, musim_id INTEGER NOT NULL REFERENCES musim(id), tanggal TEXT NOT NULL,
   kg REAL NOT NULL CHECK (kg > 0), harga_per_kg REAL NOT NULL CHECK (harga_per_kg > 0), pengepul TEXT,
-  dicatat_oleh INTEGER REFERENCES pengguna(id)
+  dicatat_oleh INTEGER REFERENCES pengguna(id), diubah TEXT
 );
 CREATE TABLE IF NOT EXISTS harga_harian (
   id INTEGER PRIMARY KEY, tanggal TEXT NOT NULL, komoditas TEXT NOT NULL CHECK (komoditas IN ('padi','jagung','pisang')),
-  harga_per_kg REAL NOT NULL CHECK (harga_per_kg > 0), UNIQUE (tanggal, komoditas)
+  harga_per_kg REAL NOT NULL CHECK (harga_per_kg > 0), diubah TEXT, UNIQUE (tanggal, komoditas)
 );
 """
 
@@ -82,8 +82,17 @@ def migrasi_peran(conn):
     conn.commit()
 
 
+def migrasi_diubah(conn):
+    """Database lama belum punya kolom 'diubah' (tanggal terakhir catatan diubah)."""
+    for tabel in ("biaya", "panen", "penjualan", "harga_harian"):
+        kolom = [r[1] for r in conn.execute(f"PRAGMA table_info({tabel})")]
+        if "diubah" not in kolom:
+            conn.execute(f"ALTER TABLE {tabel} ADD COLUMN diubah TEXT")
+
+
 def init(conn, contoh=True):
     conn.executescript(SKEMA)
+    migrasi_diubah(conn)
     migrasi_peran(conn)
     if contoh and conn.execute("SELECT COUNT(*) FROM pengguna").fetchone()[0] == 0:
         isi_contoh(conn)

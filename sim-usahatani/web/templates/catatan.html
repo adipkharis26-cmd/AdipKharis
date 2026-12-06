@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% set aktif = 'catat' %}
+{% block judul %}Catatan sebelumnya{% endblock %}
+{% block isi %}
+<h1 class="tanya">Catatan sebelumnya</h1>
+<p class="kecil">Salah catat? Pilih <b>Ubah</b> untuk memperbaiki atau <b>Hapus</b> untuk membuangnya. Hitungan laporan ikut diperbarui.</p>
+{% for kunci, (nama, _) in jenis.items() %}
+<details class="lipat kartu" {{ 'open' if loop.first }}><summary>{{ nama }}</summary>
+  <div class="daftar">{% for b in data[kunci] %}
+    <div class="baris antara">
+      <div>{{ ringkas(kunci, b) }}{% if b['diubah'] %}<div class="kecil">diubah {{ b['diubah']|tgl }}</div>{% endif %}</div>
+      <div style="display:flex;gap:8px">
+        <a class="tombol lembut kecil-t" style="height:34px" href="{{ url_for('ubah_catatan', jenis=kunci, cid=b['id']) }}">Ubah</a>
+        <form method="post" action="{{ url_for('hapus_catatan', jenis=kunci, cid=b['id']) }}">
+          <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+          <button class="tombol lembut kecil-t" style="height:34px;color:#b3261e" onclick="return confirm('Hapus catatan ini?\n{{ ringkas(kunci, b)|e }}')">Hapus</button>
+        </form>
+      </div>
+    </div>{% else %}<div class="kecil">Belum ada catatan.</div>{% endfor %}
+  </div>
+</details>
+{% endfor %}
+{% endblock %}

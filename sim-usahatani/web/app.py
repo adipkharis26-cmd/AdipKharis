@@ -6,6 +6,7 @@ Akun contoh: bapak / tani123 (Pemilik Kebun), admin / tani123 (Admin)
 """
 import os
 import secrets
+import sqlite3
 from datetime import date
 from functools import wraps
 
@@ -289,6 +290,118 @@ def catat_jual():
     terakhir = c.execute("SELECT j.*, m.komoditas FROM penjualan j JOIN musim m ON m.id=j.musim_id ORDER BY j.tanggal DESC LIMIT 6").fetchall()
     return render_template("catat_jual.html", musim=_musim_pilihan(c), terakhir=terakhir, hari_ini=date.today().isoformat(),
                            isi=request.form if request.method == "POST" else {}, ok=request.args.get("ok"))
+
+
+# ---------------------------------------------------------------- ubah / hapus catatan
+JENIS_CATATAN = {
+    "biaya": ("Uang keluar", "biaya"), "panen": ("Hasil panen", "panen"),
+    "jual": ("Hasil dijual", "penjualan"), "harga": ("Harga pengepul", "harga_harian"),
+}
+
+
+def _ambil_catatan(jenis, cid):
+    if jenis not in JENIS_CATATAN:
+        abort(404)
+    baris = conn().execute(f"SELECT * FROM {JENIS_CATATAN[jenis][1]} WHERE id=?", (cid,)).fetchone()
+    if baris is None:
+        abort(404)
+    return baris
+
+
+def _ringkas(jenis, b):
+    """Satu kalimat pendek untuk daftar dan pertanyaan konfirmasi hapus."""
+    if jenis == "biaya":
+        return f"{b['jenis']} {rp(b['jumlah'])}, {tgl(b['tanggal'])}"
+    if jenis == "panen":
+        return f"Panen {angka(b['kg'])} kg, {tgl(b['tanggal'])}"
+    if jenis == "jual":
+        return f"Dijual {angka(b['kg'])} kg x {rp(b['harga_per_kg'])}, {tgl(b['tanggal'])}"
+    return f"Harga {b['komoditas']} {rp(b['harga_per_kg'])} per kg, {tgl(b['tanggal'])}"
+
+
+app.jinja_env.globals.update(ringkas=_ringkas)
+
+
+@app.route("/catatan")
+@perlu_login("pemilik")
+def catatan():
+    c = conn()
+    data = {
+        "biaya": c.execute("SELECT * FROM biaya ORDER BY tanggal DESC, id DESC LIMIT 30").fetchall(),
+        "panen": c.execute("SELECT * FROM panen ORDER BY tanggal DESC, id DESC LIMIT 30").fetchall(),
+        "jual": c.execute("SELECT * FROM penjualan ORDER BY tanggal DESC, id DESC LIMIT 30").fetchall(),
+        "harga": c.execute("SELECT * FROM harga_harian ORDER BY tanggal DESC, id DESC LIMIT 30").fetchall(),
+    }
+    return render_template("catatan.html", data=data, jenis=JENIS_CATATAN)
+
+
+def _baca_ubahan(jenis, f, lama):
+    """Periksa isian layar Ubah. Mengembalikan (kolom->nilai, pesan galat)."""
+    if not tanggal_valid(f.get("tanggal", "")):
+        return None, "Tanggal tidak valid."
+    if jenis == "biaya":
+        jumlah = num(f.get("jumlah"))
+        musim_id = None if f.get("tujuan") == "bersama" else ke_int(f.get("tujuan"))
+        tujuan_ok = f.get("tujuan") == "bersama" or musim_ada(musim_id, aktif_saja=musim_id != lama["musim_id"])
+        if jumlah <= 0 or f.get("jenis") not in JENIS_BIAYA or f.get("sifat") not in ("tunai", "diperhitungkan") or not tujuan_ok:
+            return None, "Data tidak valid. Periksa jumlah, jenis, cara bayar, dan tujuan biaya."
+        return {"tanggal": f["tanggal"], "jenis": f["jenis"], "jumlah": jumlah, "sifat": f["sifat"],
+                "musim_id": musim_id, "keterangan": f.get("keterangan")}, None
+    if jenis == "panen":
+        if num(f.get("kg")) <= 0 or not musim_ada(ke_int(f.get("musim_id"))):
+            return None, "Data tidak valid. Periksa jumlah kilo dan musimnya."
+        return {"tanggal": f["tanggal"], "musim_id": ke_int(f["musim_id"]), "kg": num(f["kg"])}, None
+    if jenis == "jual":
+        if num(f.get("kg")) <= 0 or num(f.get("harga")) <= 0 or not musim_ada(ke_int(f.get("musim_id"))):
+            return None, "Data tidak valid. Periksa jumlah kilo, harga, dan musimnya."
+        return {"tanggal": f["tanggal"], "musim_id": ke_int(f["musim_id"]), "kg": num(f["kg"]),
+                "harga_per_kg": num(f["harga"]), "pengepul": f.get("pengepul")}, None
+    if f.get("komoditas") not in KOMODITAS or num(f.get("harga")) <= 0:
+        return None, "Data tidak valid. Periksa tanaman dan harganya."
+    return {"tanggal": f["tanggal"], "komoditas": f["komoditas"], "harga_per_kg": num(f["harga"])}, None
+
+
+@app.route("/catatan/<jenis>/<int:cid>/ubah", methods=["GET", "POST"])
+@perlu_login("pemilik")
+def ubah_catatan(jenis, cid):
+    c = conn()
+    lama = _ambil_catatan(jenis, cid)
+    tabel = JENIS_CATATAN[jenis][1]
+    if request.method == "POST":
+        nilai, galat = _baca_ubahan(jenis, request.form, lama)
+        if galat:
+            flash(galat, "galat")
+        else:
+            nilai["diubah"] = date.today().isoformat()
+            kolom = ", ".join(f"{k}=?" for k in nilai)
+            try:
+                c.execute(f"UPDATE {tabel} SET {kolom} WHERE id=?", (*nilai.values(), cid))
+                c.commit()
+            except sqlite3.IntegrityError:
+                flash("Harga untuk tanggal dan tanaman itu sudah ada. Ubah yang itu saja.", "galat")
+            else:
+                flash("Perubahan tersimpan.", "sukses")
+                return redirect(url_for("catatan"))
+    if request.method == "POST":
+        isi = request.form
+    else:
+        isi = {k: ("" if lama[k] is None else lama[k]) for k in lama.keys()}
+        isi["harga"] = isi.get("harga_per_kg", "")
+        isi["tujuan"] = "bersama" if jenis == "biaya" and lama["musim_id"] is None else lama["musim_id"] if jenis == "biaya" else ""
+        isi["musim_id"] = lama["musim_id"] if jenis != "biaya" else ""
+    return render_template("ubah_catatan.html", jenis=jenis, judul=JENIS_CATATAN[jenis][0], b=lama, isi=isi,
+                           musim=_musim_pilihan(c), jenis_biaya=JENIS_BIAYA, komoditas=KOMODITAS)
+
+
+@app.route("/catatan/<jenis>/<int:cid>/hapus", methods=["POST"])
+@perlu_login("pemilik")
+def hapus_catatan(jenis, cid):
+    _ambil_catatan(jenis, cid)
+    c = conn()
+    c.execute(f"DELETE FROM {JENIS_CATATAN[jenis][1]} WHERE id=?", (cid,))
+    c.commit()
+    flash("Catatan dihapus.", "sukses")
+    return redirect(url_for("catatan"))
 
 
 # ---------------------------------------------------------------- harga harian

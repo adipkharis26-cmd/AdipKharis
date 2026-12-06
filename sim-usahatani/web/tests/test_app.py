@@ -206,3 +206,48 @@ def test_tutup_musim_valid(klien):
     r = kirim(klien, "/musim", {"aksi": "tutup", "id": "2", "selesai": "2026-11-28"}, follow_redirects=True)
     assert "Musim ditutup" in r.get_data(as_text=True)
     assert klien.get("/").status_code == 200
+
+
+# ---- ubah / hapus catatan
+
+
+def _id_terakhir(tabel):
+    import db
+    c = db.connect()
+    return c.execute(f"SELECT MAX(id) FROM {tabel}").fetchone()[0]
+
+
+def test_ubah_biaya_menghitung_ulang_dan_validasi(klien):
+    masuk(klien, "bapak")
+    kirim(klien, "/catat", {"tanggal": "2026-11-28", "jenis": "Pupuk", "jumlah": "250.000", "sifat": "tunai", "tujuan": "2"})
+    bid = _id_terakhir("biaya")
+    assert "250.000" in klien.get(f"/catatan/biaya/{bid}/ubah").get_data(as_text=True) or "250000" in klien.get(f"/catatan/biaya/{bid}/ubah").get_data(as_text=True)
+    r = kirim(klien, f"/catatan/biaya/{bid}/ubah", {"tanggal": "2026-11-28", "jenis": "Pupuk", "jumlah": "0", "sifat": "tunai", "tujuan": "2"})
+    assert "tidak valid" in r.get_data(as_text=True)
+    kirim(klien, f"/catatan/biaya/{bid}/ubah", {"tanggal": "2026-11-29", "jenis": "Obat", "jumlah": "300.000", "sifat": "tunai", "tujuan": "2"})
+    import db
+    b = db.connect().execute("SELECT * FROM biaya WHERE id=?", (bid,)).fetchone()
+    assert (b["jenis"], b["jumlah"], b["tanggal"]) == ("Obat", 300000, "2026-11-29") and b["diubah"]
+
+
+def test_hapus_catatan_dan_hak_akses(klien):
+    masuk(klien, "bapak")
+    kirim(klien, "/catat/panen", {"tanggal": "2026-11-28", "musim_id": "2", "kg": "100"})
+    pid = _id_terakhir("panen")
+    assert "Hapus" in klien.get("/catatan").get_data(as_text=True)
+    kirim(klien, f"/catatan/panen/{pid}/hapus", {})
+    import db
+    assert db.connect().execute("SELECT 1 FROM panen WHERE id=?", (pid,)).fetchone() is None
+    assert kirim(klien, "/catatan/panen/99999/hapus", {}).status_code == 404
+    masuk(klien, "admin")
+    assert klien.get("/catatan").status_code == 403
+    assert kirim(klien, f"/catatan/biaya/1/hapus", {}).status_code == 403
+
+
+def test_ubah_harga_bentrok_tanggal_ditolak(klien):
+    masuk(klien, "bapak")
+    kirim(klien, "/harga", {"tanggal": "2026-12-01", "padi": "6.000"})
+    kirim(klien, "/harga", {"tanggal": "2026-12-02", "padi": "6.100"})
+    hid = _id_terakhir("harga_harian")
+    r = kirim(klien, f"/catatan/harga/{hid}/ubah", {"tanggal": "2026-12-01", "komoditas": "padi", "harga": "6.200"})
+    assert "sudah ada" in r.get_data(as_text=True)
