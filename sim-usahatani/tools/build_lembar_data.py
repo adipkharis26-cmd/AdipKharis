@@ -199,7 +199,19 @@ tabel(["Pertanyaan", "Jawaban Bapak"], [
     ["8. Bapak paling ingin tahu apa dari aplikasi ini? (misalnya untung musim ini, harga hari ini dibanding modal)", ""],
 ], [8.2, 9.2], 1.25)
 
-judul("H. Foto yang diminta (kalau ada)")
+judul("H. Rencana pemakaian dan kemungkinan masalah")
+tabel(["Pertanyaan", "Jawaban Bapak"], [
+    ["1. Lahan mana saja yang mau dicatat di aplikasi? (padi, jagung, pisang; semua atau sebagian)", ""],
+    ["2. Selain Bapak, siapa lagi yang akan memakai? (Ibu, anak, orang lain)", ""],
+    ["3. Kuota atau pulsa internet HP sebulan kira-kira berapa? Bapak bersedia memakai kuota untuk aplikasi ini?", ""],
+    ["4. Hari dan jam apa Bapak biasa sempat memegang HP? (pagi, siang, malam)", ""],
+    ["5. Kapan Bapak sempat belajar memakai aplikasi ini bersama saya? (hari dan jam)", ""],
+    ["6. Kalau lupa mencatat, biasanya apa penyebabnya? (capek, sibuk, tidak ada HP)", ""],
+    ["7. Kalau HP rusak atau hilang, apakah ada HP lain yang bisa dipakai?", ""],
+    ["8. Masalah apa yang pernah membuat hasil kebun turun? (kemarau, hama, harga murah)", ""],
+], [8.2, 9.2], 1.25)
+
+judul("I. Foto yang diminta (kalau ada)")
 for t in ["☐ Foto lahan (bagian padi/jagung dan bagian pisang)", "☐ Foto nota pembelian pupuk, benih, atau obat",
           "☐ Foto buku catatan (kalau ada)", "☐ Foto saat panen atau saat menjual ke pengepul"]:
     p = doc.add_paragraph()
