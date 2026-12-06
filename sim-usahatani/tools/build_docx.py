@@ -32,7 +32,7 @@ OUT = os.path.join(ROOT, "output", "Laporan_SIM_Usaha_Tani.docx")
 JUDUL = ("PERANCANGAN SISTEM INFORMASI MANAJEMEN KEUANGAN USAHA TANI "
          "MULTI-KOMODITAS BERBASIS WEB RESPONSIF")
 SUBJUDUL = "(Studi Kasus: Lahan Tegal Miring, Desa Sidomulyo, Kabupaten Batang)"
-BAB_FILES = ["04-bab-1-pendahuluan.md", "06-bab-2-landasan-teori.md", "07-bab-3-metodologi.md", "08-bab-4-perancangan.md"]  # bab berikutnya ditambahkan di sini
+BAB_FILES = ["04-bab-1-pendahuluan.md", "06-bab-2-landasan-teori.md", "07-bab-3-metodologi.md", "08-bab-4-perancangan.md", "12-bab-5-penutup.md"]  # bab berikutnya ditambahkan di sini
 
 FONT = "Times New Roman"
 

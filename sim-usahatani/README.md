@@ -29,7 +29,8 @@ Perancangan Sistem Informasi Manajemen Keuangan Usaha Tani Multi-Komoditas Berba
 - [ ] **Sekarang: kumpulkan data dari bapak** (`output/Lembar_Pengumpulan_Data_Bapak.docx`) sebelum mengubah kode web
 - [x] **Ubah/Hapus catatan** selesai (menu Catat → Catatan sebelumnya, 30 tes lulus)
 - [ ] Setelah data: sederhanakan hitungan Catat Biaya (3 kantong), ganti istilah ke bahasa petani (`laporan/11-cara-hitung-dan-istilah-petani.md`)
-- [ ] Tahap 8 — BAB V, daftar pustaka, finalisasi .docx
+- [x] BAB V Penutup (draf v1, ada [isi nanti] untuk hasil uji coba)
+- [ ] Tahap 8 — finalisasi .docx (isi semua [isi nanti] dan [cek], periksa daftar pustaka)
 
 ## Pindah ke laptop lain
 
