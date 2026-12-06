@@ -2,41 +2,39 @@
 
 ## 4.1 Diagram Use Case
 
-Use case diagram menggambarkan siapa saja pengguna sistem dan fungsi apa saja yang dapat mereka jalankan. Sistem ini memiliki dua aktor, yaitu Admin dan Pemilik Kebun, seperti terlihat pada Gambar 4.1.
+Use case diagram dipakai untuk menunjukkan siapa yang memakai sistem dan apa saja yang bisa mereka lakukan. Ada dua pengguna (aktor) dalam sistem ini, yaitu Admin dan Pemilik Kebun, sebagaimana tampak pada Gambar 4.1.
 
 ::gambar assets/02-use-case.png | Gambar 4.1 Use Case Diagram Sistem Informasi Manajemen Keuangan Usaha Tani
 
-Pembagian tugas kedua aktor dibuat tegas. Admin hanya menyiapkan dan merawat sistem, yaitu mengatur akun dan data petak lahan yang jarang berubah. Seluruh pekerjaan harian di kebun, mulai dari mencatat sampai membaca laporan, dilakukan oleh Pemilik Kebun. Dengan begitu menu yang dilihat pemilik tetap singkat dan mudah dipahami. Penjelasan setiap aktor disajikan pada Tabel 4.1.
+Tugas kedua aktor dipisah supaya jelas. Admin hanya menyiapkan sistem, yaitu mengurus akun dan data luas petak. Pekerjaan sehari-hari di kebun, dari mencatat sampai membaca laporan, dikerjakan Pemilik Kebun. Dengan pembagian ini, menu yang dilihat pemilik menjadi sedikit dan mudah dimengerti. Rincian kedua aktor ada pada Tabel 4.1.
 
 ::tabel Tabel 4.1 Deskripsi Aktor
 
 | No | Aktor | Peran | Deskripsi |
 |---|---|---|---|
-| 1 | Admin | Penyiap sistem | Mengelola akun pengguna dan data petak lahan. Tidak melihat maupun mengubah catatan keuangan kebun. |
-| 2 | Pemilik Kebun | Pengelola usaha tani | Mencatat serta mengubah atau menghapus catatan pengeluaran, hasil panen, dan penjualan, mengatur musim tanam dan harga harian, serta melihat dashboard dan laporan untung rugi. |
+| 1 | Admin | Menyiapkan sistem | Mengurus akun pengguna dan data petak. Tidak dapat melihat atau mengubah catatan keuangan kebun. |
+| 2 | Pemilik Kebun | Mengelola usaha tani | Mencatat pengeluaran, hasil panen, dan penjualan, memperbaiki atau menghapus catatan yang salah, mengatur musim tanam dan harga harian, serta membaca laporan untung rugi. |
 
-Penjelasan setiap use case disajikan pada Tabel 4.2.
+Fungsi yang disediakan sistem dijelaskan pada Tabel 4.2.
 
 ::tabel Tabel 4.2 Deskripsi Use Case
 
 | No | Use Case | Aktor | Deskripsi |
 |---|---|---|---|
-| 1 | Login | Admin, Pemilik Kebun | Masuk ke sistem menggunakan nama pengguna dan kata sandi. Setelah masuk, menu yang tampil menyesuaikan aktor. |
-| 2 | Kelola Pengguna | Admin | Menambah akun Pemilik Kebun dan menghapus akun yang tidak dipakai. Catatan yang pernah dibuat suatu akun tetap tersimpan setelah akunnya dihapus. |
-| 3 | Kelola Petak Lahan | Admin | Mengisi luas petak utama dan petak pisang sebagai dasar pembagian biaya bersama. |
-| 4 | Catat Pengeluaran | Pemilik Kebun | Mencatat biaya seperti benih, pupuk, obat hama, dan upah buruh. Setiap biaya diberi sifat (dibayar uang atau tenaga sendiri) dan dikaitkan ke musim tanam, kebun pisang, atau seluruh lahan. |
-| 5 | Catat Hasil Panen | Pemilik Kebun | Mencatat jumlah panen (kg) pada musim tanam atau kebun pisang. |
-| 6 | Catat Penjualan ke Pengepul | Pemilik Kebun | Mencatat jumlah yang dijual, harga per kg, dan nama pengepul. |
-| 7 | Update Harga Harian | Pemilik Kebun | Memasukkan harga dari pengepul pada hari itu untuk setiap komoditas. |
-| 8 | Kelola Musim Tanam | Pemilik Kebun | Membuka musim tanam baru (padi atau jagung) beserta tanggal mulai, lalu menutupnya setelah panen. |
-| 9 | Lihat Dashboard | Pemilik Kebun | Melihat ringkasan biaya musim berjalan, harga hari ini, dan selisihnya dengan HPP. |
-| 10 | Lihat Laporan Laba Rugi | Pemilik Kebun | Melihat penerimaan, biaya, pendapatan, R/C ratio, dan HPP per komoditas atau per musim tanam. |
-| 11 | Hitung HPP, R/C, dan Alokasi Biaya Bersama | Sistem (include) | Proses otomatis yang selalu dijalankan saat dashboard atau laporan dibuka, menggunakan rumus (2.1)–(2.8). |
-| 12 | Cetak Laporan | Pemilik Kebun (extend) | Fungsi pilihan untuk mengunduh laporan laba rugi dalam bentuk PDF. |
-| 13 | Ubah Catatan | Pemilik Kebun (extend) | Fungsi pilihan untuk memperbaiki catatan pengeluaran, hasil panen, atau penjualan yang salah. Formulir terbuka dengan nilai lama sudah terisi, dan laporan dihitung ulang setelah disimpan. |
-| 14 | Hapus Catatan | Pemilik Kebun (extend) | Fungsi pilihan untuk menghapus catatan yang salah setelah pemilik menyetujui pertanyaan konfirmasi. Laporan dihitung ulang setelah catatan dihapus. |
-
-Relasi «include» menunjukkan proses yang **selalu** dijalankan, sedangkan «extend» menunjukkan proses **pilihan**. Perhitungan HPP dan R/C selalu dilakukan setiap kali dashboard atau laporan dibuka, sedangkan mencetak laporan hanya dilakukan apabila pemilik membutuhkannya. Dengan alasan yang sama, Ubah Catatan dan Hapus Catatan berelasi «extend» terhadap ketiga use case pencatatan (pengeluaran, hasil panen, dan penjualan) karena hanya dijalankan ketika pemilik menemukan catatan yang salah.
+| 1 | Login | Admin, Pemilik Kebun | Masuk ke sistem dengan nama pengguna dan kata sandi. Menu yang muncul sesuai dengan aktornya. |
+| 2 | Kelola Pengguna | Admin | Menambah akun Pemilik Kebun dan menghapus akun yang tidak dipakai lagi. Catatan dari akun yang dihapus tetap tersimpan. |
+| 3 | Kelola Petak Lahan | Admin | Mengisi luas petak utama dan petak pisang. Luas ini dipakai untuk membagi biaya yang dipakai bersama. |
+| 4 | Catat Pengeluaran | Pemilik Kebun | Mencatat uang yang keluar, misalnya untuk benih, pupuk, obat, dan upah buruh. Biaya ditandai dibayar uang atau tenaga sendiri, lalu dikaitkan ke satu tanaman atau ke seluruh lahan. |
+| 5 | Catat Hasil Panen | Pemilik Kebun | Mencatat berapa kilogram yang dipanen dari suatu tanaman. |
+| 6 | Catat Penjualan ke Pengepul | Pemilik Kebun | Mencatat berapa kilogram yang dijual, harganya per kilogram, dan nama pengepulnya. |
+| 7 | Update Harga Harian | Pemilik Kebun | Mengisi harga dari pengepul pada hari itu untuk tiap tanaman. |
+| 8 | Kelola Musim Tanam | Pemilik Kebun | Memulai musim tanam baru (padi atau jagung) dan menutupnya setelah panen selesai. |
+| 9 | Lihat Dashboard | Pemilik Kebun | Melihat ringkasan biaya musim ini, harga hari ini, dan perbandingannya dengan biaya produksi per kilogram. |
+| 10 | Lihat Laporan Laba Rugi | Pemilik Kebun | Melihat hasil jual, biaya, untung, dan biaya produksi per kilogram untuk tiap tanaman atau musim. |
+| 11 | Hitung HPP, R/C, dan Alokasi Biaya Bersama | Sistem (include) | Perhitungan otomatis yang selalu berjalan ketika dashboard atau laporan dibuka, memakai rumus (2.1)–(2.8). |
+| 12 | Cetak Laporan | Pemilik Kebun (extend) | Pilihan tambahan untuk mengunduh laporan dalam bentuk PDF. |
+| 13 | Ubah Catatan | Pemilik Kebun (extend) | Pilihan tambahan untuk memperbaiki catatan yang salah. Formulir sudah berisi data lama, dan laporan dihitung ulang setelah disimpan. |
+| 14 | Hapus Catatan | Pemilik Kebun (extend) | Pilihan tambahan untuk membuang catatan yang salah setelah pemilik menyetujui konfirmasi. Laporan dihitung ulang setelah itu. |
 
 ## 4.2 Diagram Activity
 
