@@ -72,6 +72,12 @@ Ditambahkan di sebelah kanan layar HP yang ada, memakai komponen dan gaya yang s
 - **v2 - Ubah Catatan** (node 29:680): formulir yang sama dengan Catat Biaya, sudah berisi data lama, tombol **Simpan perubahan**.
 - **v2 - Hapus Catatan (konfirmasi)** (node 29:748): pertanyaan konfirmasi dengan tombol merah **Ya, hapus** dan tombol **Batal**.
 
+**Layar HP lain yang ditambahkan agar semua use case punya tampilan:**
+- **v2 - Catat Hasil Panen** (31:697), **v2 - Catat Hasil Dijual** (31:745).
+- **v2 - Akun Pemilik** (31:804) dan **v2 - Kelola Musim Tanam** (31:821).
+- **v2 - Akun Admin** (31:856), **v2 - Kelola Pengguna** (31:879), **v2 - Kelola Petak Lahan** (31:910).
+- **v2 - Cetak Laporan** (31:927): pratinjau PDF dengan tombol Unduh PDF.
+
 ## 3. Konsistensi dengan diagram
 
 | Layar | Use case | Activity |
@@ -81,6 +87,11 @@ Ditambahkan di sebelah kanan layar HP yang ada, memakai komponen dan gaya yang s
 | Catat Pengeluaran | Catat Pengeluaran | Gambar 4.3 |
 | Update Harga Harian | Update Harga Harian | Gambar 4.4 |
 | Laporan Laba Rugi | Lihat Laporan Laba Rugi (+ extend Cetak) | Gambar 4.5 |
+| Catat Hasil Panen / Hasil Dijual | Catat Hasil Panen, Catat Penjualan | Gambar 4.8, 4.9 |
+| Kelola Musim Tanam | Kelola Musim Tanam | Gambar 4.10 |
+| Kelola Pengguna / Petak Lahan | Kelola Pengguna, Kelola Petak Lahan | Gambar 4.6, 4.7 |
+| Cetak Laporan | Cetak Laporan | Gambar 4.12 |
+| Catatan Sebelumnya / Ubah / Hapus | Ubah Catatan, Hapus Catatan | Gambar 4.13, 4.14 |
 
 ## 4. Ekspor dari Figma ke laporan
 
