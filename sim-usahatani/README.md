@@ -66,4 +66,4 @@ Diagram disimpan sebagai file `.drawio` di folder `diagram/` (activity diagram d
 
 **Cara B — di VS Code / Antigravity:** pasang ekstensi **Draw.io Integration** (`hediet.vscode-drawio`), lalu klik file `.drawio` untuk mengedit langsung.
 
-**Ekspor gambar untuk laporan:** File → Export as → PNG, *zoom* 250%, *border* 20, simpan ke `sim-usahatani/assets/` dengan nama yang sama (misal `02-use-case.png`), lalu jalankan `python sim-usahatani/tools/build_docx.py`.
+**Ekspor gambar untuk laporan:** File → Export as → PNG, *zoom* 250%, *border* 20, simpan ke `sim-usahatani/assets/` dengan nama yang sama (misal `02-use-case-admin.png`), lalu jalankan `python sim-usahatani/tools/build_docx.py`.

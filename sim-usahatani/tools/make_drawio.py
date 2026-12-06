@@ -1,7 +1,7 @@
 """Membuat file diagram .drawio (bisa dibuka & diedit di app.diagrams.net atau VS Code).
 
 Pemakaian: python tools/make_drawio.py
-Hasil   : diagram/01-tahapan-prototyping.drawio, diagram/02-use-case.drawio
+Hasil   : diagram/01-tahapan-prototyping.drawio, diagram/02-use-case-admin.drawio, 02-use-case-pemilik.drawio
 
 Catatan: file yang sudah ada TIDAK ditimpa (agar hasil edit manual di diagrams.net aman).
 Tambahkan argumen --force hanya jika memang ingin membuat ulang dari awal.
@@ -85,47 +85,51 @@ def prototyping():
     d.save("01-tahapan-prototyping.drawio")
 
 
-def use_case():
-    d = Diagram("Use Case Diagram")
+def use_case_admin():
+    d = Diagram("Use Case Admin")
     actor = "shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontSize=14;fontStyle=1;"
     uc = "ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.5;fontSize=13;"
-    # garis asosiasi menempel ke sisi kiri elips agar tidak memotong elips lain
     assoc = "endArrow=none;entryX=0;entryY=0.5;entryDx=0;entryDy=0;"
-    d.vertex("Sistem Informasi Manajemen Keuangan Usaha Tani<br>Lahan Tegal Miring", 210, 10, 640, 940,
+    d.vertex("Sistem Informasi Manajemen Keuangan Usaha Tani<br>Lahan Tegal Miring", 210, 10, 420, 400,
              "rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=none;verticalAlign=top;fontSize=14;fontStyle=1;strokeWidth=1.5;")
-    admin = d.vertex("Admin", 90, 105, 40, 80, actor)
-    pemilik = d.vertex("Pemilik Kebun", 90, 600, 40, 80, actor)
+    admin = d.vertex("Admin", 90, 160, 40, 80, actor)
+    for label, y in [("Login", 90), ("Kelola Pengguna", 190), ("Kelola Petak Lahan", 290)]:
+        d.edge(admin, d.vertex(label, 300, y, 240, 62, uc), assoc)
+    d.save("02-use-case-admin.drawio")
 
+
+def use_case_pemilik():
+    d = Diagram("Use Case Pemilik Kebun")
+    actor = "shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontSize=14;fontStyle=1;"
+    uc = "ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.5;fontSize=13;"
+    assoc = "endArrow=none;entryX=0;entryY=0.5;entryDx=0;entryDy=0;"
+    d.vertex("Sistem Informasi Manajemen Keuangan Usaha Tani<br>Lahan Tegal Miring", 210, 10, 640, 700,
+             "rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=none;verticalAlign=top;fontSize=14;fontStyle=1;strokeWidth=1.5;")
+    pemilik = d.vertex("Pemilik Kebun", 90, 340, 40, 80, actor)
     X, W, H = 270, 240, 58
     rows = {}
     for key, label, y in [
-        ("user", "Kelola Pengguna", 85), ("petak", "Kelola Petak Lahan", 165),
-        ("login", "Login", 270),
-        ("keluar", "Catat Pengeluaran", 385), ("panen", "Catat Hasil Panen", 460), ("jual", "Catat Penjualan ke Pengepul", 535),
-        ("harga", "Update Harga Harian", 610), ("musim", "Kelola Musim Tanam", 685),
-        ("dash", "Lihat Dashboard", 760), ("lap", "Lihat Laporan Laba Rugi", 835),
+        ("login", "Login", 75),
+        ("keluar", "Catat Pengeluaran", 160), ("panen", "Catat Hasil Panen", 235), ("jual", "Catat Penjualan ke Pengepul", 310),
+        ("harga", "Update Harga Harian", 385), ("musim", "Kelola Musim Tanam", 460),
+        ("dash", "Lihat Dashboard", 535), ("lap", "Lihat Laporan Laba Rugi", 610),
     ]:
         rows[key] = d.vertex(label, X, y, W, H, uc)
-    hitung = d.vertex("Hitung Biaya dan<br>Untung Otomatis", 590, 770, 240, 66, uc)
-    cetak = d.vertex("Cetak Laporan", 610, 680, 200, H, uc)
-    ubah = d.vertex("Ubah Catatan", 610, 395, 200, H, uc)
-    hapus = d.vertex("Hapus Catatan", 610, 525, 200, H, uc)
-
-    for k in ("user", "petak", "login"):
-        d.edge(admin, rows[k], assoc)
-    for k in ("login", "keluar", "panen", "jual", "harga", "musim", "dash", "lap"):
+    hitung = d.vertex("Hitung Biaya dan<br>Untung Otomatis", 590, 545, 240, 66, uc)
+    cetak = d.vertex("Cetak Laporan", 610, 455, 200, H, uc)
+    ubah = d.vertex("Ubah Catatan", 610, 170, 200, H, uc)
+    hapus = d.vertex("Hapus Catatan", 610, 300, 200, H, uc)
+    for k in rows:
         d.edge(pemilik, rows[k], assoc)
     dashed = "dashed=1;endArrow=open;endSize=10;"
     d.edge(rows["dash"], hitung, dashed + "exitX=1;exitY=0.5;", "«include»")
     d.edge(rows["lap"], hitung, dashed + "exitX=1;exitY=0.5;", "«include»")
-    # extend: Ubah dan Hapus Catatan melengkapi ketiga use case Catat (garis lurus ke sisi kanan elips)
-    for ext, k_label in ((ubah, "keluar"), (hapus, "jual")):  # label hanya satu per elips agar tidak bertumpuk
+    for ext, k_label in ((ubah, "keluar"), (hapus, "jual")):
         for k in ("keluar", "panen", "jual"):
             d.edge(ext, rows[k], dashed + "exitX=0;exitY=0.5;entryX=1;entryY=0.5;", "«extend»" if k == k_label else "")
-    # extend: dari Cetak Laporan ke Lihat Laporan, lewat sisi kanan (tidak menembus elips lain)
     d.edge(cetak, rows["lap"], dashed + "edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=1;entryY=0.5;",
-           "«extend»", points=[(840, 709), (840, 864)])
-    d.save("02-use-case.drawio")
+           "«extend»", points=[(840, 484), (840, 639)])
+    d.save("02-use-case-pemilik.drawio")
 
 
 class Activity:
@@ -459,6 +463,7 @@ def _tulis(path, nama, isi):
 
 if __name__ == "__main__":
     prototyping()
-    use_case()
+    use_case_admin()
+    use_case_pemilik()
     png = sys.argv[sys.argv.index("--png-dir") + 1] if "--png-dir" in sys.argv else None
     activity_gabungan(png)
