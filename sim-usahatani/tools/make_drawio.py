@@ -238,9 +238,31 @@ def activity_laporan():
     a.d.save("05-activity-laporan-laba-rugi.drawio")
 
 
+def activity_login():
+    a = Activity("Activity Login", "Pengguna", 780)
+    s = a.start(0, 80)
+    n1 = a.act(0, 140, "Membuka halaman login")
+    n2 = a.act(1, 140, "Menampilkan formulir login")
+    n3 = a.act(0, 230, "Mengisi nama pengguna dan kata sandi")
+    n4 = a.act(0, 310, "Menekan tombol Masuk")
+    n5 = a.act(1, 310, "Mencocokkan data dengan data tersimpan")
+    n6 = a.dec(1, 400, "Data cocok?")
+    n7 = a.act(1, 520, "Menampilkan pesan login gagal")
+    n8 = a.act(1, 610, "Membuka dashboard sesuai peran")
+    e = a.end(1, 700)
+    for x, y in [(s, n1), (n1, n2), (n2, n3), (n3, n4), (n4, n5), (n5, n6)]:
+        a.go(x, y)
+    a.go(n6, n7, "Tidak", style="exitX=0.5;exitY=1;entryX=0.5;entryY=0;")
+    a.go(n7, n3, points=[(35, 547), (35, 257)], style="exitX=0;exitY=0.5;entryX=0;entryY=0.5;")
+    a.go(n6, n8, "Ya", points=[(645, 440), (645, 637)], style="exitX=1;exitY=0.5;entryX=1;entryY=0.5;")
+    a.go(n8, e)
+    a.d.save("06-activity-login.drawio")
+
+
 if __name__ == "__main__":
     prototyping()
     use_case()
     activity_pengeluaran()
     activity_harga()
     activity_laporan()
+    activity_login()
