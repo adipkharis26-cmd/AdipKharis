@@ -103,6 +103,8 @@ def tabel(kepala, baris, lebar, tinggi_baris=0.95, kosong=0):
         tinggi(t.rows[i], tinggi_baris)
         for j, v in enumerate(b):
             isi_sel(t.rows[i].cells[j], v, bold=False)
+    for kol, w in zip(t.columns, lebar):
+        kol.width = Cm(w)
     for row in t.rows:
         for c, w in zip(row.cells, lebar):
             c.width = Cm(w)
@@ -122,6 +124,22 @@ catatan("Diisi bersama Bapak. Perkiraan boleh. Kalau lupa, tulis \"lupa\". Tanda
 tabel(["", ""], [["Tanggal wawancara", ""], ["Yang mewawancarai", ""], ["Yang diwawancarai", "Bapak ..........................."]],
       [5.5, 11.9], 0.9)
 
+judul("Data apa saja yang dibutuhkan, dan untuk apa")
+tabel(["Data", "Dipakai untuk", "Bagian"], [
+    ["Luas lahan dan petak, pajak, alat", "Membagi biaya bersama ke tiap tanaman", "A"],
+    ["Bulan tanam dan panen tiap tanaman", "Lama musim, jadwal, dan periode laporan", "B"],
+    ["Uang keluar padi dan jagung (satu musim)", "Modal per kg dan untung per musim", "C1, C2"],
+    ["Uang keluar pisang (setahun)", "Modal dan untung pisang per tahun", "C3"],
+    ["Biaya semua lahan (setahun)", "Bagian biaya yang dibagi otomatis", "C4"],
+    ["Hari kerja bapak dan ibu, upah buruh sehari", "Menilai tenaga sendiri", "D"],
+    ["Hasil panen, jumlah dan harga jual", "Hasil jual dan untung", "E"],
+    ["Harga pengepul 7 hari", "Membandingkan harga hari ini dengan modal", "F"],
+    ["Cara mencatat sekarang, HP, sinyal", "Menyesuaikan tampilan dan cara pakai", "G, H"],
+    ["Foto nota, lahan, buku catatan", "Bukti dan lampiran laporan", "I"],
+    ["Penilaian setelah mencoba aplikasi", "Hasil uji coba di BAB V", "J (nanti)"],
+    ["Izin memakai data dan foto", "Persetujuan narasumber", "K"],
+], [6.6, 8.0, 2.8], 0.8)
+
 judul("A. Tentang lahan")
 tabel(["Pertanyaan", "Jawaban Bapak"], [
     ["1. Luas seluruh lahan (boleh m², bata, atau hektar)", ""],
@@ -140,22 +158,34 @@ tabel(["Tanaman", "Bulan tanam", "Bulan panen", "Berapa kali setahun"],
       [3.2, 4.0, 6.0, 4.2], 1.1)
 
 # ------------------------------------------------------------------ halaman 2
-judul("C. Uang keluar satu musim terakhir")
-p = doc.add_paragraph()
-teks(p, "Musim yang diceritakan:   ☐ Padi    ☐ Jagung      Bulan tanam: ............  Bulan panen: ............")
-tabel(["Untuk apa", "Beli apa dan berapa banyak", "Harga satuan", "Jumlah uang (Rp)"], [
-    ["Benih", "", "", ""],
-    ["Pupuk (sebutkan jenisnya)", "", "", ""],
-    ["Pupuk (jenis lain)", "", "", ""],
-    ["Obat hama / rumput", "", "", ""],
-    ["Upah buruh waktu tanam", "...... orang × ...... hari", "", ""],
-    ["Upah buruh waktu panen", "...... orang × ...... hari", "", ""],
-    ["Sewa alat / mesin (apa?)", "", "", ""],
-    ["Ongkos angkut hasil panen", "", "", ""],
-    ["Lain-lain (sebutkan)", "", "", ""],
-], [4.6, 5.4, 3.2, 4.2], 1.0, kosong=1)
-p = doc.add_paragraph()
-teks(p, "Kira-kira seluruh uang keluar musim itu:  Rp ........................................", bold=True)
+def uang_keluar(kode, tanaman, musim):
+    judul(f"{kode}. Uang keluar {tanaman}")
+    p = doc.add_paragraph()
+    teks(p, f"{musim}   Bulan tanam: ............  Bulan panen: ............")
+    tabel(["Untuk apa", "Beli apa dan berapa banyak", "Harga satuan", "Jumlah uang (Rp)"], [
+        ["Benih / bibit", "", "", ""],
+        ["Pupuk (sebutkan jenisnya)", "", "", ""],
+        ["Pupuk (jenis lain)", "", "", ""],
+        ["Obat hama / rumput", "", "", ""],
+        ["Upah buruh waktu tanam / merawat", "...... orang × ...... hari", "", ""],
+        ["Upah buruh waktu panen", "...... orang × ...... hari", "", ""],
+        ["Sewa alat / mesin (apa?)", "", "", ""],
+        ["Ongkos angkut hasil panen", "", "", ""],
+        ["Lain-lain (sebutkan)", "", "", ""],
+    ], [4.6, 5.4, 3.2, 4.2], 1.0, kosong=1)
+    p = doc.add_paragraph()
+    teks(p, "Kira-kira seluruh uang keluar:  Rp ........................................", bold=True)
+
+
+uang_keluar("C1", "satu musim PADI (musim terakhir)", "☐ Padi   Ceritakan musim padi yang paling baru selesai.")
+uang_keluar("C2", "satu musim JAGUNG (musim terakhir)", "☐ Jagung   Ceritakan musim jagung yang paling baru selesai.")
+uang_keluar("C3", "PISANG (satu tahun terakhir)", "☐ Pisang   Biaya perawatan selama setahun.")
+judul("C4. Biaya yang dipakai bersama semua lahan (setahun)")
+catatan("Biaya yang tidak bisa dibilang milik satu tanaman saja. Sistem akan membaginya otomatis.")
+tabel(["Jenis biaya", "Berapa kali setahun", "Jumlah uang (Rp)"], [
+    ["Pajak lahan (PBB)", "", ""], ["Perbaikan / servis alat (cangkul, sprayer, mesin)", "", ""],
+    ["Membeli alat baru", "", ""], ["Air / irigasi / pompa (kalau ada)", "", ""], ["Lain-lain (sebutkan)", "", ""],
+], [8.2, 4.4, 4.8], 1.0)
 
 judul("D. Tenaga sendiri")
 catatan("Tenaga sendiri = kerja Bapak dan Ibu di lahan yang tidak dibayar uang. Cukup hitung hari, bukan rupiah.")
@@ -216,6 +246,28 @@ for t in ["☐ Foto lahan (bagian padi/jagung dan bagian pisang)", "☐ Foto not
           "☐ Foto buku catatan (kalau ada)", "☐ Foto saat panen atau saat menjual ke pengepul"]:
     p = doc.add_paragraph()
     teks(p, t, size=12)
+
+judul("J. Penilaian setelah mencoba aplikasi (diisi nanti, saat uji coba)")
+catatan("Lingkari angka 1 sampai 5. 1 = sangat sulit / tidak setuju, 5 = sangat mudah / setuju.")
+tabel(["Pernyataan", "1", "2", "3", "4", "5"], [
+    ["Huruf dan tombol mudah dibaca dan ditekan", "", "", "", "", ""],
+    ["Langkah mencatat mudah diikuti", "", "", "", "", ""],
+    ["Istilah di layar mudah dimengerti", "", "", "", "", ""],
+    ["Angka untung dan rugi mudah dipahami", "", "", "", "", ""],
+    ["Cara memperbaiki atau menghapus catatan yang salah mudah", "", "", "", "", ""],
+    ["Menu yang ada sudah cukup lengkap", "", "", "", "", ""],
+    ["Saya mau memakai aplikasi ini terus", "", "", "", "", ""],
+], [9.4, 1.6, 1.6, 1.6, 1.6, 1.6], 0.9)
+tabel(["Pertanyaan", "Jawaban Bapak"], [
+    ["Bagian mana yang paling membingungkan?", ""],
+    ["Apa yang perlu ditambah atau diubah?", ""],
+], [8.2, 9.2], 1.8)
+
+judul("K. Izin memakai data")
+p = doc.add_paragraph()
+teks(p, "Saya mengizinkan jawaban dan foto di lembar ini dipakai untuk tugas kuliah (UAS Sistem Informasi Manajemen) dan "
+        "ditampilkan di laporan.")
+tabel(["", ""], [["Nama", "Bapak ..........................."], ["Tanda tangan", ""], ["Tanggal", ""]], [5.5, 11.9], 1.1)
 
 p = doc.add_paragraph()
 p.paragraph_format.space_before = Pt(10)
