@@ -66,6 +66,12 @@ Gaya yang dipakai meniru **buku kas dan nota pengepul**: kertas krem, garis tabe
 - Kotak kesimpulan satu kalimat: "Musim jagung 2026 **layak** (R/C total 1,42)."
 - Tombol **Cetak PDF** (pilihan, sesuai «extend»).
 
+### Layar tambahan di Figma v2 (Ubah dan Hapus Catatan)
+Ditambahkan di sebelah kanan layar HP yang ada, memakai komponen dan gaya yang sama:
+- **v2 - Catatan Sebelumnya** (node 29:605): daftar catatan dengan pilihan Biaya/Panen/Jual/Harga dan tombol **Ubah** serta **Hapus** di tiap baris.
+- **v2 - Ubah Catatan** (node 29:680): formulir yang sama dengan Catat Biaya, sudah berisi data lama, tombol **Simpan perubahan**.
+- **v2 - Hapus Catatan (konfirmasi)** (node 29:748): pertanyaan konfirmasi dengan tombol merah **Ya, hapus** dan tombol **Batal**.
+
 ## 3. Konsistensi dengan diagram
 
 | Layar | Use case | Activity |
