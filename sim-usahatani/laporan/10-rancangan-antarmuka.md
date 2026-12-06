@@ -35,13 +35,13 @@ Gaya yang dipakai meniru **buku kas dan nota pengepul**: kertas krem, garis tabe
 
 ## 2. Daftar layar
 
-### Layar 1 — Login (Gambar 4.6)
+### Layar 1 — Login (Gambar 4.15)
 - Atas: nama sistem "Catatan Tani Tegal Miring" (Bitter) + baris kecil "Lahan Tegal Miring, Sidomulyo".
 - Isian: Nama pengguna, Kata sandi (dengan tombol lihat).
 - Tombol hijau penuh lebar: **Masuk**.
 - Pesan gagal di bawah tombol, warna `tanah`: "Nama pengguna atau kata sandi salah."
 
-### Layar 2 — Dashboard Pemilik (Gambar 4.7)
+### Layar 2 — Dashboard Pemilik (Gambar 4.16)
 - Kepala: "Musim berjalan: **Jagung** · hari ke-46" dengan pita warna `jagung` di kiri.
 - Blok "Harga hari ini vs modal" — tabel 3 baris (Padi, Jagung, Pisang):
   `Komoditas | Harga pengepul | HPP | Selisih/kg` + **cap** "UNTUNG" (hijau) atau "DI BAWAH MODAL" (cokelat) diputar 6°.
@@ -49,18 +49,18 @@ Gaya yang dipakai meniru **buku kas dan nota pengepul**: kertas krem, garis tabe
 - Dua tombol cepat: **Catat Pengeluaran** (utama), Update Harga (garis).
 - Menu bawah (tab bar): Beranda · Catat · Harga · Laporan · Lainnya.
 
-### Layar 3 — Catat Pengeluaran (Gambar 4.8)
+### Layar 3 — Catat Pengeluaran (Gambar 4.17)
 - Isian berurutan: Tanggal · Jenis biaya (pilihan: benih, pupuk, pestisida, upah buruh, sewa alat, lainnya) · Jumlah (Rp) · Sifat biaya (dua tombol pilihan: **Tunai** / **Diperhitungkan**) · Dibebankan ke (pilihan: Musim berjalan / Petak pisang / Biaya bersama).
 - Catatan kecil di bawah "Biaya bersama": "Dibagi otomatis sesuai luas petak dan lama musim."
 - Tombol **Simpan**. Notifikasi berhasil berupa baris hijau di atas: "Tersimpan: Upah buruh Rp300.000".
 
-### Layar 4 — Update Harga Harian (Gambar 4.9)
+### Layar 4 — Update Harga Harian (Gambar 4.18)
 - Tanggal hari ini di atas.
 - Tiga baris isian: Padi (Rp/kg), Jagung (Rp/kg), Pisang (Rp/tandan atau Rp/kg) — di samping tiap isian tampil "kemarin: Rp…".
 - Setelah simpan: tampil hasil per komoditas "Selisih dengan HPP: +Rp1.200/kg" + cap status.
 - Riwayat 7 hari dalam tabel kecil bergaris.
 
-### Layar 5 — Laporan Laba Rugi (Gambar 4.10, frame laptop)
+### Layar 5 — Laporan Laba Rugi (Gambar 4.19, frame laptop)
 - Filter: Komoditas · Musim/Periode.
 - Tabel gaya buku kas: Penerimaan (TR) · Biaya tunai · Biaya diperhitungkan · Bagian biaya bersama · Total biaya (TC) · Pendapatan (π) · HPP/kg · R/C tunai · R/C total.
 - Kotak kesimpulan satu kalimat: "Musim jagung 2026 **layak** (R/C total 1,42)."

@@ -259,6 +259,100 @@ def activity_login():
     a.d.save("06-activity-login.drawio")
 
 
+def alur(berkas, judul, aktor, langkah):
+    """Activity diagram dua lajur dari daftar langkah; satu kotak = satu aktivitas.
+    langkah: ("a", lajur, teks)  atau  ("v", teks_keputusan, teks_galat, indeks_tujuan_ulang).
+    Percabangan 'v' ada di lajur Sistem: 'Tidak' menampilkan pesan lalu kembali ke langkah pengguna
+    nomor indeks_tujuan_ulang (hitungan langkah "a" dari 0); 'Ya' lanjut ke langkah berikutnya."""
+    tinggi = 140 + sum(90 if k[0] == "a" else 210 for k in langkah) + 100
+    a = Activity(judul, aktor, tinggi)
+    y, simpul, prev, pending = 140, [], None, None
+    prev = a.start(langkah[0][1], 80)
+    for k in langkah:
+        if k[0] == "a":
+            n = a.act(k[1], y, k[2])
+            if pending:
+                d, dy = pending
+                a.go(d, n, "Ya", points=[(645, dy + 40), (645, y + 27)], style="exitX=1;exitY=0.5;entryX=1;entryY=0.5;")
+                pending = None
+            else:
+                a.go(prev, n)
+            simpul.append((n, y))
+            prev, y = n, y + 90
+        else:
+            _, teks, galat, tujuan = k
+            d = a.dec(1, y, teks)
+            a.go(prev, d)
+            m = a.act(1, y + 120, galat)
+            a.go(d, m, "Tidak", style="exitX=0.5;exitY=1;entryX=0.5;entryY=0;")
+            t, ty = simpul[tujuan]
+            a.go(m, t, points=[(35, y + 147), (35, ty + 27)], style="exitX=0;exitY=0.5;entryX=0;entryY=0.5;")
+            pending, prev, y = (d, y), None, y + 210
+    a.go(prev, a.end(1, y))
+    a.d.save(berkas)
+
+
+def activity_semua():
+    P, S = 0, 1
+    alur("20-activity-kelola-pengguna.drawio", "Activity Kelola Pengguna", "Admin", [
+        ("a", P, "Membuka menu Pengguna"), ("a", S, "Menampilkan daftar akun"),
+        ("a", P, "Mengisi data akun baru atau memilih akun yang akan dihapus"), ("a", P, "Menekan tombol Simpan atau Hapus"),
+        ("v", "Data valid?", "Menampilkan pesan galat", 2),
+        ("a", S, "Menyimpan perubahan akun"), ("a", S, "Menampilkan daftar akun terbaru")])
+    alur("21-activity-kelola-petak.drawio", "Activity Kelola Petak Lahan", "Admin", [
+        ("a", P, "Membuka menu Petak Lahan"), ("a", S, "Menampilkan luas petak saat ini"),
+        ("a", P, "Mengisi luas petak yang baru"), ("a", P, "Menekan tombol Simpan"),
+        ("v", "Luas valid?", "Menampilkan pesan galat", 2),
+        ("a", S, "Menyimpan luas petak"), ("a", S, "Menampilkan notifikasi berhasil")])
+    alur("22-activity-catat-panen.drawio", "Activity Catat Hasil Panen", "Pemilik Kebun", [
+        ("a", P, "Membuka menu Catat Hasil Panen"), ("a", S, "Menampilkan formulir panen"),
+        ("a", P, "Memilih tanaman lalu mengisi jumlah kilogram dan tanggal"), ("a", P, "Menekan tombol Simpan"),
+        ("v", "Data lengkap?", "Menampilkan pesan data belum lengkap", 2),
+        ("a", S, "Menyimpan data panen"), ("a", S, "Menampilkan notifikasi berhasil")])
+    alur("23-activity-catat-penjualan.drawio", "Activity Catat Penjualan ke Pengepul", "Pemilik Kebun", [
+        ("a", P, "Membuka menu Catat Hasil Dijual"), ("a", S, "Menampilkan formulir penjualan"),
+        ("a", P, "Memilih tanaman lalu mengisi kilogram, harga per kilogram, dan nama pengepul"), ("a", P, "Menekan tombol Simpan"),
+        ("v", "Data lengkap?", "Menampilkan pesan data belum lengkap", 2),
+        ("a", S, "Menyimpan data penjualan"), ("a", S, "Menampilkan notifikasi berhasil")])
+    alur("24-activity-kelola-musim.drawio", "Activity Kelola Musim Tanam", "Pemilik Kebun", [
+        ("a", P, "Membuka menu Musim Tanam"), ("a", S, "Menampilkan musim yang sedang berjalan"),
+        ("a", P, "Mengisi tanaman, petak, dan tanggal mulai, atau memilih musim yang akan ditutup"), ("a", P, "Menekan tombol Simpan"),
+        ("v", "Data valid?", "Menampilkan pesan galat", 2),
+        ("a", S, "Menyimpan musim tanam"), ("a", S, "Menampilkan daftar musim terbaru")])
+    alur("25-activity-lihat-dashboard.drawio", "Activity Lihat Dashboard", "Pemilik Kebun", [
+        ("a", P, "Membuka halaman Beranda"), ("a", S, "Mengambil data biaya, panen, dan harga"),
+        ("a", S, "Menghitung biaya dan untung otomatis"), ("a", S, "Menampilkan ringkasan musim dan harga hari ini")])
+    alur("26-activity-cetak-laporan.drawio", "Activity Cetak Laporan", "Pemilik Kebun", [
+        ("a", P, "Menekan tombol Cetak pada halaman Laporan"), ("a", S, "Membuat file PDF dari laporan"),
+        ("a", S, "Mengirim file PDF untuk diunduh"), ("a", P, "Menyimpan file PDF")])
+    alur("27-activity-ubah-catatan.drawio", "Activity Ubah Catatan", "Pemilik Kebun", [
+        ("a", P, "Membuka menu Catatan sebelumnya"), ("a", S, "Menampilkan daftar catatan"),
+        ("a", P, "Memilih catatan lalu menekan Ubah"), ("a", S, "Menampilkan formulir berisi data lama"),
+        ("a", P, "Memperbaiki isian lalu menekan Simpan perubahan"),
+        ("v", "Data valid?", "Menampilkan pesan data tidak valid", 3),
+        ("a", S, "Menyimpan perubahan dan tanggal diubah"), ("a", S, "Menghitung ulang laporan")])
+
+
+def activity_hapus():
+    a = Activity("Activity Hapus Catatan", "Pemilik Kebun", 700)
+    s = a.start(0, 80)
+    n1 = a.act(0, 140, "Membuka menu Catatan sebelumnya")
+    n2 = a.act(1, 140, "Menampilkan daftar catatan")
+    n3 = a.act(0, 230, "Memilih catatan lalu menekan Hapus")
+    n4 = a.act(1, 230, "Menampilkan pertanyaan konfirmasi")
+    d = a.dec(0, 320, "Pemilik setuju?")
+    n5 = a.act(1, 333, "Menghapus catatan")
+    n6 = a.act(1, 423, "Menghitung ulang laporan")
+    n7 = a.act(1, 513, "Menampilkan notifikasi catatan dihapus")
+    e1 = a.end(1, 603)
+    e2 = a.end(0, 450)
+    for x, y in [(s, n1), (n1, n2), (n2, n3), (n3, n4), (n4, d), (n5, n6), (n6, n7), (n7, e1)]:
+        a.go(x, y)
+    a.go(d, n5, "Ya")
+    a.go(d, e2, "Tidak", style="exitX=0.5;exitY=1;entryX=0.5;entryY=0;")
+    a.d.save("28-activity-hapus-catatan.drawio")
+
+
 if __name__ == "__main__":
     prototyping()
     use_case()
@@ -266,3 +360,5 @@ if __name__ == "__main__":
     activity_harga()
     activity_laporan()
     activity_login()
+    activity_semua()
+    activity_hapus()
