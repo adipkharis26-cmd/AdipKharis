@@ -102,6 +102,8 @@ def use_case():
         rows[key] = d.vertex(label, X, y, W, H, uc)
     hitung = d.vertex("Hitung HPP, R/C, dan<br>Alokasi Biaya Bersama", 590, 770, 240, 66, uc)
     cetak = d.vertex("Cetak Laporan", 610, 680, 200, H, uc)
+    ubah = d.vertex("Ubah Catatan", 610, 395, 200, H, uc)
+    hapus = d.vertex("Hapus Catatan", 610, 525, 200, H, uc)
 
     for k in ("user", "petak", "login"):
         d.edge(admin, rows[k], assoc)
@@ -110,6 +112,10 @@ def use_case():
     dashed = "dashed=1;endArrow=open;endSize=10;"
     d.edge(rows["dash"], hitung, dashed + "exitX=1;exitY=0.5;", "«include»")
     d.edge(rows["lap"], hitung, dashed + "exitX=1;exitY=0.5;", "«include»")
+    # extend: Ubah dan Hapus Catatan melengkapi ketiga use case Catat (garis lurus ke sisi kanan elips)
+    for ext, k_label in ((ubah, "keluar"), (hapus, "jual")):  # label hanya satu per elips agar tidak bertumpuk
+        for k in ("keluar", "panen", "jual"):
+            d.edge(ext, rows[k], dashed + "exitX=0;exitY=0.5;entryX=1;entryY=0.5;", "«extend»" if k == k_label else "")
     # extend: dari Cetak Laporan ke Lihat Laporan, lewat sisi kanan (tidak menembus elips lain)
     d.edge(cetak, rows["lap"], dashed + "edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=1;entryY=0.5;",
            "«extend»", points=[(840, 709), (840, 864)])

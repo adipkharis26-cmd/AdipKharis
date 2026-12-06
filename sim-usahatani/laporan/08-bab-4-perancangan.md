@@ -13,7 +13,7 @@ Pembagian tugas kedua aktor dibuat tegas. Admin hanya menyiapkan dan merawat sis
 | No | Aktor | Peran | Deskripsi |
 |---|---|---|---|
 | 1 | Admin | Penyiap sistem | Mengelola akun pengguna dan data petak lahan. Tidak melihat maupun mengubah catatan keuangan kebun. |
-| 2 | Pemilik Kebun | Pengelola usaha tani | Mencatat pengeluaran, hasil panen, dan penjualan, mengatur musim tanam dan harga harian, serta melihat dashboard dan laporan untung rugi. |
+| 2 | Pemilik Kebun | Pengelola usaha tani | Mencatat serta mengubah atau menghapus catatan pengeluaran, hasil panen, dan penjualan, mengatur musim tanam dan harga harian, serta melihat dashboard dan laporan untung rugi. |
 
 Penjelasan setiap use case disajikan pada Tabel 4.2.
 
@@ -33,8 +33,10 @@ Penjelasan setiap use case disajikan pada Tabel 4.2.
 | 10 | Lihat Laporan Laba Rugi | Pemilik Kebun | Melihat penerimaan, biaya, pendapatan, R/C ratio, dan HPP per komoditas atau per musim tanam. |
 | 11 | Hitung HPP, R/C, dan Alokasi Biaya Bersama | Sistem (include) | Proses otomatis yang selalu dijalankan saat dashboard atau laporan dibuka, menggunakan rumus (2.1)–(2.8). |
 | 12 | Cetak Laporan | Pemilik Kebun (extend) | Fungsi pilihan untuk mengunduh laporan laba rugi dalam bentuk PDF. |
+| 13 | Ubah Catatan | Pemilik Kebun (extend) | Fungsi pilihan untuk memperbaiki catatan pengeluaran, hasil panen, atau penjualan yang salah. Formulir terbuka dengan nilai lama sudah terisi, dan laporan dihitung ulang setelah disimpan. |
+| 14 | Hapus Catatan | Pemilik Kebun (extend) | Fungsi pilihan untuk menghapus catatan yang salah setelah pemilik menyetujui pertanyaan konfirmasi. Laporan dihitung ulang setelah catatan dihapus. |
 
-Relasi «include» menunjukkan proses yang **selalu** dijalankan, sedangkan «extend» menunjukkan proses **pilihan**. Perhitungan HPP dan R/C selalu dilakukan setiap kali dashboard atau laporan dibuka, sedangkan mencetak laporan hanya dilakukan apabila pemilik membutuhkannya.
+Relasi «include» menunjukkan proses yang **selalu** dijalankan, sedangkan «extend» menunjukkan proses **pilihan**. Perhitungan HPP dan R/C selalu dilakukan setiap kali dashboard atau laporan dibuka, sedangkan mencetak laporan hanya dilakukan apabila pemilik membutuhkannya. Dengan alasan yang sama, Ubah Catatan dan Hapus Catatan berelasi «extend» terhadap ketiga use case pencatatan (pengeluaran, hasil panen, dan penjualan) karena hanya dijalankan ketika pemilik menemukan catatan yang salah.
 
 ## 4.2 Diagram Activity
 
