@@ -249,7 +249,7 @@ def use_case():
                         ("musim", "Kelola Musim Tanam", 980), ("dash", "Lihat Dashboard", 1085),
                         ("lap", "Lihat Laporan Laba Rugi", 1190)]:
         ell(key, X, y, txt)
-    ell("hitung", 1210, 1020, "Hitung HPP, R/C, dan Alokasi Biaya Bersama", w=420, h=110)
+    ell("hitung", 1210, 1020, "Hitung Biaya dan Untung Otomatis", w=420, h=110)
     ell("cetak", 1210, 1255, "Cetak Laporan", w=300)
 
     def edge_to(src, key):

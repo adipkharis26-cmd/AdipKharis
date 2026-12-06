@@ -100,7 +100,7 @@ def use_case():
         ("dash", "Lihat Dashboard", 760), ("lap", "Lihat Laporan Laba Rugi", 835),
     ]:
         rows[key] = d.vertex(label, X, y, W, H, uc)
-    hitung = d.vertex("Hitung HPP, R/C, dan<br>Alokasi Biaya Bersama", 590, 770, 240, 66, uc)
+    hitung = d.vertex("Hitung Biaya dan<br>Untung Otomatis", 590, 770, 240, 66, uc)
     cetak = d.vertex("Cetak Laporan", 610, 680, 200, H, uc)
     ubah = d.vertex("Ubah Catatan", 610, 395, 200, H, uc)
     hapus = d.vertex("Hapus Catatan", 610, 525, 200, H, uc)

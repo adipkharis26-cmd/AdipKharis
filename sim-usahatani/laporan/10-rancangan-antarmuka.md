@@ -71,7 +71,7 @@ Gaya yang dipakai meniru **buku kas dan nota pengepul**: kertas krem, garis tabe
 | Layar | Use case | Activity |
 |---|---|---|
 | Login | Login | Gambar 4.2 |
-| Dashboard | Lihat Dashboard (+ include Hitung HPP) | — |
+| Dashboard | Lihat Dashboard (+ include Hitung Biaya dan Untung Otomatis) | — |
 | Catat Pengeluaran | Catat Pengeluaran | Gambar 4.3 |
 | Update Harga Harian | Update Harga Harian | Gambar 4.4 |
 | Laporan Laba Rugi | Lihat Laporan Laba Rugi (+ extend Cetak) | Gambar 4.5 |

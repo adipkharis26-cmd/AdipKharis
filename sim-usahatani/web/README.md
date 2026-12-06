@@ -49,7 +49,7 @@ Basis data SQLite dibuat otomatis di `data/tani.db` beserta **data contoh ilustr
 | Kelola Musim Tanam | `/musim` | Pemilik Kebun |
 | Lihat Dashboard | `/` | Pemilik Kebun |
 | Lihat Laporan Laba Rugi (+ Cetak) | `/laporan` → tombol Unduh PDF (dialog cetak browser) | Pemilik Kebun |
-| Hitung HPP, R/C, Alokasi Biaya Bersama | `hitung.py` (rumus 2.1–2.8) | otomatis oleh sistem |
+| Hitung Biaya dan Untung Otomatis | `hitung.py` (rumus 2.1–2.8) | otomatis oleh sistem |
 
 ## Tes otomatis
 

@@ -31,7 +31,7 @@ Fungsi yang disediakan sistem dijelaskan pada Tabel 4.2.
 | 8 | Kelola Musim Tanam | Pemilik Kebun | Memulai musim tanam baru (padi atau jagung) dan menutupnya setelah panen selesai. |
 | 9 | Lihat Dashboard | Pemilik Kebun | Melihat ringkasan biaya musim ini, harga hari ini, dan perbandingannya dengan biaya produksi per kilogram. |
 | 10 | Lihat Laporan Laba Rugi | Pemilik Kebun | Melihat hasil jual, biaya, untung, dan biaya produksi per kilogram untuk tiap tanaman atau musim. |
-| 11 | Hitung HPP, R/C, dan Alokasi Biaya Bersama | Sistem (include) | Perhitungan otomatis yang selalu berjalan ketika dashboard atau laporan dibuka, memakai rumus (2.1)–(2.8). |
+| 11 | Hitung Biaya dan Untung Otomatis | Sistem (include) | Perhitungan otomatis yang selalu berjalan ketika dashboard atau laporan dibuka, memakai rumus (2.1)–(2.8). |
 | 12 | Cetak Laporan | Pemilik Kebun (extend) | Pilihan tambahan untuk mengunduh laporan dalam bentuk PDF. |
 | 13 | Ubah Catatan | Pemilik Kebun (extend) | Pilihan tambahan untuk memperbaiki catatan yang salah. Formulir sudah berisi data lama, dan laporan dihitung ulang setelah disimpan. |
 | 14 | Hapus Catatan | Pemilik Kebun (extend) | Pilihan tambahan untuk membuang catatan yang salah setelah pemilik menyetujui konfirmasi. Laporan dihitung ulang setelah itu. |
