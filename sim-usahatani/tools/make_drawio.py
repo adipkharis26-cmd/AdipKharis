@@ -15,6 +15,9 @@ OUT = os.path.join(ROOT, "diagram")
 FONT = "fontFamily=Times New Roman;fontColor=#000000;"
 
 
+HOOK = None  # dict nama-berkas -> isi sel, diisi saat membuat berkas gabungan
+
+
 class Diagram:
     def __init__(self, name):
         self.name, self.cells, self.n = name, [], 1
@@ -48,6 +51,9 @@ class Diagram:
                f'<mxGraphModel dx="1000" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" '
                f'arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="1000" math="0" shadow="0">'
                f'<root><mxCell id="0"/><mxCell id="1" parent="0"/>{body}</root></mxGraphModel></diagram></mxfile>')
+        if HOOK is not None:
+            HOOK[filename] = body
+            return
         os.makedirs(OUT, exist_ok=True)
         target = os.path.join(OUT, filename)
         if os.path.exists(target) and "--force" not in sys.argv:
@@ -238,8 +244,8 @@ def activity_laporan():
     a.d.save("05-activity-laporan-laba-rugi.drawio")
 
 
-def activity_login():
-    a = Activity("Activity Login", "Pengguna", 780)
+def activity_login(aktor="Pengguna", berkas="06-activity-login.drawio"):
+    a = Activity("Activity Login", aktor, 780)
     s = a.start(0, 80)
     n1 = a.act(0, 140, "Membuka halaman login")
     n2 = a.act(1, 140, "Menampilkan formulir login")
@@ -256,7 +262,7 @@ def activity_login():
     a.go(n7, n3, points=[(35, 547), (35, 257)], style="exitX=0;exitY=0.5;entryX=0;entryY=0.5;")
     a.go(n6, n8, "Ya", points=[(645, 440), (645, 637)], style="exitX=1;exitY=0.5;entryX=1;entryY=0.5;")
     a.go(n8, e)
-    a.d.save("06-activity-login.drawio")
+    a.d.save(berkas)
 
 
 def alur(berkas, judul, aktor, langkah):
@@ -353,12 +359,106 @@ def activity_hapus():
     a.d.save("28-activity-hapus-catatan.drawio")
 
 
+def _geser(body, dx, dy, awalan):
+    """Geser semua koordinat sel dan beri awalan id agar bisa digabung dalam satu halaman."""
+    import re
+    body = re.sub(r'(<mxGeometry x=")(-?[\d.]+)(" y=")(-?[\d.]+)(")',
+                  lambda m: f'{m.group(1)}{float(m.group(2)) + dx:g}{m.group(3)}{float(m.group(4)) + dy:g}{m.group(5)}', body)
+    body = re.sub(r'(<mxPoint x=")(-?[\d.]+)(" y=")(-?[\d.]+)(")',
+                  lambda m: f'{m.group(1)}{float(m.group(2)) + dx:g}{m.group(3)}{float(m.group(4)) + dy:g}{m.group(5)}', body)
+    return re.sub(r'\b(id|source|target)="c(\d+)"', lambda m: f'{m.group(1)}="{awalan}c{m.group(2)}"', body)
+
+
+def _ukuran(body):
+    import re
+    w = h = 0
+    for m in re.finditer(r'<mxGeometry x="(-?[\d.]+)" y="(-?[\d.]+)" width="([\d.]+)" height="([\d.]+)"', body):
+        w = max(w, float(m.group(1)) + float(m.group(3)))
+        h = max(h, float(m.group(2)) + float(m.group(4)))
+    return w, h
+
+
+# urutan di berkas gabungan: (aktor, nama use case, kunci berkas)
+URUTAN = [
+    ("Admin", "Login", "login-admin"),
+    ("Admin", "Kelola Pengguna", "20-activity-kelola-pengguna.drawio"),
+    ("Admin", "Kelola Petak Lahan", "21-activity-kelola-petak.drawio"),
+    ("Pemilik Kebun", "Login", "login-pemilik"),
+    ("Pemilik Kebun", "Catat Pengeluaran", "03-activity-catat-pengeluaran.drawio"),
+    ("Pemilik Kebun", "Catat Hasil Panen", "22-activity-catat-panen.drawio"),
+    ("Pemilik Kebun", "Catat Penjualan ke Pengepul", "23-activity-catat-penjualan.drawio"),
+    ("Pemilik Kebun", "Update Harga Harian", "04-activity-update-harga.drawio"),
+    ("Pemilik Kebun", "Kelola Musim Tanam", "24-activity-kelola-musim.drawio"),
+    ("Pemilik Kebun", "Lihat Dashboard", "25-activity-lihat-dashboard.drawio"),
+    ("Pemilik Kebun", "Lihat Laporan Laba Rugi", "05-activity-laporan-laba-rugi.drawio"),
+    ("Pemilik Kebun", "Cetak Laporan", "26-activity-cetak-laporan.drawio"),
+    ("Pemilik Kebun", "Ubah Catatan", "27-activity-ubah-catatan.drawio"),
+    ("Pemilik Kebun", "Hapus Catatan", "28-activity-hapus-catatan.drawio"),
+]
+
+
+def activity_gabungan(png_dir=None):
+    """Semua activity diagram dalam SATU berkas draw.io, berurutan per aktor, tiap diagram diberi judul bernomor.
+    Bila png_dir diberikan, tiap diagram juga ditulis terpisah di sana (sumber ekspor gambar untuk laporan)."""
+    global HOOK
+    HOOK = {}
+    activity_login("Admin", "login-admin")
+    activity_login("Pemilik Kebun", "login-pemilik")
+    activity_login()
+    activity_pengeluaran(); activity_harga(); activity_laporan(); activity_semua(); activity_hapus()
+    bagian, HOOK = HOOK, None
+
+    if png_dir:
+        os.makedirs(png_dir, exist_ok=True)
+        for nama, body in bagian.items():
+            if nama.endswith(".drawio"):
+                _tulis(os.path.join(png_dir, nama), "Activity", body)
+
+    KOLOM, LEBAR = 4, 720
+    sel, y, nomor, aktor_sekarang, baris = [], 0, 0, None, []
+
+    def selesai_baris():
+        nonlocal y, baris
+        if baris:
+            y += max(h for h in baris) + 80
+            baris = []
+
+    for idx, (aktor, nama, kunci) in enumerate(URUTAN):
+        if aktor != aktor_sekarang:
+            selesai_baris()
+            aktor_sekarang = aktor
+            sel.append(f'<mxCell id="h{idx}" value="{escape(aktor.upper())}" style="text;html=1;fontSize=26;fontStyle=1;'
+                       f'align=left;fontFamily=Times New Roman;" vertex="1" parent="1"><mxGeometry x="20" y="{y}" width="600" height="40" as="geometry"/></mxCell>')
+            y += 60
+            kolom = 0
+        if kolom == KOLOM:
+            selesai_baris()
+            kolom = 0
+        nomor += 1
+        x = kolom * LEBAR
+        sel.append(f'<mxCell id="t{idx}" value="{nomor}. {escape(aktor)} Diagram Activity - {escape(nama)}" style="text;html=1;fontSize=16;'
+                   f'fontStyle=1;align=left;fontFamily=Times New Roman;" vertex="1" parent="1"><mxGeometry x="{x + 20}" y="{y}" width="640" height="30" as="geometry"/></mxCell>')
+        body = bagian[kunci]
+        sel.append(_geser(body, x, y + 30, f"d{idx}_"))
+        baris.append(_ukuran(body)[1] + 50)
+        kolom += 1
+    selesai_baris()
+    _tulis(os.path.join(OUT, "03-activity-diagram.drawio"), "Activity Diagram", "".join(sel))
+    print("OK:", os.path.join(OUT, "03-activity-diagram.drawio"), f"({nomor} diagram)")
+
+
+def _tulis(path, nama, isi):
+    xml = (f'<mxfile host="app.diagrams.net"><diagram name="{nama}" id="{os.path.basename(path)}">'
+           f'<mxGraphModel dx="1000" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" '
+           f'arrows="1" fold="1" page="1" pageScale="1" pageWidth="3000" pageHeight="3000" math="0" shadow="0">'
+           f'<root><mxCell id="0"/><mxCell id="1" parent="0"/>{isi}</root></mxGraphModel></diagram></mxfile>')
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(xml)
+
+
 if __name__ == "__main__":
     prototyping()
     use_case()
-    activity_pengeluaran()
-    activity_harga()
-    activity_laporan()
-    activity_login()
-    activity_semua()
-    activity_hapus()
+    png = sys.argv[sys.argv.index("--png-dir") + 1] if "--png-dir" in sys.argv else None
+    activity_gabungan(png)

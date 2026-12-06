@@ -13,7 +13,7 @@ Perancangan Sistem Informasi Manajemen Keuangan Usaha Tani Multi-Komoditas Berba
 | Folder | Isi |
 |---|---|
 | `laporan/` | Draf per bab laporan (Markdown) dan daftar referensi |
-| `diagram/` | File diagram `.drawio` (prototyping, use case, activity) — diedit di diagrams.net / VS Code |
+| `diagram/` | File diagram `.drawio`: `01` prototyping, `02` use case, `03-activity-diagram.drawio` (14 activity diagram dalam satu berkas, urut per aktor: Admin lalu Pemilik Kebun) |
 | `web/` | Purwarupa web responsif (Flask + SQLite) — lihat `web/README.md` |
 
 ## Progres
@@ -56,7 +56,7 @@ python sim-usahatani/tools/build_docx.py
 
 ## Diagram (draw.io / diagrams.net)
 
-Semua diagram disimpan sebagai file `.drawio` di folder `diagram/`, jadi tersimpan di repo dan ikut tersinkron.
+Diagram disimpan sebagai file `.drawio` di folder `diagram/` (activity diagram digabung dalam satu berkas), jadi tersimpan di repo dan ikut tersinkron.
 
 **Cara A — di browser (app.diagrams.net):**
 1. Buka https://app.diagrams.net → pilih **GitHub** sebagai penyimpanan → izinkan akses akun GitHub.
