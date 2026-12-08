@@ -18,7 +18,8 @@
 | 1. Inventaris koin | `docs/01_inventaris_koin.md` | isi `dataset/catatan_koin.csv` | tiap keping punya ID dan tahun |
 | 2. Bagi keping | idem | `python scripts/bagi_koin.py dataset/catatan_koin.csv` | kolom `split` terisi |
 | 3. Pasang kamera | `docs/02_protokol_foto.md` | `pip install opencv-python` | tinggi ±30 cm, kertas putih |
-| 4. Memotret | idem | `python scripts/ambil_foto.py --id R500-03` | `dataset/mentah/<ID>/...jpg` |
+| 4. Merekam video | idem (bagian *Cara utama*) | HP merekam, nama video `R500-03_A.mp4` | folder `video/` |
+| 4b. Video jadi foto | idem | `python scripts/video_ke_foto.py --video-folder video/` | `dataset/mentah/<ID>/...jpg` |
 | 5. Cek kelengkapan | idem | `python scripts/cek_jumlah.py` | daftar foto yang kurang |
 | 6. Anotasi | `docs/03_aturan_anotasi.md` | Roboflow, ekspor YOLO | label `.txt` |
 

@@ -1,4 +1,4 @@
-# Langkah 2 — Protokol pengambilan foto
+# Langkah 2 — Protokol pengambilan data (video, lalu diubah jadi foto)
 
 Semua foto diambil **dengan kamera yang sama dengan yang dipakai saat live** (HP sebagai webcam
 lewat DroidCam/Iriun), memakai `scripts/ambil_foto.py`. Alasannya: model diuji di kondisi yang sama
@@ -64,3 +64,55 @@ MIX-TEST-001_X_01.jpg,test,5,"R500-04 R500-11 R100-02 R200-09 R1000-05",2300,ker
 | 5–7 | Koin tunggal Rp500 dan Rp1000 |
 | 8–9 | Foto campuran + isi `catatan_campuran.csv` |
 | 10 | Foto negatif, cek ulang jumlah dengan `python scripts/cek_jumlah.py` |
+
+---
+
+# CARA UTAMA: rekam video, lalu ubah jadi foto
+
+Bagian di atas menjelaskan variasi yang dibutuhkan. Cara mengerjakannya yang dipakai adalah **video**, bukan jepret satu-satu.
+
+## Aturan satu video
+
+| Jenis | Isi video | Durasi | Nama file video |
+|---|---|---|---|
+| Koin tunggal sisi angka | **1 keping**, sisi angka menghadap atas | ±15 dtk | `R500-03_A.mp4` |
+| Koin tunggal sisi gambar | keping yang sama, dibalik | ±15 dtk | `R500-03_G.mp4` |
+| Campuran | 3–10 keping dari **kelompok split yang sama**, sesekali diacak | ±30 dtk | `MIX-TRAIN-001.mp4` |
+| Tanpa koin | kertas kosong, kancing, tutup botol | ±15 dtk | `NEG-TRAIN-001.mp4` |
+
+**Satu video = satu keping** untuk koin tunggal. Nama video memuat ID keping, jadi program tahu
+keping itu masuk train, val, atau test. Itu mencegah kebocoran data.
+
+## Yang dilakukan selama merekam (koin tunggal)
+
+Kamera diam di tripod, tangan menggeser koin perlahan:
+1. Geser dari tengah ke pinggir kiri, kanan, atas, bawah.
+2. Putar koin di tempat (±360°).
+3. Ganti cahaya antar video (lampu kamar, dekat jendela, lampu + senter samping).
+
+**Jangan:**
+- menumpuk koin atau menutup koin dengan benda atau tangan. Itu di luar cakupan (koin bertumpuk tidak dibaca), dan labelnya jadi ambigu;
+- menggerakkan koin cepat-cepat sampai buram (frame buram dibuang otomatis, tapi rekaman jadi sia-sia);
+- membiarkan jari ikut masuk bingkai terlalu lama.
+
+## Mengubah video jadi foto
+
+```bash
+pip install opencv-python
+python scripts/video_ke_foto.py --video-folder video/
+```
+
+- Program (OpenCV) membaca video frame demi frame dan menyimpan **1 foto tiap 1,5 detik** (ubah dengan `--tiap`).
+- Maksimal 30 foto per video (`--maks`).
+- Frame buram dibuang otomatis (`--min-tajam`, naikkan bila masih lolos).
+- Foto masuk ke `dataset/mentah/<ID>/` dengan nama `R500-03_A_01.jpg`, dan penomoran dilanjutkan, tidak menimpa.
+- **Jangan menjalankan perintah yang sama dua kali untuk video yang sama**, nanti fotonya dobel.
+
+Hasil dengan 10 keping per nominal (40 keping): 80 video koin tunggal × ±8 foto ≈ 640 foto, ditambah campuran dan negatif.
+`scripts/ambil_foto.py` tetap tersedia bila sesekali ingin memotret langsung.
+
+## Catatan untuk laporan (BAB III)
+
+"Dataset dikumpulkan sendiri dengan merekam video koin menggunakan kamera HP pada tinggi ±30 cm, kemudian diekstrak
+menjadi citra satu frame tiap 1,5 detik menggunakan OpenCV. Frame buram dieliminasi berdasarkan varians Laplacian.
+Pembagian data dilakukan per keping koin fisik sebelum perekaman."
