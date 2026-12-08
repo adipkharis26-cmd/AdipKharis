@@ -1,0 +1,51 @@
+# Catatan keputusan dan percakapan (ringkasan)
+
+Dokumen ini merekam keputusan proyek beserta alasannya, supaya bisa dijelaskan ulang ke dosen.
+Tanggal sesi: 2026-12-08.
+
+## 1. Keputusan proyek
+
+| Hal | Keputusan | Alasan |
+|---|---|---|
+| Topik | Pengenalan nominal dan total uang logam Rupiah | Data mudah dan murah dibuat sendiri; berbeda dari topik teman (TV/lampu, plat nomor, kecepatan, buah, make-up, alat tulis, sampah) |
+| Judul | Pengembangan Aplikasi Pengenalan Nominal dan Penghitung Total Uang Logam Rupiah Secara Real-Time Menggunakan YOLO26 | Memuat objek, fungsi, mode (real-time), dan model |
+| Model | **YOLO26s** | YOLO26 adalah rilis resmi terbaru Ultralytics saat ini (ketentuan E.2). Varian small: lebih akurat dari nano, masih ringan untuk live. Repo "YOLOv14/v15" tidak resmi, ditolak |
+| Output utama | Kamera langsung; cadangan mode foto | Sesuai saran dan menyerupai pemindai barcode kasir |
+| Kelas | 4: rp100, rp1000, rp200, rp500 | Sisi dan tahun cetak hanya metadata, karena desain berbeda antar emisi |
+| Cakupan | Rp100, Rp200, Rp500, Rp1000; tahun cetak 1999 ke atas milik peneliti | Rp100 mulai 1999, Rp200 mulai 2003, lainnya 2003 ke atas |
+| Di luar cakupan | Koin bertumpuk, uang kertas, koin asing, koin sebelum 1999, deteksi palsu, lebih dari 10 koin | Menghindari celah |
+| Pembagian data | 70/20/10 **per keping fisik**, per nominal, seed 42 | Mencegah kebocoran data (ketentuan E.5) |
+| Eksperimen | E1 bawaan 640 · E2 + augmentasi rotasi/flip · E3 ukuran citra 960 | Satu variabel diubah per eksperimen |
+| Pengambilan data | **Rekam video, 1 video = 1 keping**, lalu frame diekstrak tiap 1,5 dtk dengan OpenCV | Lebih ringan daripada memotret ratusan foto |
+| Anotasi | Roboflow (alat menggambar kotak saja); pembagian dan augmentasi tidak memakai fitur Roboflow | Kontrol penuh atas pembagian dan eksperimen |
+
+## 2. Konsep yang sudah dijelaskan
+
+- **Data** = foto koin buatan sendiri (koin tunggal ±480, campuran ±200, tanpa koin ±60 pada rencana awal; dengan video jumlah hasil ±600–800).
+- **Cara kerja:** AI mengenali nominal tiap koin; kode biasa mengalikan dan menjumlahkan; layar menampilkan total. Yang dihitung adalah koin yang sedang terlihat, bukan akumulasi.
+- **Mengapa butuh banyak koin:** AI harus belajar dari beberapa koin berbeda dan diuji pada koin yang belum pernah dilihat. Minimum 10 per nominal; ideal 20–25. Jalan darurat: 5 per nominal (3/1/1) dengan catatan keterbatasan di BAB V.
+- **Koin didapat dengan** menukar di minimarket/warung, meminjam dari keluarga dan teman, atau celengan. Total nilai 10 koin per nominal hanya Rp18.000.
+- **Dilarang:** memakai satu koin yang sama untuk latih dan uji; merekam koin bertumpuk atau tertutup.
+
+## 3. Status dan langkah berikut
+
+Sudah: presentasi 20% (rancangan, 16 slide), folder `TA_KOIN/` (protokol, skrip pembagi koin, ambil foto, video ke foto, cek jumlah).
+
+Berikutnya (urut):
+1. Hitung koin per nominal dan cari tambahan hingga ±10 per nominal.
+2. Beri ID tiap keping dan isi `dataset/catatan_koin.csv` (tahun cetak dibaca dari koin).
+3. `python scripts/bagi_koin.py dataset/catatan_koin.csv`, lalu pisahkan koin fisik ke wadah TRAIN/VAL/TEST.
+4. Rekam video, ubah jadi foto, anotasi, unggah ke Drive.
+5. Training YOLO26s di Colab, lalu aplikasi live (setelah dataset selesai).
+
+## 4. Pertanyaan untuk dosen
+
+1. Bolehkah YOLO26 dipakai lebih dari satu mahasiswa selama judul dan objeknya berbeda (E.1 dan E.2)?
+2. Apakah pengujian video (4.6) tetap wajib selain pengujian real-time (4.7)?
+3. Apakah batasan koin (nominal dan tahun cetak) dapat diterima?
+
+## 5. Hal yang belum diverifikasi
+
+- Spesifikasi fisik koin Rp500 (diameter dan berat) belum dicek ke sumber BI.
+- Daftar penelitian terkait (minimal 15 referensi, sebagian besar 5 tahun terakhir) harus diverifikasi sebelum masuk BAB II.
+- Skrip `ambil_foto.py` belum diuji dengan kamera sungguhan; `video_ke_foto.py` baru diuji dengan video buatan.
