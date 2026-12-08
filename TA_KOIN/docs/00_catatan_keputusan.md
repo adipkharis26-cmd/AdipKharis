@@ -58,3 +58,4 @@ Berikutnya (urut):
   Jika Rp200 tidak mencapai 5 keping, Rp200 dikeluarkan dari cakupan (jadi 3 kelas) dan dicatat di batasan masalah.
 - Rp100 dengan 5 keping memakai jalur darurat (3/1/1); keterbatasannya ditulis di BAB V.
 - Desain per keping dicatat di kolom `catatan` agar bisa dilaporkan.
+- Pembagian dijalankan bertahap per nominal (seed 42): Rp100 dan Rp1000 lebih dulu (2026-12-08). Rp500 menunggu tahun 4 koin; Rp200 menunggu jumlah cukup. Hasil split dicatat di `catatan_koin.csv` sebagai bukti.
