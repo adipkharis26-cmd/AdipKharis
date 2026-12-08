@@ -1,0 +1,20 @@
+# Konfigurasi dataset YOLO26 - Penghitung Koin Rupiah
+# Urutan kelas TETAP (alfabetis). Jangan diubah setelah anotasi dimulai,
+# karena ID kelas di file label .txt bergantung pada urutan ini.
+path: .            # diganti otomatis di notebook Colab
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: rp100
+  1: rp1000
+  2: rp200
+  3: rp500
+
+# Nilai rupiah per kelas (dipakai aplikasi untuk menghitung total)
+nilai:
+  rp100: 100
+  rp1000: 1000
+  rp200: 200
+  rp500: 500

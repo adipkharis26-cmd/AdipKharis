@@ -1,0 +1,27 @@
+# TA — Penghitung Koin Rupiah Real-Time dengan YOLO26s
+
+**Judul:** Pengembangan Aplikasi Pengenalan Nominal dan Penghitung Total Uang Logam Rupiah Secara Real-Time Menggunakan YOLO26
+
+| Keputusan | Nilai |
+|---|---|
+| Model | **YOLO26s** (small), Ultralytics |
+| Kelas | 4: `rp100`, `rp1000`, `rp200`, `rp500` (urutan tetap) |
+| Cakupan | Rp100, Rp200, Rp500, Rp1000; tahun cetak 1999 ke atas milik peneliti |
+| Output utama | kamera langsung (HP sebagai webcam), cadangan mode foto |
+| Pembagian data | 70/20/10 **per keping fisik**, per nominal, seed 42 |
+| Eksperimen | E1 bawaan 640 · E2 + augmentasi rotasi/flip · E3 ukuran citra 960 |
+
+## Urutan kerja tahap data
+
+| Langkah | Dokumen | Perintah | Hasil |
+|---|---|---|---|
+| 1. Inventaris koin | `docs/01_inventaris_koin.md` | isi `dataset/catatan_koin.csv` | tiap keping punya ID dan tahun |
+| 2. Bagi keping | idem | `python scripts/bagi_koin.py dataset/catatan_koin.csv` | kolom `split` terisi |
+| 3. Pasang kamera | `docs/02_protokol_foto.md` | `pip install opencv-python` | tinggi ±30 cm, kertas putih |
+| 4. Memotret | idem | `python scripts/ambil_foto.py --id R500-03` | `dataset/mentah/<ID>/...jpg` |
+| 5. Cek kelengkapan | idem | `python scripts/cek_jumlah.py` | daftar foto yang kurang |
+| 6. Anotasi | `docs/03_aturan_anotasi.md` | Roboflow, ekspor YOLO | label `.txt` |
+
+Semua perintah dijalankan dari folder `TA_KOIN/`.
+Training (Colab), aplikasi live, dan evaluasi disusun setelah anotasi selesai, dengan
+memakai ulang pipeline di `../TA_YOLO26/` yang disesuaikan ke 4 kelas koin.

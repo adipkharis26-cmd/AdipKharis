@@ -1,0 +1,66 @@
+# Langkah 2 — Protokol pengambilan foto
+
+Semua foto diambil **dengan kamera yang sama dengan yang dipakai saat live** (HP sebagai webcam
+lewat DroidCam/Iriun), memakai `scripts/ambil_foto.py`. Alasannya: model diuji di kondisi yang sama
+dengan saat ia belajar (tidak ada *domain gap* antara foto HP dan video webcam).
+
+## 1. Peralatan dan susunan
+
+| Hal | Ketetapan |
+|---|---|
+| Kamera | HP Anda + DroidCam/Iriun, resolusi 1280×720 |
+| Posisi kamera | tegak lurus dari atas, tinggi **±30 cm** dari meja (variasi 25 dan 35 cm sebagian kecil) |
+| Penyangga | tripod HP / tumpukan buku. Posisi dicatat agar sama saat live |
+| Area baca utama | kertas HVS putih A4 |
+| Latar tambahan | meja kayu, kain gelap, telapak tangan (±30% foto) untuk ketahanan |
+| Cahaya | (1) lampu kamar, (2) dekat jendela siang, (3) lampu + senter HP dari samping |
+
+## 2. Jenis foto dan jumlahnya (untuk 20 keping per nominal)
+
+| Jenis | Isi | Jumlah | Nama file |
+|---|---|---|---|
+| A. Koin tunggal | 1 keping, sisi angka 3 foto + sisi gambar 3 foto | 6 × 80 keping = **480** | `R500-03_A_01.jpg`, `R500-03_G_02.jpg` |
+| B. Campuran | 3–10 keping acak, tidak bertumpuk, sisi acak | **±200** | `MIX-TRAIN-001_X_01.jpg` |
+| C. Negatif | tanpa koin / benda mirip (kancing, tutup botol, token, cincin) | **±60** | `NEG-TRAIN-001_X_01.jpg` |
+
+`A` = sisi angka (nominal), `G` = sisi gambar, `X` = campuran/tidak berlaku.
+
+### Variasi wajib untuk 3 foto tiap sisi (koin tunggal)
+
+| Foto | Posisi di bingkai | Putaran koin | Cahaya |
+|---|---|---|---|
+| 01 | tengah | tegak | lampu kamar |
+| 02 | pinggir/sudut | diputar ±90° | jendela |
+| 03 | acak | diputar acak | lampu + senter samping |
+
+### Foto campuran (B): aturan supaya tidak bocor
+
+- Satu foto campuran **hanya berisi keping dari split yang sama**.
+  Koin wadah TRAIN untuk `MIX-TRAIN-…`, wadah VAL untuk `MIX-VAL-…`, wadah TEST untuk `MIX-TEST-…`.
+- Pembagian jumlah: ±140 TRAIN, ±40 VAL, ±20 TEST.
+- Koin tidak bertumpuk, boleh berdekatan/bersentuhan tepi.
+- Setiap foto dicatat di `dataset/catatan_campuran.csv` (isi koin dan **total rupiah**): ini kunci jawaban
+  untuk mengukur *akurasi total nominal*.
+
+Contoh baris:
+```
+nama_foto,split,jumlah_koin,isi_koin,total_rp,latar,cahaya,catatan
+MIX-TEST-001_X_01.jpg,test,5,"R500-04 R500-11 R100-02 R200-09 R1000-05",2300,kertas,lampu,
+```
+
+## 3. Larangan
+
+- Jangan memakai foto dari internet atau dataset orang lain (ketentuan dataset buatan sendiri).
+- Jangan mengedit/filter foto. Augmentasi dilakukan saat training, bukan di file asli.
+- Jangan memotret ulang keping TEST untuk keperluan apa pun selain data uji.
+- Foto blur atau koin terpotong di tepi bingkai: hapus dan ambil ulang.
+
+## 4. Urutan kerja yang disarankan (2 minggu)
+
+| Hari | Pekerjaan |
+|---|---|
+| 1 | Inventaris, `bagi_koin.py`, pasang tripod, uji `ambil_foto.py` |
+| 2–4 | Koin tunggal Rp100 dan Rp200 |
+| 5–7 | Koin tunggal Rp500 dan Rp1000 |
+| 8–9 | Foto campuran + isi `catatan_campuran.csv` |
+| 10 | Foto negatif, cek ulang jumlah dengan `python scripts/cek_jumlah.py` |
