@@ -49,3 +49,12 @@ Berikutnya (urut):
 - Spesifikasi fisik koin Rp500 (diameter dan berat) belum dicek ke sumber BI.
 - Daftar penelitian terkait (minimal 15 referensi, sebagian besar 5 tahun terakhir) harus diverifikasi sebelum masuk BAB II.
 - Skrip `ambil_foto.py` belum diuji dengan kamera sungguhan; `video_ke_foto.py` baru diuji dengan video buatan.
+
+## 6. Pembaruan sesi 2026-12-08 (inventaris koin)
+
+- Koin Rp500 dan Rp1000 sudah 10 keping. Rp100 5 keping. Rp200 2 keping (dicari tambahan, minimal 5).
+- Koin di luar cakupan, disimpan terpisah: Rp100 rumah gadang (1978) dan Rp1000 bimetal kelapa sawit (1993).
+- Rp200 dibagi terpisah setelah jumlahnya cukup (`dataset/catatan_koin_r200.csv`), lalu barisnya digabung ke `catatan_koin.csv`.
+  Jika Rp200 tidak mencapai 5 keping, Rp200 dikeluarkan dari cakupan (jadi 3 kelas) dan dicatat di batasan masalah.
+- Rp100 dengan 5 keping memakai jalur darurat (3/1/1); keterbatasannya ditulis di BAB V.
+- Desain per keping dicatat di kolom `catatan` agar bisa dilaporkan.

@@ -1,5 +1,26 @@
 id_koin,nominal,tahun_cetak,warna_bahan,kondisi,split,catatan
-R100-01,100,,,,,
-R200-01,200,,,,,
-R500-01,500,,,,,
-R1000-01,1000,,,,,
+R100-01,100,,perak,,,desain kakatua
+R100-02,100,,perak,,,desain kakatua
+R100-03,100,,perak,,,desain kakatua
+R100-04,100,,perak,,,desain kakatua
+R100-05,100,,perak,,,desain kakatua
+R500-01,500,2016,perak,,,desain 2016
+R500-02,500,2016,perak,,,desain 2016
+R500-03,500,2016,perak,,,desain 2016
+R500-04,500,2016,perak,,,desain 2016
+R500-05,500,,,,,desain melati
+R500-06,500,,,,,desain melati
+R500-07,500,,,,,desain melati
+R500-08,500,,,,,desain melati
+R500-09,500,,,,,desain melati
+R500-10,500,,,,,desain melati
+R1000-01,1000,2016,perak,,,desain 2016 tokoh
+R1000-02,1000,2016,perak,,,desain 2016 tokoh
+R1000-03,1000,2016,perak,,,desain 2016 tokoh
+R1000-04,1000,2016,perak,,,desain 2016 tokoh
+R1000-05,1000,2010,perak,,,desain garuda angklung
+R1000-06,1000,2010,perak,,,desain garuda angklung
+R1000-07,1000,2010,perak,,,desain garuda angklung
+R1000-08,1000,2010,perak,,,desain garuda angklung
+R1000-09,1000,2010,perak,,,desain garuda angklung
+R1000-10,1000,2010,perak,,,desain garuda angklung
