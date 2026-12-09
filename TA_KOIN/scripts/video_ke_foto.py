@@ -12,6 +12,10 @@ Pemakaian:
     python scripts/video_ke_foto.py --video video/R500-03_A.mp4      # satu video
     python scripts/video_ke_foto.py --video-folder video/ --tiap 1.0 # 1 foto per detik
 
+Video boleh bernama default (mis. VID_2026.mp4) bila ditaruh di folder yang bernama seperti
+nama di atas, contoh: video/R500-03_A/VID_2026.mp4 -> koin R500-03, sisi angka.
+Pencarian video bersifat rekursif (masuk ke subfolder).
+
 Frame buram (nilai ketajaman Laplacian rendah) dilewati otomatis.
 Foto lama dengan nama yang sama TIDAK ditimpa: penomoran dilanjutkan.
 """
@@ -39,9 +43,10 @@ def urai_nama(stem):
 
 
 def proses(video, keluar_root, tiap_detik, min_tajam, maks):
-    nama = urai_nama(video.stem)
+    # Nama file dulu; kalau tidak cocok, pakai nama folder induknya (video boleh bernama default).
+    nama = urai_nama(video.stem) or urai_nama(video.parent.name)
     if nama is None:
-        print(f"LEWATI {video.name}: nama harus seperti R500-03_A.mp4, R500-03_G.mp4, MIX-TRAIN-001.mp4, NEG-VAL-002.mp4")
+        print(f"LEWATI {video}: nama file atau nama folder induknya harus seperti R500-03_A, R500-03_G, MIX-TRAIN-001, NEG-VAL-002")
         return 0
     id_, sisi = nama
     folder = keluar_root / id_
@@ -89,7 +94,7 @@ def main():
     if a.video:
         videos = [Path(a.video)]
     else:
-        videos = sorted(p for p in Path(a.video_folder).iterdir() if p.suffix.lower() in EKSTENSI)
+        videos = sorted(p for p in Path(a.video_folder).rglob("*") if p.is_file() and p.suffix.lower() in EKSTENSI)
     if not videos:
         sys.exit("Tidak ada video ditemukan.")
 
