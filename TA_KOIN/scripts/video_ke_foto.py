@@ -11,6 +11,7 @@ Pemakaian:
     python scripts/video_ke_foto.py --video-folder video/            # semua video di folder
     python scripts/video_ke_foto.py --video video/R500-03_A.mp4      # satu video
     python scripts/video_ke_foto.py --video-folder video/ --tiap 1.0 # 1 foto per detik
+    python scripts/video_ke_foto.py --video-folder video/ --jumlah 15 # 15 foto per video, tersebar rata
 
 Video boleh bernama default (mis. VID_2026.mp4) bila ditaruh di folder yang bernama seperti
 nama di atas, contoh: video/R500-03_A/VID_2026.mp4 -> koin R500-03, sisi angka.
@@ -42,7 +43,7 @@ def urai_nama(stem):
     return m["id2"], "X"
 
 
-def proses(video, keluar_root, tiap_detik, min_tajam, maks):
+def proses(video, keluar_root, tiap_detik, min_tajam, maks, jumlah=None):
     # Nama file dulu; kalau tidak cocok, pakai nama folder induknya (video boleh bernama default).
     nama = urai_nama(video.stem) or urai_nama(video.parent.name)
     if nama is None:
@@ -58,6 +59,11 @@ def proses(video, keluar_root, tiap_detik, min_tajam, maks):
         return 0
     fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
     langkah = max(1, round(fps * tiap_detik))
+    if jumlah:  # tetapkan jumlah foto per video, tersebar rata di seluruh durasi
+        total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
+        if total > 0:
+            langkah = max(1, total // jumlah)
+            maks = jumlah
     nomor = len(list(folder.glob(f"{id_}_{sisi}_*.jpg")))
     awal = nomor
 
@@ -89,6 +95,7 @@ def main():
     ap.add_argument("--tiap", type=float, default=1.5, help="ambil 1 foto setiap N detik (default 1.5)")
     ap.add_argument("--min-tajam", type=float, default=60.0, help="ambang ketajaman; naikkan bila masih ada foto buram")
     ap.add_argument("--maks", type=int, default=30, help="maksimal foto per video (default 30)")
+    ap.add_argument("--jumlah", type=int, default=None, help="ambil N foto per video, tersebar rata (mengabaikan --tiap)")
     a = ap.parse_args()
 
     if a.video:
@@ -98,7 +105,7 @@ def main():
     if not videos:
         sys.exit("Tidak ada video ditemukan.")
 
-    total = sum(proses(v, Path(a.keluar), a.tiap, a.min_tajam, a.maks) for v in videos)
+    total = sum(proses(v, Path(a.keluar), a.tiap, a.min_tajam, a.maks, a.jumlah) for v in videos)
     print(f"\nSelesai: {len(videos)} video -> {total} foto. Lanjut: python scripts/cek_jumlah.py")
 
 
