@@ -61,3 +61,4 @@ Berikutnya (urut):
 - Pembagian dijalankan bertahap per nominal (seed 42): Rp100 dan Rp1000 lebih dulu (2026-12-08). Rp500 menunggu tahun 4 koin; Rp200 menunggu jumlah cukup. Hasil split dicatat di `catatan_koin.csv` sebagai bukti.
 - Celah dosen (sisi Garuda mirip antar nominal): dicatat di `docs/04_draft_batasan_masalah.md`. Ditangani dengan batasan masalah, warna, cahaya putih seragam, augmentasi tanpa ubah warna, dan evaluasi per sisi. Belum diputuskan: 4 atau 8 kelas, dan jarak kamera tetap atau bervariasi.
 - Keputusan 2026-12-10: tetap 4 kelas; jarak kamera sekitar 15 cm (sebagian video zoom bervariasi). Interval foto 6 detik menunggu konfirmasi.
+- Usulan 2026-12-10: aturan rekam final di `docs/05_aturan_rekam_final.md` (8 foto per video lewat `--jumlah 8`, video 45 sampai 60 detik, rekam ulang mulai dari R100-01). Menunggu persetujuan.
