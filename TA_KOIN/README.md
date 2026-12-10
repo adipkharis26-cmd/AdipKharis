@@ -1,10 +1,10 @@
-# TA — Penghitung Koin Rupiah Real-Time dengan YOLO26s
+# TA — Penghitung Koin Rupiah Real-Time dengan YOLOv13-S
 
-**Judul:** Pengembangan Aplikasi Pengenalan Nominal dan Penghitung Total Uang Logam Rupiah Secara Real-Time Menggunakan YOLO26
+**Judul:** Pengembangan Aplikasi Pengenalan Nominal dan Penghitung Total Uang Logam Rupiah Secara Real-Time Menggunakan YOLOv13
 
 | Keputusan | Nilai |
 |---|---|
-| Model | **YOLO26s** (small), Ultralytics |
+| Model | **YOLOv13-S** (small), karya iMoonLab (bukan rilis Ultralytics) |
 | Kelas | 4: `rp100`, `rp1000`, `rp200`, `rp500` (urutan tetap) |
 | Cakupan | Rp100, Rp200, Rp500, Rp1000; tahun cetak 1999 ke atas milik peneliti |
 | Output utama | kamera langsung (HP sebagai webcam), cadangan mode foto |
@@ -25,4 +25,4 @@
 
 Semua perintah dijalankan dari folder `TA_KOIN/`.
 Training (Colab), aplikasi live, dan evaluasi disusun setelah anotasi selesai, dengan
-memakai ulang pipeline di `../TA_YOLO26/` yang disesuaikan ke 4 kelas koin.
+memakai ulang pipeline di `../TA_YOLO26/` yang disesuaikan ke 4 kelas koin dan ke YOLOv13 (instalasi dari repo iMoonLab/yolov13, belum diuji di Colab).

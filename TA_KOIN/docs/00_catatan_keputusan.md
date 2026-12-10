@@ -8,8 +8,8 @@ Tanggal sesi: 2026-12-08.
 | Hal | Keputusan | Alasan |
 |---|---|---|
 | Topik | Pengenalan nominal dan total uang logam Rupiah | Data mudah dan murah dibuat sendiri; berbeda dari topik teman (TV/lampu, plat nomor, kecepatan, buah, make-up, alat tulis, sampah) |
-| Judul | Pengembangan Aplikasi Pengenalan Nominal dan Penghitung Total Uang Logam Rupiah Secara Real-Time Menggunakan YOLO26 | Memuat objek, fungsi, mode (real-time), dan model |
-| Model | **YOLO26s** | YOLO26 adalah rilis resmi terbaru Ultralytics saat ini (ketentuan E.2). Varian small: lebih akurat dari nano, masih ringan untuk live. Repo "YOLOv14/v15" tidak resmi, ditolak |
+| Judul | Pengembangan Aplikasi Pengenalan Nominal dan Penghitung Total Uang Logam Rupiah Secara Real-Time Menggunakan YOLOv13 | Memuat objek, fungsi, mode (real-time), dan model |
+| Model | **YOLOv13-S** | Versi yang tersedia bagi peneliti (keputusan 2026-12-10). Karya akademik iMoonLab (arXiv:2506.17733, Juni 2025), bukan rilis resmi Ultralytics; terbit lebih lama daripada YOLO26. Risiko ketentuan E.2 dicatat. |
 | Output utama | Kamera langsung; cadangan mode foto | Sesuai saran dan menyerupai pemindai barcode kasir |
 | Kelas | 4: rp100, rp1000, rp200, rp500 | Sisi dan tahun cetak hanya metadata, karena desain berbeda antar emisi |
 | Cakupan | Rp100, Rp200, Rp500, Rp1000; tahun cetak 1999 ke atas milik peneliti | Rp100 mulai 1999, Rp200 mulai 2003, lainnya 2003 ke atas |
@@ -36,11 +36,11 @@ Berikutnya (urut):
 2. Beri ID tiap keping dan isi `dataset/catatan_koin.csv` (tahun cetak dibaca dari koin).
 3. `python scripts/bagi_koin.py dataset/catatan_koin.csv`, lalu pisahkan koin fisik ke wadah TRAIN/VAL/TEST.
 4. Rekam video, ubah jadi foto, anotasi, unggah ke Drive.
-5. Training YOLO26s di Colab, lalu aplikasi live (setelah dataset selesai).
+5. Training YOLOv13-S di Colab, lalu aplikasi live (setelah dataset selesai).
 
 ## 4. Pertanyaan untuk dosen
 
-1. Bolehkah YOLO26 dipakai lebih dari satu mahasiswa selama judul dan objeknya berbeda (E.1 dan E.2)?
+1. Apakah YOLOv13 (karya akademik iMoonLab, bukan rilis resmi Ultralytics) dapat diterima untuk ketentuan E.2 (YOLO terbaru yang sudah dirilis)?
 2. Apakah pengujian video (4.6) tetap wajib selain pengujian real-time (4.7)?
 3. Apakah batasan koin (nominal dan tahun cetak) dapat diterima?
 
@@ -63,3 +63,5 @@ Berikutnya (urut):
 - Keputusan 2026-12-10: tetap 4 kelas; jarak kamera sekitar 15 cm (sebagian video zoom bervariasi). Interval foto 6 detik menunggu konfirmasi.
 - Usulan 2026-12-10: aturan rekam final di `docs/05_aturan_rekam_final.md` (8 foto per video lewat `--jumlah 8`, video 45 sampai 60 detik, rekam ulang mulai dari R100-01). Menunggu persetujuan.
 - Keputusan 2026-12-10: koin dikurangi ke batas aman 22 (Rp100: 5, Rp200: 5, Rp500: 6, Rp1000: 6). Koin tidak dipakai disimpan di `dataset/catatan_koin_cadangan.csv` (bisa jadi koin uji tambahan nanti). Rp1000 dibagi ulang (belum ada foto): train R1000-01/03/06/07, val R1000-02, test R1000-05 (desain 2010). Rp100 tetap. Rp500 menunggu tahun cetak R500-07 dan R500-08; Rp200 menunggu tambahan 3 koin.
+
+- Keputusan 2026-12-10: model diganti menjadi YOLOv13-S karena YOLOv13 adalah versi yang tersedia bagi peneliti. Yang perlu dicek: instalasi dari repo iMoonLab di Colab (Flash Attention, versi PyTorch), lisensi, dan alasan pemilihan versi untuk BAB I.

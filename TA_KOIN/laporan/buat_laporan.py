@@ -3,7 +3,7 @@
     pip install python-docx
     python laporan/buat_laporan.py        (dijalankan dari folder TA_KOIN/)
 
-Hasil: laporan/Laporan_TA_Koin_YOLO26.docx
+Hasil: laporan/Laporan_TA_Koin_YOLOv13.docx
 Setelah dibuka di Word: klik kanan Daftar Isi/Gambar/Tabel lalu "Update Field".
 Teks berlatar kuning = bagian yang belum diisi atau perlu dicek.
 """
@@ -18,10 +18,10 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Pt
 
 FONT = "Times New Roman"
-OUT = Path(__file__).resolve().parent / "Laporan_TA_Koin_YOLO26.docx"
+OUT = Path(__file__).resolve().parent / "Laporan_TA_Koin_YOLOv13.docx"
 C = WD_ALIGN_PARAGRAPH.CENTER
 JUDUL = ("PENGEMBANGAN APLIKASI PENGENALAN NOMINAL DAN PENGHITUNG TOTAL UANG LOGAM RUPIAH "
-         "SECARA REAL-TIME MENGGUNAKAN YOLO26")
+         "SECARA REAL-TIME MENGGUNAKAN YOLOv13")
 
 
 # ------------------------------------------------------------------ format dasar
@@ -231,9 +231,9 @@ def bab1(doc):
     isi(doc, "Algoritma YOLO (You Only Look Once) dipilih karena memproses seluruh citra dalam satu kali "
              "perhitungan jaringan, sehingga cepat dan cocok untuk deteksi real-time (Redmon dkk., 2016). "
              "Keluarga YOLO terus dikembangkan dengan peningkatan akurasi dan kecepatan pada setiap versi "
-             "(Terven dkk., 2023). Penelitian ini menggunakan YOLO26 dari Ultralytics, yang menerapkan inferensi "
-             "end-to-end tanpa tahap Non-Maximum Suppression (NMS) (Jocher dkk., 2026; Sapkota dkk., 2025). "
-             "Varian yang digunakan adalah YOLO26s (small).")
+             "(Terven dkk., 2023). Penelitian ini menggunakan YOLOv13, yang memanfaatkan pemodelan hypergraph untuk "
+             "meningkatkan persepsi visual adaptif (Lei dkk., 2025). Varian yang digunakan adalah YOLOv13-S (small). "
+             "[[Tulis alasan pemilihan YOLOv13 sesuai ketentuan dosen atau pembimbing]]")
     isi(doc, "Penelitian deteksi mata uang Rupiah dengan deep learning sebagian besar membahas uang kertas, "
              "misalnya untuk membantu penyandang low vision (Azhar dkk., 2021), perbandingan Faster R-CNN dan "
              "YOLOv5 (Hanif dkk., 2024), serta evaluasi beberapa versi YOLO pada uang kertas emisi 2022 "
@@ -253,8 +253,8 @@ def bab1(doc):
     isi(doc, "Berdasarkan latar belakang tersebut, rumusan masalah penelitian ini adalah sebagai berikut.")
     daftar(doc, [
         "Bagaimana mengembangkan aplikasi yang mengenali nominal koin Rp100, Rp200, Rp500, dan Rp1000 serta "
-        "menghitung total nilainya secara real-time menggunakan YOLO26s?",
-        "Bagaimana kinerja model YOLO26s, diukur dengan precision, recall, F1-score, dan mAP, pada data uji "
+        "menghitung total nilainya secara real-time menggunakan YOLOv13-S?",
+        "Bagaimana kinerja model YOLOv13-S, diukur dengan precision, recall, F1-score, dan mAP, pada data uji "
         "berupa koin fisik yang tidak digunakan saat pelatihan?",
         "Bagaimana pengaruh augmentasi data dan ukuran citra masukan (640 dan 960 piksel) terhadap kinerja "
         "model?",
@@ -267,7 +267,7 @@ def bab1(doc):
     daftar(doc, [
         "Objek penelitian adalah koin Rupiah nominal Rp100, Rp200, Rp500, dan Rp1000 dengan tahun cetak 1999 "
         "ke atas milik peneliti, sebanyak 22 koin: Rp100 5 koin, Rp200 5 koin, Rp500 6 koin, dan Rp1000 6 koin.",
-        "Model yang digunakan adalah YOLO26s dari pustaka Ultralytics dengan empat kelas: rp100, rp1000, "
+        "Model yang digunakan adalah YOLOv13-S (varian small) dengan empat kelas: rp100, rp1000, "
         "rp200, dan rp500.",
         "Dataset dibuat sendiri dari rekaman video koin yang diekstrak menjadi citra, lalu dibagi 70% data "
         "latih, 20% data validasi, dan 10% data uji berdasarkan koin fisik.",
@@ -289,8 +289,8 @@ def bab1(doc):
     isi(doc, "Tujuan penelitian ini adalah sebagai berikut.")
     daftar(doc, [
         "Mengembangkan aplikasi yang mengenali nominal koin Rp100, Rp200, Rp500, dan Rp1000 serta menghitung "
-        "total nilainya secara real-time menggunakan YOLO26s.",
-        "Mengukur kinerja model YOLO26s dengan precision, recall, F1-score, dan mAP pada data uji berupa koin "
+        "total nilainya secara real-time menggunakan YOLOv13-S.",
+        "Mengukur kinerja model YOLOv13-S dengan precision, recall, F1-score, dan mAP pada data uji berupa koin "
         "fisik yang tidak digunakan saat pelatihan.",
         "Membandingkan pengaruh augmentasi data dan ukuran citra masukan 640 dan 960 piksel terhadap kinerja "
         "model.",
@@ -302,7 +302,7 @@ def bab1(doc):
     daftar(doc, [
         "Bagi pengguna, aplikasi membantu menghitung total nilai sejumlah koin dengan lebih cepat dibanding "
         "penghitungan manual.",
-        "Bagi bidang akademik, penelitian ini memberikan contoh penerapan YOLO26 pada objek uang logam Rupiah "
+        "Bagi bidang akademik, penelitian ini memberikan contoh penerapan YOLOv13 pada objek uang logam Rupiah "
         "beserta evaluasi pada data uji yang terpisah per koin fisik.",
         "Bagi peneliti, penelitian ini menjadi sarana penerapan pengetahuan computer vision dan deep learning "
         "dari tahap pengumpulan data sampai pengembangan aplikasi.",
@@ -362,7 +362,7 @@ PUSTAKA = [
     "Ghanem, A. M., Youness, H. A., Wahba, M., & Abdelaal, H. M. (2025). Recognizing Egyptian currency for people with visual impairment using deep learning models. Scientific Reports, 15, [[nomor artikel]]. https://doi.org/10.1038/s41598-025-20646-x",
     "Hadisukmana, N., Wahyu, R. B., & Qiu, S. ([[tahun]]). A transfer learning approach for real-time detection and classification of Indonesian coins. Indonesian Journal of Electrical Engineering and Computer Science, 42(3), 856–864. [[DOI]]",
     "Hanif, M. Z., Saputra, W. A., Choo, Y. H., & Yunus, A. P. (2024). Rupiah banknotes detection: Comparison of the Faster R-CNN algorithm and YOLOv5. Jurnal Infotel, 16(3), 502–517. https://doi.org/10.20895/infotel.v16i3.1189",
-    "Jocher, G., [[nama penulis lain]]. (2026). Ultralytics YOLO26: Unified real-time end-to-end vision models (arXiv:2606.03748). arXiv.",
+    "Lei, M., Li, S., Wu, Y., Hu, H., Zhou, Y., Zheng, X., Ding, G., Du, S., Wu, Z., & Gao, Y. (2025). YOLOv13: Real-time object detection with hypergraph-enhanced adaptive visual perception (arXiv:2506.17733). arXiv.",
     "Joshi, K. D., Shah, D., Shah, V., Gandhi, N., Shah, S. J., & Shah, S. B. (2022). Machine vision using cellphone camera: A comparison of deep networks for classifying three challenging denominations of Indian coins. 28th IEEE International Conference on Mechatronics and Machine Vision in Practice (M2VIP). [[halaman/DOI]]",
     "Kapoor, S., & Narayanan, A. (2023). Leakage and the reproducibility crisis in machine-learning-based science. Patterns, 4(9), 100804. https://doi.org/10.1016/j.patter.2023.100804",
     "LeCun, Y., Bengio, Y., & Hinton, G. (2015). Deep learning. Nature, 521(7553), 436–444. https://doi.org/10.1038/nature14539",
@@ -372,7 +372,6 @@ PUSTAKA = [
     "Redmon, J., Divvala, S., Girshick, R., & Farhadi, A. (2016). You only look once: Unified, real-time object detection. Dalam Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR) (hlm. 779–788).",
     "Rewina, A. E., Sulistyowati, Kurniawan, M., Dinarta N, M., & Yunanda, S. F. (2024). Penerapan metode CNN (convolutional neural network) dalam mengklasifikasi uang kertas dan uang logam. Jurnal Terapan Informatika Nusantara, 4(12), 778–785. https://doi.org/10.47065/tin.v4i12.5128",
     "Russell, S., & Norvig, P. (2021). Artificial intelligence: A modern approach (Edisi ke-4). Pearson.",
-    "Sapkota, R., [[nama penulis lain]]. (2025). YOLO26: Key architectural enhancements and performance benchmarking for real-time object detection (arXiv:2509.25164). arXiv.",
     "Shorten, C., & Khoshgoftaar, T. M. (2019). A survey on image data augmentation for deep learning. Journal of Big Data, 6, 60. https://doi.org/10.1186/s40537-019-0197-0",
     "Terven, J., Córdova-Esparza, D.-M., & Romero-González, J.-A. (2023). A comprehensive review of YOLO architectures in computer vision: From YOLOv1 to YOLOv8 and YOLO-NAS. Machine Learning and Knowledge Extraction, 5(4), 1680–1716. https://doi.org/10.3390/make5040083",
     "Zou, Z., Chen, K., Shi, Z., Guo, Y., & Ye, J. (2023). Object detection in 20 years: A survey. Proceedings of the IEEE, 111(3), 257–276. https://doi.org/10.1109/JPROC.2023.3238524",

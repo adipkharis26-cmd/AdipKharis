@@ -1,4 +1,4 @@
-# Konfigurasi dataset YOLO26 - Penghitung Koin Rupiah
+# Konfigurasi dataset YOLOv13 - Penghitung Koin Rupiah
 # Urutan kelas TETAP (alfabetis). Jangan diubah setelah anotasi dimulai,
 # karena ID kelas di file label .txt bergantung pada urutan ini.
 path: .            # diganti otomatis di notebook Colab
