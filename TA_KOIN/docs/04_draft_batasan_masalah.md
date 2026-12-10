@@ -1,6 +1,6 @@
 # Draft Batasan Masalah (BAB I, 1.3) dan penempatan celah sisi Garuda
 
-Status: DRAFT. Butir bertanda [MENUNGGU] belum diputuskan. Tanggal: 2026-12-10.
+Status: DRAFT. Keputusan 2026-12-10: tetap 4 kelas, jarak kamera sekitar 15 cm. Interval foto menunggu konfirmasi.
 
 ## Celah yang ditemukan dosen
 
@@ -12,9 +12,9 @@ pada jarak kamera dan zoom, sehingga ukuran saja tidak bisa menjadi dasar pembed
 
 1. Objek penelitian adalah koin Rupiah Rp100, Rp200, Rp500, dan Rp1000 dengan tahun cetak 1999 ke atas milik peneliti.
 2. Koin diletakkan terpisah di atas alas putih dan tidak bertumpuk, paling banyak 10 koin dalam satu bingkai.
-3. Kamera diarahkan tegak lurus dari atas dengan jarak sekitar [MENUNGGU: 15 cm?] dan pencahayaan putih.
-4. Nominal dikenali dari tampilan visual (angka, gambar, warna). Ukuran fisik koin tidak dijadikan penentu nominal
-   [MENUNGGU: jarak kamera tetap atau bervariasi].
+3. Kamera diarahkan tegak lurus dari atas dengan jarak sekitar 15 cm dan pencahayaan putih. Sebagian video memakai zoom yang bervariasi.
+4. Nominal dikenali dari tampilan visual (angka, gambar, warna). Ukuran fisik koin tidak dijadikan penentu nominal,
+   karena ukuran di gambar bergantung pada jarak kamera dan zoom.
 5. Sisi Garuda pada Rp100, Rp200, dan Rp500 seri 2003 sampai 2005 memiliki tampilan yang hampir sama antar nominal.
    Kinerja pada sisi ini dievaluasi dan dilaporkan terpisah dari sisi nominal.
 6. Di luar cakupan: uang kertas, koin asing, koin sebelum 1999, koin bertumpuk, dan deteksi koin palsu.
