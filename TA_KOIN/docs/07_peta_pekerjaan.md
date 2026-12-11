@@ -5,9 +5,10 @@ Status: SELESAI, SEBAGIAN, BELUM. "Terverifikasi" berarti sudah saya uji atau pe
 ## A. Perencanaan
 | No | Pekerjaan | Status |
 |---|---|---|
-| A1 | Judul, 4 kelas, cakupan, split 70/20/10 per koin, seed 42 | SELESAI |
+| A1 | Judul, 5 kelas (4 nominal + `sisi_garuda`), cakupan, split 70/20/10 per koin, seed 42 | SELESAI |
 | A2 | Model: YOLOv13-S (diganti dari YOLO26s) | SELESAI. Risiko ketentuan E.2 menunggu jawaban dosen |
-| A3 | Celah sisi Garuda (revisi dosen) masuk batasan masalah | SELESAI (draf `04_draft_batasan_masalah.md`) |
+| A3 | Celah sisi Garuda (revisi dosen): batasan masalah + kelas `sisi_garuda` + aplikasi minta koin dibalik | SEBAGIAN. Draf selesai (`04_draft_batasan_masalah.md`). Menunggu konfirmasi dosen |
+| A4 | Cakupan berdasar desain sejak 1999; keputusan koin Rp500 kuning (dicabut BI) | BELUM. Tunggu pilihan A/C |
 
 ## B. Dataset
 | No | Pekerjaan | Status |

@@ -1,6 +1,6 @@
 # Draft Batasan Masalah (BAB I, 1.3) dan penempatan celah sisi Garuda
 
-Status: DRAFT. Keputusan 2026-12-10: tetap 4 kelas, jarak kamera sekitar 15 cm. Interval foto menunggu konfirmasi.
+Status: DRAFT. Revisi 2026-12-11: 5 kelas (tambah `sisi_garuda`). Keputusan 2026-12-10: jarak kamera sekitar 15 cm; sebelumnya 4 kelas, jarak kamera sekitar 15 cm. Interval foto menunggu konfirmasi.
 
 ## Celah yang ditemukan dosen
 
@@ -16,7 +16,7 @@ pada jarak kamera dan zoom, sehingga ukuran saja tidak bisa menjadi dasar pembed
 4. Nominal dikenali dari tampilan visual (angka, gambar, warna). Ukuran fisik koin tidak dijadikan penentu nominal,
    karena ukuran di gambar bergantung pada jarak kamera dan zoom.
 5. Sisi Garuda pada Rp100, Rp200, dan Rp500 seri 2003 sampai 2005 memiliki tampilan yang hampir sama antar nominal.
-   Kinerja pada sisi ini dievaluasi dan dilaporkan terpisah dari sisi nominal.
+   Sisi tersebut tidak dipakai untuk menentukan nominal. Model mengenalinya sebagai kelas `sisi_garuda`, tidak dijumlahkan, dan aplikasi meminta koin dibalik. Cakupan (persen koin yang langsung dihitung) dilaporkan bersama akurasi.
 6. Di luar cakupan: uang kertas, koin asing, koin dengan desain sebelum 1999 (misalnya Rp100 rumah gadang dan Rp1000 kelapa sawit 1993), koin bertumpuk, dan deteksi koin palsu.
 
 ## Penempatan di laporan
@@ -42,3 +42,12 @@ Apakah celah sisi Garuda yang ditulis di batasan masalah dan dievaluasi per sisi
 
 - Daftar Tahun Emisi (TE) tiap desain, dari halaman Histori tiap pecahan di bi.go.id. Pencarian awal hanya memuat TE 2003 (Rp200), 2010 (Rp1000), dan 2016 (keempatnya). TE 1999 belum ditemukan.
 - Koin Rp500 "melati" (R500-05 tahun 2000, R500-06 tahun 2003, dan calon R500-07/08): BI mencabut Rp500 TE 1997 per 1 Desember 2023. Cek apakah koin melati itu TE 1997. Jika ya, tentukan masuk atau keluar cakupan dan catat di batasan masalah.
+
+## Rancangan penanganan sisi Garuda (2026-12-11)
+
+- Kelas ke-5 `sisi_garuda`: label untuk sisi Garuda Rp100, Rp200, Rp500. Rp1000 tidak termasuk karena sisi Garuda-nya memuat angka 1000.
+- Aplikasi: koin berkelas `sisi_garuda` tidak dijumlahkan; layar menampilkan "balik koin". Pola ini sama dengan mesin yang mengembalikan uang bila tidak terbaca (reject option).
+- Eksperimen pembanding: 4 kelas (dipaksa menebak) vs 5 kelas. Hasil confusion matrix sisi Garuda menjadi dasar empiris keputusan ini.
+- Metrik tambahan: cakupan = koin yang langsung dihitung / seluruh koin; akurasi pada koin yang dihitung.
+- Keterbatasan (BAB V): total benar hanya jika koin dihadapkan sisi nominalnya.
+- Pertanyaan tambahan untuk dosen: apakah aplikasi yang meminta koin dibalik pada sisi Garuda dan tidak menghitungnya dapat diterima?

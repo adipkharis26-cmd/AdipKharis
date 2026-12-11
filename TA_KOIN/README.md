@@ -5,7 +5,7 @@
 | Keputusan | Nilai |
 |---|---|
 | Model | **YOLOv13-S** (small), karya iMoonLab (bukan rilis Ultralytics) |
-| Kelas | 4: `rp100`, `rp1000`, `rp200`, `rp500` (urutan tetap) |
+| Kelas | 5: `rp100`, `rp1000`, `rp200`, `rp500`, `sisi_garuda` (urutan tetap). `sisi_garuda` = sisi Garuda Rp100/200/500 yang tidak bisa dibedakan nominalnya; tidak dijumlahkan, aplikasi meminta koin dibalik |
 | Cakupan | Rp100, Rp200, Rp500, Rp1000; desain koin beredar sejak 1999 (Tahun Emisi, bukan angka tahun di koin), milik peneliti |
 | Output utama | kamera langsung (HP sebagai webcam), cadangan mode foto |
 | Pembagian data | 70/20/10 **per keping fisik**, per nominal, seed 42 |
@@ -25,4 +25,4 @@
 
 Semua perintah dijalankan dari folder `TA_KOIN/`.
 Training (Colab), aplikasi live, dan evaluasi disusun setelah anotasi selesai, dengan
-memakai ulang pipeline di `../TA_YOLO26/` yang disesuaikan ke 4 kelas koin dan ke YOLOv13 (instalasi dari repo iMoonLab/yolov13, belum diuji di Colab).
+memakai ulang pipeline di `../TA_YOLO26/` yang disesuaikan ke 5 kelas koin dan ke YOLOv13 (instalasi dari repo iMoonLab/yolov13, belum diuji di Colab).
