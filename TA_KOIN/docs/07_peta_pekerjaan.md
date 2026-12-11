@@ -8,13 +8,13 @@ Status: SELESAI, SEBAGIAN, BELUM. "Terverifikasi" berarti sudah saya uji atau pe
 | A1 | Judul, 5 kelas (4 nominal + `sisi_garuda`), cakupan, split 70/20/10 per koin, seed 42 | SELESAI |
 | A2 | Model: YOLOv13-S (diganti dari YOLO26s) | SELESAI. Risiko ketentuan E.2 menunggu jawaban dosen |
 | A3 | Celah sisi Garuda (revisi dosen): batasan masalah + kelas `sisi_garuda` + aplikasi minta koin dibalik | SEBAGIAN. Draf selesai (`04_draft_batasan_masalah.md`). Menunggu konfirmasi dosen |
-| A4 | Cakupan berdasar desain sejak 1999; keputusan koin Rp500 kuning (dicabut BI) | BELUM. Tunggu pilihan A/C |
+| A4 | Cakupan berdasar desain sejak 1999; koin Rp500 kuning (dicabut BI) dikeluarkan (pilihan A) | SELESAI. Verifikasi Tahun Emisi ke situs BI masih perlu |
 
 ## B. Dataset
 | No | Pekerjaan | Status |
 |---|---|---|
 | B1 | Kumpulkan 22 koin (Rp100: 5, Rp200: 5, Rp500: 6, Rp1000: 6) | SEBAGIAN. Rp200 baru 2 dari 5 |
-| B2 | ID, tahun cetak, bagi per koin | SEBAGIAN. Rp100 dan Rp1000 selesai. Rp500 menunggu tahun R500-07 dan R500-08. Rp200 menunggu koin |
+| B2 | ID, tahun cetak, bagi per koin | SEBAGIAN. Rp100, Rp500, Rp1000 selesai. Rp200 menunggu 3 koin |
 | B3 | Folder Drive: 44 folder video | SELESAI (kosong) |
 | B4 | Rekam video 2 per koin, 45-60 detik, 15 cm | BELUM. Video R100-01 belum diunggah |
 | B5 | Video ke foto, `--jumlah 8` | Skrip SELESAI dan teruji. Belum dijalankan pada video koin |

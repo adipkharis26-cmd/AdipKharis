@@ -4,12 +4,12 @@ R100-02,100,1999,perak,kusam,train,desain kakatua; kotor
 R100-03,100,2000,perak,,train,desain kakatua
 R100-04,100,2002,perak,,test,desain kakatua
 R100-05,100,2005,perak,,val,desain kakatua
-R500-01,500,2016,perak,,,desain 2016
-R500-02,500,2016,perak,,,desain 2016
-R500-05,500,2000,kuning,,,desain melati
-R500-06,500,2003,kuning,,,desain melati
-R500-07,500,2003,perak,,,desain melati
-R500-08,500,2003,perak,,,desain melati
+R500-01,500,2016,perak,,train,desain 2016
+R500-02,500,2016,perak,,train,desain 2016
+R500-03,500,2016,perak,,train,desain 2016
+R500-04,500,2016,perak,,test,desain 2016
+R500-07,500,2003,perak,,val,desain melati
+R500-08,500,2003,perak,,train,desain melati
 R1000-01,1000,2016,perak,,train,desain 2016 tokoh
 R1000-02,1000,2016,perak,,val,desain 2016 tokoh
 R1000-03,1000,2016,perak,,train,desain 2016 tokoh
