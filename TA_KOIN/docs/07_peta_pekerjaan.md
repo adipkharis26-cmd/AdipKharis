@@ -1,0 +1,63 @@
+# Peta pekerjaan dan posisi saat ini (2026-12-11)
+
+Status: SELESAI, SEBAGIAN, BELUM. "Terverifikasi" berarti sudah saya uji atau periksa di sesi ini.
+
+## A. Perencanaan
+| No | Pekerjaan | Status |
+|---|---|---|
+| A1 | Judul, 4 kelas, cakupan, split 70/20/10 per koin, seed 42 | SELESAI |
+| A2 | Model: YOLOv13-S (diganti dari YOLO26s) | SELESAI. Risiko ketentuan E.2 menunggu jawaban dosen |
+| A3 | Celah sisi Garuda (revisi dosen) masuk batasan masalah | SELESAI (draf `04_draft_batasan_masalah.md`) |
+
+## B. Dataset
+| No | Pekerjaan | Status |
+|---|---|---|
+| B1 | Kumpulkan 22 koin (Rp100: 5, Rp200: 5, Rp500: 6, Rp1000: 6) | SEBAGIAN. Rp200 baru 2 dari 5 |
+| B2 | ID, tahun cetak, bagi per koin | SEBAGIAN. Rp100 dan Rp1000 selesai. Rp500 menunggu tahun R500-07 dan R500-08. Rp200 menunggu koin |
+| B3 | Folder Drive: 44 folder video | SELESAI (kosong) |
+| B4 | Rekam video 2 per koin, 45-60 detik, 15 cm | BELUM. Video R100-01 belum diunggah |
+| B5 | Video ke foto, `--jumlah 8` | Skrip SELESAI dan teruji. Belum dijalankan pada video koin |
+| B6 | Video campuran (3-10 koin satu bingkai) | BELUM |
+| B7 | Anotasi di Roboflow, ekspor YOLO | BELUM |
+
+## C. Model
+| No | Pekerjaan | Status |
+|---|---|---|
+| C1 | Uji instalasi YOLOv13 | SEBAGIAN. CPU di sesi ini berhasil (+ perbaikan NumPy). Colab T4 belum |
+| C2 | Training E1 bawaan 640, E2 + augmentasi, E3 citra 960 | BELUM |
+| C3 | Evaluasi: precision, recall, F1, mAP, confusion matrix, per sisi | BELUM |
+
+## D. Aplikasi
+| No | Pekerjaan | Status |
+|---|---|---|
+| D1 | Aplikasi kamera langsung (HP sebagai webcam) + total rupiah | BELUM |
+| D2 | Mode foto cadangan | BELUM |
+| D3 | Ukur FPS | BELUM |
+
+## E. Pengujian
+| No | Pekerjaan | Status |
+|---|---|---|
+| E1 | Uji gambar (data TEST) | BELUM |
+| E2 | Uji video | BELUM |
+| E3 | Uji real-time | BELUM |
+
+## F. Laporan
+| No | Pekerjaan | Status |
+|---|---|---|
+| F1 | Sampul, daftar isi, format | SELESAI (isi nama, NIM, kampus) |
+| F2 | BAB I | SELESAI (draf). Alasan memilih YOLOv13 harus Anda isi |
+| F3 | BAB II: 2.1 tabel penelitian terdahulu | SEBAGIAN. Isi hasil tiap jurnal dari naskah asli |
+| F4 | BAB II: 2.2 sampai 2.8 | BELUM |
+| F5 | BAB III | BELUM |
+| F6 | BAB IV dan V | BELUM (menunggu hasil) |
+| F7 | Daftar pustaka: 18 sumber, semua 2021-2026 | SEBAGIAN. Beberapa penulis, DOI, dan halaman perlu dilengkapi |
+
+## G. Penyerahan
+| No | Pekerjaan | Status |
+|---|---|---|
+| G1 | Laporan Word dan PDF | BELUM |
+| G2 | Kode di GitHub | SEBAGIAN (skrip, dokumen, notebook sudah di branch) |
+| G3 | Dataset di Drive (tautan) | BELUM |
+| G4 | Model hasil training | BELUM |
+| G5 | Screenshot aplikasi dan video demo | BELUM |
+| G6 | PPT presentasi | SEBAGIAN. Draf ada di Google Slides, masih menyebut YOLO26 |

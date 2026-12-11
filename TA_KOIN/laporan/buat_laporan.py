@@ -224,14 +224,14 @@ def bab1(doc):
              "dan beberapa nominal memiliki warna serta ukuran yang mirip.")
     isi(doc, "Kecerdasan buatan, khususnya deep learning untuk computer vision, memungkinkan komputer mengenali "
              "objek dari citra dengan mempelajari pola visual langsung dari data, tanpa aturan ciri yang ditulis "
-             "secara manual (LeCun dkk., 2015). Salah satu tugas utama computer vision adalah deteksi objek, yaitu "
+             "secara manual (Alzubaidi dkk., 2021). Salah satu tugas utama computer vision adalah deteksi objek, yaitu "
              "menentukan jenis objek sekaligus letaknya pada citra dalam bentuk kotak pembatas (Zou dkk., 2023). "
              "Kemampuan ini sesuai untuk penghitungan koin, karena sistem perlu menemukan setiap koin dalam satu "
              "bingkai, mengenali nominalnya, lalu menjumlahkan nilainya.")
     isi(doc, "Algoritma YOLO (You Only Look Once) dipilih karena memproses seluruh citra dalam satu kali "
-             "perhitungan jaringan, sehingga cepat dan cocok untuk deteksi real-time (Redmon dkk., 2016). "
+             "perhitungan jaringan, sehingga cepat dan cocok untuk deteksi real-time (Hussain, 2023). "
              "Keluarga YOLO terus dikembangkan dengan peningkatan akurasi dan kecepatan pada setiap versi "
-             "(Terven dkk., 2023). Penelitian ini menggunakan YOLOv13, yang memanfaatkan pemodelan hypergraph untuk "
+             "(Terven dkk., 2023; Tian dkk., 2025). Penelitian ini menggunakan YOLOv13, yang memanfaatkan pemodelan hypergraph untuk "
              "meningkatkan persepsi visual adaptif (Lei dkk., 2025). Varian yang digunakan adalah YOLOv13-S (small). "
              "[[Tulis alasan pemilihan YOLOv13 sesuai ketentuan dosen atau pembimbing]]")
     isi(doc, "Penelitian deteksi mata uang Rupiah dengan deep learning sebagian besar membahas uang kertas, "
@@ -239,7 +239,7 @@ def bab1(doc):
              "YOLOv5 (Hanif dkk., 2024), serta evaluasi beberapa versi YOLO pada uang kertas emisi 2022 "
              "(Charleen dkk., 2024). Penelitian yang membahas uang logam jumlahnya lebih sedikit, antara lain "
              "klasifikasi uang kertas dan uang logam menggunakan CNN (Rewina dkk., 2024) dan deteksi koin "
-             "Indonesia seri 2016 menggunakan YOLOv8 dengan transfer learning (Hadisukmana dkk., [[tahun]]). "
+             "Indonesia seri 2016 menggunakan YOLOv8 dengan transfer learning (Hadisukmana dkk., 2026). "
              "Penelitian ini berbeda pada tiga hal: (1) mencakup koin Rp100, Rp200, Rp500, dan Rp1000 dari "
              "beberapa emisi dengan tahun cetak 1999 ke atas; (2) aplikasi tidak hanya mengenali nominal, tetapi "
              "juga menghitung total nilai koin yang terlihat pada kamera; dan (3) data uji berasal dari koin fisik "
@@ -351,30 +351,30 @@ PENELITIAN = [
     ["6", "Ghanem dkk. (2025)", "Uang kertas Mesir", "YOLOv8, YOLOv9, YOLOv10",
      "Membandingkan tiga versi YOLO pada dataset uang kertas Mesir. [cek hasil di naskah asli]",
      "Objek uang kertas negara lain"],
-    ["7", "Hadisukmana, Wahyu, & Qiu ([tahun])", "Koin Indonesia seri 2016", "YOLOv8 dengan transfer learning (backbone dibekukan)",
+    ["7", "Hadisukmana, Wahyu, & Qiu (2026)", "Koin Indonesia seri 2016", "YOLOv8 dengan transfer learning (backbone dibekukan)",
      "Deteksi koin real-time; kinerja menurun pada silau, cahaya rendah, oklusi, dan koin aus.",
      "Hanya seri 2016; tanpa penghitung total; YOLOv8"],
 ]
 
 PUSTAKA = [
+    "Alzubaidi, L., Zhang, J., Humaidi, A. J., Al-Dujaili, A. Q., Duan, Y., Al-Shamma, O., Santamar\u00eda, J., Fadhel, M. A., Al-Amidie, M., & Farhan, L. (2021). Review of deep learning: Concepts, CNN architectures, challenges, applications, future directions. Journal of Big Data, 8, 53. https://doi.org/10.1186/s40537-021-00444-8",
+    "Ansel, J., [[nama penulis lain]]. (2024). PyTorch 2: Faster machine learning through dynamic Python bytecode transformation and graph compilation. Dalam Proceedings of the 29th ACM International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS '24) (hlm. 929\u2013947). ACM. https://doi.org/10.1145/3620665.3640366",
     "Azhar, K., Santoso, I., & Soetrisno, Y. (2021). Implementasi deep learning menggunakan metode convolutional neural network dan algoritma YOLO dalam sistem pendeteksi uang kertas rupiah bagi penyandang low vision. Transient: Jurnal Ilmiah Teknik Elektro, 10(3). [[cek halaman]]",
+    "Chai, J., Zeng, H., Li, A., & Ngai, E. W. T. (2021). Deep learning in computer vision: A critical review of emerging techniques and application scenarios. Machine Learning with Applications, 6, 100134. [[DOI]]",
     "Charleen, C., [[nama penulis lain]]. (2024). Evaluation of deep learning models for detection of Indonesian Rupiah. International Journal of Computing and Digital Systems, 16(1). https://doi.org/10.12785/ijcds/160125",
     "Ghanem, A. M., Youness, H. A., Wahba, M., & Abdelaal, H. M. (2025). Recognizing Egyptian currency for people with visual impairment using deep learning models. Scientific Reports, 15, [[nomor artikel]]. https://doi.org/10.1038/s41598-025-20646-x",
-    "Hadisukmana, N., Wahyu, R. B., & Qiu, S. ([[tahun]]). A transfer learning approach for real-time detection and classification of Indonesian coins. Indonesian Journal of Electrical Engineering and Computer Science, 42(3), 856–864. [[DOI]]",
-    "Hanif, M. Z., Saputra, W. A., Choo, Y. H., & Yunus, A. P. (2024). Rupiah banknotes detection: Comparison of the Faster R-CNN algorithm and YOLOv5. Jurnal Infotel, 16(3), 502–517. https://doi.org/10.20895/infotel.v16i3.1189",
-    "Lei, M., Li, S., Wu, Y., Hu, H., Zhou, Y., Zheng, X., Ding, G., Du, S., Wu, Z., & Gao, Y. (2025). YOLOv13: Real-time object detection with hypergraph-enhanced adaptive visual perception (arXiv:2506.17733). arXiv.",
+    "Hadisukmana, N., Wahyu, R. B., & Qiu, S. (2026). A transfer learning approach for real-time detection and classification of Indonesian coins. Indonesian Journal of Electrical Engineering and Computer Science, 42(3), 856\u2013864. [[DOI]]",
+    "Hanif, M. Z., Saputra, W. A., Choo, Y. H., & Yunus, A. P. (2024). Rupiah banknotes detection: Comparison of the Faster R-CNN algorithm and YOLOv5. Jurnal Infotel, 16(3), 502\u2013517. https://doi.org/10.20895/infotel.v16i3.1189",
+    "Hussain, M. (2023). YOLO-v1 to YOLO-v8, the rise of YOLO and its complementary nature toward digital manufacturing and industrial defect detection. Machines, 11(7), 677. https://doi.org/10.3390/machines11070677",
     "Joshi, K. D., Shah, D., Shah, V., Gandhi, N., Shah, S. J., & Shah, S. B. (2022). Machine vision using cellphone camera: A comparison of deep networks for classifying three challenging denominations of Indian coins. 28th IEEE International Conference on Mechatronics and Machine Vision in Practice (M2VIP). [[halaman/DOI]]",
     "Kapoor, S., & Narayanan, A. (2023). Leakage and the reproducibility crisis in machine-learning-based science. Patterns, 4(9), 100804. https://doi.org/10.1016/j.patter.2023.100804",
-    "LeCun, Y., Bengio, Y., & Hinton, G. (2015). Deep learning. Nature, 521(7553), 436–444. https://doi.org/10.1038/nature14539",
-    "Lin, T.-Y., Maire, M., Belongie, S., Hays, J., Perona, P., Ramanan, D., Dollár, P., & Zitnick, C. L. (2014). Microsoft COCO: Common objects in context. Dalam European Conference on Computer Vision (ECCV 2014) (hlm. 740–755). Springer.",
+    "Lei, M., Li, S., Wu, Y., Hu, H., Zhou, Y., Zheng, X., Ding, G., Du, S., Wu, Z., & Gao, Y. (2025). YOLOv13: Real-time object detection with hypergraph-enhanced adaptive visual perception (arXiv:2506.17733). arXiv.",
+    "Mumuni, A., & Mumuni, F. (2022). Data augmentation: A comprehensive survey of modern approaches. Array, 16, 100258. [[DOI]]",
     "Padilla, R., Passos, W. L., Dias, T. L. B., Netto, S. L., & da Silva, E. A. B. (2021). A comparative analysis of object detection metrics with a companion open-source toolkit. Electronics, 10(3), 279. https://doi.org/10.3390/electronics10030279",
-    "Paszke, A., Gross, S., Massa, F., Lerer, A., Bradbury, J., Chanan, G., [[penulis lain]] & Chintala, S. (2019). PyTorch: An imperative style, high-performance deep learning library. Advances in Neural Information Processing Systems, 32.",
-    "Redmon, J., Divvala, S., Girshick, R., & Farhadi, A. (2016). You only look once: Unified, real-time object detection. Dalam Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR) (hlm. 779–788).",
-    "Rewina, A. E., Sulistyowati, Kurniawan, M., Dinarta N, M., & Yunanda, S. F. (2024). Penerapan metode CNN (convolutional neural network) dalam mengklasifikasi uang kertas dan uang logam. Jurnal Terapan Informatika Nusantara, 4(12), 778–785. https://doi.org/10.47065/tin.v4i12.5128",
-    "Russell, S., & Norvig, P. (2021). Artificial intelligence: A modern approach (Edisi ke-4). Pearson.",
-    "Shorten, C., & Khoshgoftaar, T. M. (2019). A survey on image data augmentation for deep learning. Journal of Big Data, 6, 60. https://doi.org/10.1186/s40537-019-0197-0",
-    "Terven, J., Córdova-Esparza, D.-M., & Romero-González, J.-A. (2023). A comprehensive review of YOLO architectures in computer vision: From YOLOv1 to YOLOv8 and YOLO-NAS. Machine Learning and Knowledge Extraction, 5(4), 1680–1716. https://doi.org/10.3390/make5040083",
-    "Zou, Z., Chen, K., Shi, Z., Guo, Y., & Ye, J. (2023). Object detection in 20 years: A survey. Proceedings of the IEEE, 111(3), 257–276. https://doi.org/10.1109/JPROC.2023.3238524",
+    "Rewina, A. E., Sulistyowati, Kurniawan, M., Dinarta N, M., & Yunanda, S. F. (2024). Penerapan metode CNN (convolutional neural network) dalam mengklasifikasi uang kertas dan uang logam. Jurnal Terapan Informatika Nusantara, 4(12), 778\u2013785. https://doi.org/10.47065/tin.v4i12.5128",
+    "Terven, J., C\u00f3rdova-Esparza, D.-M., & Romero-Gonz\u00e1lez, J.-A. (2023). A comprehensive review of YOLO architectures in computer vision: From YOLOv1 to YOLOv8 and YOLO-NAS. Machine Learning and Knowledge Extraction, 5(4), 1680\u20131716. https://doi.org/10.3390/make5040083",
+    "Tian, Y., Ye, Q., & Doermann, D. (2025). YOLOv12: Attention-centric real-time object detectors (arXiv:2502.12524). arXiv.",
+    "Zou, Z., Chen, K., Shi, Z., Guo, Y., & Ye, J. (2023). Object detection in 20 years: A survey. Proceedings of the IEEE, 111(3), 257\u2013276. https://doi.org/10.1109/JPROC.2023.3238524",
 ]
 
 BAB2 = ["2.2 Artificial Intelligence", "2.3 Machine Learning dan Deep Learning", "2.4 Computer Vision"]
