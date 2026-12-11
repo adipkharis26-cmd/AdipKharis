@@ -6,7 +6,7 @@
 |---|---|
 | Model | **YOLOv13-S** (small), karya iMoonLab (bukan rilis Ultralytics) |
 | Kelas | 4: `rp100`, `rp1000`, `rp200`, `rp500` (urutan tetap) |
-| Cakupan | Rp100, Rp200, Rp500, Rp1000; tahun cetak 1999 ke atas milik peneliti |
+| Cakupan | Rp100, Rp200, Rp500, Rp1000; desain koin beredar sejak 1999 (Tahun Emisi, bukan angka tahun di koin), milik peneliti |
 | Output utama | kamera langsung (HP sebagai webcam), cadangan mode foto |
 | Pembagian data | 70/20/10 **per keping fisik**, per nominal, seed 42 |
 | Eksperimen | E1 bawaan 640 · E2 + augmentasi rotasi/flip · E3 ukuran citra 960 |

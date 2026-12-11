@@ -12,8 +12,8 @@ Tanggal sesi: 2026-12-08.
 | Model | **YOLOv13-S** | Versi yang tersedia bagi peneliti (keputusan 2026-12-10). Karya akademik iMoonLab (arXiv:2506.17733, Juni 2025), bukan rilis resmi Ultralytics; terbit lebih lama daripada YOLO26. Risiko ketentuan E.2 dicatat. |
 | Output utama | Kamera langsung; cadangan mode foto | Sesuai saran dan menyerupai pemindai barcode kasir |
 | Kelas | 4: rp100, rp1000, rp200, rp500 | Sisi dan tahun cetak hanya metadata, karena desain berbeda antar emisi |
-| Cakupan | Rp100, Rp200, Rp500, Rp1000; tahun cetak 1999 ke atas milik peneliti | Rp100 mulai 1999, Rp200 mulai 2003, lainnya 2003 ke atas |
-| Di luar cakupan | Koin bertumpuk, uang kertas, koin asing, koin sebelum 1999, deteksi palsu, lebih dari 10 koin | Menghindari celah |
+| Cakupan | Rp100, Rp200, Rp500, Rp1000; **desain** koin beredar sejak 1999 (diatur per Tahun Emisi), milik peneliti | Revisi 2026-12-11: tahun yang tercetak di koin tidak sama dengan jumlah desain (Rp100: tahun 1999 sampai 2005 satu desain kakatua). Yang dibedakan model adalah desain, bukan angka tahun. Daftar Tahun Emisi per desain perlu diverifikasi ke halaman Histori situs BI |
+| Di luar cakupan | Koin bertumpuk, uang kertas, koin asing, koin dengan desain sebelum 1999, deteksi palsu, lebih dari 10 koin | Menghindari celah |
 | Pembagian data | 70/20/10 **per keping fisik**, per nominal, seed 42 | Mencegah kebocoran data (ketentuan E.5) |
 | Eksperimen | E1 bawaan 640 · E2 + augmentasi rotasi/flip · E3 ukuran citra 960 | Satu variabel diubah per eksperimen |
 | Pengambilan data | **Rekam video, 1 video = 1 keping**, lalu frame diekstrak tiap 1,5 dtk dengan OpenCV | Lebih ringan daripada memotret ratusan foto |

@@ -241,7 +241,7 @@ def bab1(doc):
              "klasifikasi uang kertas dan uang logam menggunakan CNN (Rewina dkk., 2024) dan deteksi koin "
              "Indonesia seri 2016 menggunakan YOLOv8 dengan transfer learning (Hadisukmana dkk., 2026). "
              "Penelitian ini berbeda pada tiga hal: (1) mencakup koin Rp100, Rp200, Rp500, dan Rp1000 dari "
-             "beberapa emisi dengan tahun cetak 1999 ke atas; (2) aplikasi tidak hanya mengenali nominal, tetapi "
+             "beberapa desain emisi yang beredar sejak 1999; (2) aplikasi tidak hanya mengenali nominal, tetapi "
              "juga menghitung total nilai koin yang terlihat pada kamera; dan (3) data uji berasal dari koin fisik "
              "yang tidak digunakan pada pelatihan, untuk mencegah kebocoran data yang dapat membuat hasil evaluasi "
              "tampak lebih baik dari kenyataan (Kapoor & Narayanan, 2023).")
@@ -265,8 +265,8 @@ def bab1(doc):
     sub(doc, "1.3 Batasan Masalah")
     isi(doc, "Agar penelitian terarah, batasan masalah ditetapkan sebagai berikut.")
     daftar(doc, [
-        "Objek penelitian adalah koin Rupiah nominal Rp100, Rp200, Rp500, dan Rp1000 dengan tahun cetak 1999 "
-        "ke atas milik peneliti, sebanyak 22 koin: Rp100 5 koin, Rp200 5 koin, Rp500 6 koin, dan Rp1000 6 koin.",
+        "Objek penelitian adalah koin Rupiah nominal Rp100, Rp200, Rp500, dan Rp1000 dengan desain yang beredar sejak "
+        "1999 milik peneliti (tahun yang tercetak pada koin beragam dan satu desain dapat dicetak beberapa tahun), sebanyak 22 koin: Rp100 5 koin, Rp200 5 koin, Rp500 6 koin, dan Rp1000 6 koin.",
         "Model yang digunakan adalah YOLOv13-S (varian small) dengan empat kelas: rp100, rp1000, "
         "rp200, dan rp500.",
         "Dataset dibuat sendiri dari rekaman video koin yang diekstrak menjadi citra, lalu dibagi 70% data "
@@ -281,7 +281,7 @@ def bab1(doc):
         "antarnominal. Kinerja pada sisi ini dievaluasi dan dilaporkan terpisah dari sisi nominal.",
         "Total yang dihitung adalah jumlah nilai koin yang terdeteksi dalam satu bingkai pada saat itu, bukan "
         "akumulasi dari bingkai sebelumnya.",
-        "Uang kertas, koin asing, koin dengan tahun cetak sebelum 1999, koin bertumpuk, dan deteksi koin palsu "
+        "Uang kertas, koin asing, koin dengan desain sebelum 1999, koin bertumpuk, dan deteksi koin palsu "
         "tidak termasuk dalam penelitian ini.",
     ])
 
