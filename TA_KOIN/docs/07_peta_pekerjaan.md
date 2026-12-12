@@ -31,9 +31,9 @@ Status: SELESAI, SEBAGIAN, BELUM. "Terverifikasi" berarti sudah saya uji atau pe
 ## D. Aplikasi
 | No | Pekerjaan | Status |
 |---|---|---|
-| D1 | Aplikasi kamera langsung (HP sebagai webcam) + total rupiah | BELUM |
-| D2 | Mode foto cadangan | BELUM |
-| D3 | Ukur FPS | BELUM |
+| D1 | Aplikasi kamera langsung (HP sebagai webcam) + total rupiah | Kode siap (`app/app_koin.py`, panduan `app/README.md`). Diuji dengan model tiruan di CPU; BELUM dicoba dengan model asli, kamera, atau HP |
+| D2 | Mode foto cadangan | Ada (`--gambar`), diuji dengan model tiruan |
+| D3 | Ukur FPS | Alat ukur ada (`--tanpa-jendela`), BELUM diukur di laptop presentasi |
 
 ## E. Pengujian
 | No | Pekerjaan | Status |

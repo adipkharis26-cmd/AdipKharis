@@ -1,0 +1,311 @@
+"""
+Penghitung total uang logam Rupiah secara real-time (TA Koin, YOLOv13).
+
+Contoh:
+  python app_koin.py                                   # webcam laptop (kamera 0)
+  python app_koin.py --sumber 1                        # webcam lain (kamera 1, misal DroidCam)
+  python app_koin.py --sumber http://192.168.1.5:8080/video   # HP lewat aplikasi IP Webcam
+  python app_koin.py --video uji.mp4                   # file video
+  python app_koin.py --gambar foto.jpg                 # satu foto (mode cadangan)
+
+Tombol di jendela:  Q = keluar   S = simpan screenshot   SPASI = bekukan / lanjut
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import sys
+import threading
+import time
+from collections import Counter, deque
+from datetime import datetime
+from pathlib import Path
+
+import cv2
+import numpy as np
+
+DIR_APP = Path(__file__).resolve().parent
+
+# Nilai rupiah per kelas. sisi_garuda sengaja tidak dijumlahkan: sisi itu tidak memuat nominal,
+# sehingga aplikasi meminta koin dibalik (lihat dataset/data.yaml).
+NILAI = {"rp100": 100, "rp200": 200, "rp500": 500, "rp1000": 1000}
+KELAS_BALIK = "sisi_garuda"
+WARNA = {  # BGR
+    "rp100": (60, 180, 75), "rp200": (255, 144, 30), "rp500": (0, 165, 255), "rp1000": (200, 60, 200),
+    KELAS_BALIK: (0, 215, 255), "ragu": (150, 150, 150),
+}
+BATAS_KOIN = 10  # di luar cakupan penelitian bila lebih dari 10 koin
+
+
+def rupiah(n: int) -> str:
+    return "Rp" + f"{n:,}".replace(",", ".")
+
+
+# ------------------------------------------------------------------------------ pembaca kamera
+class Pembaca:
+    """Membaca frame di thread terpisah agar selalu memakai frame TERBARU (penting untuk kamera jaringan)."""
+
+    def __init__(self, sumber):
+        self.cap = cv2.VideoCapture(sumber)
+        if not self.cap.isOpened():
+            raise RuntimeError(f"Sumber video tidak bisa dibuka: {sumber!r}")
+        self.frame, self.ok, self.berhenti = None, True, False
+        self.kunci = threading.Lock()
+        self.t = threading.Thread(target=self._loop, daemon=True)
+        self.t.start()
+
+    def _loop(self):
+        while not self.berhenti:
+            ok, f = self.cap.read()
+            with self.kunci:
+                self.ok = ok
+                if ok:
+                    self.frame = f
+            if not ok:
+                break
+
+    def baca(self):
+        with self.kunci:
+            return self.ok, (None if self.frame is None else self.frame.copy())
+
+    def tutup(self):
+        self.berhenti = True
+        self.cap.release()
+
+
+# ------------------------------------------------------------------------------ inti: deteksi dan hitung
+class Penghitung:
+    def __init__(self, model_path: str, imgsz: int, conf_hitung: float, conf_min: float, iou: float, device: str):
+        from ultralytics import YOLO
+        self.model = YOLO(model_path)
+        self.imgsz, self.iou, self.device = imgsz, iou, device
+        self.conf_hitung, self.conf_min = conf_hitung, min(conf_min, conf_hitung)
+        self.names = self.model.names
+        tak_dikenal = [n for n in self.names.values() if n not in NILAI and n != KELAS_BALIK]
+        if tak_dikenal:
+            print(f"PERINGATAN: kelas model {tak_dikenal} tidak ada di tabel nilai; tidak akan dihitung.")
+        self.ms_inferensi = deque(maxlen=60)
+
+    def proses(self, frame):
+        t0 = time.perf_counter()
+        r = self.model.predict(frame, imgsz=self.imgsz, conf=self.conf_min, iou=self.iou,
+                               device=self.device, verbose=False,
+                               agnostic_nms=True)[0]   # satu kotak = satu koin, jadi kotak kelas berbeda yang bertumpuk digabung
+        self.ms_inferensi.append((time.perf_counter() - t0) * 1000)
+        deteksi = []
+        for b in r.boxes:
+            nama = self.names[int(b.cls)]
+            c = float(b.conf)
+            x1, y1, x2, y2 = (int(v) for v in b.xyxy[0].tolist())
+            if c < self.conf_hitung:
+                status = "ragu"            # terlihat tapi keyakinan rendah: tidak dijumlahkan
+            elif nama == KELAS_BALIK:
+                status = "balik"           # sisi Garuda: tidak dijumlahkan, minta dibalik
+            elif nama in NILAI:
+                status = "hitung"
+            else:
+                status = "ragu"
+            deteksi.append(dict(nama=nama, conf=c, box=(x1, y1, x2, y2), status=status))
+        return deteksi
+
+
+def ringkas(deteksi) -> dict:
+    jumlah = Counter(d["nama"] for d in deteksi if d["status"] == "hitung")
+    return dict(
+        jumlah=dict(jumlah),
+        total=sum(NILAI[k] * n for k, n in jumlah.items()),
+        balik=sum(d["status"] == "balik" for d in deteksi),
+        ragu=sum(d["status"] == "ragu" for d in deteksi),
+    )
+
+
+class Penghalus:
+    """Hasil per frame bisa berkedip. Tampilkan nilai tengah (median) dari N frame terakhir."""
+
+    def __init__(self, n: int):
+        self.riwayat = deque(maxlen=max(1, n))
+
+    def tambah(self, r: dict) -> dict:
+        self.riwayat.append(r)
+        if len(self.riwayat) == 1:
+            return r
+        kelas = set().union(*(x["jumlah"] for x in self.riwayat))
+        jumlah = {k: int(np.median([x["jumlah"].get(k, 0) for x in self.riwayat])) for k in kelas}
+        jumlah = {k: v for k, v in jumlah.items() if v > 0}
+        return dict(
+            jumlah=jumlah, total=sum(NILAI[k] * v for k, v in jumlah.items()),
+            balik=int(np.median([x["balik"] for x in self.riwayat])),
+            ragu=int(np.median([x["ragu"] for x in self.riwayat])),
+        )
+
+
+# ------------------------------------------------------------------------------ tampilan
+def gambar_hasil(frame, deteksi, r: dict, fps: float | None, ms: float | None):
+    out = frame.copy()
+    H, W = out.shape[:2]
+    tebal = max(2, W // 400)
+    skala = max(0.5, W / 1400)
+    for d in deteksi:
+        x1, y1, x2, y2 = d["box"]
+        warna = WARNA["ragu"] if d["status"] == "ragu" else WARNA.get(d["nama"], (255, 255, 255))
+        cv2.rectangle(out, (x1, y1), (x2, y2), warna, tebal)
+        if d["status"] == "balik":
+            teks = f"BALIK KOIN {d['conf']:.2f}"
+        elif d["status"] == "ragu":
+            teks = f"ragu {d['nama']} {d['conf']:.2f}"
+        else:
+            teks = f"{rupiah(NILAI[d['nama']])} {d['conf']:.2f}"
+        (tw, th), _ = cv2.getTextSize(teks, cv2.FONT_HERSHEY_SIMPLEX, skala, tebal)
+        cv2.rectangle(out, (x1, max(0, y1 - th - 8)), (x1 + tw + 6, y1), warna, -1)
+        cv2.putText(out, teks, (x1 + 3, y1 - 5), cv2.FONT_HERSHEY_SIMPLEX, skala, (0, 0, 0), tebal)
+
+    # panel ringkasan di sisi kanan (tidak menutupi koin)
+    baris = [f"TOTAL  {rupiah(r['total'])}"]
+    baris += [f"{rupiah(NILAI[k])} x {n}" for k, n in sorted(r["jumlah"].items(), key=lambda x: NILAI[x[0]])]
+    if r["balik"]:
+        baris.append(f"{r['balik']} koin: BALIK dulu")
+    if r["ragu"]:
+        baris.append(f"{r['ragu']} koin: tidak yakin")
+    n_koin = sum(r["jumlah"].values()) + r["balik"] + r["ragu"]
+    if n_koin > BATAS_KOIN:
+        baris.append(f"> {BATAS_KOIN} koin: di luar cakupan")
+    if fps is not None:
+        baris.append(f"{fps:.1f} FPS" + (f" ({ms:.0f} ms)" if ms else ""))
+    pw = max(320, int(W * 0.30))
+    panel = np.full((H, pw, 3), 25, np.uint8)
+    sk = pw / 380.0
+    tb = max(1, int(round(sk * 2)))
+    lh = int(46 * sk)
+    for i, b in enumerate(baris):
+        besar = i == 0
+        cv2.putText(panel, b, (int(14 * sk), int(14 * sk) + lh * (i + 1)), cv2.FONT_HERSHEY_SIMPLEX,
+                    sk * (0.95 if besar else 0.7), (0, 255, 255) if besar else (255, 255, 255), tb)
+    out = np.hstack([out, panel])
+    return out
+
+
+# ------------------------------------------------------------------------------ program utama
+def cari_model(arg: str | None) -> str:
+    if arg:
+        return arg
+    for nama in ("best.pt",):
+        p = DIR_APP / "models" / nama
+        if p.exists():
+            return str(p)
+    sys.exit("Model tidak ditemukan. Salin best.pt hasil latih ke folder app/models/ atau pakai --model <jalur>.")
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Penghitung total uang logam Rupiah (YOLOv13)")
+    ap.add_argument("--sumber", default="0", help="nomor kamera (0,1,..) atau alamat video/jaringan. Bawaan: 0")
+    ap.add_argument("--video", help="jalankan pada file video")
+    ap.add_argument("--gambar", help="jalankan pada satu foto lalu simpan hasilnya")
+    ap.add_argument("--model", help="jalur file .pt (bawaan: app/models/best.pt)")
+    ap.add_argument("--imgsz", type=int, default=640, help="ukuran input; 960 = ukuran latih E3 (lebih akurat, lebih lambat)")
+    ap.add_argument("--conf", type=float, default=0.50, help="keyakinan minimum agar koin DIJUMLAHKAN (bawaan 0,50)")
+    ap.add_argument("--conf-min", type=float, default=0.25, help="keyakinan minimum agar koin DITAMPILKAN sebagai 'ragu'")
+    ap.add_argument("--iou", type=float, default=0.70)
+    ap.add_argument("--halus", type=int, default=5, help="jumlah frame untuk perataan hasil (1 = mati)")
+    ap.add_argument("--device", default="cpu", help="cpu, 0 (GPU pertama), atau mps")
+    ap.add_argument("--tanpa-jendela", action="store_true", help="tanpa tampilan (untuk mengukur FPS)")
+    ap.add_argument("--maks-frame", type=int, default=0, help="berhenti setelah N frame (0 = tanpa batas)")
+    ap.add_argument("--log", help="simpan total per detik ke file CSV")
+    a = ap.parse_args()
+
+    if not 0 < a.conf_min <= a.conf <= 1:
+        sys.exit("Nilai --conf-min harus lebih kecil atau sama dengan --conf, dan keduanya antara 0 dan 1.")
+
+    pc = Penghitung(cari_model(a.model), a.imgsz, a.conf, a.conf_min, a.iou, a.device)
+    print("Model dimuat. Kelas:", pc.names)
+    folder_hasil = DIR_APP / "hasil"
+    folder_hasil.mkdir(exist_ok=True)
+
+    # ---- mode foto
+    if a.gambar:
+        frame = cv2.imread(a.gambar)
+        if frame is None:
+            sys.exit(f"Foto tidak bisa dibaca: {a.gambar}")
+        pc.proses(frame)  # pemanasan
+        det = pc.proses(frame)
+        r = ringkas(det)
+        keluar = folder_hasil / f"hasil_{Path(a.gambar).stem}.jpg"
+        cv2.imwrite(str(keluar), gambar_hasil(frame, det, r, None, None))
+        print(f"Total {rupiah(r['total'])}  rincian {r['jumlah']}  balik {r['balik']}  ragu {r['ragu']}")
+        print("Disimpan:", keluar)
+        return
+
+    # ---- mode kamera / video
+    sumber = a.video or (int(a.sumber) if a.sumber.isdigit() else a.sumber)
+    if not a.video and isinstance(sumber, str) and Path(sumber).is_file():
+        a.video = sumber                     # jalur file diberikan lewat --sumber: perlakukan sebagai video
+    if a.video:
+        cap = cv2.VideoCapture(a.video)
+        if not cap.isOpened():
+            sys.exit(f"Video tidak bisa dibuka: {a.video}")
+        baca = lambda: cap.read()            # file: baca berurutan, jangan lewati frame
+        tutup = cap.release
+    else:
+        try:
+            pb = Pembaca(sumber)
+        except RuntimeError as e:
+            sys.exit(f"{e}\nPeriksa: kamera terpasang, tidak dipakai aplikasi lain, atau alamat HP benar (satu Wi-Fi).")
+        baca = pb.baca
+        tutup = pb.tutup
+
+    halus = Penghalus(a.halus)
+    log = None
+    if a.log:
+        log = csv.writer(open(a.log, "w", newline="", encoding="utf-8"))
+        log.writerow(["waktu", "total_rupiah", "rincian", "balik", "ragu", "fps"])
+    beku, terakhir, n, t_awal, t_log = False, None, 0, time.perf_counter(), 0.0
+    waktu_frame = deque(maxlen=30)
+    jendela = "Penghitung Koin Rupiah  (Q keluar | S simpan | SPASI bekukan)"
+    try:
+        while True:
+            if not beku:
+                ok, frame = baca()
+                if not ok or frame is None:
+                    if a.video or n > 0:
+                        print("Sumber video selesai atau terputus.")
+                        break
+                    # kamera belum mengirim frame pertama: tunggu sebentar, lalu menyerah dengan pesan jelas
+                    if time.perf_counter() - t_awal > 15:
+                        sys.exit("Kamera tidak mengirim gambar selama 15 detik. Periksa sambungan, alamat, atau aplikasi kamera HP.")
+                    time.sleep(0.05)
+                    continue
+                t0 = time.perf_counter()
+                det = pc.proses(frame)
+                r = halus.tambah(ringkas(det))
+                waktu_frame.append(time.perf_counter() - t0)
+                fps = len(waktu_frame) / sum(waktu_frame)
+                ms = float(np.mean(pc.ms_inferensi))
+                tampil = gambar_hasil(frame, det, r, fps, ms)
+                n += 1
+                if log and time.perf_counter() - t_log >= 1.0:
+                    t_log = time.perf_counter()
+                    log.writerow([datetime.now().isoformat(timespec="seconds"), r["total"], r["jumlah"], r["balik"], r["ragu"], f"{fps:.1f}"])
+                if a.maks_frame and n >= a.maks_frame:
+                    break
+            if not a.tanpa_jendela:
+                cv2.imshow(jendela, tampil)
+                k = cv2.waitKey(1) & 0xFF
+                if k in (ord("q"), 27):
+                    break
+                if k == ord("s"):
+                    p = folder_hasil / f"screenshot_{datetime.now():%Y%m%d_%H%M%S}.jpg"
+                    cv2.imwrite(str(p), tampil)
+                    print("Disimpan:", p)
+                if k == ord(" "):
+                    beku = not beku
+    finally:
+        tutup()
+        if not a.tanpa_jendela:
+            cv2.destroyAllWindows()
+    dur = time.perf_counter() - t_awal
+    if n:
+        print(f"\nSelesai: {n} frame dalam {dur:.1f} detik  ->  rata-rata {n / dur:.1f} FPS, "
+              f"inferensi rata-rata {np.mean(pc.ms_inferensi):.0f} ms/frame (imgsz {a.imgsz}, device {a.device})")
+
+
+if __name__ == "__main__":
+    main()
