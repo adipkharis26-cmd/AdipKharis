@@ -8,8 +8,8 @@ Pemakaian (contoh):
     python scripts/ambil_foto.py --id R500-03 --kamera http://192.168.1.5:4747/video
 
 Tombol:
-    a  simpan foto sisi ANGKA   -> R500-03_A_01.jpg
-    g  simpan foto sisi GAMBAR  -> R500-03_G_01.jpg
+    a  simpan foto sisi NOMINAL -> R500-03_A_01.jpg
+    g  simpan foto sisi non-nominal (Garuda/lain) -> R500-03_G_01.jpg
     x  simpan foto campuran/negatif -> MIX-TRAIN-001_X_01.jpg
     q  keluar
 
@@ -66,7 +66,7 @@ def main():
             _, jml = nomor_berikut(folder, a.id, sisi)
             target = f"/{TARGET_PER_SISI}" if koin_tunggal else ""
             info.append(f"sisi {sisi}: {jml}{target}")
-        info.append("a=angka g=gambar q=keluar" if koin_tunggal else "x=simpan q=keluar")
+        info.append("a=nominal g=non-nominal q=keluar" if koin_tunggal else "x=simpan q=keluar")
         for i, teks in enumerate(info):
             cv2.putText(tampil, teks, (10, 30 + 30 * i), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 0, 255), 2)
         cv2.imshow("Ambil foto dataset koin", tampil)

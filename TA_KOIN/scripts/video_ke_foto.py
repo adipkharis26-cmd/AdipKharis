@@ -2,8 +2,8 @@
 
 Nama video menentukan nama foto dan lokasinya:
 
-    R500-03_A.mp4         koin R500-03, sisi angka   -> dataset/mentah/R500-03/R500-03_A_01.jpg ...
-    R500-03_G.mp4         koin R500-03, sisi gambar  -> dataset/mentah/R500-03/R500-03_G_01.jpg ...
+    R500-03_A.mp4         koin R500-03, sisi nominal -> dataset/mentah/R500-03/R500-03_A_01.jpg ...
+    R500-03_G.mp4         koin R500-03, sisi non-nominal (Garuda/lain) -> dataset/mentah/R500-03/R500-03_G_01.jpg ...
     MIX-TRAIN-001.mp4     campuran (koin kelompok train) -> dataset/mentah/MIX-TRAIN-001/MIX-TRAIN-001_X_01.jpg
     NEG-TRAIN-001.mp4     tanpa koin / benda mirip   -> dataset/mentah/NEG-TRAIN-001/NEG-TRAIN-001_X_01.jpg
 
@@ -14,7 +14,7 @@ Pemakaian:
     python scripts/video_ke_foto.py --video-folder video/ --jumlah 15 # 15 foto per video, tersebar rata
 
 Video boleh bernama default (mis. VID_2026.mp4) bila ditaruh di folder yang bernama seperti
-nama di atas, contoh: video/R500-03_A/VID_2026.mp4 -> koin R500-03, sisi angka.
+nama di atas, contoh: video/R500-03_A/VID_2026.mp4 -> koin R500-03, sisi nominal.
 Pencarian video bersifat rekursif (masuk ke subfolder).
 
 Frame buram (nilai ketajaman Laplacian rendah) dilewati otomatis.
