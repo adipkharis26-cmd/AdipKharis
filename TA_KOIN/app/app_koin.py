@@ -210,11 +210,52 @@ def cari_model(arg: str | None) -> str:
     sys.exit("Model tidak ditemukan. Salin best.pt hasil latih ke folder app/models/ atau pakai --model <jalur>.")
 
 
+def uji_folder(pc, folder, f_kunci, folder_hasil):
+    """Proses semua foto di folder. Bila ada kunci jawaban, hitung berapa foto yang totalnya tepat."""
+    if not folder.is_dir():
+        sys.exit(f"Folder tidak ditemukan: {folder}")
+    foto = sorted(p for p in folder.iterdir() if p.suffix.lower() in (".jpg", ".jpeg", ".png", ".bmp", ".webp"))
+    if not foto:
+        sys.exit(f"Tidak ada foto di {folder}")
+    kunci = {}
+    if f_kunci:
+        with open(f_kunci, newline="", encoding="utf-8-sig") as f:
+            for b in csv.DictReader(f):
+                kunci[b["nama_file"].strip()] = int(b["total_benar"])
+    keluar_dir = folder_hasil / f"uji_{folder.name}"
+    keluar_dir.mkdir(parents=True, exist_ok=True)
+    baris, tepat, dinilai = [], 0, 0
+    for i, p in enumerate(foto):
+        frame = cv2.imread(str(p))
+        if frame is None:
+            print("Lewati (tidak bisa dibaca):", p.name); continue
+        if i == 0:
+            pc.proses(frame)  # pemanasan
+        det = pc.proses(frame)
+        r = ringkas(det)
+        cv2.imwrite(str(keluar_dir / f"hasil_{p.stem}.jpg"), gambar_hasil(frame, det, r, None, None))
+        benar = kunci.get(p.name)
+        cocok = "" if benar is None else ("YA" if benar == r["total"] else "TIDAK")
+        if benar is not None:
+            dinilai += 1; tepat += benar == r["total"]
+        baris.append({"nama_file": p.name, "total_aplikasi": r["total"], "total_benar": "" if benar is None else benar,
+                      "tepat": cocok, "rincian": " ".join(f"{k}={v}" for k, v in r["jumlah"].items()),
+                      "balik": r["balik"], "ragu": r["ragu"]})
+        print(f"{p.name:40s} aplikasi {rupiah(r['total']):>9s}" + (f"  benar {rupiah(benar):>9s}  {cocok}" if benar is not None else ""))
+    with open(keluar_dir / "rekap.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(baris[0])); w.writeheader(); w.writerows(baris)
+    if dinilai:
+        print(f"\nTotal tepat: {tepat} dari {dinilai} foto ({100 * tepat / dinilai:.0f}%)")
+    print("Gambar hasil dan rekap.csv disimpan di", keluar_dir)
+
+
 def main():
     ap = argparse.ArgumentParser(description="Penghitung total uang logam Rupiah (YOLOv13)")
     ap.add_argument("--sumber", default="0", help="nomor kamera (0,1,..) atau alamat video/jaringan. Bawaan: 0")
     ap.add_argument("--video", help="jalankan pada file video")
     ap.add_argument("--gambar", help="jalankan pada satu foto lalu simpan hasilnya")
+    ap.add_argument("--folder", help="jalankan pada semua foto di satu folder (uji untuk laporan)")
+    ap.add_argument("--kunci", help="CSV kunci jawaban untuk --folder: kolom nama_file,total_benar")
     ap.add_argument("--model", help="jalur file .pt (bawaan: app/models/best.pt)")
     ap.add_argument("--imgsz", type=int, default=640, help="ukuran input; 960 = ukuran latih E3 (lebih akurat, lebih lambat)")
     ap.add_argument("--conf", type=float, default=0.50, help="keyakinan minimum agar koin DIJUMLAHKAN (bawaan 0,50)")
@@ -235,8 +276,16 @@ def main():
     folder_hasil = DIR_APP / "hasil"
     folder_hasil.mkdir(exist_ok=True)
 
+    # ---- mode folder: semua foto, dibandingkan dengan kunci jawaban bila ada
+    if a.folder:
+        uji_folder(pc, Path(a.folder), a.kunci, folder_hasil)
+        return
+
     # ---- mode foto
     if a.gambar:
+        if not Path(a.gambar).is_file():
+            sys.exit(f"Foto tidak ditemukan: {a.gambar}\nPastikan nama file persis sama (cek ekstensi .jpg/.jpeg) "
+                     f"dan file ada di folder: {Path.cwd()}")
         frame = cv2.imread(a.gambar)
         if frame is None:
             sys.exit(f"Foto tidak bisa dibaca: {a.gambar}")

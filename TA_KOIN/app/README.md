@@ -37,6 +37,16 @@ lalu simpan ke `app/models/best.pt`. Jangan bawa data foto. Cukup file ini.
 | HP lewat IP Webcam | `python app_koin.py --sumber http://ALAMAT_DI_HP:8080/video` |
 | File video | `python app_koin.py --video uji.mp4` |
 | Satu foto (cadangan) | `python app_koin.py --gambar foto.jpg` |
+| Semua foto di satu folder (uji untuk laporan) | `python app_koin.py --folder uji_nyata --kunci uji_nyata/kunci.csv` |
+
+Mode folder: isi `kunci.csv` dengan total yang benar untuk tiap foto, misalnya
+```
+nama_file,total_benar
+1foto.jpeg,1600
+2foto.jpeg,3300
+```
+Aplikasi mencetak berapa foto yang totalnya tepat, lalu menyimpan gambar hasil dan `rekap.csv` di `hasil/uji_<nama folder>/`.
+`--kunci` boleh dikosongkan; hasil tetap disimpan, hanya tanpa penilaian.
 
 Tombol di jendela: **Q** keluar, **S** simpan screenshot (ke `app/hasil/`), **SPASI** bekukan atau lanjut.
 

@@ -25,7 +25,7 @@ Status: SELESAI, SEBAGIAN, BELUM. "Terverifikasi" berarti sudah saya uji atau pe
 | No | Pekerjaan | Status |
 |---|---|---|
 | C1 | Uji instalasi YOLOv13 | SEBAGIAN. CPU di sesi ini berhasil (+ perbaikan NumPy). Colab T4 belum |
-| C2 | Training E1 bawaan 640, E2 + augmentasi, E3 citra 960 | Notebook siap (`notebooks/Latih_YOLOv13_Koin_Colab.ipynb`, diuji dengan data tiruan di CPU). Menunggu dijalankan di Colab T4 |
+| C2 | Training E1 bawaan 640, E2 + augmentasi, E3 citra 960, E4 + data sintetis banyak-koin | E1 sampai E3 selesai. Uji nyata pertama gagal pada latar gelap dan banyak koin, jadi E4 ditambahkan (notebook siap, diuji dengan data tiruan di CPU). E4 menunggu dijalankan di Colab T4 |
 | C3 | Evaluasi: precision, recall, F1, mAP, confusion matrix, per sisi | BELUM |
 
 ## D. Aplikasi
