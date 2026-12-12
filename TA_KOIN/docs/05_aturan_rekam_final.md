@@ -2,7 +2,7 @@
 
 | Hal | Aturan |
 |---|---|
-| Jumlah koin | 27 koin (Rp100: 5, Rp200: 2 menjadi minimal 5, Rp500: 10, Rp1000: 10) |
+| Jumlah koin | 19 koin (Rp100: 5, Rp200: 2, Rp500: 6, Rp1000: 6), revisi 2026-12-12 |
 | Video per koin | 2: sisi nominal (`_A`) dan sisi Garuda (`_G`) |
 | Durasi video | 45 sampai 60 detik |
 | Alas | kertas HVS putih |
@@ -13,7 +13,7 @@
 | Hindari | gerak cepat, jari menutupi koin, bayangan HP, koin terpotong |
 | Penyimpanan | satu folder satu video: `01_video_mentah/R100-01_A/VID_....mp4` |
 | Foto dari video | `python scripts/video_ke_foto.py --video-folder video/ --jumlah 8` (8 foto per video, tersebar rata) |
-| Total foto | sekitar 430 (27 koin x 2 sisi x 8) |
+| Total foto | sekitar 300 (19 koin x 2 sisi x 8) |
 | Urutan | rekam R100-01_A dan R100-01_G dulu sebagai percobaan, periksa hasilnya, baru rekam yang lain |
 | Setelah itu | video campuran (3 sampai 10 koin dalam satu bingkai, satu kelompok split), lalu anotasi |
 

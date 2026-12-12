@@ -266,7 +266,7 @@ def bab1(doc):
     isi(doc, "Agar penelitian terarah, batasan masalah ditetapkan sebagai berikut.")
     daftar(doc, [
         "Objek penelitian adalah koin Rupiah nominal Rp100, Rp200, Rp500, dan Rp1000 dengan desain yang beredar sejak "
-        "1999 milik peneliti (tahun yang tercetak pada koin beragam dan satu desain dapat dicetak beberapa tahun), sebanyak 22 koin: Rp100 5 koin, Rp200 5 koin, Rp500 6 koin, dan Rp1000 6 koin.",
+        "1999 milik peneliti (tahun yang tercetak pada koin beragam dan satu desain dapat dicetak beberapa tahun), sebanyak 19 koin: Rp100 5 koin, Rp200 2 koin, Rp500 6 koin, dan Rp1000 6 koin.",
         "Model yang digunakan adalah YOLOv13-S (varian small) dengan lima kelas: rp100, rp1000, "
         "rp200, rp500, dan sisi_garuda.",
         "Dataset dibuat sendiri dari rekaman video koin yang diekstrak menjadi citra, lalu dibagi 70% data "

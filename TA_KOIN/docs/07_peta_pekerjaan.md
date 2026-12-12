@@ -13,7 +13,7 @@ Status: SELESAI, SEBAGIAN, BELUM. "Terverifikasi" berarti sudah saya uji atau pe
 ## B. Dataset
 | No | Pekerjaan | Status |
 |---|---|---|
-| B1 | Kumpulkan 22 koin (Rp100: 5, Rp200: 5, Rp500: 6, Rp1000: 6) | SEBAGIAN. Rp200 baru 2 dari 5 |
+| B1 | Koin: 19 (Rp100: 5, Rp200: 2, Rp500: 6, Rp1000: 6) | SELESAI. Rp200 hanya 2 koin (keputusan 2026-12-12), dicatat sebagai keterbatasan BAB V |
 | B2 | ID, tahun cetak, bagi per koin | SEBAGIAN. Rp100, Rp500, Rp1000 selesai. Rp200 menunggu 3 koin |
 | B3 | Folder Drive: 44 folder video | SELESAI (kosong) |
 | B4 | Rekam video 2 per koin, 45-60 detik, 15 cm | BELUM. Video R100-01 belum diunggah |
