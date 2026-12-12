@@ -60,5 +60,5 @@ Status: SELESAI, SEBAGIAN, BELUM. "Terverifikasi" berarti sudah saya uji atau pe
 | G2 | Kode di GitHub | SEBAGIAN (skrip, dokumen, notebook sudah di branch) |
 | G3 | Dataset di Drive (tautan) | BELUM |
 | G4 | Model hasil training | BELUM |
-| G5 | Screenshot aplikasi dan video demo | BELUM |
+| G5 | Screenshot aplikasi dan video demo. PENGINGAT: di akhir, minta peneliti buat video proses (alur kerja dari rekam sampai aplikasi jalan) | BELUM |
 | G6 | PPT presentasi | SEBAGIAN. Draf ada di Google Slides, masih menyebut YOLO26 |
