@@ -70,3 +70,5 @@ Berikutnya (urut):
 
 - Keputusan 2026-12-11 (pilihan A): 2 koin Rp500 melati kuning (R500-05 tahun 2000, R500-06 tahun 2003; dugaan TE 1997, dicabut BI 1 Des 2023) dikeluarkan ke `catatan_koin_cadangan.csv`. Penggantinya R500-03 dan R500-04 (2016). Dua melati perak (R500-07, R500-08, tahun 2003; dugaan TE 2003 aluminium) tetap. Dugaan emisi berdasar warna dan belum diverifikasi ke BI.
 - Pembagian Rp500 dijalankan terpisah (seed 42, hanya Rp500; Rp100 dan Rp1000 tidak diubah): train R500-01, 02, 03, 08; val R500-07; test R500-04. Test berdesain 2016, val berdesain melati 2003. Catatan: desain melati hanya 1 koin di train, 1 di val.
+
+- Keputusan 2026-12-12: Rp200 punya 5 koin. Jatah ditetapkan manual oleh peneliti, sebelum merekam: R200-01 val, R200-02 test, R200-03/04/05 train. Alasan: 3/1/1 sama dengan Rp100; bukan pengacakan seed. Risiko: R200-01 dan 02 sama-sama Jalak Bali 2003; jika R200-03..05 bukan Jalak Bali, train tidak punya desain itu. Tahun dan desain R200-03..05 belum diisi; cek begitu datanya ada.
