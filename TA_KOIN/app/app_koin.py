@@ -45,31 +45,43 @@ def rupiah(n: int) -> str:
 class Pembaca:
     """Membaca frame di thread terpisah agar selalu memakai frame TERBARU (penting untuk kamera jaringan)."""
 
+    GAGAL_MAKS = 60  # 60 kali gagal baca berturut-turut (beberapa detik) baru dianggap putus
+
     def __init__(self, sumber):
         self.cap = cv2.VideoCapture(sumber)
+        if not self.cap.isOpened() and isinstance(sumber, int) and sys.platform.startswith("win"):
+            self.cap = cv2.VideoCapture(sumber, cv2.CAP_DSHOW)   # cadangan untuk webcam di Windows
         if not self.cap.isOpened():
             raise RuntimeError(f"Sumber video tidak bisa dibuka: {sumber!r}")
-        self.frame, self.ok, self.berhenti = None, True, False
+        self.frame, self.ok, self.berhenti, self.nomor = None, True, False, 0
         self.kunci = threading.Lock()
         self.t = threading.Thread(target=self._loop, daemon=True)
         self.t.start()
 
     def _loop(self):
+        gagal = 0
         while not self.berhenti:
             ok, f = self.cap.read()
-            with self.kunci:
-                self.ok = ok
-                if ok:
-                    self.frame = f
-            if not ok:
+            if ok:
+                gagal = 0
+                with self.kunci:
+                    self.frame, self.nomor = f, self.nomor + 1
+                continue
+            gagal += 1                         # satu frame gagal (umum di kamera Wi-Fi): coba lagi dulu
+            if gagal >= self.GAGAL_MAKS:
+                with self.kunci:
+                    self.ok = False
                 break
+            time.sleep(0.05)
 
     def baca(self):
+        """Mengembalikan (ok, frame, nomor_frame)."""
         with self.kunci:
-            return self.ok, (None if self.frame is None else self.frame.copy())
+            return self.ok, (None if self.frame is None else self.frame.copy()), self.nomor
 
     def tutup(self):
         self.berhenti = True
+        self.t.join(timeout=1)
         self.cap.release()
 
 
@@ -85,13 +97,16 @@ class Penghitung:
         if tak_dikenal:
             print(f"PERINGATAN: kelas model {tak_dikenal} tidak ada di tabel nilai; tidak akan dihitung.")
         self.ms_inferensi = deque(maxlen=60)
+        self.panas = False
 
     def proses(self, frame):
         t0 = time.perf_counter()
         r = self.model.predict(frame, imgsz=self.imgsz, conf=self.conf_min, iou=self.iou,
                                device=self.device, verbose=False,
                                agnostic_nms=True)[0]   # satu kotak = satu koin, jadi kotak kelas berbeda yang bertumpuk digabung
-        self.ms_inferensi.append((time.perf_counter() - t0) * 1000)
+        if self.panas:
+            self.ms_inferensi.append((time.perf_counter() - t0) * 1000)
+        self.panas = True                     # panggilan pertama = pemanasan, tidak ikut rata-rata
         deteksi = []
         for b in r.boxes:
             nama = self.names[int(b.cls)]
@@ -242,7 +257,12 @@ def main():
         cap = cv2.VideoCapture(a.video)
         if not cap.isOpened():
             sys.exit(f"Video tidak bisa dibuka: {a.video}")
-        baca = lambda: cap.read()            # file: baca berurutan, jangan lewati frame
+        nomor_video = [0]
+
+        def baca():                          # file: baca berurutan, jangan lewati frame
+            ok, f = cap.read()
+            nomor_video[0] += 1
+            return ok, f, nomor_video[0]
         tutup = cap.release
     else:
         try:
@@ -253,17 +273,25 @@ def main():
         tutup = pb.tutup
 
     halus = Penghalus(a.halus)
-    log = None
+    log, f_log = None, None
     if a.log:
-        log = csv.writer(open(a.log, "w", newline="", encoding="utf-8"))
+        f_log = open(a.log, "w", newline="", encoding="utf-8")
+        log = csv.writer(f_log)
         log.writerow(["waktu", "total_rupiah", "rincian", "balik", "ragu", "fps"])
-    beku, terakhir, n, t_awal, t_log = False, None, 0, time.perf_counter(), 0.0
-    waktu_frame = deque(maxlen=30)
+    beku, nomor_terakhir, n, t_awal, t_log = False, -1, 0, time.perf_counter(), 0.0
+    tampil, t_pertama, t_akhir = None, 0.0, 0.0
+    cap_waktu = deque(maxlen=30)   # waktu selesai tiap frame: FPS = frame baru yang benar-benar diproses per detik
     jendela = "Penghitung Koin Rupiah  (Q keluar | S simpan | SPASI bekukan)"
     try:
         while True:
             if not beku:
-                ok, frame = baca()
+                ok, frame, nomor = baca()
+                if ok and frame is not None and nomor == nomor_terakhir:
+                    time.sleep(0.003)        # kamera belum mengirim frame baru: jangan proses frame yang sama
+                    if not a.tanpa_jendela and tampil is not None and cv2.waitKey(1) & 0xFF in (ord("q"), 27):
+                        break
+                    continue
+                nomor_terakhir = nomor
                 if not ok or frame is None:
                     if a.video or n > 0:
                         print("Sumber video selesai atau terputus.")
@@ -273,12 +301,14 @@ def main():
                         sys.exit("Kamera tidak mengirim gambar selama 15 detik. Periksa sambungan, alamat, atau aplikasi kamera HP.")
                     time.sleep(0.05)
                     continue
-                t0 = time.perf_counter()
                 det = pc.proses(frame)
                 r = halus.tambah(ringkas(det))
-                waktu_frame.append(time.perf_counter() - t0)
-                fps = len(waktu_frame) / sum(waktu_frame)
-                ms = float(np.mean(pc.ms_inferensi))
+                cap_waktu.append(time.perf_counter())
+                if n == 0:
+                    t_pertama = cap_waktu[-1]        # frame pertama lambat (pemanasan): tidak ikut rata-rata
+                t_akhir = cap_waktu[-1]
+                fps = (len(cap_waktu) - 1) / (cap_waktu[-1] - cap_waktu[0]) if len(cap_waktu) > 1 else 0.0
+                ms = float(np.mean(pc.ms_inferensi)) if pc.ms_inferensi else None
                 tampil = gambar_hasil(frame, det, r, fps, ms)
                 n += 1
                 if log and time.perf_counter() - t_log >= 1.0:
@@ -291,20 +321,28 @@ def main():
                 k = cv2.waitKey(1) & 0xFF
                 if k in (ord("q"), 27):
                     break
+                try:
+                    if cv2.getWindowProperty(jendela, cv2.WND_PROP_VISIBLE) < 1:
+                        break                # jendela ditutup dengan tombol X
+                except cv2.error:
+                    break
                 if k == ord("s"):
                     p = folder_hasil / f"screenshot_{datetime.now():%Y%m%d_%H%M%S}.jpg"
                     cv2.imwrite(str(p), tampil)
                     print("Disimpan:", p)
                 if k == ord(" "):
                     beku = not beku
+    except KeyboardInterrupt:
+        print("\nDihentikan (Ctrl+C).")
     finally:
         tutup()
+        if f_log:
+            f_log.close()
         if not a.tanpa_jendela:
             cv2.destroyAllWindows()
-    dur = time.perf_counter() - t_awal
-    if n:
-        print(f"\nSelesai: {n} frame dalam {dur:.1f} detik  ->  rata-rata {n / dur:.1f} FPS, "
-              f"inferensi rata-rata {np.mean(pc.ms_inferensi):.0f} ms/frame (imgsz {a.imgsz}, device {a.device})")
+    if n > 1 and t_akhir > t_pertama:
+        print(f"\nSelesai: {n} frame. Rata-rata {(n - 1) / (t_akhir - t_pertama):.1f} FPS (tanpa frame pertama), "
+              f"inferensi rata-rata {np.mean(pc.ms_inferensi) if pc.ms_inferensi else float('nan'):.0f} ms/frame (imgsz {a.imgsz}, device {a.device})")
 
 
 if __name__ == "__main__":

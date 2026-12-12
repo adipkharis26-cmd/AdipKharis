@@ -61,7 +61,8 @@ Buka alamat itu di browser laptop dulu: bila gambar muncul, berarti jaringan ama
 python app_koin.py --video uji.mp4 --tanpa-jendela --imgsz 640
 python app_koin.py --video uji.mp4 --tanpa-jendela --imgsz 960
 ```
-Di akhir tercetak rata-rata FPS dan milidetik per frame. Catat bersama spesifikasi laptop.
+Di akhir tercetak rata-rata FPS (tanpa frame pertama yang lambat karena pemanasan) dan milidetik inferensi per frame. Catat bersama spesifikasi laptop.
+Dengan kamera, FPS tidak bisa melebihi kecepatan kamera itu sendiri (sering 15 sampai 30 FPS; kamera HP lewat Wi-Fi bisa lebih rendah). Bila FPS jauh di bawah `1000 / ms inferensi`, berarti kamera yang membatasi, bukan model.
 
 ## F. Bila bermasalah
 
