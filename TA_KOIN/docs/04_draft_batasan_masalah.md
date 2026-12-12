@@ -32,7 +32,7 @@ pada jarak kamera dan zoom, sehingga ukuran saja tidak bisa menjadi dasar pembed
 ## Istilah
 
 Pakai "sisi nominal" (sisi dengan angka nominal besar) dan "sisi Garuda" (sisi dengan lambang Garuda dan tulisan BANK INDONESIA).
-Jangan memakai "depan" dan "belakang" sebelum istilah resmi Bank Indonesia diverifikasi.
+Jangan memakai "depan" dan "belakang". Keputusan 2026-12-12: pakai "sisi nominal" dan "sisi Garuda" (lihat `09_istilah_sisi.md`).
 
 ## Pertanyaan untuk dosen
 

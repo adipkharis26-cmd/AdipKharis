@@ -6,12 +6,13 @@ Alat: Roboflow (gratis) atau Label Studio / CVAT. Format ekspor: **YOLO** (satu 
 
 | ID | Nama kelas | Yang diberi label ini |
 |---|---|---|
-| 0 | `rp100`  | semua koin Rp100, sisi angka maupun gambar, tahun berapa pun |
-| 1 | `rp1000` | semua koin Rp1000 |
-| 2 | `rp200`  | semua koin Rp200 |
-| 3 | `rp500`  | semua koin Rp500 |
+| 0 | `rp100`  | koin Rp100 sisi nominal (berangka 100), tahun berapa pun |
+| 1 | `rp1000` | semua koin Rp1000, kedua sisi |
+| 2 | `rp200`  | koin Rp200 sisi nominal (Jalak Bali + angka 200) |
+| 3 | `rp500`  | koin Rp500 (kedua sisi pada emisi 2016) |
+| 4 | `sisi_garuda` | sisi Garuda Rp100/200/500 emisi 2003 (tanpa angka nominal) |
 
-Sisi dan tahun **bukan kelas**. Keduanya sudah tercatat di nama file dan `catatan_koin.csv`, dan dipakai untuk analisis.
+Tahun **bukan kelas**; sudah tercatat di nama file dan `catatan_koin.csv`. Istilah sisi: lihat `09_istilah_sisi.md`. Sisi Garuda tidak dijumlahkan; aplikasi meminta koin dibalik.
 
 ## Aturan kotak (bounding box)
 

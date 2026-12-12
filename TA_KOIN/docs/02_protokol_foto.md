@@ -23,7 +23,7 @@ dengan saat ia belajar (tidak ada *domain gap* antara foto HP dan video webcam).
 | B. Campuran | 3–10 keping acak, tidak bertumpuk, sisi acak | **±200** | `MIX-TRAIN-001_X_01.jpg` |
 | C. Negatif | tanpa koin / benda mirip (kancing, tutup botol, token, cincin) | **±60** | `NEG-TRAIN-001_X_01.jpg` |
 
-`A` = sisi angka (nominal), `G` = sisi gambar, `X` = campuran/tidak berlaku.
+`A` = sisi nominal, `G` = sisi non-nominal (sisi Garuda atau sisi lain; lihat `09_istilah_sisi.md`), `X` = campuran/tidak berlaku.
 
 ### Variasi wajib untuk 3 foto tiap sisi (koin tunggal)
 

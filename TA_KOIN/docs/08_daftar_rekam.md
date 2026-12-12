@@ -1,6 +1,6 @@
 # Daftar rekam (checklist), 2026-12-11
 
-Tiap koin direkam 2 video: `_A` (sisi nominal) dan `_G` (sisi lain, Garuda), 45 sampai 60 detik. Semua koin direkam, termasuk koin test. Beda jatah hanya menentukan folder foto hasilnya.
+Tiap koin direkam 2 video: `_A` (sisi nominal) dan `_G` (sisi Garuda, atau sisi lain untuk koin 2016 dan Rp1000 angklung; lihat `09_istilah_sisi.md`), 45 sampai 60 detik. Semua koin direkam, termasuk koin test. Beda jatah hanya menentukan folder foto hasilnya.
 
 | Centang | ID koin | Nominal | Tahun | Desain | Jatah | Video yang direkam | Foto masuk folder |
 |---|---|---|---|---|---|---|---|
