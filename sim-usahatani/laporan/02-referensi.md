@@ -71,7 +71,7 @@ Johan, D., Maarif, M. S., & Zulbainarni, N. (2022). Persepsi petani terhadap dig
 
 Nirmala, B., & Hardjanto, A. (2022). Analisis efisiensi usahatani kopi robusta di Desa Purwabakti Kecamatan Pamijahan Kabupaten Bogor. *Indonesian Journal of Agricultural Resource and Environmental Economics, 1*(1), 1–10. https://doi.org/10.29244/ijaree.v1i1.40137
 
-Nurcahya, A., Noor, T. I., & Novianty, A. (2022). Analisis pendapatan usahatani jagung pada lahan kering. *Jurnal Ilmiah Mahasiswa Agroinfo Galuh, 9*(1). https://doi.org/10.25157/jimag.v9i1.6669
+Nurcahya, A., Noor, T. I., & Novianty, A. (2022). Analisis pendapatan usahatani jagung pada lahan kering. *Jurnal Ilmiah Mahasiswa Agroinfo Galuh, 9*(1), 246–256. https://jurnal.unigal.ac.id/agroinfogaluh/article/view/6669
 
 Nurhadi, N., & Ridwan, M. (2022). Sistem informasi inventaris berbasis web menggunakan metode prototype. *Jurnal Multidisiplin Madani, 2*(9), 3543–3550. https://doi.org/10.55927/mudima.v2i9.1143
 
