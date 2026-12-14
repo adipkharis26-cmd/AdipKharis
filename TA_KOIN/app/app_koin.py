@@ -87,9 +87,14 @@ class Pembaca:
 
 # ------------------------------------------------------------------------------ inti: deteksi dan hitung
 class Penghitung:
-    def __init__(self, model_path: str, imgsz: int, conf_hitung: float, conf_min: float, iou: float, device: str):
+    def __init__(self, model_path: str, imgsz: int | None, conf_hitung: float, conf_min: float, iou: float, device: str):
         from ultralytics import YOLO
         self.model = YOLO(model_path)
+        if not imgsz:                         # pakai ukuran saat model dilatih (E1/E2/E4 = 640, E3 = 960)
+            try:
+                imgsz = int(self.model.ckpt["train_args"]["imgsz"])
+            except (AttributeError, KeyError, TypeError, ValueError):
+                imgsz = 640
         self.imgsz, self.iou, self.device = imgsz, iou, device
         self.conf_hitung, self.conf_min = conf_hitung, min(conf_min, conf_hitung)
         self.names = self.model.names
@@ -132,6 +137,28 @@ def ringkas(deteksi) -> dict:
         balik=sum(d["status"] == "balik" for d in deteksi),
         ragu=sum(d["status"] == "ragu" for d in deteksi),
     )
+
+
+def baca_kunci(f_kunci) -> dict:
+    """Baca kunci jawaban nama_file,total_benar. Menerima pemisah ',' atau ';' (Excel berbahasa Indonesia)
+    dan total yang ditulis '3000', '3.000', atau 'Rp3.000'."""
+    with open(f_kunci, newline="", encoding="utf-8-sig") as f:
+        teks = f.read()
+    baris = [b for b in teks.splitlines() if b.strip()]
+    if not baris:
+        raise ValueError(f"{f_kunci} kosong. Isi baris pertama: nama_file,total_benar")
+    pemisah = ";" if baris[0].count(";") > baris[0].count(",") else ","
+    kunci = {}
+    for i, b in enumerate(csv.reader(baris, delimiter=pemisah)):
+        if i == 0 and b and b[0].strip().lower() == "nama_file":
+            continue                                    # baris judul
+        if len(b) < 2 or not b[0].strip():
+            continue
+        angka = "".join(ch for ch in b[1] if ch.isdigit())
+        if not angka:
+            raise ValueError(f"{f_kunci} baris {i + 1}: total '{b[1]}' bukan angka")
+        kunci[b[0].strip()] = int(angka)
+    return kunci
 
 
 class Penghalus:
@@ -219,9 +246,14 @@ def uji_folder(pc, folder, f_kunci, folder_hasil):
         sys.exit(f"Tidak ada foto di {folder}")
     kunci = {}
     if f_kunci:
-        with open(f_kunci, newline="", encoding="utf-8-sig") as f:
-            for b in csv.DictReader(f):
-                kunci[b["nama_file"].strip()] = int(b["total_benar"])
+        try:
+            kunci = baca_kunci(f_kunci)
+        except (OSError, ValueError) as e:
+            sys.exit(f"Kunci jawaban tidak bisa dibaca: {e}")
+        nama_foto = {p.name for p in foto}
+        hilang = [k for k in kunci if k not in nama_foto]
+        if hilang:
+            print("PERINGATAN: nama di kunci tidak ada di folder (cek ejaan/ekstensi):", ", ".join(hilang))
     keluar_dir = folder_hasil / f"uji_{folder.name}"
     keluar_dir.mkdir(parents=True, exist_ok=True)
     baris, tepat, dinilai = [], 0, 0
@@ -242,6 +274,8 @@ def uji_folder(pc, folder, f_kunci, folder_hasil):
                       "tepat": cocok, "rincian": " ".join(f"{k}={v}" for k, v in r["jumlah"].items()),
                       "balik": r["balik"], "ragu": r["ragu"]})
         print(f"{p.name:40s} aplikasi {rupiah(r['total']):>9s}" + (f"  benar {rupiah(benar):>9s}  {cocok}" if benar is not None else ""))
+    if not baris:
+        sys.exit("Tidak ada foto yang bisa dibaca.")
     with open(keluar_dir / "rekap.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(baris[0])); w.writeheader(); w.writerows(baris)
     if dinilai:
@@ -257,7 +291,7 @@ def main():
     ap.add_argument("--folder", help="jalankan pada semua foto di satu folder (uji untuk laporan)")
     ap.add_argument("--kunci", help="CSV kunci jawaban untuk --folder: kolom nama_file,total_benar")
     ap.add_argument("--model", help="jalur file .pt (bawaan: app/models/best.pt)")
-    ap.add_argument("--imgsz", type=int, default=640, help="ukuran input; 960 = ukuran latih E3 (lebih akurat, lebih lambat)")
+    ap.add_argument("--imgsz", type=int, default=None, help="ukuran input; bawaan = ukuran saat model dilatih (640 untuk E4)")
     ap.add_argument("--conf", type=float, default=0.50, help="keyakinan minimum agar koin DIJUMLAHKAN (bawaan 0,50)")
     ap.add_argument("--conf-min", type=float, default=0.25, help="keyakinan minimum agar koin DITAMPILKAN sebagai 'ragu'")
     ap.add_argument("--iou", type=float, default=0.70)
@@ -272,7 +306,7 @@ def main():
         sys.exit("Nilai --conf-min harus lebih kecil atau sama dengan --conf, dan keduanya antara 0 dan 1.")
 
     pc = Penghitung(cari_model(a.model), a.imgsz, a.conf, a.conf_min, a.iou, a.device)
-    print("Model dimuat. Kelas:", pc.names)
+    print("Model dimuat. Kelas:", pc.names, "| imgsz", pc.imgsz)
     folder_hasil = DIR_APP / "hasil"
     folder_hasil.mkdir(exist_ok=True)
 
@@ -391,7 +425,7 @@ def main():
             cv2.destroyAllWindows()
     if n > 1 and t_akhir > t_pertama:
         print(f"\nSelesai: {n} frame. Rata-rata {(n - 1) / (t_akhir - t_pertama):.1f} FPS (tanpa frame pertama), "
-              f"inferensi rata-rata {np.mean(pc.ms_inferensi) if pc.ms_inferensi else float('nan'):.0f} ms/frame (imgsz {a.imgsz}, device {a.device})")
+              f"inferensi rata-rata {np.mean(pc.ms_inferensi) if pc.ms_inferensi else float('nan'):.0f} ms/frame (imgsz {pc.imgsz}, device {a.device})")
 
 
 if __name__ == "__main__":
