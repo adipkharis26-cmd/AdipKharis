@@ -25,9 +25,10 @@ Perancangan Sistem Informasi Manajemen Keuangan Usaha Tani Multi-Komoditas Berba
 - [x] Tahap 4 — BAB II Landasan Teori (draf v1)
 - [x] Tahap 5 — BAB III Metodologi (draf v1, gambar 3.1 + lampiran pedoman wawancara)
 - [x] Tahap 6 — BAB IV Perancangan: 4.1 use case, 4.2 activity (4), 4.3 antarmuka (teks; gambar menunggu draw.io & Figma)
-- [x] Tahap 7 — Implementasi web responsif (`web/`, Flask + SQLite, 30 tes lulus)
+- [x] Tahap 7 — Implementasi web responsif (`web/`, Flask + SQLite, 34 tes lulus)
 - [ ] **Sekarang: kumpulkan data dari bapak** (`output/Lembar_Pengumpulan_Data_Bapak.docx`) sebelum mengubah kode web
-- [x] **Ubah/Hapus catatan** selesai (menu Catat → Catatan sebelumnya, 30 tes lulus)
+- [x] **Perbaikan kemudahan pakai**: menu jadi 4 (Beranda, Catat, Laporan, Akun), Harga pindah ke Catat, Beranda ringkas + "Mulai dari sini", laporan berbahasa petani (istilah ilmiah dilipat), tanggal terbaca bahasa Indonesia
+- [x] **Ubah/Hapus catatan** selesai (menu Catat → Salah catat?)
 - [ ] Setelah data: sederhanakan hitungan Catat Biaya (3 kantong), ganti istilah ke bahasa petani (`laporan/11-cara-hitung-dan-istilah-petani.md`)
 - [x] BAB V Penutup (draf v1, ada [isi nanti] untuk hasil uji coba)
 - [ ] Tahap 8 — finalisasi .docx (isi semua [isi nanti] dan [cek], periksa daftar pustaka)

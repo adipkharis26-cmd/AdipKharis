@@ -1,54 +1,62 @@
 {% from "_ikon.html" import ikon %}{% extends "base.html" %}{% set aktif = 'beranda' %}
 {% block judul %}Beranda{% endblock %}
 {% block isi %}
-<div><div class="kecil">{{ berjalan and ('Musim ' ~ berjalan['komoditas'] ~ ', hari ke-' ~ hari_ke(berjalan['mulai'])) or 'Belum ada musim berjalan' }}</div>
+<div><div class="kecil">{{ hari_ini|tgl }}{{ '' if berjalan else ' · belum ada musim berjalan' }}</div>
   <h1 class="tanya">Halo, {{ g.user['nama'].split(' ')[0] }}</h1></div>
 
-<div class="ubin aksi">
-  <a href="{{ url_for('catat') }}"><span>{{ ikon('uang') }}<b>Catat uang keluar</b></span></a>
-  <a href="{{ url_for('catat_menu') }}"><span>{{ ikon('panen') }}<b>Catat panen / jual</b></span></a>
-  <a href="{{ url_for('harga') }}"><span>{{ ikon('harga') }}<b>Isi harga hari ini</b></span></a>
-</div>
-
-<div class="grid dua">
-  <section class="kartu" aria-label="Harga hari ini">
-    <div class="baris antara"><h2>Harga pengepul hari ini</h2><a class="kecil daun" href="{{ url_for('harga') }}"><b>Ubah</b></a></div>
-    <div class="daftar">
-      {% for h in harga %}
-      <div class="baris">
-        <span class="inisial {{ h.komoditas }}">{{ h.komoditas[0]|upper }}</span>
-        <div class="tumbuh"><h2>{{ h.komoditas|capitalize }}</h2>
-          <div class="kecil">Harga <b class="angka" style="color:var(--tinta)">{{ h.sekarang and (h.sekarang['harga_per_kg']|rp) or '–' }}</b> · modal {{ h.hpp|rp }}</div>
-          {% if h.margin is not none %}<span class="pil {{ 'naik' if h.margin >= 0 else 'turun' }}" style="font-size:14px;margin-top:6px">{{ 'Untung' if h.margin >= 0 else 'Rugi' }} {{ (h.margin|abs)|rp }} per kg</span>{% endif %}</div>
-      </div>
-      {% endfor %}
-    </div>
-  </section>
-  {% if rl %}
-  <section class="kartu hijau" aria-label="Hasil musim terakhir">
-    <div class="kecil">Musim {{ rl.musim.komoditas }} yang lalu</div>
-    <div class="besar angka">{{ 'Untung' if rl.pendapatan >= 0 else 'Rugi' }} {{ (rl.pendapatan|abs)|rp }}</div>
-    <div style="font-size:17px">Setiap Rp1 modal kembali Rp{{ rl.rc_total|angka(2) }}. Panen {{ rl.panen_kg|angka }} kg.</div>
-    <a class="tombol" href="{{ url_for('laporan') }}" style="background:rgba(255,255,255,.16);align-self:flex-start;height:48px">Lihat laporan lengkap</a>
-  </section>
-  {% endif %}
-</div>
-
-{% if rb %}
-<section class="kartu">
-  <div class="baris antara" style="flex-wrap:wrap"><h2>Uang keluar musim {{ rb.musim.komoditas }} sejauh ini</h2><h2 class="angka">{{ rb.TC|rp }}</h2></div>
-  <div class="kecil">Hari ke-{{ hari_ke(rb.musim.mulai) }} dari kira-kira {{ (rb.musim.lama_bulan*30)|angka }} hari</div>
-  {% set persen = [100, [0, (hari_ke(rb.musim.mulai) / (rb.musim.lama_bulan*30) * 100)]|max]|min %}
-  <div class="progres"><i style="width:{{ persen|round }}%"></i></div>
-  {% include "_komposisi.html" %}
+{% if mulai %}
+<section class="kartu" aria-label="Mulai dari sini">
+  <h2>Mulai dari sini</h2>
+  <div class="daftar">
+    {% for judul, ket, tautan, selesai in mulai %}
+    <a class="baris langkah-awal {{ 'selesai' if selesai }}" href="{{ tautan }}">
+      <span class="nomor">{% if selesai %}{{ ikon('centang') }}{% else %}{{ loop.index }}{% endif %}</span>
+      <span class="tumbuh"><b>{{ judul }}</b><br><span class="kecil">{{ ket }}</span></span><span class="kecil">›</span></a>
+    {% endfor %}
+  </div>
 </section>
 {% endif %}
+
+<div class="grid dua">
+  {% if rl %}
+  <section class="kartu hijau" aria-label="Hasil musim terakhir">
+    <div class="kecil">Hasil musim {{ rl.musim.komoditas }} yang lalu</div>
+    <div class="besar angka">{{ 'Untung' if rl.pendapatan >= 0 else 'Rugi' }} {{ (rl.pendapatan|abs)|rp }}</div>
+    <div style="font-size:17px">Panen {{ rl.panen_kg|angka }} kg. Modal per kilo {{ rl.hpp|rp }}.</div>
+    <a class="tombol" href="{{ url_for('laporan') }}" style="background:rgba(255,255,255,.16);align-self:flex-start;height:48px">Lihat laporan</a>
+  </section>
+  {% endif %}
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <a class="tombol besar penuh" href="{{ url_for('catat_menu') }}">{{ ikon('catat', '#fff') }}&nbsp;Catat</a>
+    {% if rb %}
+    <section class="kartu" aria-label="Musim berjalan">
+      <div class="kecil">Musim {{ rb.musim.komoditas }} sekarang · hari ke-{{ hari_ke(rb.musim.mulai) }} dari kira-kira {{ (rb.musim.lama_bulan*30)|angka }} hari</div>
+      {% set persen = [100, [0, (hari_ke(rb.musim.mulai) / (rb.musim.lama_bulan*30) * 100)]|max]|min %}
+      <div class="progres"><i style="width:{{ persen|round }}%"></i></div>
+      <div class="baris antara"><span>Modal yang sudah keluar</span><b class="angka">{{ rb.TC|rp }}</b></div>
+    </section>
+    {% endif %}
+  </div>
+</div>
+
+<section class="kartu" aria-label="Harga hari ini">
+  <div class="baris antara"><h2>Harga pengepul hari ini</h2><a class="kecil daun" href="{{ url_for('harga') }}"><b>{{ 'Isi harga' if harga_belum else 'Ubah' }}</b></a></div>
+  {% if harga_belum %}<a class="pesan galat" href="{{ url_for('harga') }}">Harga hari ini belum diisi. Ketuk untuk mengisi.</a>{% endif %}
+  <div class="daftar">
+    {% for h in harga %}
+    <div class="baris antara" style="flex-wrap:wrap">
+      <div><b>{{ h.komoditas|capitalize }}</b> <span class="angka">{{ h.sekarang and (h.sekarang['harga_per_kg']|rp) or '–' }}</span><span class="kecil"> per kg</span></div>
+      {% if h.margin is not none %}<span class="pil {{ 'naik' if h.margin >= 0 else 'turun' }}" style="font-size:14px">{{ 'Untung' if h.margin >= 0 else 'Rugi' }} {{ (h.margin|abs)|rp }} per kg</span>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
 <style>
-  .ubin.aksi { grid-template-columns: 1fr; }
-  @media (min-width: 900px) { .ubin.aksi { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .ubin.aksi a > span { display:flex; flex-direction:row; justify-content:flex-start; align-items:center; gap:14px; min-height:72px; padding:14px 18px; border-radius:20px; background:var(--permukaan); font-size:18px; text-align:left; }
-  .ubin.aksi a > span:hover { background: var(--daun-muda); }
-  .ubin.aksi svg { width:36px; height:36px; color:var(--daun); flex:none; }
   .kartu.hijau .besar { font-size: 30px; line-height: 36px; }
+  .tombol svg { width: 26px; height: 26px; }
+  .langkah-awal .nomor { width: 36px; height: 36px; border-radius: 50%; background: var(--daun-muda); color: var(--daun); display: grid; place-items: center; font-weight: 800; flex: none; }
+  .langkah-awal .nomor svg { width: 20px; height: 20px; }
+  .langkah-awal.selesai .nomor { background: var(--daun); color: #fff; }
+  .langkah-awal.selesai b { color: var(--redup); text-decoration: line-through; }
 </style>
 {% endblock %}

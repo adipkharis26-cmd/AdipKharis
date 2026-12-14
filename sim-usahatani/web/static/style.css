@@ -215,3 +215,17 @@ details.lipat[open] summary::before { content: "▾ "; }
 .ubin .teks-ubin b { font-size: 19px; }
 .ubin .teks-ubin small { font-size: 15px; font-weight: 500; color: var(--redup); }
 .ringkasan .kembali { background: var(--latar); height: 44px; font-size: 15px; }
+
+/* ===== perbaikan kemudahan pakai (Des 2026) ===== */
+.tanggal-baca { display: block; font-size: 15px; font-weight: 600; color: var(--daun); margin-top: 4px; }
+.tombol svg { flex: none; }
+a.pesan { display: block; }
+.musim-baris { display: flex; flex-direction: column; gap: 8px; }
+.musim-baris .baris { flex-wrap: wrap; }
+.hasil-utama { display: flex; flex-direction: column; gap: 6px; }
+.hasil-utama .besar { font-size: 32px; line-height: 38px; }
+.rincian td:first-child { padding-right: 12px; }
+.rincian tr.jumlah td { font-weight: 700; }
+.pilih-musim-lama summary { font-size: 15px; color: var(--redup); font-weight: 600; }
+.layar-angka input::placeholder { font-size: 20px; font-weight: 500; color: var(--redup); letter-spacing: 0; }
+.kartu .pilih-kecil span { background: var(--latar); }

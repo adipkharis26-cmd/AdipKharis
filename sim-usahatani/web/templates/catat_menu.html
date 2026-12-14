@@ -3,16 +3,19 @@
 {% block isi %}
 <h1 class="tanya">Mau catat apa?</h1>
 <div class="ubin satu">
-  <a href="{{ url_for('catat') }}" class="ubin-link"><span>{{ ikon('uang') }}<span class="teks-ubin"><b>Uang keluar</b><small>beli pupuk, bayar buruh, dll.</small></span></span></a>
-  <a href="{{ url_for('catat_panen') }}" class="ubin-link"><span>{{ ikon('panen') }}<span class="teks-ubin"><b>Hasil panen</b><small>berapa kg yang dipanen</small></span></span></a>
-  <a href="{{ url_for('catat_jual') }}" class="ubin-link"><span>{{ ikon('jual') }}<span class="teks-ubin"><b>Hasil dijual</b><small>dijual ke pengepul</small></span></span></a>
-  <a href="{{ url_for('catatan') }}" class="ubin-link"><span>{{ ikon('tunas') }}<span class="teks-ubin"><b>Catatan sebelumnya</b><small>ubah atau hapus catatan yang salah</small></span></span></a>
+  <a href="{{ url_for('catat') }}" class="ubin-link"><span>{{ ikon('uang') }}<span class="teks-ubin"><b>Uang keluar</b><small>beli pupuk, bayar buruh, pajak</small></span></span></a>
+  <a href="{{ url_for('catat_panen') }}" class="ubin-link"><span>{{ ikon('panen') }}<span class="teks-ubin"><b>Hasil panen</b><small>berapa kilo yang dipanen</small></span></span></a>
+  <a href="{{ url_for('catat_jual') }}" class="ubin-link"><span>{{ ikon('jual') }}<span class="teks-ubin"><b>Hasil dijual</b><small>uang masuk dari pengepul</small></span></span></a>
+  <a href="{{ url_for('harga') }}" class="ubin-link"><span>{{ ikon('harga') }}<span class="teks-ubin"><b>Harga hari ini</b><small>harga dari pengepul per kilo</small></span></span></a>
 </div>
+<a class="baris catatan-lama" href="{{ url_for('catatan') }}">{{ ikon('riwayat') }}<span class="tumbuh"><b>Salah catat?</b><br><span class="kecil">Lihat, ubah, atau hapus catatan sebelumnya</span></span><span class="kecil">›</span></a>
 <style>
-  .ubin-link > span { display:flex; align-items:center; gap:16px; min-height:96px; padding:16px 18px; border-radius:20px; background:var(--permukaan); }
+  .ubin-link > span { display:flex; align-items:center; gap:16px; min-height:88px; padding:16px 18px; border-radius:20px; background:var(--permukaan); }
   .ubin-link > span:hover { background: var(--daun-muda); }
   .ubin-link svg { width:44px; height:44px; color:var(--daun); flex:none; }
   .teks-ubin { display:flex; flex-direction:column; gap:2px; font-size:20px; }
   .teks-ubin small { font-size:15px; color:var(--redup); font-weight:500; }
+  .catatan-lama { padding: 14px 18px; border-radius: 20px; border: 2px dashed var(--garis); }
+  .catatan-lama svg { width: 32px; height: 32px; color: var(--redup); flex: none; }
 </style>
 {% endblock %}

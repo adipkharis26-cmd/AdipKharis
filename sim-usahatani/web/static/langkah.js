@@ -158,4 +158,20 @@
     }
     el.addEventListener('angka-berubah', segarkan); el.addEventListener('input', segarkan); segarkan();
   });
+  // tanggal dibaca dalam bahasa Indonesia, apa pun bahasa HP/browser (mis. "Senin, 14 Desember 2026")
+  var HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+  var BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+  document.querySelectorAll('input[type=date]').forEach(function (el) {
+    var out = document.createElement('span');
+    out.className = 'tanggal-baca';
+    out.setAttribute('aria-live', 'polite');
+    el.insertAdjacentElement('afterend', out);
+    function segarkan() {
+      var p = (el.value || '').split('-');
+      if (p.length !== 3) { out.textContent = ''; return; }
+      var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+      out.textContent = HARI[d.getDay()] + ', ' + d.getDate() + ' ' + BULAN[d.getMonth()] + ' ' + d.getFullYear();
+    }
+    el.addEventListener('input', segarkan); el.addEventListener('change', segarkan); segarkan();
+  });
 })();

@@ -1,14 +1,14 @@
 {% extends "base.html" %}{% set aktif = 'akun' %}
 {% block judul %}Akun{% endblock %}
 {% block isi %}
-<div class="kepala"><div><div class="kecil">{{ 'Pemilik Kebun' if g.user['peran'] == 'pemilik' else 'Admin' }}</div><h1>{{ g.user['nama'] }}</h1></div></div>
+<div class="kepala"><div><div class="kecil">{{ 'Pemilik Kebun' if g.user['peran'] == 'pemilik' else 'Admin' }}</div><h1>{{ g.user['nama'].split(' (')[0] }}</h1></div></div>
 <section class="kartu daftar">
   {% if g.user['peran'] == 'pemilik' %}
-  <a class="baris antara" href="{{ url_for('kelola_musim') }}"><span>Kelola musim tanam</span><span class="kecil">›</span></a>
+  <a class="baris antara" href="{{ url_for('kelola_musim') }}"><span><b>Musim tanam</b><br><span class="kecil">buka musim baru atau tutup setelah panen</span></span><span class="kecil">›</span></a>
   {% else %}
-  <a class="baris antara" href="{{ url_for('kelola_pengguna') }}"><span>Kelola pengguna</span><span class="kecil">›</span></a>
-  <a class="baris antara" href="{{ url_for('kelola_petak') }}"><span>Kelola petak lahan</span><span class="kecil">›</span></a>
+  <a class="baris antara" href="{{ url_for('kelola_pengguna') }}"><span><b>Kelola pengguna</b><br><span class="kecil">tambah atau hapus akun</span></span><span class="kecil">›</span></a>
+  <a class="baris antara" href="{{ url_for('kelola_petak') }}"><span><b>Kelola petak lahan</b><br><span class="kecil">luas tiap petak</span></span><span class="kecil">›</span></a>
   {% endif %}
-  <a class="baris antara tanah" href="{{ url_for('keluar') }}"><span>Keluar</span><span class="kecil">›</span></a>
+  <a class="baris antara tanah" href="{{ url_for('keluar') }}"><span><b>Keluar</b></span><span class="kecil">›</span></a>
 </section>
 {% endblock %}

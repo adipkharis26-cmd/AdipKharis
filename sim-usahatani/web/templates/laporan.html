@@ -1,42 +1,62 @@
 {% extends "base.html" %}{% set aktif = 'laporan' %}
-{% block judul %}Laporan Laba Rugi{% endblock %}
+{% block judul %}Laporan Untung Rugi{% endblock %}
 {% block isi %}
-{% if not r %}<div class="kartu">Belum ada musim tanam.</div>{% else %}
+{% if not r %}<div class="kartu">Belum ada musim tanam. Buka musim dulu di menu Akun.</div>{% else %}
 {% set m = r.musim %}
 <div class="kepala">
-  <div><div class="kecil">Musim {{ m.komoditas }} · {{ m.mulai|tgl }} – {{ m.selesai|tgl if m.selesai else 'berjalan' }}</div><h1>Laporan Untung Rugi</h1></div>
+  <div><div class="kecil">Musim {{ m.komoditas }} · {{ m.mulai|tgl }} – {{ m.selesai|tgl if m.selesai else 'masih berjalan' }}</div><h1>Laporan Untung Rugi</h1></div>
   <div class="baris no-print" style="flex-wrap:wrap">
-    <form method="get"><label class="isian"><select name="musim" onchange="this.form.submit()" aria-label="Pilih musim" style="height:44px">
+    <form method="get"><label class="isian"><select name="musim" onchange="this.form.submit()" aria-label="Pilih musim" style="height:48px">
       {% for s in semua %}<option value="{{ s['id'] }}" {{ 'selected' if s['id'] == m.id }}>{{ s['komoditas']|capitalize }} · {{ s['mulai']|tgl }}</option>{% endfor %}
     </select></label></form>
     <button class="tombol kecil-t" onclick="window.print()">Unduh PDF</button>
   </div>
 </div>
-{% set ada_jual = r.TR > 0 %}
-<div class="grid empat">
-  <section class="kartu"><div class="kecil">Untung bersih <span class="istilah">(π)</span></div>
-    <h1 class="angka {{ 'daun' if r.pendapatan >= 0 else 'tanah' }}">{{ r.pendapatan|rp if ada_jual else '–' }}</h1>
-    {% if ada_jual %}<span class="pil {{ 'naik' if r.rc_total > 1 else 'turun' }}" style="align-self:flex-start">{{ 'Layak' if r.rc_total > 1 else 'Belum layak' }}</span>{% else %}<span class="kecil">Belum ada penjualan</span>{% endif %}</section>
-  <section class="kartu"><div class="kecil">Setiap Rp1 modal kembali <span class="istilah">(R/C total)</span></div><h1 class="angka">{{ ('Rp' ~ r.rc_total|angka(2)) if ada_jual else '–' }}</h1></section>
-  <section class="kartu"><div class="kecil">Kalau hanya uang yang dibayar <span class="istilah">(R/C tunai)</span></div><h1 class="angka">{{ ('Rp' ~ r.rc_tunai|angka(2)) if ada_jual else '–' }}</h1></section>
-  <section class="kartu"><div class="kecil">Modal per kg <span class="istilah">(HPP{{ ', sementara' if r.hpp_sementara }})</span></div><h1 class="angka">{{ r.hpp|rp }}/kg</h1></section>
+{% set ada_jual = r.TR > 0 and r.rc_total is not none %}
+<section class="kartu hasil-utama">
+  {% if ada_jual %}
+  <div class="kecil">Hasil musim ini</div>
+  <div class="besar angka {{ 'daun' if r.pendapatan >= 0 else 'tanah' }}">{{ 'Untung' if r.pendapatan >= 0 else 'Rugi' }} {{ (r.pendapatan|abs)|rp }}</div>
+  <span class="pil {{ 'naik' if r.rc_total > 1 else 'turun' }}" style="align-self:flex-start">{{ 'Layak dilanjutkan' if r.rc_total > 1 else 'Belum layak, modal belum kembali' }}</span>
+  <p style="margin:4px 0 0">Setiap <b>Rp100</b> modal kembali jadi <b>{{ (r.rc_total * 100)|rp }}</b>.</p>
+  {% else %}
+  <div class="besar">Belum ada penjualan</div>
+  <p class="kecil" style="margin:0">Untung atau rugi baru bisa dihitung setelah hasil panen dijual dan dicatat.</p>
+  {% endif %}
+</section>
+<div class="grid tiga">
+  <section class="kartu"><div class="kecil">Uang masuk dari penjualan</div><h1 class="angka">{{ r.TR|rp }}</h1></section>
+  <section class="kartu"><div class="kecil">Modal yang keluar</div><h1 class="angka">{{ r.TC|rp }}</h1></section>
+  <section class="kartu"><div class="kecil">Modal per kilo{{ ' (perkiraan)' if r.hpp_sementara }}</div><h1 class="angka">{{ r.hpp|rp }}</h1></section>
 </div>
 <div class="grid utama">
-  <section class="kartu"><h2>Rincian</h2>
-    <table>
-      <tr><td>Uang masuk dari penjualan <span class="istilah">(TR)</span> ({{ r.jual_kg|angka }} kg{% if r.harga_rata %} × {{ r.harga_rata|rp }}{% endif %})</td><td>{{ r.TR|rp }}</td></tr>
-      <tr><td>Uang keluar (bayar uang)</td><td>−{{ r.tunai|rp }}</td></tr>
-      <tr><td>Tenaga sendiri &amp; alat <span class="istilah">(biaya diperhitungkan)</span></td><td>−{{ r.diperhitungkan|rp }}</td></tr>
-      <tr><td>Bagian biaya semua lahan <span class="istilah">(rumus 2.8)</span></td><td>−{{ r.bersama|rp }}</td></tr>
-      <tr><td>Total modal <span class="istilah">(TC)</span></td><td>{{ r.TC|rp }}</td></tr>
-      <tr><td><b>Untung bersih</b> <span class="istilah">(π)</span></td><td><b class="{{ 'daun' if r.pendapatan >= 0 else 'tanah' }}">{{ r.pendapatan|rp }}</b></td></tr>
+  <section class="kartu"><h2>Rinciannya</h2>
+    <table class="rincian">
+      <tr><td>Uang masuk dari penjualan{% if r.jual_kg %} ({{ r.jual_kg|angka }} kg{% if r.harga_rata %} × {{ r.harga_rata|rp }}{% endif %}){% endif %}</td><td>{{ r.TR|rp }}</td></tr>
+      <tr><td>Uang yang dibayar (benih, pupuk, buruh, dll.)</td><td>−{{ r.tunai|rp }}</td></tr>
+      <tr><td>Tenaga sendiri (tidak bayar uang)</td><td>−{{ r.diperhitungkan|rp }}</td></tr>
+      <tr><td>Bagian pajak dan biaya bersama</td><td>−{{ r.bersama|rp }}</td></tr>
+      <tr class="jumlah"><td>Jumlah modal</td><td>{{ r.TC|rp }}</td></tr>
+      <tr class="jumlah"><td>{{ 'Untung' if r.pendapatan >= 0 else 'Rugi' }} bersih</td><td class="{{ 'daun' if r.pendapatan >= 0 else 'tanah' }}">{{ (r.pendapatan|abs)|rp }}</td></tr>
       <tr><td>Hasil panen</td><td>{{ r.panen_kg|angka }} kg</td></tr>
-      <tr><td>Panen minimal supaya tidak rugi <span class="istilah">(BEP)</span></td><td>{{ (r.bep_kg|angka ~ ' kg') if r.bep_kg else '–' }}</td></tr>
+      <tr><td>Supaya tidak rugi, panen minimal</td><td>{{ (r.bep_kg|angka ~ ' kg') if r.bep_kg else '–' }}</td></tr>
+      {% if ada_jual and r.rc_tunai is not none %}<tr><td>Kalau yang dihitung hanya uang yang dibayar, Rp100 kembali jadi</td><td>{{ (r.rc_tunai * 100)|rp }}</td></tr>{% endif %}
     </table>
   </section>
-  <section class="kartu"><h2>Komposisi biaya</h2>{% include "_komposisi.html" %}
-    {% if ada_jual %}<div class="kecil">{{ 'Usaha layak dilanjutkan karena R/C lebih dari 1.' if r.rc_total > 1 else 'Usaha belum layak karena R/C tidak lebih dari 1.' }}</div>{% endif %}
-  </section>
+  <section class="kartu"><h2>Uang modal dipakai untuk apa</h2>{% include "_komposisi.html" %}</section>
 </div>
+<details class="lipat kartu">
+  <summary>Istilah untuk laporan ilmiah</summary>
+  <p class="kecil" style="margin:0">Angka yang sama dengan istilah analisis usaha tani (BAB II, rumus 2.1–2.8).</p>
+  <table class="rincian">
+    <tr><td>Penerimaan (TR)</td><td>{{ r.TR|rp }}</td></tr>
+    <tr><td>Biaya total (TC) = biaya tunai + diperhitungkan + bagian biaya bersama (2.8)</td><td>{{ r.TC|rp }}</td></tr>
+    <tr><td>Pendapatan (π = TR − TC)</td><td>{{ r.pendapatan|rp }}</td></tr>
+    <tr><td>R/C atas biaya total</td><td>{{ r.rc_total|angka(2) if ada_jual else '–' }}</td></tr>
+    <tr><td>R/C atas biaya tunai</td><td>{{ r.rc_tunai|angka(2) if ada_jual else '–' }}</td></tr>
+    <tr><td>HPP per kg{{ ' (sementara, dari target panen)' if r.hpp_sementara }}</td><td>{{ r.hpp|rp }}</td></tr>
+    <tr><td>BEP produksi</td><td>{{ (r.bep_kg|angka ~ ' kg') if r.bep_kg else '–' }}</td></tr>
+  </table>
+</details>
 {% endif %}
 {% endblock %}

@@ -1,9 +1,17 @@
-{% from "_ikon.html" import ikon %}<div class="ubin satu">
-  {% for m in musim %}
+{% from "_ikon.html" import ikon %}
+{% macro pilihan(m) %}
   <label><input type="radio" name="musim_id" value="{{ m['id'] }}" data-teks="{{ m['komoditas'] }}" data-wajib="Pilih dulu tanamannya."
     {{ 'checked' if isi.get('musim_id') == m['id']|string }}>
     <span>{{ ikon('tunas') }}<span class="teks-ubin"><b>{{ m['komoditas']|capitalize }}</b>
-      <small>{% if m['selesai'] %}musim {{ m['mulai']|tgl }} (sudah selesai){% elif m['komoditas'] == 'pisang' %}kebun pisang{% else %}musim sekarang{% endif %}</small></span></span></label>
-  {% endfor %}
-</div>
+      <small>{% if m['selesai'] %}musim {{ m['mulai']|tgl }}, sudah selesai {{ m['selesai']|tgl }}{% elif m['komoditas'] == 'pisang' %}kebun pisang{% else %}musim sekarang{% endif %}</small></span></span></label>
+{% endmacro %}
+{% set berjalan = musim|selectattr('selesai', 'none')|list %}
+{% set lama = musim|rejectattr('selesai', 'none')|list %}
+<div class="ubin satu">{% for m in berjalan %}{{ pilihan(m) }}{% endfor %}</div>
+{% if lama %}
+<details class="lipat pilih-musim-lama" {{ 'open' if lama|selectattr('id', 'equalto', isi.get('musim_id')|int)|list }}>
+  <summary>Musim yang sudah selesai</summary>
+  <div class="ubin satu" style="margin-top:10px">{% for m in lama %}{{ pilihan(m) }}{% endfor %}</div>
+</details>
+{% endif %}
 <style>.teks-ubin{display:flex;flex-direction:column;gap:2px}.teks-ubin b{font-size:19px}</style>

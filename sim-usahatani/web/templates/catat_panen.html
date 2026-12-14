@@ -34,8 +34,6 @@
     <button type="submit" class="tombol besar penuh">Simpan</button>
   </section>
 </form>
-<details class="lipat kartu"><summary>Lihat panen sebelumnya</summary>
-  <div class="daftar">{% for p in terakhir %}<div class="baris antara"><div><div>{{ p['komoditas']|capitalize }}</div><div class="kecil">{{ p['tanggal']|tgl }}</div></div><b class="angka">{{ p['kg']|angka }} kg</b></div>{% else %}<div class="kecil">Belum ada catatan.</div>{% endfor %}</div>
-</details>
+<a class="kecil" href="{{ url_for('catatan') }}" style="text-align:center;padding:8px">Salah catat? <b class="daun">Lihat catatan sebelumnya</b></a>
 {% endif %}
 {% endblock %}

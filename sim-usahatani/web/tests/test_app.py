@@ -251,3 +251,38 @@ def test_ubah_harga_bentrok_tanggal_ditolak(klien):
     hid = _id_terakhir("harga_harian")
     r = kirim(klien, f"/catatan/harga/{hid}/ubah", {"tanggal": "2026-12-01", "komoditas": "padi", "harga": "6.200"})
     assert "sudah ada" in r.get_data(as_text=True)
+
+
+# ---- kemudahan pakai
+def test_menu_pemilik_ringkas_dan_harga_lewat_catat(klien):
+    t = masuk(klien).get_data(as_text=True)
+    menu = t.split('aria-label="Menu bawah"')[1]
+    assert "Harga" not in menu and "Catat" in menu and "Laporan" in menu
+    assert "/harga" in klien.get("/catat/menu").get_data(as_text=True)
+
+
+def test_laporan_bahasa_petani(klien):
+    masuk(klien)
+    t = klien.get("/laporan?musim=1").get_data(as_text=True)
+    utama = t.split("Istilah untuk laporan ilmiah")[0]
+    assert "Setiap <b>Rp100</b> modal kembali jadi <b>Rp129</b>" in utama
+    assert "Rp1,29" not in t and "(π)" not in utama and "rumus 2.8" not in utama
+    assert "1,29" in t.split("Istilah untuk laporan ilmiah")[1]   # istilah ilmiah tetap tersedia untuk dosen
+
+
+def test_beranda_langkah_awal_untuk_pengguna_baru(klien):
+    masuk(klien)
+    assert "Mulai dari sini" not in klien.get("/").get_data(as_text=True)
+    import db
+    k = db.connect()
+    k.execute("DELETE FROM biaya")
+    k.commit()
+    t = klien.get("/").get_data(as_text=True)
+    assert "Mulai dari sini" in t and "Catat uang keluar pertama" in t
+
+
+def test_musim_selesai_dipisah_saat_catat_panen(klien):
+    masuk(klien)
+    t = klien.get("/catat/panen").get_data(as_text=True)
+    assert "Musim yang sudah selesai" in t
+    assert t.index("musim sekarang") < t.index("Musim yang sudah selesai")

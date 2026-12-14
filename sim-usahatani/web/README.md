@@ -45,7 +45,7 @@ Basis data SQLite dibuat otomatis di `data/tani.db` beserta **data contoh ilustr
 | Catat Pengeluaran | `/catat` | Pemilik Kebun |
 | Catat Hasil Panen | `/catat/panen` | Pemilik Kebun |
 | Catat Penjualan ke Pengepul | `/catat/jual` | Pemilik Kebun |
-| Update Harga Harian | `/harga` | Pemilik Kebun |
+| Update Harga Harian | `/harga` (menu Catat → Harga hari ini) | Pemilik Kebun |
 | Kelola Musim Tanam | `/musim` | Pemilik Kebun |
 | Lihat Dashboard | `/` | Pemilik Kebun |
 | Lihat Laporan Laba Rugi (+ Cetak) | `/laporan` → tombol Unduh PDF (dialog cetak browser) | Pemilik Kebun |
@@ -57,7 +57,7 @@ Basis data SQLite dibuat otomatis di `data/tani.db` beserta **data contoh ilustr
 python -m pytest -q
 ```
 
-Menguji (27 tes) rumus (2.1)–(2.8) dengan angka contoh (TR Rp8.040.000, TC Rp6.240.000, HPP Rp5.200, R/C 1,29, biaya bersama terbagi habis Rp600.000) serta alur login, hak akses, validasi "data lengkap?", update harga, dan laporan.
+Menguji (34 tes) rumus (2.1)–(2.8) dengan angka contoh (TR Rp8.040.000, TC Rp6.240.000, HPP Rp5.200, R/C 1,29, biaya bersama terbagi habis Rp600.000) serta alur login, hak akses, validasi "data lengkap?", update harga, dan laporan.
 
 ## Struktur
 

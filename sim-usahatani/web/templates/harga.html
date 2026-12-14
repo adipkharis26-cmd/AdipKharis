@@ -1,4 +1,4 @@
-{% from "_ikon.html" import ikon %}{% extends "base.html" %}{% set aktif = 'harga' %}
+{% from "_ikon.html" import ikon %}{% extends "base.html" %}{% set aktif = 'catat' %}
 {% block judul %}Harga Hari Ini{% endblock %}
 {% macro status(h) -%}
   {%- if h.margin is none %}<div class="status-harga kosong" id="st-{{ h.komoditas }}">Modal belum bisa dihitung</div>
@@ -6,26 +6,26 @@
   {%- else %}<div class="status-harga turun" id="st-{{ h.komoditas }}">Rugi {{ (-h.margin)|rp }} setiap kg</div>{% endif %}
 {%- endmacro %}
 {% block isi %}
-<div><h1 class="tanya">Harga dari pengepul</h1><p class="kecil" style="margin:6px 0 0">Isi harga per kilo hari ini. Yang tidak berubah boleh dikosongkan.</p></div>
+<div class="atas-langkah"><a class="kembali" href="{{ url_for('catat_menu') }}" style="display:inline-flex;align-items:center">‹ Kembali</a></div>
+<div><h1 class="tanya">Harga dari pengepul</h1><p class="kecil" style="margin:6px 0 0">Isi harga per kilo. Tanaman yang harganya tidak berubah boleh dikosongkan.</p></div>
 <form method="post" style="display:flex;flex-direction:column;gap:18px" novalidate>
   <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  {% set isi = {} %}{% include "_tanggal.html" %}
   <div class="grid tiga">
     {% for h in data %}
     <section class="kartu">
-      <div class="baris"><span class="inisial {{ h.komoditas }}">{{ h.komoditas[0]|upper }}</span>
-        <div class="tumbuh"><h2 style="font-size:20px">{{ h.komoditas|capitalize }}</h2>
-          <div class="kecil">Harga terakhir: <b style="color:var(--tinta)">{{ h.sekarang and (h.sekarang['harga_per_kg']|rp) or 'belum ada' }}</b></div></div></div>
+      <div><h2 style="font-size:22px">{{ h.komoditas|capitalize }}</h2>
+        <div class="kecil">Harga terakhir: <b style="color:var(--tinta)">{{ h.sekarang and (h.sekarang['harga_per_kg']|rp) or 'belum ada' }}</b>{% if h.sekarang %} ({{ h.sekarang['tanggal']|tgl }}){% endif %}</div></div>
       <label class="layar-angka" style="background:var(--latar);padding:12px 16px"><b>Rp</b>
-        <input name="{{ h.komoditas }}" inputmode="numeric" autocomplete="off" placeholder="{{ h.sekarang and (h.sekarang['harga_per_kg']|angka) or '0' }}"
+        <input name="{{ h.komoditas }}" inputmode="numeric" autocomplete="off" placeholder="ketik harga"
           data-angka data-hpp="{{ h.hpp or 0 }}" data-sekarang="{{ h.sekarang['harga_per_kg'] if h.sekarang else 0 }}" data-status="#st-{{ h.komoditas }}"
-          aria-label="Harga {{ h.komoditas }} hari ini per kilo" style="font-size:30px"></label>
+          aria-label="Harga {{ h.komoditas }} per kilo" style="font-size:30px"></label>
       {{ status(h) }}
       <div class="kecil">Modal Bapak: <b style="color:var(--tinta)">{{ h.hpp|rp }}</b> per kg</div>
     </section>
     {% endfor %}
   </div>
-  {% set isi = {} %}{% include "_tanggal.html" %}
-  <div class="tempel-bawah"><button class="tombol besar penuh" type="submit">Simpan Harga</button></div>
+  <button class="tombol besar penuh" type="submit">Simpan Harga</button>
 </form>
 <details class="lipat kartu">
   <summary>Lihat harga hari-hari sebelumnya</summary>

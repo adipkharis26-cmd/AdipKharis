@@ -40,8 +40,6 @@
     <button type="submit" class="tombol besar penuh">Simpan</button>
   </section>
 </form>
-<details class="lipat kartu"><summary>Lihat penjualan sebelumnya</summary>
-  <div class="daftar">{% for j in terakhir %}<div class="baris antara"><div><div>{{ j['komoditas']|capitalize }} · {{ j['kg']|angka }} kg</div><div class="kecil">{{ j['tanggal']|tgl }} · {{ j['pengepul'] or '–' }}</div></div><b class="angka">{{ (j['kg']*j['harga_per_kg'])|rp }}</b></div>{% else %}<div class="kecil">Belum ada catatan.</div>{% endfor %}</div>
-</details>
+<a class="kecil" href="{{ url_for('catatan') }}" style="text-align:center;padding:8px">Salah catat? <b class="daun">Lihat catatan sebelumnya</b></a>
 {% endif %}
 {% endblock %}

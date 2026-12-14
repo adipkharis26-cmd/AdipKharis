@@ -196,7 +196,17 @@ def beranda():
     lalu = c.execute("SELECT id FROM musim WHERE selesai IS NOT NULL ORDER BY selesai DESC LIMIT 1").fetchone()
     ring_lalu = hitung.ringkasan(c, lalu["id"]) if lalu else None
     harga = [hitung.harga_terakhir(c, k) for k in KOMODITAS]
-    return render_template("beranda.html", berjalan=berjalan, rb=ring_berjalan, rl=ring_lalu, harga=harga)
+    hari_ini = date.today().isoformat()
+    # langkah awal untuk pengguna baru: tampil selama salah satu belum dikerjakan
+    mulai = [("Buka musim tanam", "padi atau jagung yang sedang ditanam", url_for("kelola_musim"), bool(aktif)),
+             ("Catat uang keluar pertama", "misalnya beli benih atau pupuk", url_for("catat"),
+              c.execute("SELECT 1 FROM biaya LIMIT 1").fetchone() is not None),
+             ("Isi harga dari pengepul", "supaya kelihatan untung atau rugi", url_for("harga"),
+              c.execute("SELECT 1 FROM harga_harian LIMIT 1").fetchone() is not None)]
+    harga_belum = not c.execute("SELECT 1 FROM harga_harian WHERE tanggal=?", (hari_ini,)).fetchone()
+    return render_template("beranda.html", berjalan=berjalan, rb=ring_berjalan, rl=ring_lalu, harga=harga,
+                           mulai=mulai if not all(x[3] for x in mulai) else None, harga_belum=harga_belum,
+                           hari_ini=hari_ini)
 
 
 # ---------------------------------------------------------------- pencatatan
