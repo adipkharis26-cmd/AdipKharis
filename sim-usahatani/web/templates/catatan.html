@@ -1,5 +1,6 @@
 {% extends "base.html" %}{% set aktif = 'catat' %}
-{% block judul %}Catatan sebelumnya{% endblock %}
+{% block judul %}Catatan sebelumnya<style>.catatan-baris{flex-wrap:wrap;row-gap:8px}.catatan-baris .tumbuh{flex:1 1 220px}</style>
+{% endblock %}
 {% block isi %}
 <div class="atas-langkah"><a class="kembali" href="{{ url_for('catat_menu') }}" style="display:inline-flex;align-items:center">‹ Kembali</a></div>
 <h1 class="tanya">Catatan sebelumnya</h1>
@@ -7,8 +8,8 @@
 {% for kunci, (nama, _) in jenis.items() %}
 <details class="lipat kartu" {{ 'open' if loop.first }}><summary>{{ nama }}</summary>
   <div class="daftar">{% for b in data[kunci] %}
-    <div class="baris antara">
-      <div>{{ ringkas(kunci, b) }}{% if b['diubah'] %}<div class="kecil">diubah {{ b['diubah']|tgl }}</div>{% endif %}</div>
+    <div class="baris antara catatan-baris">
+      <div class="tumbuh">{{ ringkas(kunci, b) }}{% if b['diubah'] %}<div class="kecil">diubah {{ b['diubah']|tgl }}</div>{% endif %}</div>
       <div style="display:flex;gap:8px">
         <a class="tombol lembut kecil-t" style="height:44px" href="{{ url_for('ubah_catatan', jenis=kunci, cid=b['id']) }}">Ubah</a>
         <form method="post" action="{{ url_for('hapus_catatan', jenis=kunci, cid=b['id']) }}">
@@ -20,4 +21,5 @@
   </div>
 </details>
 {% endfor %}
+<style>.catatan-baris{flex-wrap:wrap;row-gap:8px}.catatan-baris .tumbuh{flex:1 1 220px}</style>
 {% endblock %}
