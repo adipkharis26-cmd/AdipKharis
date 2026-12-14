@@ -59,7 +59,7 @@ Kalau dosen tanya *"kenapa dibagi T, bukan 12?"* → jawab: kalau dibagi 12, bia
 
 - **Responsif** = satu web, dua susunan: HP pakai menu bawah (mudah dijangkau jempol di lahan), komputer pakai menu samping dan beberapa kolom (enak untuk baca laporan).
 - **Prinsip desain:** satu angka penting dibuat besar, teks sesedikit mungkin, satu warna utama (hijau daun), status untung/rugi pakai pil hijau/cokelat.
-- **Nama menu dipersingkat:** use case *Catat Pengeluaran* = menu **Catat Biaya**; *Update Harga Harian* = menu **Harga Hari Ini**.
+- **Menu dibuat empat saja:** Beranda, Catat, Laporan, Akun. *Catat Pengeluaran* ada di menu **Catat → Uang keluar**; *Update Harga Harian* ada di **Catat → Harga hari ini**. Istilah ilmiah diganti bahasa petani (pendapatan = untung, HPP = modal per kilo); istilah aslinya tetap ada di bagian "Istilah untuk laporan ilmiah" pada halaman Laporan.
 - **Font Plus Jakarta Sans** dibuat oleh desainer Indonesia — bisa disebut kalau ditanya alasan memilih font.
 - **Angka di desain konsisten:** Rp8.040.000 − Rp6.240.000 = Rp1.800.000; HPP = 6.240.000 ÷ 1.200 kg = Rp5.200; R/C = 1,29 (angka ilustrasi).
 

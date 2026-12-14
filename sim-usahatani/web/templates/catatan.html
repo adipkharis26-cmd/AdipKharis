@@ -14,7 +14,7 @@
         <a class="tombol lembut kecil-t" style="height:44px" href="{{ url_for('ubah_catatan', jenis=kunci, cid=b['id']) }}">Ubah</a>
         <form method="post" action="{{ url_for('hapus_catatan', jenis=kunci, cid=b['id']) }}">
           <input type="hidden" name="csrf" value="{{ csrf_token() }}">
-          <button class="tombol lembut kecil-t" style="height:44px;color:#b3261e" onclick="return confirm('Hapus catatan ini?\n{{ ringkas(kunci, b)|e }}')">Hapus</button>
+          <button class="tombol lembut kecil-t" style="height:44px;color:#b3261e" data-tanya="Hapus catatan ini?" data-rinci="{{ ringkas(kunci, b) }}" data-ya="Ya, hapus">Hapus</button>
         </form>
       </div>
     </div>{% else %}<div class="kecil">Belum ada catatan.</div>{% endfor %}

@@ -15,7 +15,7 @@
         <div class="kecil">{{ m['petak'] }} · mulai {{ m['mulai']|tgl }} · kira-kira {{ m['lama_bulan']|angka }} bulan</div>
         {% if not m['selesai'] %}
         <form method="post"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="aksi" value="tutup"><input type="hidden" name="id" value="{{ m['id'] }}">
-          <button class="tombol lembut kecil-t" onclick="return confirm('Tutup musim {{ m['komoditas'] }}? Panen sudah selesai?')">Tutup musim (panen selesai)</button></form>
+          <button class="tombol lembut kecil-t" data-tanya="Tutup musim {{ m['komoditas'] }}?" data-rinci="Lakukan ini kalau panen sudah selesai. Musim yang ditutup tidak bisa dipilih lagi saat mencatat." data-ya="Ya, tutup">Tutup musim (panen selesai)</button></form>
         {% endif %}
       </div>
     {% else %}<div class="kecil">Belum ada musim.</div>{% endfor %}

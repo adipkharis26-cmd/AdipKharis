@@ -174,4 +174,24 @@
     }
     el.addEventListener('input', segarkan); el.addEventListener('change', segarkan); segarkan();
   });
+  // tanya dulu sebelum menghapus/menutup, dengan kotak besar yang mudah dibaca
+  document.querySelectorAll('[data-tanya]').forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      if (b.dataset.yakin) return;
+      e.preventDefault();
+      var d = document.createElement('div');
+      d.className = 'konfirmasi-latar';
+      d.innerHTML = '<div class="konfirmasi" role="dialog" aria-modal="true"><b class="konfirmasi-judul"></b><p class="konfirmasi-rinci"></p>' +
+        '<div class="konfirmasi-tombol"><button type="button" class="tombol lembut batal">Batal</button><button type="button" class="tombol bahaya ya"></button></div></div>';
+      d.querySelector('.konfirmasi-judul').textContent = b.dataset.tanya;
+      d.querySelector('.konfirmasi-rinci').textContent = b.dataset.rinci || '';
+      d.querySelector('.ya').textContent = b.dataset.ya || 'Ya';
+      function tutup() { d.remove(); }
+      d.addEventListener('click', function (ev) { if (ev.target === d) tutup(); });
+      d.querySelector('.batal').addEventListener('click', tutup);
+      d.querySelector('.ya').addEventListener('click', function () { b.dataset.yakin = '1'; tutup(); b.click(); });
+      document.body.appendChild(d);
+      d.querySelector('.batal').focus();
+    });
+  });
 })();

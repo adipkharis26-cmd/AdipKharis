@@ -63,7 +63,7 @@ Diagram ini menjawab rumusan masalah kedua tentang pencatatan harga jual harian 
 
 ::gambar assets/04-activity-update-harga.png | Gambar 4.5 Activity Diagram Update Harga Harian
 
-Pemilik memilih menu Harga Harian, lalu sistem memperlihatkan harga terakhir yang tercatat untuk padi, jagung, dan pisang. Pemilik memasukkan harga yang diperoleh dari pengepul pada hari itu kemudian menyimpannya. Sistem merekam harga tersebut bersama tanggalnya dan menghitung selisihnya terhadap HPP menggunakan rumus (2.7). Apabila harga berada di atas HPP, sistem menampilkan besar keuntungan per kilogram; apabila berada di bawahnya, sistem memberikan peringatan bahwa harga belum menutup modal.
+Pemilik membuka menu Catat lalu memilih Harga hari ini, kemudian sistem memperlihatkan harga terakhir yang tercatat untuk padi, jagung, dan pisang. Pemilik memasukkan harga yang diperoleh dari pengepul pada hari itu kemudian menyimpannya. Sistem merekam harga tersebut bersama tanggalnya dan menghitung selisihnya terhadap HPP menggunakan rumus (2.7). Apabila harga berada di atas HPP, sistem menampilkan besar keuntungan per kilogram; apabila berada di bawahnya, sistem memberikan peringatan bahwa harga belum menutup modal.
 
 ### 4.2.4 Activity Diagram Lihat Laporan Laba Rugi
 
@@ -87,7 +87,9 @@ Sembilan use case lainnya memiliki alur yang lebih sederhana. Diagramnya disajik
 
 ## 4.3 Tampilan Antarmuka Pengguna
 
-Antarmuka dirancang di Figma sebagai web responsif, yaitu satu rancangan yang menyesuaikan diri dengan dua ukuran layar. Pada HP (360 piksel), isi disusun dalam satu kolom dengan menu di bagian bawah agar mudah dijangkau ibu jari saat mencatat di lahan. Pada komputer (1280 piksel), menu berpindah ke sisi kiri dan isi dibagi menjadi beberapa kolom sehingga ringkasan dan tabel dapat dibaca sekaligus. Gaya visual dibuat sederhana: latar abu kehijauan, kartu putih bersudut bulat, satu warna utama hijau daun, huruf Plus Jakarta Sans, serta label status berbentuk pil berwarna hijau untuk harga di atas modal dan cokelat untuk harga di bawah modal. Setiap gambar berikut menampilkan versi komputer di kiri dan versi HP di kanan. Agar muat pada menu, beberapa nama dipersingkat: use case Catat Pengeluaran tampil sebagai menu Catat Biaya, dan use case Update Harga Harian tampil sebagai menu Harga Hari Ini.
+Antarmuka dirancang di Figma sebagai web responsif, yaitu satu rancangan yang menyesuaikan diri dengan dua ukuran layar. Pada HP (360 piksel), isi disusun dalam satu kolom dengan menu di bagian bawah agar mudah dijangkau ibu jari saat mencatat di lahan. Pada komputer (1280 piksel), menu berpindah ke sisi kiri dan isi dibagi menjadi beberapa kolom sehingga ringkasan dan tabel dapat dibaca sekaligus. Gaya visual dibuat sederhana: latar abu kehijauan, kartu putih bersudut bulat, satu warna utama hijau daun, huruf Plus Jakarta Sans, serta label status berbentuk pil berwarna hijau untuk harga di atas modal dan cokelat untuk harga di bawah modal. Rancangan Figma tersebut kemudian diwujudkan menjadi prototipe web, dan gambar pada subbab ini diambil langsung dari prototipe itu. Setiap gambar menampilkan versi komputer di kiri dan versi HP di kanan.
+
+Agar mudah dipakai oleh pemilik yang tidak terbiasa dengan aplikasi, menu utama dibatasi menjadi empat, yaitu Beranda, Catat, Laporan, dan Akun. Semua kegiatan mencatat dikumpulkan di menu Catat, termasuk use case Update Harga Harian yang tampil sebagai pilihan Harga hari ini. Istilah ilmiah juga diganti dengan bahasa sehari-hari petani, misalnya pendapatan ditulis sebagai untung dan HPP ditulis sebagai modal per kilo.
 
 ### 4.3.1 Halaman Login
 
@@ -99,37 +101,37 @@ Halaman login hanya memuat logo, nama sistem, dua isian, dan tombol Masuk agar p
 
 ::gambar assets/08-ui-dashboard.png | Gambar 4.8 Tampilan Halaman Dashboard
 
-Bagian paling menonjol adalah kartu hijau berisi pendapatan musim terakhir beserta R/C ratio-nya. Di bawahnya tampil harga pengepul hari ini untuk setiap komoditas lengkap dengan selisihnya terhadap HPP, sehingga pemilik dapat menilai harga hanya dengan sekali lihat. Versi komputer menambahkan progres musim berjalan dan komposisi biaya.
+Beranda dibuka dengan sapaan dan tanggal hari ini. Kartu hijau memperlihatkan untung musim yang lalu, jumlah panen, dan modal per kilo, disertai tautan ke laporan. Di sebelahnya terdapat tombol Catat yang besar dan kartu musim yang sedang berjalan beserta modal yang sudah keluar. Bagian bawah memuat harga pengepul hari ini untuk tiap tanaman dengan label Untung atau Rugi per kilogram. Jika harga hari ini belum diisi, sistem menampilkan pengingat. Bagi pengguna baru, Beranda juga menampilkan tiga langkah awal: membuka musim tanam, mencatat uang keluar pertama, dan mengisi harga.
 
 ### 4.3.3 Halaman Catat Pengeluaran
 
 ::gambar assets/09-ui-catat-pengeluaran.png | Gambar 4.9 Tampilan Halaman Catat Pengeluaran
 
-Nominal biaya ditampilkan besar di bagian atas, sedangkan jenis biaya, cara pembayaran (tunai atau tenaga keluarga), dan tujuan biaya dipilih dengan menekan tombol pilihan tanpa mengetik. Pada komputer, daftar catatan terakhir ditampilkan di sisi kanan sebagai pengecekan.
+Pencatatan dibuat satu pertanyaan per layar. Langkah pertama menanyakan untuk apa uangnya, dan pemilik cukup menekan salah satu kotak bergambar, misalnya Benih, Pupuk, atau Tenaga sendiri. Langkah berikutnya menanyakan jumlah rupiah, cara pembayaran, tanaman yang dibiayai, dan tanggal. Tautan Salah catat? di bagian bawah membawa pemilik ke catatan sebelumnya bila ada data yang perlu diperbaiki.
 
 ### 4.3.4 Halaman Update Harga Harian
 
 ::gambar assets/10-ui-harga-harian.png | Gambar 4.10 Tampilan Halaman Update Harga Harian
 
-Setiap komoditas memiliki satu kotak harga besar dengan harga kemarin sebagai pembanding. Label di bawahnya langsung menunjukkan apakah harga berada di atas atau di bawah modal. Versi komputer menambahkan tabel riwayat harga beberapa hari terakhir.
+Halaman ini dibuka dari menu Catat. Pemilik lebih dulu memilih tanggal (hari ini, kemarin, atau tanggal lain), lalu mengisi harga per kilogram untuk tiap tanaman. Harga terakhir ditampilkan sebagai pembanding. Selama pemilik mengetik, label di bawah kotak harga langsung berubah menjadi Untung atau Rugi per kilogram dibandingkan modal per kilo. Riwayat harga hari-hari sebelumnya dapat dibuka di bagian bawah.
 
 ### 4.3.5 Halaman Laporan Laba Rugi
 
 ::gambar assets/11-ui-laporan.png | Gambar 4.11 Tampilan Halaman Laporan Laba Rugi
 
-Laporan dibuka dengan pendapatan bersih dan status kelayakan, diikuti rincian penerimaan, biaya tunai, biaya diperhitungkan, bagian biaya bersama, R/C ratio, dan HPP. Batang komposisi biaya memperlihatkan porsi setiap jenis biaya, dan tombol Unduh PDF tersedia untuk mencetak laporan.
+Laporan dibuka dengan untung musim ini dan status kelayakan. R/C ratio disampaikan dalam kalimat sehari-hari, misalnya "setiap Rp100 modal kembali jadi Rp129". Di bawahnya terdapat tiga angka utama, yaitu uang masuk dari penjualan, modal yang keluar, dan modal per kilo, lalu rincian biaya dan batang yang menunjukkan untuk apa saja modal dipakai. Istilah ilmiah (TR, TC, π, R/C, HPP, dan BEP) tetap tersedia pada bagian yang dapat dibuka untuk keperluan laporan ilmiah. Tombol Unduh PDF dipakai untuk mencetak laporan.
 
 ### 4.3.6 Halaman Catatan Sebelumnya, Ubah, dan Hapus
 
-Halaman Catatan Sebelumnya menampilkan daftar catatan yang sudah dibuat, dengan pilihan Biaya, Panen, Jual, dan Harga. Setiap baris punya tombol Ubah dan Hapus untuk memperbaiki catatan yang salah.
+Halaman Catatan Sebelumnya dibuka dari menu Catat melalui pilihan Salah catat?. Catatan dikelompokkan menjadi uang keluar, hasil panen, hasil dijual, dan harga. Setiap catatan memiliki tombol Ubah dan Hapus. Pada HP, kedua tombol diletakkan di bawah teks catatan agar tidak berdesakan.
 
 ::gambar assets/12-ui-catatan-sebelumnya.png | Gambar 4.12 Tampilan Halaman Catatan Sebelumnya
 
-Tombol Ubah membuka formulir yang sudah berisi data lama. Pemilik cukup memperbaiki bagian yang salah lalu menekan Simpan perubahan.
+Tombol Ubah membuka formulir yang sudah berisi data lama, lengkap dengan keterangan isi catatan saat ini. Pemilik cukup memperbaiki bagian yang salah lalu menekan Simpan perubahan.
 
 ::gambar assets/13-ui-ubah-catatan.png | Gambar 4.13 Tampilan Halaman Ubah Catatan
 
-Tombol Hapus lebih dulu menampilkan pertanyaan konfirmasi agar catatan tidak terhapus karena salah tekan. Setelah pemilik memilih Ya, hapus, laporan dihitung ulang.
+Tombol Hapus lebih dulu menampilkan kotak konfirmasi yang menyebutkan catatan yang akan dihapus, agar catatan tidak hilang karena salah tekan. Setelah pemilik memilih Ya, hapus, laporan dihitung ulang.
 
 ::gambar assets/14-ui-hapus-catatan.png | Gambar 4.14 Tampilan Konfirmasi Hapus Catatan
 
@@ -139,4 +141,4 @@ Halaman ini dipakai mencatat penjualan ke pengepul. Jumlah kilogram dan harga pe
 
 ::gambar assets/15-ui-catat-dijual.png | Gambar 4.15 Tampilan Halaman Catat Hasil Dijual
 
-Layar lain untuk use case yang tersisa, misalnya Catat Hasil Panen, Kelola Musim Tanam, Kelola Pengguna, Kelola Petak Lahan, dan Cetak Laporan, tersedia pada berkas Figma dengan gaya yang sama.
+Layar lain untuk use case yang tersisa, misalnya Catat Hasil Panen, Kelola Musim Tanam, Kelola Pengguna, Kelola Petak Lahan, dan Cetak Laporan, dibuat dengan gaya yang sama dan tersedia pada prototipe web maupun berkas Figma.
