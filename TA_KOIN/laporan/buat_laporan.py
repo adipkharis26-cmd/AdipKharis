@@ -28,7 +28,7 @@ FONT = "Times New Roman"
 DIR = Path(__file__).resolve().parent
 OUT = DIR / "Laporan_TA_Koin_YOLOv13.docx"
 GB = DIR / "gambar"
-DATA = DIR / "data"
+DATA = DIR / "data_7020"   # hasil pembagian 70/20/10
 C = WD_ALIGN_PARAGRAPH.CENTER
 L = WD_ALIGN_PARAGRAPH.LEFT
 JUDUL = ("PENGEMBANGAN APLIKASI PENGENALAN NOMINAL DAN PENGHITUNG TOTAL UANG LOGAM RUPIAH "
@@ -57,7 +57,7 @@ def baca_training(e):
     return dict(epoch=len(rows), best=int(float(best["epoch"])), detik=float(rows[-1]["time"]))
 
 
-EKS = ["E1", "E2", "E3"]
+EKS = ["E1", "E4"]
 MET = {e: baca_metrik(e) for e in EKS}
 RING = {e: baca_ringkasan(e) for e in EKS}
 TRN = {e: baca_training(e) for e in EKS}
@@ -357,10 +357,10 @@ def bab1(doc):
     daftar(doc, [
         "Bagaimana mengembangkan aplikasi yang mengenali nominal koin Rp100, Rp200, Rp500, dan Rp1000 serta "
         "menghitung total nilainya secara _/real-time_/ menggunakan YOLOv13-S?",
-        "Berapa nilai _/precision_/, _/recall_/, F1-_/score_/, dan mAP model YOLOv13-S pada data uji yang berasal "
-        "dari koin fisik yang tidak digunakan saat pelatihan?",
-        "Bagaimana pengaruh augmentasi rotasi, ukuran citra masukan (640 dan 960 piksel), dan penambahan data "
-        "sintetis banyak koin terhadap kinerja model?",
+        "Berapa nilai _/precision_/, _/recall_/, F1-_/score_/, dan mAP model YOLOv13-S pada data uji yang tidak "
+        "digunakan saat pelatihan?",
+        "Bagaimana pengaruh penambahan data sintetis berisi 1 sampai 3 koin dengan latar beragam terhadap kinerja "
+        "model?",
         "Berapa kecepatan deteksi aplikasi, dinyatakan dalam _/frame per second_/ (FPS), saat dijalankan pada "
         "laptop?",
     ])
@@ -395,10 +395,10 @@ def bab1(doc):
     daftar(doc, [
         "Mengembangkan aplikasi yang mengenali nominal koin Rp100, Rp200, Rp500, dan Rp1000 serta menghitung "
         "total nilainya secara _/real-time_/ menggunakan YOLOv13-S.",
-        "Mengukur _/precision_/, _/recall_/, F1-_/score_/, dan mAP model YOLOv13-S pada data uji yang berasal dari "
-        "koin fisik yang tidak digunakan saat pelatihan.",
-        "Membandingkan pengaruh augmentasi rotasi, ukuran citra masukan 640 dan 960 piksel, dan penambahan data "
-        "sintetis banyak koin terhadap kinerja model.",
+        "Mengukur _/precision_/, _/recall_/, F1-_/score_/, dan mAP model YOLOv13-S pada data uji yang tidak "
+        "digunakan saat pelatihan.",
+        "Mengetahui pengaruh penambahan data sintetis berisi 1 sampai 3 koin dengan latar beragam terhadap kinerja "
+        "model.",
         "Mengukur kecepatan deteksi aplikasi dalam FPS saat dijalankan pada laptop.",
     ])
 
@@ -408,7 +408,7 @@ def bab1(doc):
         "Bagi pengguna, aplikasi membantu menghitung total nilai sejumlah koin dengan lebih cepat daripada "
         "penghitungan manual.",
         "Bagi bidang akademik, penelitian ini memberikan contoh penerapan YOLOv13 pada uang logam Rupiah beserta "
-        "evaluasi pada data uji yang dipisahkan per koin fisik.",
+        "evaluasi pada data uji yang tidak digunakan saat pelatihan.",
         "Bagi peneliti, penelitian ini menjadi sarana menerapkan pengetahuan _/computer vision_/ dan _/deep "
         "learning_/ dari tahap pengumpulan data sampai pengembangan aplikasi.",
     ])
@@ -706,7 +706,7 @@ def bab3(doc):
              "data validasi dipakai untuk memantau dan memilih model terbaik selama pelatihan, dan data uji dipakai "
              "untuk menilai model di akhir.")
     isi(doc, "Pembagian dilakukan per video, bukan per citra. Satu video berisi satu sisi dari satu koin, dan "
-             "kedelapan citra dari video yang sama selalu masuk ke bagian yang sama. Cara ini dipilih karena citra "
+             "semua citra dari video yang sama selalu masuk ke bagian yang sama. Cara ini dipilih karena citra "
              "dari satu video sangat mirip satu sama lain. Bila citra dari video yang sama tersebar ke data latih dan "
              "data uji, model seolah-olah diuji dengan citra yang sudah pernah dilihatnya, sehingga hasil uji menjadi "
              "terlalu tinggi. Dengan pembagian per video, sisi koin pada data uji tidak pernah dilihat model saat "
@@ -745,7 +745,7 @@ def bab3(doc):
     daftar(doc, [
         "Ekspor dataset dari Roboflow versi 1 hanya menggunakan _/auto-orient_/ (menyesuaikan arah citra dengan "
         "data EXIF). Roboflow tidak digunakan untuk mengubah ukuran citra maupun augmentasi.",
-        "Pengubahan ukuran ke 640 atau 960 piksel dilakukan otomatis oleh YOLOv13 saat pelatihan.",
+        "Pengubahan ukuran ke 640 piksel dilakukan otomatis oleh YOLOv13 saat pelatihan.",
         "Kotak label diubah menjadi poligon elips 32 titik yang tepat berada di dalam kotak. Alasannya, koin "
         "berbentuk lingkaran, dan augmentasi rotasi pada kotak biasa membuat kotak hasil rotasi melebar (pada uji "
         "awal rata-rata 24% dan paling besar 41%), sedangkan rotasi poligon elips menghasilkan kotak yang tetap "
@@ -753,7 +753,7 @@ def bab3(doc):
         "Augmentasi _/copy-paste_/ bawaan YOLOv13 menjadi aktif bila label berupa poligon, sehingga nilainya "
         "diatur 0 pada semua eksperimen agar hanya variabel yang diuji yang berubah.",
         "Sebelum pelatihan, notebook memeriksa secara otomatis bahwa kelas setiap citra sesuai nama berkasnya, "
-        "setiap citra berisi satu kotak, dan setiap koin berada pada split yang benar. Pelatihan dihentikan bila "
+        "setiap citra berisi satu kotak, dan setiap video berada pada bagian data yang benar. Pelatihan dihentikan bila "
         "ada ketidaksesuaian.",
     ])
 
@@ -773,7 +773,7 @@ def bab3(doc):
              "dikerjakan per kelompok kelas. Pemeriksaan menemukan bahwa 32 citra sisi tokoh Rp500 desain 2016 "
              "awalnya diberi kelas sisi_garuda; label tersebut diperbaiki menjadi rp500. Setelah perbaikan, seluruh "
              "302 citra diperiksa secara data: setiap citra berisi tepat satu kotak, kelas sesuai aturan Tabel 3.5 "
-             "berdasarkan nama berkas, dan split sesuai Tabel 3.2. Pemeriksaan visual hanya dilakukan pada contoh "
+             "berdasarkan nama berkas, dan pembagian data sesuai Tabel 3.2. Pemeriksaan visual hanya dilakukan pada contoh "
              "citra, bukan pada setiap citra; hal ini dicatat sebagai keterbatasan. Contoh hasil anotasi "
              "ditunjukkan pada Gambar 3.2. Kotak merah adalah kotak label, dan tulisan kuning di atasnya adalah "
              "nama kelas.")
@@ -786,43 +786,45 @@ def bab3(doc):
              "penyesuaian teknis diperlukan: fungsi np.trapz pada pustaka diganti dengan np.trapezoid karena "
              "fungsi lama tidak tersedia pada NumPy versi baru, dan pengiriman data analitik pustaka dimatikan "
              "(sync=False).")
-    isi(doc, "Empat eksperimen dijalankan. Setiap eksperimen hanya mengubah satu variabel dibandingkan E1 "
-             "(Tabel 3.6).")
+    isi(doc, "Dua eksperimen dijalankan dan dibandingkan (Tabel 3.6). E1 adalah model dasar yang dilatih dengan "
+             "pengaturan bawaan. E4 sama dengan E1, tetapi data latihnya ditambah data sintetis (subbab 3.8). Nama "
+             "E2 dan E3 dipakai pada percobaan sebelumnya (augmentasi rotasi dan ukuran citra 960 piksel) dengan "
+             "pembagian data yang lama. Kedua percobaan itu tidak dilanjutkan setelah pembagian data diubah menjadi "
+             "70/20/10, sehingga tidak dilaporkan.")
     caption(doc, "Tabel", "3.6", "Rancangan eksperimen")
     tabel(doc, [
-        ["Eksperimen", "Ukuran citra", "Batch", "Variabel yang diubah"],
-        ["E1", "640", "16", "Tidak ada (pengaturan bawaan, pembanding)"],
-        ["E2", "640", "16", "Augmentasi rotasi acak 0 sampai 180 derajat (degrees=180)"],
-        ["E3", "960", "8", "Ukuran citra masukan 960 piksel"],
-        ["E4", "640", "16", "Penambahan data sintetis banyak koin (subbab 3.8)"],
+        ["Eksperimen", "Ukuran citra", "Batch", "Data latih"],
+        ["E1", "640", "16", "207 citra asli"],
+        ["E4", "640", "16", "207 citra asli + 800 citra sintetis"],
     ], [2.4, 2.4, 1.6, 7.6])
-    isi(doc, "Pengaturan yang sama untuk semua eksperimen adalah: maksimal 100 _/epoch_/, _/patience_/ 30 (pelatihan "
-             "berhenti bila mAP validasi tidak membaik selama 30 _/epoch_/), _/seed_/ 42, mode _/deterministic_/, dan "
-             "augmentasi bawaan YOLOv13 lainnya tidak diubah.")
+    isi(doc, "Pengaturan yang sama untuk kedua eksperimen adalah: paling banyak 100 _/epoch_/ (putaran pelatihan), "
+             "_/patience_/ 30 (pelatihan berhenti otomatis bila hasil validasi tidak membaik selama 30 _/epoch_/), "
+             "_/seed_/ 42 (angka acak yang sama agar hasil dapat diulang), dan augmentasi bawaan YOLOv13 lainnya "
+             "tidak diubah.")
 
     sub(doc, "3.8 Proses Training Model")
-    isi(doc, "Pelatihan dijalankan di Google Colab dengan GPU NVIDIA Tesla T4. Dataset diunduh dari Roboflow, diperiksa "
-             "otomatis, lalu dilatih. Bobot terbaik (best.pt), bobot terakhir (last.pt), grafik, dan metrik disimpan "
-             "ke Google Drive. Bila sesi Colab terputus, notebook melanjutkan pelatihan dari last.pt.")
-    isi(doc, "Pada pengujian awal aplikasi, model E1 sampai E3 gagal pada foto berlatar gelap bergambar dan foto "
-             "berisi banyak koin (subbab 4.5). Penyebab yang paling mungkin adalah seluruh citra dataset berlatar "
-             "kertas putih dan berisi tepat satu koin. Karena peneliti tidak merekam ulang, E4 menambahkan data "
-             "sintetis dengan teknik _/copy-paste_/ (Ghiasi dkk., 2021) dengan aturan berikut.")
+    isi(doc, "Pelatihan dijalankan di Google Colab dengan GPU NVIDIA Tesla T4. Dataset diunduh dari Roboflow, dibagi "
+             "70/20/10, diperiksa otomatis, lalu dilatih. Bobot terbaik (best.pt), bobot terakhir (last.pt), grafik, "
+             "dan metrik disimpan ke Google Drive. Bila sesi Colab terputus, pelatihan dilanjutkan dari last.pt.")
+    isi(doc, "Seluruh citra dataset berlatar kertas putih dan berisi satu koin, sedangkan aplikasi dipakai untuk 1 "
+             "sampai 3 koin di atas alas yang beragam. Untuk mendekati kondisi tersebut tanpa merekam ulang, E4 "
+             "menambahkan data sintetis, yaitu citra buatan yang disusun dari potongan koin asli, dengan teknik "
+             "_/copy-paste_/ (Ghiasi dkk., 2021). Aturannya adalah sebagai berikut.")
     daftar(doc, [
-        "Setiap koin dipotong dari citranya menggunakan elips sesuai kotak label, dengan tepi yang dihaluskan.",
+        "Setiap koin dipotong dari citranya mengikuti bentuk elips kotak label, dengan tepi yang dihaluskan.",
         "Satu sampai tiga koin ditempel pada satu latar dengan diameter 8% sampai 35% sisi pendek citra "
         "(pembesaran paling banyak 2,5 kali), diputar 0 sampai 360 derajat, diberi variasi kecerahan dan bayangan, "
         "dan tidak saling menumpuk.",
         "Latar terdiri atas 35% potongan citra asli di luar daerah koin dan 65% latar acak (warna polos, gradasi, "
         "pola warna, serta bentuk dan tulisan). Kecerahan seluruh citra diacak 0,45 sampai 1,15 kali, 20% citra "
-        "dikaburkan, dan 10% citra tidak berisi koin sebagai contoh negatif.",
+        "dikaburkan, dan 10% citra tidak berisi koin sebagai contoh latar kosong.",
         "Jumlah citra sintetis adalah 800 untuk data latih, 160 untuk data validasi, dan 200 untuk data uji "
-        "sintetis. Koin dan latar setiap split hanya diambil dari split yang sama, sehingga tidak terjadi "
-        "kebocoran data.",
-        "Data uji asli (39 citra) tidak diubah agar hasil E4 dapat dibandingkan dengan E1 sampai E3. Data uji "
-        "sintetis dilaporkan terpisah.",
+        "sintetis. Koin dan latar setiap bagian data hanya diambil dari bagian yang sama, sehingga koin uji tidak "
+        "pernah masuk ke data latih.",
+        "Data uji asli (39 citra) tidak diubah, sehingga E1 dan E4 dinilai dengan data uji yang sama. Hasil pada "
+        "data uji sintetis dilaporkan terpisah.",
     ])
-    gambar(doc, "sintetis.jpg", lebar_cm=13)
+    isi(doc, "[[Gambar 3.3 contoh citra sintetis 1 sampai 3 koin: simpan gambar hasil sel 7 notebook saat EKSPERIMEN = E4]]")
     caption(doc, "Gambar", "3.3", "Contoh citra sintetis E4 beserta kotak labelnya")
 
     sub(doc, "3.9 Pengembangan Aplikasi")
@@ -852,7 +854,7 @@ def bab3(doc):
     tabel(doc, [
         ["No", "Pengujian", "Data", "Ukuran keberhasilan"],
         ["1", "Pengujian dataset", "Data uji 39 citra (5 video) yang tidak dilatih; data uji sintetis 200 "
-                                   "citra (khusus E4)", "_/Precision_/, _/recall_/, F1, mAP50"],
+                                   "citra", "_/Precision_/, _/recall_/, F1, mAP50"],
         ["2", "Pengujian gambar", "Foto ponsel peneliti, 1 sampai 3 koin",
          "Persentase foto dengan total tepat"],
         ["3", "Pengujian video", "Berkas video koin", "Kesesuaian total dengan jumlah sebenarnya; FPS"],
@@ -863,150 +865,129 @@ def bab3(doc):
 
     sub(doc, "3.11 Metode Evaluasi")
     isi(doc, "Evaluasi dataset menggunakan fungsi validasi YOLOv13 pada data validasi dan data uji, dengan ambang IoU "
-             "0,50 untuk mAP50. Nilai F1 dihitung dari _/precision_/ dan _/recall_/ dengan rumus F1 pada subbab 2.8. _/Confusion "
-             "matrix_/ data uji digunakan untuk melihat kelas yang tertukar. Model final dipilih berdasarkan mAP50 "
-             "data validasi, bukan data uji, agar data uji tetap menjadi penilaian akhir yang tidak memengaruhi "
-             "pemilihan model.")
-    isi(doc, "Evaluasi aplikasi menggunakan persentase foto atau bingkai dengan total yang tepat, yaitu jumlah foto "
-             "yang total hitungan aplikasinya sama dengan total sebenarnya dibagi jumlah seluruh foto. Kecepatan "
-             "diukur dalam FPS (subbab 2.8) menggunakan opsi --tanpa-jendela dan --maks-frame pada aplikasi.")
-
+             "0,50 untuk mAP50. Nilai F1 dihitung dari _/precision_/ dan _/recall_/ dengan rumus F1 pada subbab 2.8. "
+             "_/Confusion matrix_/ data uji digunakan untuk melihat kelas yang tertukar.")
+    isi(doc, "Model final dipilih berdasarkan mAP50 pada 56 citra validasi asli, bukan pada data uji, agar data uji "
+             "tetap menjadi penilaian akhir yang tidak ikut menentukan pilihan model. Citra validasi sintetis E4 tidak "
+             "diikutkan dalam pemilihan ini, supaya E1 dan E4 dibandingkan dengan citra validasi yang sama.")
+    isi(doc, "Evaluasi aplikasi menggunakan persentase foto dengan total yang tepat, yaitu jumlah foto yang total "
+             "hitungan aplikasinya sama dengan total sebenarnya dibagi jumlah seluruh foto. Kecepatan diukur dalam "
+             "FPS (subbab 2.8) menggunakan opsi --tanpa-jendela dan --maks-frame pada aplikasi.")
 
 # ------------------------------------------------------------------ BAB IV
-def tabel_ringkas(split):
-    baris = [["Eksperimen", "Precision", "Recall", "F1", "mAP50", "mAP50-95"]]
-    for e in EKS:
-        m = MET[e][(split, "SEMUA")]
-        baris.append([e, angka(m["precision"]), angka(m["recall"]), angka(f1(m["precision"], m["recall"])),
-                      angka(m["mAP50"]), angka(m["mAP50-95"])])
-    baris.append(["E4", "[[menunggu]]", "[[menunggu]]", "[[menunggu]]", "[[menunggu]]", "[[menunggu]]"])
-    return baris
+VAL_ASLI_E4 = {"precision": 0.990, "recall": 0.994, "mAP50": 0.995}   # E4 pada 56 citra validasi asli (data_7020/E4_valid_asli.csv)
+
+
+def baris_metrik(nama, m):
+    return [nama, angka(m["precision"]), angka(m["recall"]), angka(f1(m["precision"], m["recall"])), angka(m["mAP50"])]
 
 
 def tabel_kelas():
-    baris = [["Kelas", "E1 P", "E1 R", "E1 F1", "E1 mAP50", "E2 mAP50", "E3 P", "E3 R", "E3 F1", "E3 mAP50"]]
+    baris = [["Kelas", "E1 P", "E1 R", "E1 mAP50", "E4 P", "E4 R", "E4 mAP50"]]
     for k in KELAS + ["SEMUA"]:
         r = [k if k != "SEMUA" else "Semua kelas"]
-        m1, m2, m3 = (MET[e][("test", k)] for e in EKS)
-        r += [angka(m1["precision"]), angka(m1["recall"]), angka(f1(m1["precision"], m1["recall"])),
-              angka(m1["mAP50"]), angka(m2["mAP50"]),
-              angka(m3["precision"]), angka(m3["recall"]), angka(f1(m3["precision"], m3["recall"])),
-              angka(m3["mAP50"])]
+        for e in EKS:
+            m = MET[e][("test", k)]
+            r += [angka(m["precision"]), angka(m["recall"]), angka(m["mAP50"])]
         baris.append(r)
     return baris
 
 
 def bab4(doc):
+    v1, u1, u4 = MET["E1"][("val", "SEMUA")], MET["E1"][("test", "SEMUA")], MET["E4"][("test", "SEMUA")]
+    v4g, s4 = MET["E4"][("val", "SEMUA")], MET["E4"][("test_sintetis", "SEMUA")]
     bab(doc, "IV", "HASIL DAN PEMBAHASAN")
     sub(doc, "4.1 Implementasi Sistem")
     isi(doc, "Aplikasi dipasang pada laptop Windows peneliti dengan Python 3.12.10 dalam _/virtual environment_/. "
              "YOLOv13 dipasang dari repositori iMoonLab tanpa memasang ulang dependensinya (pip install --no-deps "
              "-e yolov13), karena berkas dependensi repositori mengunci PyTorch 2.2.2 dan Python 3.11. Pemasangan "
-             "diverifikasi dengan menampilkan versi pustaka (Ultralytics 8.3.63 dari folder yolov13) dan memuat "
-             "model best.pt dengan lima kelas. Gambar 4.1 menunjukkan terminal saat pemasangan selesai.")
+             "diperiksa dengan menampilkan versi pustaka (Ultralytics 8.3.63 dari folder yolov13) dan memuat model "
+             "best.pt dengan lima kelas. Gambar 4.1 menunjukkan terminal saat pemasangan selesai.")
     gambar(doc, "instalasi.png", lebar_cm=14)
     caption(doc, "Gambar", "4.1", "Pemasangan pustaka aplikasi pada laptop peneliti")
     isi(doc, "Aplikasi dijalankan dari Command Prompt. Perintah utama adalah python app_koin.py untuk kamera, "
              "python app_koin.py --gambar foto.jpg untuk satu foto, dan python app_koin.py --folder uji_nyata "
-             "--kunci uji_nyata/kunci.csv untuk pengujian satu folder. Hasil deteksi digambar di sisi kiri dan "
-             "panel total di sisi kanan, seperti pada Gambar 4.8 dan Gambar 4.9.")
+             "--kunci uji_nyata/kunci.csv untuk pengujian satu folder. Hasil deteksi digambar di sisi kiri layar, "
+             "dan panel total di sisi kanan. [[Tangkapan layar aplikasi dengan model E4 di laptop]]")
 
     sub(doc, "4.2 Hasil Training Model")
-    isi(doc, "Ringkasan pelatihan E1 sampai E3 ditunjukkan pada Tabel 4.1. Epoch terbaik adalah epoch dengan nilai "
-             "_/fitness_/ tertinggi pada data validasi, yaitu 0,1 x mAP50 + 0,9 x mAP50-95, yang digunakan "
-             "Ultralytics untuk menyimpan best.pt.")
+    isi(doc, "Ringkasan pelatihan ditunjukkan pada Tabel 4.1. Kedua eksperimen berhenti sebelum 100 _/epoch_/ karena "
+             "hasil validasi tidak lagi membaik selama 30 _/epoch_/. _/Epoch_/ terbaik adalah _/epoch_/ dengan nilai "
+             "validasi tertinggi; bobot pada _/epoch_/ inilah yang disimpan sebagai best.pt.")
     caption(doc, "Tabel", "4.1", "Ringkasan proses pelatihan")
-    baris = [["Eksperimen", "Epoch dijalankan", "Epoch terbaik", "Durasi (menit)", "Keterangan"]]
+    baris = [["Eksperimen", "Epoch dijalankan", "Epoch terbaik", "Durasi (menit)"]]
     for e in EKS:
         t = TRN[e]
-        ket = "Berhenti dini (_/patience_/ 30)" if t["epoch"] < 100 else "Mencapai batas 100 epoch"
-        baris.append([e, str(t["epoch"]), str(t["best"]), angka(t["detik"] / 60, 1), ket])
-    baris.append(["E4", "[[menunggu]]", "[[menunggu]]", "[[menunggu]]",
-                  "Terputus pada epoch 99, dilanjutkan bila kuota GPU tersedia"])
-    tabel(doc, baris, [2.6, 2.3, 2.1, 2.1, 4.9], ukuran=9)
-    isi(doc, "Grafik pelatihan E1, E2, dan E3 ditunjukkan pada Gambar 4.2 sampai Gambar 4.4. Pada ketiga "
-             "eksperimen, nilai box_loss, cls_loss, dan dfl_loss data latih menurun sepanjang pelatihan, dan nilai "
-             "_/loss_/ data validasi juga menurun. Hal ini menunjukkan bahwa model belajar dari data latih tanpa "
-             "tanda _/overfitting_/ yang jelas pada data validasi. Nilai val/cls_loss dan mAP berfluktuasi tajam pada "
-             "epoch-epoch awal, lalu cenderung stabil pada paruh kedua pelatihan.")
+        baris.append([e, str(t["epoch"]), str(t["best"]), angka(t["detik"] / 60, 1)])
+    tabel(doc, baris, [3.0, 3.2, 3.2, 3.2])
+    isi(doc, f"E4 memerlukan waktu sekitar empat kali lebih lama ({angka(TRN['E4']['detik'] / 60, 0)} menit) "
+             f"daripada E1 ({angka(TRN['E1']['detik'] / 60, 0)} menit), karena data latihnya hampir lima kali lebih "
+             "banyak. Grafik pelatihan ditunjukkan pada Gambar 4.2 dan Gambar 4.3. Pada kedua eksperimen, nilai "
+             "_/loss_/ (besarnya kesalahan model) pada data latih dan data validasi terus menurun, sedangkan "
+             "_/precision_/, _/recall_/, dan mAP naik lalu stabil. Artinya, model belajar dengan baik dan tidak "
+             "tampak tanda _/overfitting_/, yaitu kondisi saat model hanya menghafal data latih.")
     for i, e in enumerate(EKS, 2):
-        gambar(doc, f"{e}_results.png", lebar_cm=14)
+        gambar(doc, f"7020/{e}_results.png", lebar_cm=14)
         caption(doc, "Gambar", f"4.{i}", f"Grafik hasil pelatihan {e}")
-    isi(doc, "[[Grafik pelatihan E4 (results.png) ditambahkan setelah pelatihan E4 selesai]]")
 
     sub(doc, "4.3 Hasil Pengujian Dataset")
-    isi(doc, "Tabel 4.2 menunjukkan hasil evaluasi pada data validasi dan Tabel 4.3 pada data uji. Data validasi "
-             "berisi 48 citra dari 3 koin, dan data uji berisi 64 citra dari 4 koin yang tidak digunakan saat "
-             "pelatihan.")
+    isi(doc, "Hasil pada data validasi ditunjukkan pada Tabel 4.2. Data validasi E4 berisi 56 citra asli ditambah 160 "
+             "citra sintetis, sehingga E4 juga dinilai pada 56 citra validasi asli saja agar dapat dibandingkan "
+             "dengan E1.")
     caption(doc, "Tabel", "4.2", "Hasil evaluasi pada data validasi")
-    tabel(doc, tabel_ringkas("val"), [2.4, 2.3, 2.3, 2.3, 2.3, 2.4])
+    tabel(doc, [["Model dan data validasi", "Precision", "Recall", "F1", "mAP50"],
+                baris_metrik("E1 (56 citra asli)", v1),
+                baris_metrik("E4 (56 citra asli)", VAL_ASLI_E4),
+                baris_metrik("E4 (56 asli + 160 sintetis)", v4g)],
+          [5.0, 2.2, 2.2, 2.2, 2.2])
+    isi(doc, f"Pada 56 citra validasi asli, E4 memperoleh mAP50 {angka(VAL_ASLI_E4['mAP50'])}, lebih tinggi daripada "
+             f"E1 ({angka(v1['mAP50'])}). Sesuai metode pada subbab 3.11, model final yang dipakai pada aplikasi "
+             "adalah E4.")
+    isi(doc, "Hasil pada data uji ditunjukkan pada Tabel 4.3. Data uji berisi 39 citra dari 5 video sisi koin yang "
+             "tidak digunakan saat pelatihan, dan sama untuk E1 dan E4.")
     caption(doc, "Tabel", "4.3", "Hasil evaluasi pada data uji")
-    tabel(doc, tabel_ringkas("test"), [2.4, 2.3, 2.3, 2.3, 2.3, 2.4])
-    v = {e: MET[e][("val", "SEMUA")]["mAP50"] for e in EKS}
-    u = {e: MET[e][("test", "SEMUA")]["mAP50"] for e in EKS}
-    isi(doc, f"Pada data validasi, mAP50 tertinggi diperoleh E1 ({angka(v['E1'])}), sedangkan E2 dan E3 sama-sama "
-             f"{angka(v['E2'])}. Pada data uji, mAP50 tertinggi diperoleh E3 ({angka(u['E3'])}), diikuti E1 "
-             f"({angka(u['E1'])}) dan E2 ({angka(u['E2'])}). Semua eksperimen mengalami penurunan dari data validasi "
-             "ke data uji. Penurunan ini dibahas pada subbab 4.10. Data validasi E4 berisi 48 citra asli ditambah 160 "
-             "citra sintetis, sehingga nilai validasi E4 tidak dapat dibandingkan langsung dengan E1 sampai E3; "
-             "[[laporkan juga nilai E4 pada 48 citra validasi asli saja bila tersedia]].")
+    tabel(doc, [["Model", "Precision", "Recall", "F1", "mAP50"],
+                baris_metrik("E1", u1), baris_metrik("E4", u4)],
+          [3.4, 2.6, 2.6, 2.6, 2.6])
+    isi(doc, f"Berbeda dengan hasil validasi, pada data uji E1 lebih baik (mAP50 {angka(u1['mAP50'])}) daripada E4 "
+             f"({angka(u4['mAP50'])}). E4 memiliki _/precision_/ lebih tinggi ({angka(u4['precision'])}), tetapi "
+             f"_/recall_/-nya lebih rendah ({angka(u4['recall'])}), artinya E4 lebih jarang salah memberi label "
+             "tetapi lebih banyak koin yang tidak dikenali dengan benar. Penyebabnya dibahas pada subbab 4.10.")
     isi(doc, "Hasil per kelas pada data uji ditunjukkan pada Tabel 4.4 (P = _/precision_/, R = _/recall_/).")
     caption(doc, "Tabel", "4.4", "Hasil per kelas pada data uji")
-    tabel(doc, tabel_kelas(), [2.2, 1.1, 1.1, 1.1, 1.5, 1.5, 1.1, 1.1, 1.1, 1.5], ukuran=8)
-    isi(doc, "Kelas rp1000 dan rp500 memperoleh mAP50 di atas 0,92 pada E1 dan E3. Kelas rp200 memperoleh nilai "
-             f"terendah pada semua eksperimen; pada E1, _/recall_/ rp200 adalah {angka(MET['E1'][('test','rp200')]['recall'])}, "
-             "yang berarti tidak ada koin Rp200 uji yang terdeteksi sebagai rp200 pada ambang keyakinan yang "
-             "digunakan. Kelas sisi_garuda memiliki _/recall_/ 1,000 tetapi _/precision_/ rendah (0,547 pada E1 dan "
-             "0,540 pada E3), yang berarti banyak koin dari kelas lain diprediksi sebagai sisi_garuda.")
-    isi(doc, "Hasil E4 pada data uji sintetis: [[isi precision, recall, F1, dan mAP50 E4 pada test_sintetis "
-             "setelah pelatihan E4 selesai]].")
+    tabel(doc, tabel_kelas(), [2.6, 1.7, 1.7, 1.9, 1.7, 1.7, 1.9], ukuran=9)
+    k = lambda e, c, m="mAP50": angka(MET[e][("test", c)][m])
+    isi(doc, f"Kelas rp1000, rp500, dan sisi_garuda memperoleh mAP50 di atas 0,85 pada kedua model. Kelas rp100 "
+             f"naik dari {k('E1','rp100')} pada E1 menjadi {k('E4','rp100')} pada E4. Kelas rp200 adalah kelas "
+             f"terlemah: _/recall_/ rp200 hanya {k('E1','rp200','recall')} pada E1 dan {k('E4','rp200','recall')} "
+             "pada E4, yang berarti hampir tidak ada koin Rp200 uji yang dikenali sebagai rp200.")
+    isi(doc, f"E4 juga diuji pada 200 citra uji sintetis berisi 1 sampai 3 koin dengan latar beragam. Hasilnya "
+             f"_/precision_/ {angka(s4['precision'])}, _/recall_/ {angka(s4['recall'])}, F1 "
+             f"{angka(f1(s4['precision'], s4['recall']))}, dan mAP50 {angka(s4['mAP50'])}. Nilai ini lebih rendah "
+             "daripada data uji asli, karena citra sintetis lebih sulit: koinnya lebih kecil, latarnya ramai, dan "
+             "pencahayaannya beragam.")
 
     sub(doc, "4.4 Hasil Deteksi Objek")
-    isi(doc, "_/Confusion matrix_/ data uji E1, E2, dan E3 ditunjukkan pada Gambar 4.5 sampai Gambar 4.7. Sumbu "
-             "mendatar adalah kelas sebenarnya (_/True_/) dan sumbu tegak adalah kelas prediksi (_/Predicted_/). Kolom "
-             "background menunjukkan prediksi pada daerah yang tidak berisi koin berlabel (_/false positive_/).")
-    for i, e in enumerate(EKS, 5):
-        gambar(doc, f"{e}_cm_test.png", lebar_cm=11.5)
+    isi(doc, "_/Confusion matrix_/ data uji E1 dan E4 ditunjukkan pada Gambar 4.4 dan Gambar 4.5. _/Confusion "
+             "matrix_/ adalah tabel yang membandingkan kelas sebenarnya (sumbu mendatar, _/True_/) dengan kelas "
+             "tebakan model (sumbu tegak, _/Predicted_/). Angka pada diagonal adalah tebakan yang benar. Kolom "
+             "background berisi kotak yang dibuat model pada daerah tanpa koin.")
+    for i, e in enumerate(EKS, 4):
+        gambar(doc, f"7020/{e}_cm_test.png", lebar_cm=11.5)
         caption(doc, "Gambar", f"4.{i}", f"_/Confusion matrix_/ data uji {e}")
-    isi(doc, "Berdasarkan Gambar 4.5 sampai Gambar 4.7, kesalahan terbesar terjadi pada koin Rp200 dan Rp100 yang "
-             "diprediksi sebagai sisi_garuda. Pada E1, 7 dari 8 citra Rp200 dan 4 dari 8 citra Rp100 diprediksi "
-             "sebagai sisi_garuda. Pada E2, seluruh 8 citra Rp200 dan 7 dari 8 citra Rp100 diprediksi sebagai "
-             "sisi_garuda. Pada E3, 7 dari 8 citra Rp200 dan 3 dari 8 citra Rp100 diprediksi sebagai sisi_garuda. "
-             "Sebaliknya, 14 dari 16 citra Rp1000 dikenali dengan benar pada ketiga eksperimen.")
+    isi(doc, "Berdasarkan Gambar 4.4 dan Gambar 4.5, kesalahan terbesar terjadi pada koin Rp200. Pada E1, 7 dari 8 "
+             "citra Rp200 ditebak sebagai sisi_garuda dan hanya 1 yang benar. Pada E4, tidak ada citra Rp200 yang "
+             "benar: 5 ditebak sebagai rp500, 2 sebagai rp100, dan 1 sebagai sisi_garuda. Kesalahan lain adalah "
+             "koin Rp1000 yang ditebak sebagai rp500, yaitu 2 dari 8 citra pada E1 dan 3 dari 8 citra pada E4. "
+             "Kelas rp500 dan sisi_garuda dikenali dengan benar pada seluruh 8 citra di kedua model, dan rp100 "
+             "dikenali benar pada 6 dari 7 citra (E1) serta 7 dari 7 citra (E4). Kotak pada daerah tanpa koin "
+             "berkurang dari 5 kotak pada E1 menjadi 3 kotak pada E4.")
 
     sub(doc, "4.5 Pengujian Menggunakan Gambar")
-    isi(doc, "Pengujian awal dilakukan dengan 7 foto ponsel peneliti menggunakan model E3 dan pengaturan bawaan "
-             "aplikasi (ukuran citra 640 piksel dan ambang penjumlahan 0,50). Ukuran 640 piksel berbeda dengan "
-             "ukuran latih E3 (960 piksel). Hasilnya ditunjukkan pada Tabel 4.5.")
-    caption(doc, "Tabel", "4.5", "Hasil pengujian awal dengan foto (model E3)")
-    tabel(doc, [
-        ["No", "Isi foto", "Latar", "Hasil aplikasi", "Penilaian"],
-        ["1", "1 koin Rp100, sisi Garuda", "Kertas putih", "BALIK KOIN (0,66), total Rp0", "Sesuai"],
-        ["2", "1 koin Rp100, sisi nominal", "Kertas putih dan kardus",
-         "Rp100 (0,62), total Rp100; panel juga mencatat 2 koin BALIK dan 2 koin ragu pada daerah kardus dan kertas",
-         "Total sesuai; ada 4 deteksi palsu yang tidak dijumlahkan"],
-        ["3", "1 koin Rp200", "Alas mouse gelap bergambar", "Satu kotak selebar foto berlabel Rp500", "Tidak sesuai"],
-        ["4", "5 sampai 10 koin campuran", "Alas mouse gelap bergambar", "Satu kotak selebar foto berlabel Rp500",
-         "Tidak sesuai"],
-        ["5", "5 sampai 10 koin campuran", "Alas mouse gelap bergambar", "Satu kotak selebar foto berlabel Rp500",
-         "Tidak sesuai"],
-        ["6", "5 sampai 10 koin campuran", "Alas mouse gelap bergambar", "Satu kotak selebar foto berlabel Rp500",
-         "Tidak sesuai"],
-        ["7", "1 koin Rp500 desain 2016, sisi tokoh", "Alas mouse gelap bergambar", "Status ragu, total Rp0",
-         "Tidak sesuai"],
-    ], [0.8, 3.2, 2.9, 4.2, 2.9], ukuran=9, tengah_dari=None)
-    isi(doc, "Model berhasil pada foto berlatar kertas putih yang menyerupai data latih (Gambar 4.8), tetapi gagal "
-             "pada foto berlatar gelap bergambar dan foto berisi banyak koin (Gambar 4.9). Foto nomor 4 sampai 6 "
-             "juga memuat koin yang tidak termasuk batasan masalah (Rp500 melati kuning, Rp1000 bimetal, dan Rp100 "
-             "desain lama), sehingga foto tersebut tidak dapat dinilai sepenuhnya.")
-    gambar_jajar(doc, ["uji_22.jpg", "uji_23.jpg"], 8.5, ["(a) Foto 1", "(b) Foto 2"])
-    caption(doc, "Gambar", "4.8", "Hasil aplikasi pada foto berlatar kertas putih")
-    gambar_jajar(doc, ["uji_24.jpg", "uji_25.jpg"], 8.5, ["(a) Foto 3", "(b) Foto 4"])
-    caption(doc, "Gambar", "4.9", "Hasil aplikasi pada foto berlatar gelap bergambar")
-    isi(doc, "Pengujian ulang dengan model [[E4 atau model final]] pada [[jumlah]] foto yang hanya berisi koin dalam "
-             "batasan masalah menghasilkan [[X dari Y foto (Z%)]] dengan total tepat. Perintah yang digunakan: "
-             "python app_koin.py --folder uji_nyata --kunci uji_nyata/kunci.csv. Rincian per foto dilampirkan pada "
-             "Dokumentasi Pengujian.")
+    isi(doc, "Pengujian dilakukan dengan [[jumlah]] foto ponsel baru yang berisi 1 sampai 3 koin dalam batasan "
+             "masalah, menggunakan model E4. Foto-foto ini tidak digunakan dalam pelatihan. Perintah yang digunakan: "
+             "python app_koin.py --folder uji_nyata --kunci uji_nyata/kunci.csv. Hasilnya: [[X dari Y foto (Z%)]] "
+             "dengan total tepat. [[Tabel hasil per foto dan contoh gambar hasil aplikasi]]")
 
     sub(doc, "4.6 Pengujian Menggunakan Video")
     isi(doc, "Pengujian video dilakukan dengan perintah python app_koin.py --video uji.mp4 --log hasil_video.csv. "
@@ -1019,83 +1000,76 @@ def bab4(doc):
              "sebenarnya, total yang ditampilkan, FPS yang tampil di layar, dan tangkapan layar]].")
 
     sub(doc, "4.8 Analisis Precision, Recall, dan mAP")
-    p1, p3 = MET["E1"][("test", "SEMUA")], MET["E3"][("test", "SEMUA")]
-    isi(doc, f"Pada data uji, E1 memiliki _/precision_/ {angka(p1['precision'])} dan _/recall_/ {angka(p1['recall'])}, "
-             f"sedangkan E3 memiliki _/precision_/ {angka(p3['precision'])} dan _/recall_/ {angka(p3['recall'])}. "
-             "Artinya, E1 lebih jarang salah memberi label tetapi lebih banyak melewatkan koin, sedangkan E3 "
-             f"menemukan lebih banyak koin dengan lebih banyak kesalahan label. Nilai F1 keduanya hampir sama "
-             f"({angka(f1(p1['precision'], p1['recall']))} dan {angka(f1(p3['precision'], p3['recall']))}). "
-             "Pada aplikasi penghitung, kedua jenis kesalahan sama-sama membuat total salah, sehingga F1 dan "
-             "persentase total tepat lebih relevan daripada salah satu dari _/precision_/ atau _/recall_/ saja.")
-    isi(doc, "Nilai mAP50 dan mAP50-95 hampir sama pada semua baris Tabel 4.2 sampai Tabel 4.4, misalnya mAP50 dan "
-             f"mAP50-95 data uji E3 sama-sama {angka(p3['mAP50'])}. Hal ini tidak lazim, karena mAP50-95 "
-             "menggunakan ambang IoU yang lebih ketat dan biasanya lebih rendah daripada mAP50. Penyebabnya belum "
-             "diketahui. Dugaan sementara berkaitan dengan label poligon elips yang menghasilkan kotak yang sangat "
-             "pas dengan koin berbentuk lingkaran, tetapi dugaan ini belum diuji. Oleh karena itu, analisis pada "
-             "laporan ini menggunakan mAP50, dan nilai mAP50-95 tidak dijadikan dasar kesimpulan.")
+    isi(doc, "_/Precision_/ menunjukkan seberapa sering tebakan model benar, sedangkan _/recall_/ menunjukkan seberapa "
+             f"banyak koin yang berhasil dikenali. Pada data uji, E1 memiliki _/precision_/ {angka(u1['precision'])} "
+             f"dan _/recall_/ {angka(u1['recall'])}, sedangkan E4 memiliki _/precision_/ {angka(u4['precision'])} dan "
+             f"_/recall_/ {angka(u4['recall'])}. Pada aplikasi penghitung, kedua jenis kesalahan sama-sama membuat "
+             f"total salah, sehingga F1 lebih tepat dijadikan ukuran. F1 E1 ({angka(f1(u1['precision'], u1['recall']))}) "
+             f"lebih tinggi daripada F1 E4 ({angka(f1(u4['precision'], u4['recall']))}).")
+    isi(doc, "Nilai mAP50 dan mAP50-95 hampir sama pada semua hasil, misalnya mAP50 dan mAP50-95 data uji E1 sama-sama "
+             f"{angka(u1['mAP50'])}. Hal ini tidak lazim, karena mAP50-95 memakai syarat ketepatan kotak yang lebih "
+             "ketat sehingga biasanya lebih rendah daripada mAP50. Penyebabnya belum diketahui. Dugaan sementara "
+             "berkaitan dengan label berbentuk elips yang membuat kotak sangat pas dengan koin yang bulat, tetapi "
+             "dugaan ini belum diuji. Oleh karena itu, analisis pada laporan ini memakai mAP50.")
 
     sub(doc, "4.9 Analisis Kecepatan Deteksi")
-    isi(doc, "Durasi pelatihan pada GPU Tesla T4 adalah sekitar 20 menit untuk E1 dan E2 (ukuran 640) dan sekitar "
-             "43 menit untuk E3 (ukuran 960, berhenti pada epoch 92). Ukuran 960 memerlukan waktu sekitar dua kali "
-             "lebih lama walaupun jumlah epochnya lebih sedikit.")
-    isi(doc, "Kecepatan aplikasi pada laptop peneliti diukur dengan perintah python app_koin.py --video uji.mp4 "
-             "--tanpa-jendela --maks-frame 300. Hasil: [[FPS pada ukuran 640 dan 960, pada CPU laptop]]. "
-             "[[Tuliskan apakah FPS tersebut memenuhi syarat real-time, dengan ambang FPS yang disepakati "
-             "dengan dosen]].")
+    isi(doc, "Pada GPU Tesla T4, waktu deteksi model adalah sekitar 9 sampai 20 milidetik per citra. Kecepatan "
+             "aplikasi pada laptop peneliti diukur dengan perintah python app_koin.py --video uji.mp4 --tanpa-jendela "
+             "--maks-frame 300. Hasil: [[FPS pada laptop]]. [[Tuliskan apakah FPS tersebut memenuhi syarat "
+             "real-time, dengan ambang FPS yang disepakati dengan dosen]].")
 
     sub(doc, "4.10 Pembahasan Hasil Penelitian")
     isi(doc, "Pembahasan hasil penelitian adalah sebagai berikut.")
     daftar(doc, [
-        "Nilai mAP50 data validasi (0,971 sampai 0,986) lebih tinggi daripada data uji (0,726 sampai 0,843). Data "
-        "validasi hanya berisi 3 koin dan tidak memuat koin Rp200, sedangkan data uji memuat Rp200. Karena itu, "
-        "nilai validasi tidak dapat dianggap mewakili kinerja pada koin baru.",
-        "Rp200 adalah kelas terlemah. Data latih hanya memuat 1 koin Rp200 (8 citra sisi nominal), sedangkan "
-        "sisi_garuda memiliki 39 citra latih dari tiga nominal berwarna perak. Ketidakseimbangan ini menjadi "
-        "dugaan utama mengapa Rp200 dan Rp100 sering diprediksi sebagai sisi_garuda. Dugaan ini belum diuji dengan "
-        "data tambahan.",
-        "Augmentasi rotasi (E2) menurunkan mAP50 data uji dari 0,771 menjadi 0,726, tetapi menaikkan mAP50 rp200 "
-        "dari 0,279 menjadi 0,532. Ukuran citra 960 (E3) menaikkan mAP50 data uji menjadi 0,843. Setiap "
-        "eksperimen hanya dilatih satu kali dengan satu _/seed_/ dan data uji hanya berisi 8 sampai 16 citra per "
-        "kelas, sehingga selisih kecil antareksperimen belum dapat disimpulkan sebagai pengaruh yang pasti.",
-        "Sesuai metode pada subbab 3.11, model final dipilih berdasarkan data validasi. Di antara E1 sampai E3, "
-        "mAP50 validasi tertinggi adalah E1. Model final adalah [[isi setelah E4 selesai: E1 atau E4, beserta "
-        "alasannya berdasarkan data validasi]].",
-        "Pengujian dengan foto ponsel menunjukkan bahwa nilai mAP pada data uji hanya mewakili kondisi yang sama "
-        "dengan dataset, yaitu satu koin berlatar putih. Pada latar gelap bergambar dan foto banyak koin, model "
-        "E3 gagal. E4 dirancang untuk mengurangi masalah ini dengan data sintetis; hasilnya: [[isi setelah "
-        "pengujian ulang]].",
+        f"Data sintetis membuat E4 lebih baik pada data validasi (mAP50 {angka(VAL_ASLI_E4['mAP50'])} dibanding "
+        f"{angka(v1['mAP50'])}), tetapi lebih rendah pada data uji ({angka(u4['mAP50'])} dibanding "
+        f"{angka(u1['mAP50'])}). Perbedaan ini terutama disebabkan oleh kelas rp200. Data validasi tidak berisi "
+        "koin Rp200, sehingga kelemahan pada Rp200 tidak terlihat saat memilih model, tetapi terlihat pada data "
+        "uji.",
+        "Rp200 adalah kelas terlemah pada kedua model. Data latih hanya memuat 1 koin Rp200 (8 citra sisi nominal), "
+        "sedangkan kelas lain memuat 24 sampai 72 citra. Dengan contoh yang sangat sedikit, model belum dapat "
+        "membedakan Rp200 dari koin perak lain. Pada E1, Rp200 tertukar dengan sisi_garuda; pada E4, Rp200 "
+        "tertukar dengan rp500 dan rp100.",
+        "Model final tetap E4, sesuai aturan pemilihan yang ditetapkan sebelum melihat data uji (subbab 3.11). "
+        "Bila model diganti setelah melihat hasil data uji, data uji ikut menentukan pilihan model sehingga tidak "
+        "lagi menjadi penilaian akhir yang netral. Selain itu, E4 dilatih untuk kondisi pemakaian aplikasi, yaitu 1 "
+        "sampai 3 koin dengan alas beragam, sedangkan E1 hanya pernah melihat satu koin di atas kertas putih.",
+        "Data uji hanya berisi 7 sampai 8 citra per kelas, dan dua dari lima video uji berasal dari koin yang sisi "
+        "lainnya ikut dilatih (R100-03 dan R1000-05). Setiap eksperimen juga hanya dilatih satu kali. Karena itu, "
+        "selisih kecil antara E1 dan E4 belum dapat dianggap pasti.",
+        "Kinerja E4 pada kondisi nyata dinilai melalui pengujian foto, video, dan kamera pada subbab 4.5 sampai "
+        "4.7: [[isi ringkasan setelah pengujian]].",
     ])
 
 
 # ------------------------------------------------------------------ BAB V
 def bab5(doc):
+    u1, u4 = MET["E1"][("test", "SEMUA")], MET["E4"][("test", "SEMUA")]
     bab(doc, "V", "PENUTUP")
     sub(doc, "5.1 Kesimpulan")
     isi(doc, "Berdasarkan hasil penelitian, kesimpulan yang diperoleh adalah sebagai berikut.")
-    p1, p3 = MET["E1"][("test", "SEMUA")], MET["E3"][("test", "SEMUA")]
     daftar(doc, [
         "Aplikasi penghitung total uang logam berbasis YOLOv13-S telah dikembangkan dengan Python dan OpenCV. "
         "Aplikasi mendeteksi koin dari kamera, video, foto, atau folder foto, menjumlahkan koin dengan keyakinan "
         "minimal 0,50, dan meminta pengguna membalik koin yang terdeteksi sebagai sisi_garuda.",
-        f"Pada data uji berupa 4 koin yang tidak dilatih, model E1 memperoleh precision {angka(p1['precision'])}, "
-        f"recall {angka(p1['recall'])}, F1 {angka(f1(p1['precision'], p1['recall']))}, dan mAP50 {angka(p1['mAP50'])}; "
-        f"model E3 memperoleh precision {angka(p3['precision'])}, recall {angka(p3['recall'])}, F1 "
-        f"{angka(f1(p3['precision'], p3['recall']))}, dan mAP50 {angka(p3['mAP50'])}. Hasil model final: "
-        "[[isi setelah E4 selesai]].",
-        "Dibandingkan E1, augmentasi rotasi (E2) menurunkan mAP50 data uji, sedangkan ukuran citra 960 (E3) "
-        "menaikkannya. Karena setiap eksperimen hanya dilatih satu kali pada data uji yang kecil, perbedaan ini "
-        "belum dapat dipastikan. Pengaruh data sintetis (E4): [[isi setelah E4 selesai]].",
+        f"Pada data uji yang tidak digunakan saat pelatihan, model final E4 memperoleh _/precision_/ "
+        f"{angka(u4['precision'])}, _/recall_/ {angka(u4['recall'])}, F1 {angka(f1(u4['precision'], u4['recall']))}, "
+        f"dan mAP50 {angka(u4['mAP50'])}. Kelas rp1000, rp500, rp100, dan sisi_garuda dikenali dengan baik, "
+        "sedangkan rp200 belum dapat dikenali.",
+        f"Penambahan data sintetis 1 sampai 3 koin (E4) menaikkan mAP50 validasi dari {angka(MET['E1'][('val','SEMUA')]['mAP50'])} "
+        f"menjadi {angka(VAL_ASLI_E4['mAP50'])}, tetapi menurunkan mAP50 data uji dari {angka(u1['mAP50'])} menjadi "
+        f"{angka(u4['mAP50'])}, terutama karena kelas rp200.",
         "Kecepatan aplikasi pada laptop peneliti adalah [[isi FPS]].",
     ])
     sub(doc, "5.2 Saran Pengembangan")
     isi(doc, "Keterbatasan penelitian ini dan saran untuk penelitian berikutnya adalah sebagai berikut.")
     daftar(doc, [
-        "Jumlah koin perlu ditambah, terutama Rp200 yang hanya memiliki 1 koin latih dan 1 koin uji serta tidak "
-        "memiliki koin validasi. Hasil kelas rp200 pada penelitian ini tidak dapat digeneralisasi.",
-        "Dataset perlu memuat foto nyata berisi banyak koin dengan berbagai latar dan pencahayaan, karena seluruh "
-        "citra dataset saat ini berlatar putih dan berisi satu koin. Data sintetis E4 bukan pengganti foto nyata.",
-        "Setiap eksperimen perlu diulang dengan beberapa _/seed_/ agar perbedaan antareksperimen dapat diuji secara "
-        "statistik.",
+        "Jumlah koin perlu ditambah, terutama Rp200 yang hanya memiliki 2 koin. Data validasi juga perlu memuat "
+        "Rp200 agar kelemahan pada kelas ini terlihat saat memilih model.",
+        "Dataset perlu memuat foto nyata berisi beberapa koin dengan berbagai alas dan pencahayaan. Data sintetis "
+        "membantu, tetapi bukan pengganti foto nyata.",
+        "Setiap eksperimen perlu diulang beberapa kali dengan _/seed_/ berbeda agar perbedaan antarmodel dapat "
+        "dipastikan.",
         "Penyebab nilai mAP50 yang sama dengan mAP50-95 perlu diselidiki, misalnya dengan melatih ulang "
         "menggunakan label kotak biasa.",
         "Model perlu dilengkapi cara menolak koin di luar cakupan (misalnya koin asing atau desain lama), karena "
@@ -1211,7 +1185,7 @@ def akhir(doc):
                "  valid/images/  valid/labels/      56 citra (7 video)",
                "  test/images/   test/labels/       39 citra (5 video)",
                "  data.yaml   names: [rp100, rp1000, rp200, rp500, sisi_garuda]",
-               "  04_model/E1, E2, E3, E4/   bobot, grafik, dan metrik setiap eksperimen"])
+               "  04_model_7020/E1, E4/   bobot, grafik, dan metrik setiap eksperimen"])
     isi(doc, "Penamaan berkas citra mengikuti pola ID koin, sisi, dan nomor urut, misalnya R500-08_A_01.jpg untuk "
              "koin R500-08 sisi nominal citra pertama. Daftar koin dan split ditunjukkan pada Tabel 3.2, dan jumlah "
              "label per kelas pada Tabel 3.4. Contoh isi berkas label (satu baris = satu koin; kelas, x tengah, "
@@ -1230,11 +1204,7 @@ def akhir(doc):
     kode(doc, potongan_kode("ringkas"))
 
     judul_akhir(doc, "DOKUMENTASI PENGUJIAN")
-    isi(doc, "Dokumentasi pengujian awal dengan model E3 (foto ponsel peneliti) ditunjukkan di bawah ini. Foto-foto "
-             "ini hanya digunakan untuk pengujian dan tidak digunakan untuk pelatihan.")
-    gambar_jajar(doc, ["uji_26.jpg", "uji_27.jpg", "uji_28.jpg"], 7.5, ["(a) Foto 5", "(b) Foto 6", "(c) Foto 7"])
-    caption(doc, "Gambar", "L.1", "Hasil aplikasi pada foto 5 sampai 7 (model E3)")
-    isi(doc, "[[Tambahkan: rekap.csv pengujian folder, tangkapan layar pengujian video dan kamera real-time, "
+    isi(doc, "[[Tambahkan: rekap.csv pengujian folder foto, tangkapan layar pengujian video dan kamera real-time, "
              "serta foto suasana pengujian]]")
 
 
