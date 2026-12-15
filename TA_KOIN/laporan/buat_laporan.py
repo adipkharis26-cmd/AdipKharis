@@ -340,7 +340,17 @@ def bab1(doc):
              "(Xu dkk., 2021). Pada permasalahan penghitungan uang logam, kemampuan melihat tersebut dapat dimanfaatkan "
              "agar komputer mengenali nominal setiap koin dari citra kamera, sehingga penghitungan tidak lagi "
              "bergantung pada ketelitian dan daya tahan manusia.")
-    isi(doc, "[[Paragraf 3: alasan menggunakan YOLO (menunggu jurnal)]]")
+    isi(doc, "_/You Only Look Once_/ (YOLO) merupakan algoritma deteksi objek yang dinamai demikian karena mampu "
+             "menyelesaikan tugas deteksi hanya dengan satu kali proses melalui jaringan. Pendekatan ini berbeda dengan "
+             "metode sebelumnya yang menjalankan pengklasifikasi ratusan hingga ribuan kali pada setiap citra atau "
+             "membagi deteksi menjadi dua tahap, yaitu mencari kandidat wilayah objek lalu mengklasifikasikannya "
+             "(Terven dkk., 2023). Di antara berbagai algoritma deteksi objek, YOLO menonjol karena keseimbangan antara "
+             "kecepatan dan akurasinya, sehingga objek pada citra dapat dikenali secara cepat dan andal. Sejak pertama "
+             "kali diperkenalkan, YOLO terus dikembangkan melalui berbagai versi yang masing-masing memperbaiki "
+             "keterbatasan versi sebelumnya dan meningkatkan kinerjanya (Terven dkk., 2023). Keunggulan kecepatan dan "
+             "akurasi tersebut sesuai dengan kebutuhan penelitian ini, yaitu mengenali nominal setiap koin dan "
+             "menghitung totalnya secara _/real-time_/ dari kamera. Oleh karena itu, penelitian ini menggunakan YOLOv13, "
+             "salah satu versi YOLO terbaru.")
     isi(doc, "[[Paragraf 4: manfaat sistem yang dikembangkan (menunggu jurnal)]]")
 
     sub(doc, "1.2 Rumusan Masalah")
