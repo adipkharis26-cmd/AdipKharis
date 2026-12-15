@@ -1,0 +1,515 @@
+TY  - JOUR
+DO  - 10.1186/s40537-021-00444-8
+UR  - http://dx.doi.org/10.1186/s40537-021-00444-8
+TI  - Review of deep learning: concepts, CNN architectures, challenges, applications, future directions
+T2  - Journal of Big Data
+AU  - Alzubaidi, Laith
+AU  - Zhang, Jinglan
+AU  - Humaidi, Amjad J.
+AU  - Al-Dujaili, Ayad
+AU  - Duan, Ye
+AU  - Al-Shamma, Omran
+AU  - Santamaría, J.
+AU  - Fadhel, Mohammed A.
+AU  - Al-Amidie, Muthana
+AU  - Farhan, Laith
+PY  - 2021
+DA  - 2021/03/31
+PB  - Springer Science and Business Media LLC
+IS  - 1
+VL  - 8
+SN  - 2196-1115
+ER  -
+
+TY  - CPAPER
+DO  - 10.1145/3620665.3640366
+UR  - http://dx.doi.org/10.1145/3620665.3640366
+TI  - PyTorch 2: Faster Machine Learning Through Dynamic Python Bytecode Transformation and Graph Compilation
+T2  - Proceedings of the 29th ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 2
+AU  - Ansel, Jason
+AU  - Yang, Edward
+AU  - He, Horace
+AU  - Gimelshein, Natalia
+AU  - Jain, Animesh
+AU  - Voznesensky, Michael
+AU  - Bao, Bin
+AU  - Bell, Peter
+AU  - Berard, David
+AU  - Burovski, Evgeni
+AU  - Chauhan, Geeta
+AU  - Chourdia, Anjali
+AU  - Constable, Will
+AU  - Desmaison, Alban
+AU  - DeVito, Zachary
+AU  - Ellison, Elias
+AU  - Feng, Will
+AU  - Gong, Jiong
+AU  - Gschwind, Michael
+AU  - Hirsh, Brian
+AU  - Huang, Sherlock
+AU  - Kalambarkar, Kshiteej
+AU  - Kirsch, Laurent
+AU  - Lazos, Michael
+AU  - Lezcano, Mario
+AU  - Liang, Yanbo
+AU  - Liang, Jason
+AU  - Lu, Yinghai
+AU  - Luk, C. K.
+AU  - Maher, Bert
+AU  - Pan, Yunjie
+AU  - Puhrsch, Christian
+AU  - Reso, Matthias
+AU  - Saroufim, Mark
+AU  - Siraichi, Marcos Yukio
+AU  - Suk, Helen
+AU  - Zhang, Shunting
+AU  - Suo, Michael
+AU  - Tillet, Phil
+AU  - Zhao, Xu
+AU  - Wang, Eikan
+AU  - Zhou, Keren
+AU  - Zou, Richard
+AU  - Wang, Xiaodong
+AU  - Mathews, Ajit
+AU  - Wen, William
+AU  - Chanan, Gregory
+AU  - Wu, Peng
+AU  - Chintala, Soumith
+PY  - 2024
+DA  - 2024/04/27
+PB  - ACM
+SP  - 929-947
+ER  -
+
+TY  - JOUR
+DO  - 10.14710/transient.v10i3.502-509
+UR  - http://dx.doi.org/10.14710/transient.v10i3.502-509
+TI  - IMPLEMENTASI DEEP LEARNING MENGGUNAKAN METODE  CONVOLUTIONAL NEURAL NETWORK DAN ALGORITMA YOLO DALAM  SISTEM PENDETEKSI UANG KERTAS RUPIAH BAGI PENYANDANG  LOW VISION
+T2  - Transient: Jurnal Ilmiah Teknik Elektro
+AU  - Azhar, Kevin Maulana
+AU  - Santoso, Imam
+AU  - Soetrisno, Yosua Alvin Adi
+PY  - 2021
+DA  - 2021/09/30
+PB  - Institute of Research and Community Services Diponegoro University (LPPM UNDIP)
+SP  - 502-509
+IS  - 3
+VL  - 10
+SN  - 2685-0206
+SN  - 2302-9927
+ER  -
+
+TY  - JOUR
+DO  - 10.1016/j.mlwa.2021.100134
+UR  - http://dx.doi.org/10.1016/j.mlwa.2021.100134
+TI  - Deep learning in computer vision: A critical review of emerging techniques and application scenarios
+T2  - Machine Learning with Applications
+AU  - Chai, Junyi
+AU  - Zeng, Hao
+AU  - Li, Anming
+AU  - Ngai, Eric W.T.
+PY  - 2021
+DA  - 2021/12
+PB  - Elsevier BV
+SP  - 100134
+VL  - 6
+SN  - 2666-8270
+ER  -
+
+TY  - JOUR
+DO  - 10.12785/ijcds/160125
+UR  - http://dx.doi.org/10.12785/ijcds/160125
+TI  - Evaluation of Deep Learning Models for Detection of Indonesian Rupiah
+T2  - International Journal of Computing and Digital Systems
+AU  - Charleen, Charleen
+AU  - Putra Kusuma, Gede
+PY  - 2024
+DA  - 2024/07/01
+PB  - Deanship of Scientific Research
+SP  - 315-327
+IS  - 1
+VL  - 15
+SN  - 2210-142X
+ER  -
+
+TY  - JOUR
+DO  - 10.1016/j.ijinfomgt.2021.102383
+UR  - http://dx.doi.org/10.1016/j.ijinfomgt.2021.102383
+TI  - Artificial intelligence in information systems research: A systematic literature review and research agenda
+T2  - International Journal of Information Management
+AU  - Collins, Christopher
+AU  - Dennehy, Denis
+AU  - Conboy, Kieran
+AU  - Mikalef, Patrick
+PY  - 2021
+DA  - 2021/10
+PB  - Elsevier BV
+SP  - 102383
+VL  - 60
+SN  - 0268-4012
+ER  -
+
+TY  - JOUR
+DO  - 10.1038/s41598-025-20646-x
+UR  - http://dx.doi.org/10.1038/s41598-025-20646-x
+TI  - Recognizing Egyptian currency for people with visual impairment using deep learning models
+T2  - Scientific Reports
+AU  - Ghanem, Ahmed M.
+AU  - Youness, Hassan A.
+AU  - Wahba, Mohamed
+AU  - Abdelaal, Hammam M.
+PY  - 2025
+DA  - 2025/10/01
+PB  - Springer Science and Business Media LLC
+IS  - 1
+VL  - 15
+SN  - 2045-2322
+ER  -
+
+TY  - CPAPER
+DO  - 10.1109/cvpr46437.2021.00294
+UR  - http://dx.doi.org/10.1109/CVPR46437.2021.00294
+TI  - Simple Copy-Paste is a Strong Data Augmentation Method for Instance Segmentation
+T2  - 2021 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+AU  - Ghiasi, Golnaz
+AU  - Cui, Yin
+AU  - Srinivas, Aravind
+AU  - Qian, Rui
+AU  - Lin, Tsung-Yi
+AU  - Cubuk, Ekin D.
+AU  - Le, Quoc V.
+AU  - Zoph, Barret
+PY  - 2021
+DA  - 2021/06
+PB  - IEEE
+SP  - 2917-2927
+ER  -
+
+TY  - JOUR
+DO  - 10.11591/ijeecs.v42.i3.pp856-864
+UR  - http://dx.doi.org/10.11591/ijeecs.v42.i3.pp856-864
+TI  - A transfer learning approach for real-time detection and classification of Indonesian coins
+T2  - Indonesian Journal of Electrical Engineering and Computer Science
+AU  - Hadisukmana, Nur
+AU  - B. Wahyu, R.
+AU  - Qiu, Stewart
+PY  - 2026
+DA  - 2026/06/10
+PB  - Institute of Advanced Engineering and Science
+SP  - 856
+IS  - 3
+VL  - 42
+SN  - 2502-4760
+SN  - 2502-4752
+ER  -
+
+TY  - JOUR
+DO  - 10.20895/infotel.v16i3.1189
+UR  - http://dx.doi.org/10.20895/infotel.v16i3.1189
+TI  - Rupiah Banknotes Detection Comparison of The Faster R-CNN Algorithm and YOLOv5
+T2  - JURNAL INFOTEL
+AU  - Hanif, Muhammad Zuhdi
+AU  - Saputra, Wahyu Andi
+AU  - Choo, Yit Hong
+AU  - Yunus, Andi Prademon
+PY  - 2024
+DA  - 2024/08/23
+PB  - LPPM Institut Teknologi Telkom Purwokerto
+IS  - 3
+VL  - 16
+SN  - 2460-0997
+SN  - 2085-3688
+ER  -
+
+TY  - JOUR
+DO  - 10.3390/machines11070677
+UR  - http://dx.doi.org/10.3390/machines11070677
+TI  - YOLO-v1 to YOLO-v8, the Rise of YOLO and Its Complementary Nature toward Digital Manufacturing and Industrial Defect Detection
+T2  - Machines
+AU  - Hussain, Muhammad
+PY  - 2023
+DA  - 2023/06/23
+PB  - MDPI AG
+SP  - 677
+IS  - 7
+VL  - 11
+SN  - 2075-1702
+ER  -
+
+TY  - CPAPER
+DO  - 10.1109/m2vip55626.2022.10041089
+UR  - http://dx.doi.org/10.1109/M2VIP55626.2022.10041089
+TI  - Machine Vision Using Cellphone Camera: A comparison of deep networks for classifying three challenging denominations of Indian coins
+T2  - 2022 28th International Conference on Mechatronics and Machine Vision in Practice (M2VIP)
+AU  - Joshi, Keyur D.
+AU  - Shah, Dhruv
+AU  - Shah, Varshil
+AU  - Gandhi, Nilay
+AU  - Shah, Sanket J.
+AU  - Shah, Sanket B.
+PY  - 2022
+DA  - 2022/11
+PB  - IEEE
+SP  - 1-6
+ER  -
+
+TY  - JOUR
+DO  - 10.1016/j.patter.2023.100804
+UR  - http://dx.doi.org/10.1016/j.patter.2023.100804
+TI  - Leakage and the reproducibility crisis in machine-learning-based science
+T2  - Patterns
+AU  - Kapoor, Sayash
+AU  - Narayanan, Arvind
+PY  - 2023
+DA  - 2023/09
+PB  - Elsevier BV
+SP  - 100804
+IS  - 9
+VL  - 4
+SN  - 2666-3899
+ER  -
+
+TY  - JOUR
+DO  - 10.1016/j.array.2022.100258
+UR  - http://dx.doi.org/10.1016/j.array.2022.100258
+TI  - Data augmentation: A comprehensive survey of modern approaches
+T2  - Array
+AU  - Mumuni, Alhassan
+AU  - Mumuni, Fuseini
+PY  - 2022
+DA  - 2022/12
+PB  - Elsevier BV
+SP  - 100258
+VL  - 16
+SN  - 2590-0056
+ER  -
+
+TY  - JOUR
+DO  - 10.3390/electronics10030279
+UR  - http://dx.doi.org/10.3390/electronics10030279
+TI  - A Comparative Analysis of Object Detection Metrics with a Companion Open-Source Toolkit
+T2  - Electronics
+AU  - Padilla, Rafael
+AU  - Passos, Wesley L.
+AU  - Dias, Thadeu L. B.
+AU  - Netto, Sergio L.
+AU  - da Silva, Eduardo A. B.
+PY  - 2021
+DA  - 2021/01/25
+PB  - MDPI AG
+SP  - 279
+IS  - 3
+VL  - 10
+SN  - 2079-9292
+ER  -
+
+TY  - JOUR
+DO  - 10.47065/tin.v4i12.5128
+UR  - http://dx.doi.org/10.47065/tin.v4i12.5128
+TI  - Penerapan Metode CNN (Convolutional Neural Network) dalam Mengklasifikasi Uang Kertas dan Uang Logam
+T2  - TIN: Terapan Informatika Nusantara
+AU  - Rewina, Anggita Eka
+AU  - Sulistyowati, Sulistyowati
+AU  - Kurniawan, Muchamad
+AU  - N, Muhammad Dinarta
+AU  - Yunanda, Sita Fara
+PY  - 2024
+DA  - 2024/05/31
+PB  - Forum Kerjasama Pendidikan Tinggi (FKPT)
+SP  - 778-785
+IS  - 12
+VL  - 4
+SN  - 2722-7987
+ER  -
+
+TY  - JOUR
+DO  - 10.1007/s42979-021-00592-x
+UR  - http://dx.doi.org/10.1007/s42979-021-00592-x
+TI  - Machine Learning: Algorithms, Real-World Applications and Research Directions
+T2  - SN Computer Science
+AU  - Sarker, Iqbal H.
+PY  - 2021
+DA  - 2021/03/22
+PB  - Springer Science and Business Media LLC
+IS  - 3
+VL  - 2
+SN  - 2662-995X
+SN  - 2661-8907
+ER  -
+
+TY  - JOUR
+DO  - 10.1007/s42979-021-00815-1
+UR  - http://dx.doi.org/10.1007/s42979-021-00815-1
+TI  - Deep Learning: A Comprehensive Overview on Techniques, Taxonomy, Applications and Research Directions
+T2  - SN Computer Science
+AU  - Sarker, Iqbal H.
+PY  - 2021
+DA  - 2021/08/18
+PB  - Springer Science and Business Media LLC
+IS  - 6
+VL  - 2
+SN  - 2662-995X
+SN  - 2661-8907
+ER  -
+
+TY  - JOUR
+DO  - 10.3390/make5040083
+UR  - http://dx.doi.org/10.3390/make5040083
+TI  - A Comprehensive Review of YOLO Architectures in Computer Vision: From YOLOv1 to YOLOv8 and YOLO-NAS
+T2  - Machine Learning and Knowledge Extraction
+AU  - Terven, Juan
+AU  - Córdova-Esparza, Diana-Margarita
+AU  - Romero-González, Julio-Alejandro
+PY  - 2023
+DA  - 2023/11/20
+PB  - MDPI AG
+SP  - 1680-1716
+IS  - 4
+VL  - 5
+SN  - 2504-4990
+ER  -
+
+TY  - JOUR
+DO  - 10.31358/techne.v21i2.318
+UR  - http://dx.doi.org/10.31358/techne.v21i2.318
+TI  - Penghitung Jumlah Tumpukan dan Penentu Tipe Koin Berdasarkan Intensitas Cahaya Baris
+T2  - Techné : Jurnal Ilmiah Elektroteknika
+AU  - Utomo, Darmawan
+PY  - 2022
+DA  - 2022/09/29
+PB  - Fakultas Teknik Elektronika dan Komputer Universitas Kristen Satya Wacana
+SP  - 189-198
+IS  - 2
+VL  - 21
+SN  - 2615-7772
+SN  - 1412-8292
+ER  -
+
+TY  - JOUR
+DO  - 10.1016/j.xinn.2021.100179
+UR  - http://dx.doi.org/10.1016/j.xinn.2021.100179
+TI  - Artificial intelligence: A powerful paradigm for scientific research
+T2  - The Innovation
+AU  - Xu, Yongjun
+AU  - Liu, Xin
+AU  - Cao, Xin
+AU  - Huang, Changping
+AU  - Liu, Enke
+AU  - Qian, Sen
+AU  - Liu, Xingchen
+AU  - Wu, Yanjun
+AU  - Dong, Fengliang
+AU  - Qiu, Cheng-Wei
+AU  - Qiu, Junjun
+AU  - Hua, Keqin
+AU  - Su, Wentao
+AU  - Wu, Jian
+AU  - Xu, Huiyu
+AU  - Han, Yong
+AU  - Fu, Chenguang
+AU  - Yin, Zhigang
+AU  - Liu, Miao
+AU  - Roepman, Ronald
+AU  - Dietmann, Sabine
+AU  - Virta, Marko
+AU  - Kengara, Fredrick
+AU  - Zhang, Ze
+AU  - Zhang, Lifu
+AU  - Zhao, Taolan
+AU  - Dai, Ji
+AU  - Yang, Jialiang
+AU  - Lan, Liang
+AU  - Luo, Ming
+AU  - Liu, Zhaofeng
+AU  - An, Tao
+AU  - Zhang, Bin
+AU  - He, Xiao
+AU  - Cong, Shan
+AU  - Liu, Xiaohong
+AU  - Zhang, Wei
+AU  - Lewis, James P.
+AU  - Tiedje, James M.
+AU  - Wang, Qi
+AU  - An, Zhulin
+AU  - Wang, Fei
+AU  - Zhang, Libo
+AU  - Huang, Tao
+AU  - Lu, Chuan
+AU  - Cai, Zhipeng
+AU  - Wang, Fang
+AU  - Zhang, Jiabao
+PY  - 2021
+DA  - 2021/11
+PB  - Elsevier BV
+SP  - 100179
+IS  - 4
+VL  - 2
+SN  - 2666-6758
+ER  -
+
+TY  - JOUR
+DO  - 10.1109/jproc.2023.3238524
+UR  - http://dx.doi.org/10.1109/JPROC.2023.3238524
+TI  - Object Detection in 20 Years: A Survey
+T2  - Proceedings of the IEEE
+AU  - Zou, Zhengxia
+AU  - Chen, Keyan
+AU  - Shi, Zhenwei
+AU  - Guo, Yuhong
+AU  - Ye, Jieping
+PY  - 2023
+DA  - 2023/03
+PB  - Institute of Electrical and Electronics Engineers (IEEE)
+SP  - 257-276
+IS  - 3
+VL  - 111
+SN  - 0018-9219
+SN  - 1558-2256
+ER  -
+TY  - GEN
+AU  - Lei, Mengqi
+AU  - Li, Siqi
+AU  - Wu, Yihong
+AU  - Hu, Han
+AU  - Zhou, You
+AU  - Zheng, Xinhu
+AU  - Ding, Guiguang
+AU  - Du, Shaoyi
+AU  - Wu, Zongze
+AU  - Gao, Yue
+TI  - YOLOv13: Real-time object detection with hypergraph-enhanced adaptive visual perception
+PY  - 2025
+PB  - arXiv
+M1  - arXiv:2506.17733
+DO  - 10.48550/arXiv.2506.17733
+UR  - https://doi.org/10.48550/arXiv.2506.17733
+ER  - 
+
+TY  - GEN
+AU  - Tian, Yunjie
+AU  - Ye, Qixiang
+AU  - Doermann, David
+TI  - YOLOv12: Attention-centric real-time object detectors
+PY  - 2025
+PB  - arXiv
+M1  - arXiv:2502.12524
+DO  - 10.48550/arXiv.2502.12524
+UR  - https://doi.org/10.48550/arXiv.2502.12524
+ER  - 
+
+TY  - GEN
+AU  - Carion, Nicolas
+AU  - Gustafson, Laura
+AU  - Hu, Yuan-Ting
+AU  - Debnath, Shoubhik
+AU  - Hu, Ronghang
+AU  - Suris, Didac
+AU  - Ryali, Chaitanya
+AU  - Alwala, Kalyan Vasudev
+TI  - SAM 3: Segment anything with concepts
+PY  - 2025
+PB  - arXiv
+M1  - arXiv:2511.16719
+DO  - 10.48550/arXiv.2511.16719
+UR  - https://doi.org/10.48550/arXiv.2511.16719
+ER  - 
