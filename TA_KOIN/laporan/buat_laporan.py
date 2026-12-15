@@ -321,41 +321,19 @@ def sampul(doc):
 def bab1(doc):
     bab(doc, "I", "PENDAHULUAN", baru=False)
     sub(doc, "1.1 Latar Belakang")
-    isi(doc, "Uang logam masih digunakan dalam transaksi bernilai kecil, misalnya di kasir toko, warung, dan "
-             "pengelolaan kotak amal. Penghitungan sejumlah koin dengan nominal berbeda umumnya dilakukan secara "
-             "manual: koin dipisahkan per nominal, dihitung jumlahnya, lalu nilainya dijumlahkan. Cara ini memerlukan "
-             "waktu dan hasilnya bergantung pada ketelitian penghitung. Kesulitan bertambah karena koin Rupiah yang "
-             "beredar berasal dari beberapa desain untuk nominal yang sama, dan beberapa nominal memiliki warna "
-             "perak yang serupa.")
-    isi(doc, "Kecerdasan buatan (_/artificial intelligence_/, AI), khususnya _/deep learning_/ untuk _/computer "
-             "vision_/, memungkinkan komputer mengenali objek pada citra dengan mempelajari pola visual langsung "
-             "dari data, tanpa aturan ciri yang ditulis secara manual (Alzubaidi dkk., 2021; Chai dkk., 2021). "
-             "Salah satu tugas utama _/computer vision_/ adalah deteksi objek, yaitu menentukan kelas objek sekaligus "
-             "letaknya pada citra dalam bentuk kotak pembatas (_/bounding box_/) (Zou dkk., 2023). Kemampuan ini "
-             "sesuai untuk penghitungan koin, karena sistem harus menemukan setiap koin dalam satu bingkai, mengenali "
-             "nominalnya, lalu menjumlahkan nilainya. Dengan demikian, AI diperlukan pada penelitian ini untuk "
-             "menggantikan langkah pengenalan nominal yang selama ini dilakukan oleh mata manusia.")
-    isi(doc, "Algoritma YOLO (_/You Only Look Once_/) dipilih karena YOLO mendeteksi semua objek dalam satu kali "
-             "proses jaringan saraf sehingga waktu prosesnya singkat dan sesuai untuk deteksi _/real-time_/ "
-             "(Hussain, 2023; Terven dkk., 2023). Versi yang digunakan adalah YOLOv13 varian S (_/small_/). YOLOv13 "
-             "dipilih karena kode sumber dan bobot pralatihnya tersedia secara terbuka, dan pada pengujian dataset "
-             "MS COCO yang dilaporkan pengembangnya, YOLOv13-N memperoleh mAP 3,0% lebih tinggi daripada YOLO11-N "
-             "dan 1,5% lebih tinggi daripada YOLOv12-N (Lei dkk., 2025). Varian S dipilih sebagai titik tengah "
-             "antara ketelitian dan kecepatan agar aplikasi tetap dapat berjalan pada laptop tanpa GPU.")
-    isi(doc, "Penelitian deteksi mata uang Rupiah dengan _/deep learning_/ sebagian besar membahas uang kertas, "
-             "misalnya untuk membantu penyandang _/low vision_/ (Azhar dkk., 2021), perbandingan Faster R-CNN dan "
-             "YOLOv5 (Hanif dkk., 2024), serta evaluasi beberapa model deteksi pada uang kertas emisi 2022 "
-             "(Charleen & Kusuma, 2024). Penelitian yang membahas uang logam lebih sedikit, antara lain klasifikasi "
-             "jenis uang kertas dan uang logam menggunakan CNN (Rewina dkk., 2024) dan deteksi koin Indonesia "
-             "secara _/real-time_/ dengan _/transfer learning_/ (Hadisukmana dkk., 2026). Penelitian ini berbeda pada "
-             "tiga hal. Pertama, objeknya mencakup koin Rp100, Rp200, Rp500, dan Rp1000 dari beberapa desain yang "
-             "beredar sejak tahun 1999. Kedua, aplikasi tidak hanya mengenali nominal tetapi juga menghitung total "
-             "nilai koin yang terlihat. Ketiga, data uji berasal dari koin fisik yang tidak digunakan pada "
-             "pelatihan, sehingga hasil evaluasi tidak terpengaruh kebocoran data (_/data leakage_/) yang dapat "
-             "membuat hasil tampak lebih baik daripada kenyataan (Kapoor & Narayanan, 2023).")
-    isi(doc, "Sistem yang dikembangkan diharapkan mempercepat penghitungan koin dan mengurangi kesalahan hitung. "
-             "Selain itu, penelitian ini menghasilkan dataset koin Rupiah buatan sendiri beserta prosedur pembagian "
-             "data per koin fisik yang dapat digunakan kembali pada penelitian sejenis.")
+    # Susunan mengikuti template dosen (TA_AI_.pdf): permasalahan, pentingnya AI, alasan YOLO, manfaat sistem.
+    # Setiap paragraf memakai 1 jurnal yang sudah dibaca isinya; kutipan langsung ditulis persis dengan halaman.
+    isi(doc, "Permasalahan yang akan diselesaikan dalam penelitian ini adalah penghitungan total uang logam yang "
+             "masih bergantung pada pengamatan dan perhitungan manusia. Stiyawan dkk. (2024, hlm. 187) menyatakan "
+             "bahwa \u201cseiring bertambahnya jumlah uang logam, proses penghitungan secara manual dapat menjadi "
+             "sangat memakan waktu dan rentan terhadap kesalahan manusia.\u201d Kesulitan ini bertambah karena pada "
+             "koin yang dikumpulkan dalam penelitian ini, satu nominal dapat memiliki lebih dari satu desain dan "
+             "beberapa nominal berwarna perak serupa, sehingga penghitung harus mengenali nominal setiap koin "
+             "terlebih dahulu sebelum menjumlahkannya. Oleh karena itu, diperlukan aplikasi yang mampu mengenali "
+             "nominal koin Rupiah dan menghitung total nilainya secara otomatis dan _/real-time_/.")
+    isi(doc, "[[Paragraf 2: pentingnya penggunaan Artificial Intelligence (menunggu jurnal)]]")
+    isi(doc, "[[Paragraf 3: alasan menggunakan YOLO (menunggu jurnal)]]")
+    isi(doc, "[[Paragraf 4: manfaat sistem yang dikembangkan (menunggu jurnal)]]")
 
     sub(doc, "1.2 Rumusan Masalah")
     isi(doc, "Berdasarkan latar belakang tersebut, rumusan masalah penelitian ini adalah sebagai berikut.")
@@ -1105,6 +1083,7 @@ PUSTAKA = [
     "Rewina, A. E., Sulistyowati, S., Kurniawan, M., N, M. D., & Yunanda, S. F. (2024). Penerapan metode CNN (convolutional neural network) dalam mengklasifikasi uang kertas dan uang logam. _/TIN: Terapan Informatika Nusantara, 4_/(12), 778–785. https://doi.org/10.47065/tin.v4i12.5128",
     "Sarker, I. H. (2021a). Machine learning: Algorithms, real-world applications and research directions. _/SN Computer Science, 2_/(3), 160. https://doi.org/10.1007/s42979-021-00592-x",
     "Sarker, I. H. (2021b). Deep learning: A comprehensive overview on techniques, taxonomy, applications and research directions. _/SN Computer Science, 2_/(6), 420. https://doi.org/10.1007/s42979-021-00815-1",
+    "Stiyawan, R., Pramana, R. N. R., Wiguna, I. G. N., Jasa, L., Nugraha, I. P. E. D., & Rahardjo, P. (2024). Rancang bangun purwarupa alat penghitung uang logam otomatis dengan sensor multi coin acceptor berbasis IoT. _/Majalah Ilmiah Teknologi Elektro, 23_/(2), 187–196. https://doi.org/10.24843/MITE.2024.v23i02.P01",
     "Terven, J., Córdova-Esparza, D.-M., & Romero-González, J.-A. (2023). A comprehensive review of YOLO architectures in computer vision: From YOLOv1 to YOLOv8 and YOLO-NAS. _/Machine Learning and Knowledge Extraction, 5_/(4), 1680–1716. https://doi.org/10.3390/make5040083",
     "Tian, Y., Ye, Q., & Doermann, D. (2025). _/YOLOv12: Attention-centric real-time object detectors_/ (arXiv:2502.12524). arXiv. https://doi.org/10.48550/arXiv.2502.12524",
     "Zou, Z., Chen, K., Shi, Z., Guo, Y., & Ye, J. (2023). Object detection in 20 years: A survey. _/Proceedings of the IEEE, 111_/(3), 257–276. https://doi.org/10.1109/JPROC.2023.3238524",
