@@ -374,15 +374,17 @@ def bab1(doc):
         "Model yang digunakan adalah YOLOv13-S dengan lima kelas: rp100, rp1000, rp200, rp500, dan sisi_garuda.",
         "Dataset dibuat sendiri dari rekaman video kamera ponsel. Setiap video berisi satu koin di atas kertas HVS "
         "putih dengan kamera menghadap tegak lurus ke bawah pada jarak sekitar 15 cm.",
-        "Dataset dibagi per koin fisik, sehingga satu koin hanya muncul pada satu bagian data (latih, validasi, "
-        "atau uji).",
+        "Dataset dibagi sekitar 70% data latih, 20% data validasi, dan 10% data uji. Pembagian dilakukan per "
+        "video, sehingga semua citra dari satu sisi koin hanya muncul pada satu bagian data.",
         "Nominal dikenali dari tampilan visual koin (angka, gambar, dan warna). Ukuran koin tidak digunakan "
         "sebagai penentu nominal, karena ukuran koin pada citra bergantung pada jarak kamera dan _/zoom_/.",
         "Sisi Garuda pada koin Rp100, Rp200, dan Rp500 desain lama tidak memuat angka nominal dan tampilannya "
         "hampir sama antarnominal. Sisi ini dikenali sebagai kelas sisi_garuda, tidak dijumlahkan, dan aplikasi "
         "meminta pengguna membalik koin.",
         "Total yang dihitung adalah jumlah nilai koin yang terdeteksi pada bingkai saat itu, bukan akumulasi dari "
-        "bingkai sebelumnya. Aplikasi memberi peringatan bila terdapat lebih dari 10 koin dalam satu bingkai.",
+        "bingkai sebelumnya.",
+        "Jumlah koin dalam satu bingkai adalah 1 sampai 3 koin. Aplikasi memberi peringatan bila terdeteksi lebih "
+        "dari 3 koin.",
         "Uang kertas, koin asing, koin dengan desain di luar butir 1 (misalnya Rp500 melati kuning, Rp1000 bimetal, "
         "dan Rp100 desain sebelum 1999), koin bertumpuk, serta deteksi koin palsu tidak termasuk dalam penelitian "
         "ini.",
@@ -804,7 +806,7 @@ def bab3(doc):
              "sintetis dengan teknik _/copy-paste_/ (Ghiasi dkk., 2021) dengan aturan berikut.")
     daftar(doc, [
         "Setiap koin dipotong dari citranya menggunakan elips sesuai kotak label, dengan tepi yang dihaluskan.",
-        "Satu sampai delapan koin ditempel pada satu latar dengan diameter 8% sampai 35% sisi pendek citra "
+        "Satu sampai tiga koin ditempel pada satu latar dengan diameter 8% sampai 35% sisi pendek citra "
         "(pembesaran paling banyak 2,5 kali), diputar 0 sampai 360 derajat, diberi variasi kecerahan dan bayangan, "
         "dan tidak saling menumpuk.",
         "Latar terdiri atas 35% potongan citra asli di luar daerah koin dan 65% latar acak (warna polos, gradasi, "
@@ -847,7 +849,7 @@ def bab3(doc):
         ["No", "Pengujian", "Data", "Ukuran keberhasilan"],
         ["1", "Pengujian dataset", "Data uji 39 citra (5 video) yang tidak dilatih; data uji sintetis 200 "
                                    "citra (khusus E4)", "_/Precision_/, _/recall_/, F1, mAP50"],
-        ["2", "Pengujian gambar", "Foto ponsel peneliti, 1 sampai 10 koin, berbagai latar",
+        ["2", "Pengujian gambar", "Foto ponsel peneliti, 1 sampai 3 koin",
          "Persentase foto dengan total tepat"],
         ["3", "Pengujian video", "Berkas video koin", "Kesesuaian total dengan jumlah sebenarnya; FPS"],
         ["4", "Pengujian _/real-time_/", "Kamera laptop atau ponsel", "Kesesuaian total dengan jumlah sebenarnya; FPS"],

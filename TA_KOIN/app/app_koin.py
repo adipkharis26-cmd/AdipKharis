@@ -34,7 +34,7 @@ WARNA = {  # BGR
     "rp100": (60, 180, 75), "rp200": (255, 144, 30), "rp500": (0, 165, 255), "rp1000": (200, 60, 200),
     KELAS_BALIK: (0, 215, 255), "ragu": (150, 150, 150),
 }
-BATAS_KOIN = 10  # di luar cakupan penelitian bila lebih dari 10 koin
+BATAS_KOIN = 3  # batasan masalah: 1 sampai 3 koin dalam satu bingkai
 
 
 def rupiah(n: int) -> str:
