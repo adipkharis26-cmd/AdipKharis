@@ -340,17 +340,13 @@ def bab1(doc):
              "kerja dan gaya hidup manusia. Pada permasalahan penghitungan uang logam, kemampuan melihat tersebut dapat "
              "dimanfaatkan agar komputer mengenali nominal setiap koin dari citra kamera, sehingga penghitungan tidak "
              "lagi bergantung pada ketelitian dan daya tahan manusia.")
-    isi(doc, "Menurut Terven dkk. (2023), _/You Only Look Once_/ (YOLO) merupakan algoritma deteksi objek yang dinamai "
-             "demikian karena mampu menyelesaikan tugas deteksi hanya dengan satu kali proses melalui jaringan. "
-             "Pendekatan ini berbeda dengan metode sebelumnya yang menjalankan pengklasifikasi ratusan hingga ribuan "
-             "kali pada setiap citra atau membagi deteksi menjadi dua tahap, yaitu mencari kandidat wilayah objek lalu "
-             "mengklasifikasikannya. Mereka juga menyatakan bahwa di antara berbagai algoritma deteksi objek, YOLO "
-             "menonjol karena keseimbangan antara kecepatan dan akurasinya, sehingga objek pada citra dapat dikenali "
-             "secara cepat dan andal, serta terus dikembangkan melalui berbagai versi yang masing-masing memperbaiki "
-             "keterbatasan versi sebelumnya dan meningkatkan kinerjanya. Keunggulan kecepatan dan akurasi tersebut "
-             "sesuai dengan kebutuhan penelitian ini, yaitu mengenali nominal setiap koin dan menghitung totalnya "
-             "secara _/real-time_/ dari kamera. Oleh karena itu, penelitian ini menggunakan YOLOv13, salah satu versi "
-             "YOLO terbaru.")
+    isi(doc, "Menurut Dharmasaputra dan Hartato (2025), _/You Only Look Once_/ (YOLO) adalah algoritma deteksi objek "
+             "berbasis _/Convolutional Neural Network_/ (CNN) yang dikenal karena kecepatan dan ketepatannya. Keduanya "
+             "juga menyebutkan bahwa kelebihan YOLO versi YOLOv8 meliputi kecepatan inferensi yang tinggi, kemampuan "
+             "deteksi secara _/real-time_/, dan dukungan terhadap berbagai _/backbone_/. Keunggulan kecepatan dan "
+             "ketepatan tersebut sesuai dengan kebutuhan penelitian ini, yaitu mengenali nominal setiap koin dan "
+             "menghitung totalnya secara _/real-time_/ dari kamera. Oleh karena itu, penelitian ini menggunakan YOLOv13, "
+             "salah satu versi YOLO terbaru.")
     isi(doc, "[[Paragraf 4: manfaat sistem yang dikembangkan (menunggu jurnal)]]")
 
     sub(doc, "1.2 Rumusan Masalah")
@@ -1088,6 +1084,7 @@ PUSTAKA = [
     "Chai, J., Zeng, H., Li, A., & Ngai, E. W. T. (2021). Deep learning in computer vision: A critical review of emerging techniques and application scenarios. _/Machine Learning with Applications, 6_/, 100134. https://doi.org/10.1016/j.mlwa.2021.100134",
     "Charleen, C., & Kusuma, G. P. (2024). Evaluation of deep learning models for detection of Indonesian Rupiah. _/International Journal of Computing and Digital Systems, 16_/(1), 315–327. https://doi.org/10.12785/ijcds/160125",
     "Collins, C., Dennehy, D., Conboy, K., & Mikalef, P. (2021). Artificial intelligence in information systems research: A systematic literature review and research agenda. _/International Journal of Information Management, 60_/, 102383. https://doi.org/10.1016/j.ijinfomgt.2021.102383",
+    "Dharmasaputra, K. D., & Hartato, B. P. (2025). Evaluation of YOLOv8 and centroid tracking in vehicle detection, classification, and counting system. _/Journal of Applied Informatics and Computing, 9_/(5), 2310–2319. https://doi.org/10.30871/jaic.v9i5.10873",
     "Ghanem, A. M., Youness, H. A., Wahba, M., & Abdelaal, H. M. (2025). Recognizing Egyptian currency for people with visual impairment using deep learning models. _/Scientific Reports, 15_/, 34288. https://doi.org/10.1038/s41598-025-20646-x",
     "Ghiasi, G., Cui, Y., Srinivas, A., Qian, R., Lin, T.-Y., Cubuk, E. D., Le, Q. V., & Zoph, B. (2021). Simple copy-paste is a strong data augmentation method for instance segmentation. Dalam _/2021 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)_/ (hlm. 2917–2927). IEEE. https://doi.org/10.1109/CVPR46437.2021.00294",
     "Hadisukmana, N., Wahyu, R. B., & Qiu, S. (2026). A transfer learning approach for real-time detection and classification of Indonesian coins. _/Indonesian Journal of Electrical Engineering and Computer Science, 42_/(3), 856–864. https://doi.org/10.11591/ijeecs.v42.i3.pp856-864",
