@@ -331,26 +331,26 @@ def bab1(doc):
              "Rp1000 masing-masing memiliki dua desain, sehingga penghitung harus mengenali nominal setiap koin "
              "terlebih dahulu sebelum menjumlahkannya. Oleh karena itu, diperlukan aplikasi yang mampu mengenali "
              "nominal koin Rupiah dan menghitung total nilainya secara otomatis dan _/real-time_/.")
-    isi(doc, "Kecerdasan buatan atau _/Artificial Intelligence_/ (AI) merupakan simulasi kecerdasan manusia oleh "
-             "suatu sistem atau mesin, dengan tujuan menghasilkan mesin yang mampu berpikir dan meniru perilaku manusia, "
-             "seperti mengamati, menalar, belajar, merencanakan, dan memprediksi (Xu dkk., 2021). Salah satu tahap "
-             "perkembangan AI adalah kecerdasan persepsi, yaitu kemampuan dasar mesin dalam melihat, mendengar, dan "
-             "meraba seperti manusia. Penerapan AI juga semakin menyatu dengan industri manufaktur, kehidupan manusia, "
-             "dan tata kelola sosial, sehingga memberikan dampak besar pada cara kerja dan gaya hidup manusia "
-             "(Xu dkk., 2021). Pada permasalahan penghitungan uang logam, kemampuan melihat tersebut dapat dimanfaatkan "
-             "agar komputer mengenali nominal setiap koin dari citra kamera, sehingga penghitungan tidak lagi "
-             "bergantung pada ketelitian dan daya tahan manusia.")
-    isi(doc, "_/You Only Look Once_/ (YOLO) merupakan algoritma deteksi objek yang dinamai demikian karena mampu "
-             "menyelesaikan tugas deteksi hanya dengan satu kali proses melalui jaringan. Pendekatan ini berbeda dengan "
-             "metode sebelumnya yang menjalankan pengklasifikasi ratusan hingga ribuan kali pada setiap citra atau "
-             "membagi deteksi menjadi dua tahap, yaitu mencari kandidat wilayah objek lalu mengklasifikasikannya "
-             "(Terven dkk., 2023). Di antara berbagai algoritma deteksi objek, YOLO menonjol karena keseimbangan antara "
-             "kecepatan dan akurasinya, sehingga objek pada citra dapat dikenali secara cepat dan andal. Sejak pertama "
-             "kali diperkenalkan, YOLO terus dikembangkan melalui berbagai versi yang masing-masing memperbaiki "
-             "keterbatasan versi sebelumnya dan meningkatkan kinerjanya (Terven dkk., 2023). Keunggulan kecepatan dan "
-             "akurasi tersebut sesuai dengan kebutuhan penelitian ini, yaitu mengenali nominal setiap koin dan "
-             "menghitung totalnya secara _/real-time_/ dari kamera. Oleh karena itu, penelitian ini menggunakan YOLOv13, "
-             "salah satu versi YOLO terbaru.")
+    isi(doc, "Menurut Xu dkk. (2021), kecerdasan buatan atau _/Artificial Intelligence_/ (AI) merupakan simulasi "
+             "kecerdasan manusia oleh suatu sistem atau mesin, dengan tujuan menghasilkan mesin yang mampu berpikir dan "
+             "meniru perilaku manusia, seperti mengamati, menalar, belajar, merencanakan, dan memprediksi. Mereka juga "
+             "menjelaskan bahwa salah satu tahap perkembangan AI adalah kecerdasan persepsi, yaitu kemampuan dasar mesin "
+             "dalam melihat, mendengar, dan meraba seperti manusia, serta bahwa penerapan AI semakin menyatu dengan "
+             "industri manufaktur, kehidupan manusia, dan tata kelola sosial sehingga memberikan dampak besar pada cara "
+             "kerja dan gaya hidup manusia. Pada permasalahan penghitungan uang logam, kemampuan melihat tersebut dapat "
+             "dimanfaatkan agar komputer mengenali nominal setiap koin dari citra kamera, sehingga penghitungan tidak "
+             "lagi bergantung pada ketelitian dan daya tahan manusia.")
+    isi(doc, "Menurut Terven dkk. (2023), _/You Only Look Once_/ (YOLO) merupakan algoritma deteksi objek yang dinamai "
+             "demikian karena mampu menyelesaikan tugas deteksi hanya dengan satu kali proses melalui jaringan. "
+             "Pendekatan ini berbeda dengan metode sebelumnya yang menjalankan pengklasifikasi ratusan hingga ribuan "
+             "kali pada setiap citra atau membagi deteksi menjadi dua tahap, yaitu mencari kandidat wilayah objek lalu "
+             "mengklasifikasikannya. Mereka juga menyatakan bahwa di antara berbagai algoritma deteksi objek, YOLO "
+             "menonjol karena keseimbangan antara kecepatan dan akurasinya, sehingga objek pada citra dapat dikenali "
+             "secara cepat dan andal, serta terus dikembangkan melalui berbagai versi yang masing-masing memperbaiki "
+             "keterbatasan versi sebelumnya dan meningkatkan kinerjanya. Keunggulan kecepatan dan akurasi tersebut "
+             "sesuai dengan kebutuhan penelitian ini, yaitu mengenali nominal setiap koin dan menghitung totalnya "
+             "secara _/real-time_/ dari kamera. Oleh karena itu, penelitian ini menggunakan YOLOv13, salah satu versi "
+             "YOLO terbaru.")
     isi(doc, "[[Paragraf 4: manfaat sistem yang dikembangkan (menunggu jurnal)]]")
 
     sub(doc, "1.2 Rumusan Masalah")
