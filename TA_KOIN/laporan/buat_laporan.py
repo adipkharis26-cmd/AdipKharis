@@ -163,13 +163,13 @@ def par(doc, teks="", rata=None, tebal=False, ukuran=12, indent=True, kuning=Fal
     return p
 
 
-def tulis(p, teks, ukuran=12, tebal=False):
+def tulis(p, teks, ukuran=12, tebal=False, polos=False):
     """Menulis teks ke paragraf. [[...]] = latar kuning (belum ada datanya), _..._ = miring (istilah asing)."""
     bagian = teks.split("[[")
     _miring(p, bagian[0], ukuran, tebal)
     for b in bagian[1:]:
         kuning, sisa = b.split("]]", 1)
-        set_font(p.add_run("[" + kuning + "]"), ukuran, tebal, kuning=True)
+        set_font(p.add_run("[" + kuning + "]"), ukuran, tebal, kuning=not polos)
         _miring(p, sisa, ukuran, tebal)
     return p
 
@@ -255,12 +255,7 @@ def tabel(doc, baris, lebar, ukuran=10, tengah_dari=1):
             p.paragraph_format.first_line_indent = Cm(0)
             p.paragraph_format.line_spacing = 1.0
             p.alignment = C if (r == 0 or (tengah_dari is not None and c >= tengah_dari)) else L
-            tulis(p, str(val), ukuran, tebal=(r == 0))
-            if r == 0:
-                shd = OxmlElement("w:shd")
-                shd.set(qn("w:val"), "clear")
-                shd.set(qn("w:fill"), "D9D9D9")
-                cell._tc.get_or_add_tcPr().append(shd)
+            tulis(p, str(val), ukuran, tebal=(r == 0), polos=True)
     sesudah = doc.add_paragraph()
     sesudah.paragraph_format.first_line_indent = Cm(0)
     sesudah.paragraph_format.line_spacing = 1.0
@@ -855,13 +850,13 @@ def bab3(doc):
 
     sub(doc, "3.11 Metode Evaluasi")
     isi(doc, "Evaluasi dataset menggunakan fungsi validasi YOLOv13 pada data validasi dan data uji, dengan ambang IoU "
-             "0,50 untuk mAP50. Nilai F1 dihitung dari _/precision_/ dan _/recall_/ dengan persamaan (4). _/Confusion "
+             "0,50 untuk mAP50. Nilai F1 dihitung dari _/precision_/ dan _/recall_/ dengan rumus F1 pada subbab 2.8. _/Confusion "
              "matrix_/ data uji digunakan untuk melihat kelas yang tertukar. Model final dipilih berdasarkan mAP50 "
              "data validasi, bukan data uji, agar data uji tetap menjadi penilaian akhir yang tidak memengaruhi "
              "pemilihan model.")
     isi(doc, "Evaluasi aplikasi menggunakan persentase foto atau bingkai dengan total yang tepat, yaitu jumlah foto "
              "yang total hitungan aplikasinya sama dengan total sebenarnya dibagi jumlah seluruh foto. Kecepatan "
-             "diukur dalam FPS dengan persamaan (6) menggunakan opsi --tanpa-jendela dan --maks-frame pada aplikasi.")
+             "diukur dalam FPS (subbab 2.8) menggunakan opsi --tanpa-jendela dan --maks-frame pada aplikasi.")
 
 
 # ------------------------------------------------------------------ BAB IV
@@ -1177,7 +1172,8 @@ def akhir(doc):
         for row in t.rows:
             teks += " " + " ".join(c.text for c in row.cells)
     judul_akhir(doc, "DAFTAR PUSTAKA")
-    for ref in PUSTAKA:
+    return_kosong = True  # dikosongkan dulu; nanti dibuat otomatis oleh Mendeley (Insert Bibliography)
+    for ref in ([] if return_kosong else PUSTAKA):
         if not disitasi(ref, teks):
             continue
         p = isi(doc, ref)
@@ -1186,9 +1182,7 @@ def akhir(doc):
         p.paragraph_format.space_after = Pt(6)
         p.paragraph_format.line_spacing = 1.0
         p.alignment = L
-    p = par(doc, "Sumber perangkat lunak", tebal=True, indent=False)
-    p.paragraph_format.space_before = Pt(12)
-    for ref in SUMBER_PL:
+    for ref in ([] if return_kosong else SUMBER_PL):
         p = isi(doc, ref)
         p.paragraph_format.first_line_indent = Cm(-1.0)
         p.paragraph_format.left_indent = Cm(1.0)
