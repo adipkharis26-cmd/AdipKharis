@@ -625,26 +625,26 @@ def bab2_lama(doc):  # isi lama, disimpan untuk referensi; belum dipakai
 
 # ------------------------------------------------------------------ BAB III
 KOIN = [
-    ["No", "ID koin", "Nominal", "Desain", "Tahun tercetak", "Split"],
-    ["1", "R100-01", "Rp100", "Kakatua", "1999", "Latih"],
-    ["2", "R100-02", "Rp100", "Kakatua", "1999", "Latih"],
-    ["3", "R100-03", "Rp100", "Kakatua", "2000", "Latih"],
-    ["4", "R100-04", "Rp100", "Kakatua", "2002", "Uji"],
-    ["5", "R100-05", "Rp100", "Kakatua", "2005", "Validasi"],
-    ["6", "R200-01", "Rp200", "Jalak Bali", "2003", "Latih"],
-    ["7", "R200-02", "Rp200", "Jalak Bali", "2003", "Uji"],
-    ["8", "R500-01", "Rp500", "Desain 2016", "2016", "Latih"],
-    ["9", "R500-02", "Rp500", "Desain 2016", "2016", "Latih"],
-    ["10", "R500-03", "Rp500", "Desain 2016", "2016", "Latih"],
-    ["11", "R500-04", "Rp500", "Desain 2016", "2016", "Uji"],
-    ["12", "R500-07", "Rp500", "Melati perak", "2003", "Validasi"],
-    ["13", "R500-08", "Rp500", "Melati perak", "2003", "Latih"],
-    ["14", "R1000-01", "Rp1000", "Desain 2016", "2016", "Latih"],
-    ["15", "R1000-02", "Rp1000", "Desain 2016", "2016", "Validasi"],
-    ["16", "R1000-03", "Rp1000", "Desain 2016", "2016", "Latih"],
-    ["17", "R1000-05", "Rp1000", "Desain 2010 (angklung)", "2010", "Uji"],
-    ["18", "R1000-06", "Rp1000", "Desain 2010 (angklung)", "2010", "Latih"],
-    ["19", "R1000-07", "Rp1000", "Desain 2010 (angklung)", "2010", "Latih"],
+    ["No", "ID koin", "Nominal", "Desain", "Tahun tercetak", "Sisi nominal (_A)", "Sisi lain (_G)"],
+    ["1", "R100-01", "Rp100", "Kakatua", "1999", "Latih", "Latih"],
+    ["2", "R100-02", "Rp100", "Kakatua", "1999", "Latih", "Latih"],
+    ["3", "R100-03", "Rp100", "Kakatua", "2000", "Uji", "Latih"],
+    ["4", "R100-04", "Rp100", "Kakatua", "2002", "Latih", "Latih"],
+    ["5", "R100-05", "Rp100", "Kakatua", "2005", "Validasi", "Validasi"],
+    ["6", "R200-01", "Rp200", "Jalak Bali", "2003", "Latih", "Latih"],
+    ["7", "R200-02", "Rp200", "Jalak Bali", "2003", "Uji", "Uji"],
+    ["8", "R500-01", "Rp500", "Desain 2016", "2016", "Latih", "Latih"],
+    ["9", "R500-02", "Rp500", "Desain 2016", "2016", "Latih", "Latih"],
+    ["10", "R500-03", "Rp500", "Desain 2016", "2016", "Latih", "Latih"],
+    ["11", "R500-04", "Rp500", "Desain 2016", "2016", "Uji", "Validasi"],
+    ["12", "R500-07", "Rp500", "Melati perak", "2003", "Validasi", "Validasi"],
+    ["13", "R500-08", "Rp500", "Melati perak", "2003", "Latih", "Latih"],
+    ["14", "R1000-01", "Rp1000", "Desain 2016", "2016", "Latih", "Latih"],
+    ["15", "R1000-02", "Rp1000", "Desain 2016", "2016", "Validasi", "Validasi"],
+    ["16", "R1000-03", "Rp1000", "Desain 2016", "2016", "Latih", "Latih"],
+    ["17", "R1000-05", "Rp1000", "Desain 2010 (angklung)", "2010", "Uji", "Latih"],
+    ["18", "R1000-06", "Rp1000", "Desain 2010 (angklung)", "2010", "Latih", "Latih"],
+    ["19", "R1000-07", "Rp1000", "Desain 2010 (angklung)", "2010", "Latih", "Latih"],
 ]
 
 
@@ -686,8 +686,8 @@ def bab3(doc):
     isi(doc, "Dataset dibuat sendiri dari 19 koin milik peneliti. Setiap koin diberi ID tetap dan disimpan di wadah "
              "berlabel; koin tidak ditempeli stiker atau ditulisi agar tanda tersebut tidak ikut terekam. Daftar "
              "koin ditunjukkan pada Tabel 3.2.")
-    caption(doc, "Tabel", "3.2", "Daftar koin dan pembagian split")
-    tabel(doc, KOIN, [0.9, 2.2, 1.8, 4.1, 2.4, 2.2], ukuran=10)
+    caption(doc, "Tabel", "3.2", "Daftar koin dan pembagian data setiap sisi")
+    tabel(doc, KOIN, [0.8, 1.9, 1.6, 3.2, 1.7, 2.1, 2.1], ukuran=9)
     isi(doc, "Setiap koin direkam dalam dua video menggunakan kamera ponsel: satu video untuk sisi nominal (kode "
              "berkas _A) dan satu video untuk sisi lainnya (kode berkas _G). Koin diletakkan di atas kertas HVS putih "
              "dengan lampu putih, dan kamera diarahkan tegak lurus ke bawah pada jarak sekitar 15 cm. Selama "
@@ -699,36 +699,43 @@ def bab3(doc):
              "berlabel di latar belakang.")
 
     sub(doc, "3.4 Pembagian Dataset")
-    isi(doc, "Dataset dibagi per koin fisik, bukan per citra. Semua citra dari satu koin masuk ke satu split yang "
-             "sama, sehingga koin pada data uji benar-benar belum pernah dilihat model saat pelatihan. Pembagian "
-             "ditetapkan sebelum perekaman. Rp100, Rp500, dan Rp1000 dibagi dengan skrip pengacak berseed 42 "
-             "(bagi_koin.py). Rp200 hanya memiliki 2 koin, sehingga pembagiannya ditetapkan manual: R200-01 "
-             "untuk data latih dan R200-02 untuk data uji, tanpa data validasi.")
-    isi(doc, "Ketentuan tugas menetapkan pembagian 70% data latih, 20% data validasi, dan 10% data uji. Pembagian "
-             "per koin fisik tidak dapat menghasilkan proporsi tersebut secara tepat, karena jumlah koin per nominal "
-             "kecil (2 sampai 6 koin) dan setiap split minimal berisi satu koin utuh. Proporsi yang dihasilkan "
-             "ditunjukkan pada Tabel 3.3. Proporsi data uji (21,2%) lebih besar daripada 10% karena setiap nominal "
-             "memiliki tepat satu koin uji. Peneliti memilih pembagian per koin fisik agar evaluasi bebas kebocoran "
-             "data (Kapoor & Narayanan, 2023).")
-    caption(doc, "Tabel", "3.3", "Pembagian dataset per split")
+    isi(doc, "Dataset dibagi menjadi tiga bagian sesuai ketentuan tugas, yaitu sekitar 70% data latih (_/training_/), "
+             "20% data validasi (_/validation_/), dan 10% data uji (_/testing_/). Data latih dipakai model untuk belajar, "
+             "data validasi dipakai untuk memantau dan memilih model terbaik selama pelatihan, dan data uji dipakai "
+             "untuk menilai model di akhir.")
+    isi(doc, "Pembagian dilakukan per video, bukan per citra. Satu video berisi satu sisi dari satu koin, dan "
+             "kedelapan citra dari video yang sama selalu masuk ke bagian yang sama. Cara ini dipilih karena citra "
+             "dari satu video sangat mirip satu sama lain. Bila citra dari video yang sama tersebar ke data latih dan "
+             "data uji, model seolah-olah diuji dengan citra yang sudah pernah dilihatnya, sehingga hasil uji menjadi "
+             "terlalu tinggi. Dengan pembagian per video, sisi koin pada data uji tidak pernah dilihat model saat "
+             "pelatihan, sesuai ketentuan bahwa pengujian harus memakai data yang tidak digunakan dalam pelatihan.")
+    isi(doc, "Video untuk data uji dan data validasi dipilih agar setiap kelas terwakili. Data uji berisi satu video "
+             "untuk setiap kelas, yaitu 5 video. Data validasi berisi 7 video. Koin R200-02 dan R500-04 sama sekali "
+             "tidak dipakai dalam pelatihan, karena kedua sisinya masuk ke data uji atau data validasi. Pembagian "
+             "setiap sisi koin ditunjukkan pada dua kolom terakhir Tabel 3.2, dan jumlahnya pada Tabel 3.3.")
+    caption(doc, "Tabel", "3.3", "Pembagian dataset")
     tabel(doc, [
-        ["Split", "Rp100", "Rp200", "Rp500", "Rp1000", "Jumlah koin", "Jumlah citra", "Proporsi", "Ketentuan"],
-        ["Latih", "3", "1", "4", "4", "12", "190", "62,9%", "70%"],
-        ["Validasi", "1", "0", "1", "1", "3", "48", "15,9%", "20%"],
-        ["Uji", "1", "1", "1", "1", "4", "64", "21,2%", "10%"],
-        ["Jumlah", "5", "2", "6", "6", "19", "302", "100%", "100%"],
-    ], [1.5, 1.25, 1.25, 1.25, 1.5, 1.5, 1.5, 1.5, 1.9], ukuran=9)
-    isi(doc, "Jumlah label per kelas pada setiap split ditunjukkan pada Tabel 3.4. Setiap citra berisi tepat satu "
-             "koin, sehingga jumlah label sama dengan jumlah citra.")
-    caption(doc, "Tabel", "3.4", "Jumlah label per kelas")
+        ["Bagian", "Jumlah video", "Jumlah citra", "Persentase", "Ketentuan"],
+        ["Data latih", "26", "207", "68,5%", "70%"],
+        ["Data validasi", "7", "56", "18,5%", "20%"],
+        ["Data uji", "5", "39", "12,9%", "10%"],
+        ["Jumlah", "38", "302", "100%", "100%"],
+    ], [3.2, 2.4, 2.4, 2.4, 2.4])
+    isi(doc, "Persentase pada Tabel 3.3 tidak tepat 70%, 20%, dan 10%, karena citra dalam satu video (7 atau 8 citra) tidak "
+             "boleh dipisah, dan data uji harus memuat kelima kelas. Selisihnya paling besar 2,9 poin persen. "
+             "Jumlah citra setiap kelas ditunjukkan pada Tabel 3.4. Setiap citra berisi tepat satu koin, sehingga "
+             "jumlah label sama dengan jumlah citra. Data validasi tidak berisi kelas rp200, karena Rp200 hanya "
+             "memiliki 2 koin: sisi nominal koin pertama dipakai untuk data latih dan sisi nominal koin kedua untuk "
+             "data uji.")
+    caption(doc, "Tabel", "3.4", "Jumlah citra per kelas")
     tabel(doc, [
-        ["Kelas", "Latih", "Validasi", "Uji", "Jumlah"],
-        ["rp100", "23", "8", "8", "39"],
+        ["Kelas", "Data latih", "Data validasi", "Data uji", "Jumlah"],
+        ["rp100", "24", "8", "7", "39"],
         ["rp200", "8", "0", "8", "16"],
-        ["rp500", "56", "8", "16", "80"],
-        ["rp1000", "64", "16", "16", "96"],
-        ["sisi_garuda", "39", "16", "16", "71"],
-        ["Jumlah", "190", "48", "64", "302"],
+        ["rp500", "56", "16", "8", "80"],
+        ["rp1000", "72", "16", "8", "96"],
+        ["sisi_garuda", "47", "16", "8", "71"],
+        ["Jumlah", "207", "56", "39", "302"],
     ], [3.5, 2.2, 2.2, 2.2, 2.2])
 
     sub(doc, "3.5 Preprocessing Data")
@@ -806,7 +813,7 @@ def bab3(doc):
         "Jumlah citra sintetis adalah 800 untuk data latih, 160 untuk data validasi, dan 200 untuk data uji "
         "sintetis. Koin dan latar setiap split hanya diambil dari split yang sama, sehingga tidak terjadi "
         "kebocoran data.",
-        "Data uji asli (64 citra) tidak diubah agar hasil E4 dapat dibandingkan dengan E1 sampai E3. Data uji "
+        "Data uji asli (39 citra) tidak diubah agar hasil E4 dapat dibandingkan dengan E1 sampai E3. Data uji "
         "sintetis dilaporkan terpisah.",
     ])
     gambar(doc, "sintetis.jpg", lebar_cm=13)
@@ -838,7 +845,7 @@ def bab3(doc):
     caption(doc, "Tabel", "3.7", "Skenario pengujian")
     tabel(doc, [
         ["No", "Pengujian", "Data", "Ukuran keberhasilan"],
-        ["1", "Pengujian dataset", "Data uji 64 citra dari 4 koin yang tidak dilatih; data uji sintetis 200 "
+        ["1", "Pengujian dataset", "Data uji 39 citra (5 video) yang tidak dilatih; data uji sintetis 200 "
                                    "citra (khusus E4)", "_/Precision_/, _/recall_/, F1, mAP50"],
         ["2", "Pengujian gambar", "Foto ponsel peneliti, 1 sampai 10 koin, berbagai latar",
          "Persentase foto dengan total tepat"],
@@ -1194,9 +1201,9 @@ def akhir(doc):
     isi(doc, "Dataset disimpan di Google Drive pada folder TA_KOIN_Dataset dan di proyek Roboflow ta-koin-yolov13 "
              "versi 1. Struktur folder hasil ekspor (format YOLO) adalah sebagai berikut.")
     kode(doc, ["TA_KOIN_Dataset/",
-               "  train/images/  train/labels/     190 citra (12 koin)",
-               "  valid/images/  valid/labels/      48 citra (3 koin)",
-               "  test/images/   test/labels/       64 citra (4 koin)",
+               "  train/images/  train/labels/     207 citra (26 video)",
+               "  valid/images/  valid/labels/      56 citra (7 video)",
+               "  test/images/   test/labels/       39 citra (5 video)",
                "  data.yaml   names: [rp100, rp1000, rp200, rp500, sisi_garuda]",
                "  04_model/E1, E2, E3, E4/   bobot, grafik, dan metrik setiap eksperimen"])
     isi(doc, "Penamaan berkas citra mengikuti pola ID koin, sisi, dan nomor urut, misalnya R500-08_A_01.jpg untuk "
