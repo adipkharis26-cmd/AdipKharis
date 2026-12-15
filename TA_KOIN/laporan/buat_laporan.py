@@ -324,13 +324,13 @@ def bab1(doc):
     # Susunan mengikuti template dosen (TA_AI_.pdf): permasalahan, pentingnya AI, alasan YOLO, manfaat sistem.
     # Setiap paragraf memakai 1 jurnal yang sudah dibaca isinya; kutipan langsung ditulis persis dengan halaman.
     isi(doc, "Permasalahan yang akan diselesaikan dalam penelitian ini adalah penghitungan total uang logam yang "
-             "masih bergantung pada pengamatan dan perhitungan manusia. Semakin banyak uang logam yang harus "
-             "dihitung, penghitungan secara manual dapat memerlukan waktu yang lama dan rentan terhadap kesalahan "
-             "manusia (Stiyawan dkk., 2024). Kesulitan ini bertambah karena pada koin yang dikumpulkan dalam "
-             "penelitian ini, seluruh nominal berwarna perak serta nominal Rp500 dan Rp1000 masing-masing memiliki "
-             "dua desain, sehingga penghitung harus mengenali nominal setiap koin terlebih dahulu sebelum "
-             "menjumlahkannya. Oleh karena itu, diperlukan aplikasi yang mampu mengenali nominal koin Rupiah dan "
-             "menghitung total nilainya secara otomatis dan _/real-time_/.")
+             "masih bergantung pada pengamatan dan perhitungan manusia. Penghitungan objek secara manual memerlukan "
+             "waktu yang banyak dan mudah salah karena manusia dapat mengalami keletihan (Utomo, 2022). Kondisi yang "
+             "sama dapat terjadi pada penghitungan uang logam dalam jumlah banyak. Kesulitan ini bertambah karena "
+             "pada koin yang dikumpulkan dalam penelitian ini, seluruh nominal berwarna perak serta nominal Rp500 dan "
+             "Rp1000 masing-masing memiliki dua desain, sehingga penghitung harus mengenali nominal setiap koin "
+             "terlebih dahulu sebelum menjumlahkannya. Oleh karena itu, diperlukan aplikasi yang mampu mengenali "
+             "nominal koin Rupiah dan menghitung total nilainya secara otomatis dan _/real-time_/.")
     isi(doc, "[[Paragraf 2: pentingnya penggunaan Artificial Intelligence (menunggu jurnal)]]")
     isi(doc, "[[Paragraf 3: alasan menggunakan YOLO (menunggu jurnal)]]")
     isi(doc, "[[Paragraf 4: manfaat sistem yang dikembangkan (menunggu jurnal)]]")
@@ -1083,9 +1083,9 @@ PUSTAKA = [
     "Rewina, A. E., Sulistyowati, S., Kurniawan, M., N, M. D., & Yunanda, S. F. (2024). Penerapan metode CNN (convolutional neural network) dalam mengklasifikasi uang kertas dan uang logam. _/TIN: Terapan Informatika Nusantara, 4_/(12), 778–785. https://doi.org/10.47065/tin.v4i12.5128",
     "Sarker, I. H. (2021a). Machine learning: Algorithms, real-world applications and research directions. _/SN Computer Science, 2_/(3), 160. https://doi.org/10.1007/s42979-021-00592-x",
     "Sarker, I. H. (2021b). Deep learning: A comprehensive overview on techniques, taxonomy, applications and research directions. _/SN Computer Science, 2_/(6), 420. https://doi.org/10.1007/s42979-021-00815-1",
-    "Stiyawan, R., Pramana, R. N. R., Wiguna, I. G. N., Jasa, L., Nugraha, I. P. E. D., & Rahardjo, P. (2024). Rancang bangun purwarupa alat penghitung uang logam otomatis dengan sensor multi coin acceptor berbasis IoT. _/Majalah Ilmiah Teknologi Elektro, 23_/(2), 187–196. https://doi.org/10.24843/MITE.2024.v23i02.P01",
     "Terven, J., Córdova-Esparza, D.-M., & Romero-González, J.-A. (2023). A comprehensive review of YOLO architectures in computer vision: From YOLOv1 to YOLOv8 and YOLO-NAS. _/Machine Learning and Knowledge Extraction, 5_/(4), 1680–1716. https://doi.org/10.3390/make5040083",
     "Tian, Y., Ye, Q., & Doermann, D. (2025). _/YOLOv12: Attention-centric real-time object detectors_/ (arXiv:2502.12524). arXiv. https://doi.org/10.48550/arXiv.2502.12524",
+    "Utomo, D. (2022). Penghitung jumlah tumpukan dan penentu tipe koin berdasarkan intensitas cahaya baris. _/Techné: Jurnal Ilmiah Elektroteknika, 21_/(2), 189–198. https://doi.org/10.31358/techne.v21i2.318",
     "Zou, Z., Chen, K., Shi, Z., Guo, Y., & Ye, J. (2023). Object detection in 20 years: A survey. _/Proceedings of the IEEE, 111_/(3), 257–276. https://doi.org/10.1109/JPROC.2023.3238524",
 ]
 
