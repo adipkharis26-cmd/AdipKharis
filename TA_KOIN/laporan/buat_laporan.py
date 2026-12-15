@@ -347,7 +347,14 @@ def bab1(doc):
              "ketepatan tersebut sesuai dengan kebutuhan penelitian ini, yaitu mengenali nominal setiap koin dan "
              "menghitung totalnya secara _/real-time_/ dari kamera. Oleh karena itu, penelitian ini menggunakan YOLOv13, "
              "salah satu versi YOLO terbaru.")
-    isi(doc, "[[Paragraf 4: manfaat sistem yang dikembangkan (menunggu jurnal)]]")
+    isi(doc, "Sistem yang dikembangkan dalam penelitian ini diharapkan memberikan beberapa manfaat. Bagi pengguna, "
+             "aplikasi dapat mengenali nominal koin Rp100, Rp200, Rp500, dan Rp1000 serta menampilkan total nilainya "
+             "secara langsung hanya dengan mengarahkan kamera ke kumpulan koin, sehingga penghitungan menjadi lebih "
+             "cepat dan tidak bergantung pada ketelitian manusia. Aplikasi juga memberi tanda pada koin yang terbalik "
+             "(sisi Garuda) dan koin yang belum dikenali dengan yakin, sehingga pengguna mengetahui koin mana yang perlu "
+             "dibalik atau diperiksa ulang. Bagi bidang keilmuan, penelitian ini memberikan gambaran kinerja YOLOv13 "
+             "dalam mengenali koin Rupiah yang berwarna sama dan memiliki lebih dari satu desain, termasuk pengaruh "
+             "augmentasi rotasi, ukuran citra masukan, dan penambahan data sintetis terhadap kinerja model.")
 
     sub(doc, "1.2 Rumusan Masalah")
     isi(doc, "Berdasarkan latar belakang tersebut, rumusan masalah penelitian ini adalah sebagai berikut.")
