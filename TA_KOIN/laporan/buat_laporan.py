@@ -824,7 +824,9 @@ def bab3(doc):
         "Data uji asli (39 citra) tidak diubah, sehingga E1 dan E4 dinilai dengan data uji yang sama. Hasil pada "
         "data uji sintetis dilaporkan terpisah.",
     ])
-    isi(doc, "[[Gambar 3.3 contoh citra sintetis 1 sampai 3 koin: simpan gambar hasil sel 7 notebook saat EKSPERIMEN = E4]]")
+    isi(doc, "Contoh citra sintetis ditunjukkan pada Gambar 3.3. Kotak merah dan tulisan kuning adalah label yang "
+             "dibuat otomatis saat koin ditempel.")
+    gambar(doc, "7020/contoh_sintetis.png", lebar_cm=15)
     caption(doc, "Gambar", "3.3", "Contoh citra sintetis E4 beserta kotak labelnya")
 
     sub(doc, "3.9 Pengembangan Aplikasi")
