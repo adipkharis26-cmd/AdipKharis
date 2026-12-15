@@ -5,7 +5,7 @@ aplikasi menampilkan "BALIK koin". Koin dengan keyakinan rendah ditampilkan abu-
 
 ## A. Pasang di laptop baru (sekali saja)
 
-Perlu **Python 3.10 sampai 3.12** dan internet. Buka Command Prompt (Windows) di folder ini, lalu:
+Perlu **Python 3.12** (3.10 sampai 3.12 juga bisa), **Git**, internet, dan ruang kosong sekitar 5 GB. Buka Command Prompt (Windows) di folder ini, lalu:
 
 ```bash
 python -m venv venv
@@ -25,7 +25,7 @@ Harus menampilkan versi `8.3.63` dan jalur di dalam folder `yolov13`.
 
 ## B. Taruh model
 
-Unduh `best.pt` dari Google Drive (`TA_KOIN_Dataset/04_model/E3/train/weights/best.pt`),
+Unduh `best.pt` model final E4 dari Google Drive (`TA_KOIN_Dataset/04_model_7020/E4/train/weights/best.pt`),
 lalu simpan ke `app/models/best.pt`. Jangan bawa data foto. Cukup file ini.
 
 ## C. Jalankan
@@ -51,7 +51,7 @@ Aplikasi mencetak berapa foto yang totalnya tepat, lalu menyimpan gambar hasil d
 Tombol di jendela: **Q** keluar, **S** simpan screenshot (ke `app/hasil/`), **SPASI** bekukan atau lanjut.
 
 Pilihan penting:
-- `--imgsz 960` sama dengan ukuran latih E3 (lebih akurat, lebih lambat). `--imgsz 640` lebih cepat. Pilih yang FPS-nya mulus di laptop Anda.
+- `--imgsz` bawaan mengikuti ukuran latih model (640 untuk E4). Tidak perlu diubah.
 - `--device 0` memakai GPU NVIDIA bila ada. Bawaan `cpu`.
 - `--conf 0.50` ambang koin dijumlahkan. Naikkan bila sering salah hitung, turunkan bila banyak koin tidak terhitung.
 - `--log hasil.csv` mencatat total tiap detik (bahan BAB IV).
@@ -68,8 +68,7 @@ Buka alamat itu di browser laptop dulu: bila gambar muncul, berarti jaringan ama
 ## E. Ukur kecepatan (untuk laporan)
 
 ```bash
-python app_koin.py --video uji.mp4 --tanpa-jendela --imgsz 640
-python app_koin.py --video uji.mp4 --tanpa-jendela --imgsz 960
+python app_koin.py --video uji.mp4 --tanpa-jendela --maks-frame 300
 ```
 Di akhir tercetak rata-rata FPS (tanpa frame pertama yang lambat karena pemanasan) dan milidetik inferensi per frame. Catat bersama spesifikasi laptop.
 Dengan kamera, FPS tidak bisa melebihi kecepatan kamera itu sendiri (sering 15 sampai 30 FPS; kamera HP lewat Wi-Fi bisa lebih rendah). Bila FPS jauh di bawah `1000 / ms inferensi`, berarti kamera yang membatasi, bukan model.
@@ -84,6 +83,5 @@ Dengan kamera, FPS tidak bisa melebihi kecepatan kamera itu sendiri (sering 15 s
 | Sangat lambat | pakai `--imgsz 640`, tutup aplikasi lain, atau GPU dengan `--device 0` |
 
 ## Batas yang disadari
-- Maksimal 10 koin, tidak bertumpuk. Lebih dari itu panel menampilkan peringatan.
+- 1 sampai 3 koin dalam satu bingkai, tidak bertumpuk (batasan masalah). Lebih dari 3 koin, panel menampilkan peringatan.
 - Koin di luar data (asing, desain lama) bisa saja ditebak sebagai salah satu kelas. Perlindungannya hanya ambang `--conf`.
-- Nilai ambang belum ditentukan berdasarkan uji. Itu bagian pengujian berikutnya.
