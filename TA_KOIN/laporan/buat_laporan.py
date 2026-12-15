@@ -1,3 +1,4 @@
+import re
 """buat_laporan.py: membuat naskah laporan TA (Word) sesuai sistematika dan format dari dosen.
 
     pip install python-docx pillow matplotlib
@@ -466,6 +467,19 @@ PENELITIAN = [
 
 
 def bab2(doc):
+    # Sub bab yang wajib memakai jurnal dikosongkan dulu (judul saja), menunggu jurnal yang sah
+    bab(doc, "II", "TINJAUAN PUSTAKA")
+    for j in ["2.1 Penelitian Terdahulu", "2.2 Artificial Intelligence", "2.3 Machine Learning dan Deep Learning",
+              "2.4 Computer Vision", "2.5 Algoritma YOLO"]:
+        sub(doc, j)
+    for j in ["2.5.1 Pengertian YOLO", "2.5.2 Arsitektur YOLO", "2.5.3 Cara Kerja YOLO",
+              "2.5.4 Versi YOLO yang Digunakan", "2.5.5 Kelebihan dan Kekurangan YOLO"]:
+        sub(doc, j, 3)
+    for j in ["2.6 Dataset dan Anotasi", "2.7 Tools dan Framework yang Digunakan", "2.8 Metode Evaluasi Model"]:
+        sub(doc, j)
+
+
+def bab2_lama(doc):  # isi lama, disimpan untuk referensi; belum dipakai
     bab(doc, "II", "TINJAUAN PUSTAKA")
     sub(doc, "2.1 Penelitian Terdahulu")
     isi(doc, "Tabel 2.1 merangkum tujuh penelitian terdahulu tentang pengenalan mata uang menggunakan _/deep "
@@ -1150,9 +1164,22 @@ def judul_akhir(doc, teks):
     set_font(h.add_run(teks), 14, True)
 
 
+def disitasi(ref, teks):
+    """True bila penulis pertama + tahun sumber ini muncul sebagai sitasi di teks laporan."""
+    nama = ref.split(",")[0].strip()
+    th = re.search(r"\((\d{4}[a-z]?)\)", ref).group(1)
+    return re.search(re.escape(nama) + r"[^()]{0,40}?\(?" + th, teks) is not None
+
+
 def akhir(doc):
+    teks = " ".join(p.text for p in doc.paragraphs)
+    for t in doc.tables:
+        for row in t.rows:
+            teks += " " + " ".join(c.text for c in row.cells)
     judul_akhir(doc, "DAFTAR PUSTAKA")
     for ref in PUSTAKA:
+        if not disitasi(ref, teks):
+            continue
         p = isi(doc, ref)
         p.paragraph_format.first_line_indent = Cm(-1.0)
         p.paragraph_format.left_indent = Cm(1.0)
@@ -1219,6 +1246,8 @@ def main():
         if i:
             doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
         par(doc, judul, C, True, 14, False)
+        if judul == "DAFTAR ISI":
+            continue  # dikosongkan dulu
         p = doc.add_paragraph()
         p.paragraph_format.first_line_indent = Cm(0)
         field(p, instr)
