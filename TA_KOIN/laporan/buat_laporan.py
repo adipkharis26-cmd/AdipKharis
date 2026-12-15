@@ -774,7 +774,11 @@ def bab3(doc):
              "awalnya diberi kelas sisi_garuda; label tersebut diperbaiki menjadi rp500. Setelah perbaikan, seluruh "
              "302 citra diperiksa secara data: setiap citra berisi tepat satu kotak, kelas sesuai aturan Tabel 3.5 "
              "berdasarkan nama berkas, dan split sesuai Tabel 3.2. Pemeriksaan visual hanya dilakukan pada contoh "
-             "citra, bukan pada setiap citra; hal ini dicatat sebagai keterbatasan.")
+             "citra, bukan pada setiap citra; hal ini dicatat sebagai keterbatasan. Contoh hasil anotasi "
+             "ditunjukkan pada Gambar 3.2. Kotak merah adalah kotak label, dan tulisan kuning di atasnya adalah "
+             "nama kelas.")
+    gambar(doc, "contoh_anotasi.png", lebar_cm=15)
+    caption(doc, "Gambar", "3.2", "Contoh hasil anotasi dataset")
 
     sub(doc, "3.7 Implementasi Algoritma YOLO")
     isi(doc, "YOLOv13 dipasang dari repositori iMoonLab di Google Colab. Model dibangun dari konfigurasi YOLOv13-S "
@@ -819,13 +823,13 @@ def bab3(doc):
         "sintetis dilaporkan terpisah.",
     ])
     gambar(doc, "sintetis.jpg", lebar_cm=13)
-    caption(doc, "Gambar", "3.2", "Contoh citra sintetis E4 beserta kotak labelnya")
+    caption(doc, "Gambar", "3.3", "Contoh citra sintetis E4 beserta kotak labelnya")
 
     sub(doc, "3.9 Pengembangan Aplikasi")
     isi(doc, "Aplikasi dikembangkan dengan Python dan OpenCV dalam satu berkas, app_koin.py, tanpa antarmuka web agar "
-             "pemasangan pada laptop ringan. Alur aplikasi ditunjukkan pada Gambar 3.3.")
+             "pemasangan pada laptop ringan. Alur aplikasi ditunjukkan pada Gambar 3.4.")
     gambar(doc, "alur_aplikasi.png", tinggi_cm=13)
-    caption(doc, "Gambar", "3.3", "Alur kerja aplikasi penghitung koin")
+    caption(doc, "Gambar", "3.4", "Alur kerja aplikasi penghitung koin")
     isi(doc, "Aturan penghitungan pada aplikasi adalah sebagai berikut.")
     daftar(doc, [
         "Nilai setiap kelas: rp100 = 100, rp200 = 200, rp500 = 500, dan rp1000 = 1.000 rupiah. Kelas sisi_garuda "
