@@ -324,13 +324,13 @@ def bab1(doc):
     # Susunan mengikuti template dosen (TA_AI_.pdf): permasalahan, pentingnya AI, alasan YOLO, manfaat sistem.
     # Setiap paragraf memakai 1 jurnal yang sudah dibaca isinya; kutipan langsung ditulis persis dengan halaman.
     isi(doc, "Permasalahan yang akan diselesaikan dalam penelitian ini adalah penghitungan total uang logam yang "
-             "masih bergantung pada pengamatan dan perhitungan manusia. Stiyawan dkk. (2024, hlm. 187) menyatakan "
-             "bahwa \u201cseiring bertambahnya jumlah uang logam, proses penghitungan secara manual dapat menjadi "
-             "sangat memakan waktu dan rentan terhadap kesalahan manusia.\u201d Kesulitan ini bertambah karena pada "
-             "koin yang dikumpulkan dalam penelitian ini, satu nominal dapat memiliki lebih dari satu desain dan "
-             "beberapa nominal berwarna perak serupa, sehingga penghitung harus mengenali nominal setiap koin "
-             "terlebih dahulu sebelum menjumlahkannya. Oleh karena itu, diperlukan aplikasi yang mampu mengenali "
-             "nominal koin Rupiah dan menghitung total nilainya secara otomatis dan _/real-time_/.")
+             "masih bergantung pada pengamatan dan perhitungan manusia. Semakin banyak uang logam yang harus "
+             "dihitung, penghitungan secara manual dapat memerlukan waktu yang lama dan rentan terhadap kesalahan "
+             "manusia (Stiyawan dkk., 2024). Kesulitan ini bertambah karena pada koin yang dikumpulkan dalam "
+             "penelitian ini, seluruh nominal berwarna perak serta nominal Rp500 dan Rp1000 masing-masing memiliki "
+             "dua desain, sehingga penghitung harus mengenali nominal setiap koin terlebih dahulu sebelum "
+             "menjumlahkannya. Oleh karena itu, diperlukan aplikasi yang mampu mengenali nominal koin Rupiah dan "
+             "menghitung total nilainya secara otomatis dan _/real-time_/.")
     isi(doc, "[[Paragraf 2: pentingnya penggunaan Artificial Intelligence (menunggu jurnal)]]")
     isi(doc, "[[Paragraf 3: alasan menggunakan YOLO (menunggu jurnal)]]")
     isi(doc, "[[Paragraf 4: manfaat sistem yang dikembangkan (menunggu jurnal)]]")
