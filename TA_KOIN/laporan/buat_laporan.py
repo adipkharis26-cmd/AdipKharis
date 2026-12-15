@@ -331,7 +331,15 @@ def bab1(doc):
              "Rp1000 masing-masing memiliki dua desain, sehingga penghitung harus mengenali nominal setiap koin "
              "terlebih dahulu sebelum menjumlahkannya. Oleh karena itu, diperlukan aplikasi yang mampu mengenali "
              "nominal koin Rupiah dan menghitung total nilainya secara otomatis dan _/real-time_/.")
-    isi(doc, "[[Paragraf 2: pentingnya penggunaan Artificial Intelligence (menunggu jurnal)]]")
+    isi(doc, "Kecerdasan buatan atau _/Artificial Intelligence_/ (AI) merupakan simulasi kecerdasan manusia oleh "
+             "suatu sistem atau mesin, dengan tujuan menghasilkan mesin yang mampu berpikir dan meniru perilaku manusia, "
+             "seperti mengamati, menalar, belajar, merencanakan, dan memprediksi (Xu dkk., 2021). Salah satu tahap "
+             "perkembangan AI adalah kecerdasan persepsi, yaitu kemampuan dasar mesin dalam melihat, mendengar, dan "
+             "meraba seperti manusia. Penerapan AI juga semakin menyatu dengan industri manufaktur, kehidupan manusia, "
+             "dan tata kelola sosial, sehingga memberikan dampak besar pada cara kerja dan gaya hidup manusia "
+             "(Xu dkk., 2021). Pada permasalahan penghitungan uang logam, kemampuan melihat tersebut dapat dimanfaatkan "
+             "agar komputer mengenali nominal setiap koin dari citra kamera, sehingga penghitungan tidak lagi "
+             "bergantung pada ketelitian dan daya tahan manusia.")
     isi(doc, "[[Paragraf 3: alasan menggunakan YOLO (menunggu jurnal)]]")
     isi(doc, "[[Paragraf 4: manfaat sistem yang dikembangkan (menunggu jurnal)]]")
 
@@ -1086,6 +1094,7 @@ PUSTAKA = [
     "Terven, J., Córdova-Esparza, D.-M., & Romero-González, J.-A. (2023). A comprehensive review of YOLO architectures in computer vision: From YOLOv1 to YOLOv8 and YOLO-NAS. _/Machine Learning and Knowledge Extraction, 5_/(4), 1680–1716. https://doi.org/10.3390/make5040083",
     "Tian, Y., Ye, Q., & Doermann, D. (2025). _/YOLOv12: Attention-centric real-time object detectors_/ (arXiv:2502.12524). arXiv. https://doi.org/10.48550/arXiv.2502.12524",
     "Utomo, D. (2022). Penghitung jumlah tumpukan dan penentu tipe koin berdasarkan intensitas cahaya baris. _/Techné: Jurnal Ilmiah Elektroteknika, 21_/(2), 189–198. https://doi.org/10.31358/techne.v21i2.318",
+    "Xu, Y., Liu, X., Cao, X., Huang, C., Liu, E., Qian, S., Liu, X., Wu, Y., Dong, F., Qiu, C. W., Qiu, J., Hua, K., Su, W., Wu, J., Xu, H., Han, Y., Fu, C., Yin, Z., Liu, M., . . . Zhang, J. (2021). Artificial intelligence: A powerful paradigm for scientific research. _/The Innovation, 2_/(4), Article 100179. https://doi.org/10.1016/j.xinn.2021.100179",
     "Zou, Z., Chen, K., Shi, Z., Guo, Y., & Ye, J. (2023). Object detection in 20 years: A survey. _/Proceedings of the IEEE, 111_/(3), 257–276. https://doi.org/10.1109/JPROC.2023.3238524",
 ]
 
