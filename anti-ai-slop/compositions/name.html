@@ -1,0 +1,29 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--paper, #efebe1); color: var(--ink, #111); }
+    #name-label { position: absolute; left: 160px; top: 230px; font-family: "Space Mono", monospace; font-size: 40px; letter-spacing: 0.12em; }
+    #name-hero { position: absolute; left: 150px; top: 290px; font-family: "Archivo Black", sans-serif; font-size: 330px; line-height: 0.95; letter-spacing: -0.05em; white-space: nowrap; }
+    #name-hero .dot { color: var(--accent, #e63312); }
+    #name-line { position: absolute; left: 160px; top: 700px; font-family: "Space Mono", monospace; font-size: 54px; font-weight: 700; }
+    #name-line span { display: inline-block; margin-right: 0.35em; color: #c9c3b4; }
+    #name-rule { position: absolute; left: 160px; top: 660px; width: 1600px; height: 6px; background: var(--ink, #111); transform-origin: left center; }
+  </style>
+  <div id="root" data-composition-id="name" data-width="1920" data-height="1080">
+    <div id="name-label">// INI NAMANYA</div>
+    <div id="name-hero">AI SLOP<span class="dot">.</span></div>
+    <div id="name-rule"></div>
+    <div id="name-line"><span>Konten</span><span>massal.</span><span>Tanpa</span><span>rasa.</span><span>Tanpa</span><span>makna.</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#name-label", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "none" }, 0.1);
+      tl.fromTo("#name-hero", { opacity: 0, x: -60, filter: "blur(14px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 0.25);
+      tl.fromTo("#name-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.inOut" }, 0.8);
+      tl.fromTo("#name-line span", { color: "#c9c3b4" }, { color: "#111111", duration: 0.12, ease: "none", stagger: 0.18 }, 1.1);
+      // exit
+      tl.to("#root", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 3.75);
+      window.__timelines["name"] = tl;
+    })();
+  </script>
+</template>

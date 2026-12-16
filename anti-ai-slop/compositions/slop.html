@@ -1,0 +1,42 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden;
+      background: linear-gradient(135deg, #7b5cff 0%, #c56cff 45%, #ff8fd1 100%); }
+    #root .w { position: absolute; font-family: "Poppins", sans-serif; font-weight: 700; color: #fff;
+      padding: 14px 30px; border-radius: 999px; background: rgba(40,0,90,0.38);
+      box-shadow: 0 10px 40px rgba(60,0,120,0.35); white-space: nowrap; opacity: 0; }
+    #slop-strike { position: absolute; left: 80px; top: 520px; width: 1760px; height: 34px;
+      background: var(--accent, #e63312); transform-origin: left center; }
+    #slop-flood { position: absolute; inset: 0; background: var(--paper, #efebe1); }
+    #slop-stop { position: absolute; left: 0; right: 0; top: 340px; text-align: center;
+      font-family: "Archivo Black", sans-serif; font-size: 300px; line-height: 1; color: var(--ink, #111); letter-spacing: -0.04em; }
+    #slop-stop span { color: var(--accent, #e63312); }
+  </style>
+  <div id="root" data-composition-id="slop" data-width="1920" data-height="1080">
+    <div class="w" id="slop-w1" style="left:180px;top:170px;font-size:64px">✨ Mari kita selami ✨</div>
+    <div class="w" id="slop-w2" style="left:1080px;top:130px;font-size:52px">tapestry yang kaya</div>
+    <div class="w" id="slop-w3" style="left:300px;top:400px;font-size:84px">Game-changer!</div>
+    <div class="w" id="slop-w4" style="left:1120px;top:380px;font-size:56px">🚀 unlock potensimu</div>
+    <div class="w" id="slop-w5" style="left:140px;top:650px;font-size:58px">Di era digital ini…</div>
+    <div class="w" id="slop-w6" style="left:900px;top:620px;font-size:72px">elevate. empower. 💡</div>
+    <div class="w" id="slop-w7" style="left:520px;top:850px;font-size:50px">Bukan hanya X, tapi juga Y</div>
+    <div id="slop-strike"></div>
+    <div id="slop-flood"></div>
+    <div id="slop-stop">STOP<span>.</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const words = ["#slop-w1","#slop-w2","#slop-w3","#slop-w4","#slop-w5","#slop-w6","#slop-w7"];
+      words.forEach((w, i) => {
+        tl.fromTo(w, i === 0 ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: i === 0 ? 0.01 : 0.45, ease: "back.out(2.2)" }, i === 0 ? 0 : 0.1 + i * 0.2);
+      });
+      tl.fromTo("#slop-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.28, ease: "power4.out" }, 2.25);
+      tl.to(words, { opacity: 0.25, filter: "blur(4px)", duration: 0.2, ease: "power2.out" }, 2.35);
+      tl.fromTo("#slop-flood", { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(80% at 50% 50%)", duration: 0.4, ease: "power2.inOut" }, 2.75);
+      tl.set(words.concat("#slop-strike"), { opacity: 0 }, 3.15);
+      tl.fromTo("#slop-stop", { opacity: 0, scale: 1.6, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 2.95);
+      window.__timelines["slop"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,21 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--ink, #111); color: var(--paper, #efebe1); }
+    #outro-title { position: absolute; left: 0; right: 0; top: 270px; text-align: center; font-family: "Archivo Black", sans-serif; font-size: 230px; line-height: 1; letter-spacing: -0.04em; }
+    #outro-title .ch { display: inline-block; }
+    #outro-title .acc { color: var(--accent, #e63312); }
+    #outro-stamp { position: absolute; left: 50%; top: 660px; transform-origin: center; font-family: "Space Mono", monospace; font-weight: 700; font-size: 56px; letter-spacing: 0.2em; color: var(--accent, #e63312); border: 8px solid var(--accent, #e63312); padding: 18px 44px; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="outro" data-width="1920" data-height="1080">
+    <div id="outro-title"><span class="ch">B</span><span class="ch">u</span><span class="ch">a</span><span class="ch">t</span><span class="ch">&nbsp;</span><span class="ch">y</span><span class="ch">a</span><span class="ch">n</span><span class="ch">g</span><span class="ch">&nbsp;</span><span class="ch acc">a</span><span class="ch acc">s</span><span class="ch acc">l</span><span class="ch acc">i</span><span class="ch acc">.</span></div>
+    <div id="outro-stamp">ANTI · AI · SLOP</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#outro-title .ch", { opacity: 0.0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, ease: "power2.out", stagger: 0.05 }, 0.15);
+      tl.fromTo("#outro-stamp", { xPercent: -50, opacity: 0, scale: 2.2, rotation: -8 }, { xPercent: -50, opacity: 1, scale: 1, rotation: -4, duration: 0.3, ease: "power4.in" }, 0.85);
+      window.__timelines["outro"] = tl;
+    })();
+  </script>
+</template>
