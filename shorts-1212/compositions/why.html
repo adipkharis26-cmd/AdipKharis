@@ -1,0 +1,33 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; }
+    #root .lbl { position: absolute; left: 120px; font-family: "Space Mono", monospace; font-weight: 700; font-size: 34px; letter-spacing: 0.14em; }
+    #root .big { position: absolute; left: 120px; width: 700px; font-family: "Archivo Black", sans-serif; line-height: 1.02; letter-spacing: -0.03em; }
+    #root .body { position: absolute; left: 120px; width: 660px; font-weight: 700; font-size: 46px; line-height: 1.25; }
+    #root .bg-num { position: absolute; right: -60px; bottom: 120px; font-family: "Archivo Black", sans-serif; font-size: 520px; line-height: 1; opacity: 0.07; color: #fff; }
+    #root { background: var(--accent, #ff5a1f); color: var(--night, #0f1226); }
+    #why-lbl { top: 360px; }
+    #why-title { top: 430px; font-size: 104px; }
+    #why-title span { display: inline-block; margin-right: 0.22em; color: rgba(15,18,38,0.25); }
+    #why-sub { top: 1060px; }
+    #why-title .hl { background: var(--night, #0f1226); padding: 0 16px; }
+  </style>
+  <div id="root" data-composition-id="why" data-width="1080" data-height="1920">
+    <div class="bg-num" data-layout-ignore>?</div>
+    <div class="lbl" id="why-lbl">PERTANYAANNYA</div>
+    <div class="big" id="why-title"><span>Kenapa</span><span>kita</span><span>gampang</span><span>banget</span><span class="hl">checkout</span><span>pas</span><span>12.12?</span></div>
+    <div class="body" id="why-sub">Jawabannya: 3 trik psikologi ini.</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#root", { clipPath: "circle(0% at 50% 40%)" }, { clipPath: "circle(120% at 50% 40%)", duration: 0.45, ease: "power2.inOut" }, 0);
+      tl.fromTo("#why-lbl", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 0.35);
+      tl.fromTo("#why-title span:not(.hl)", { color: "rgba(15,18,38,0.25)" }, { color: "#0f1226", duration: 0.1, ease: "none", stagger: 0.16 }, 0.5);
+      tl.fromTo("#why-title .hl", { color: "rgba(15,18,38,0.25)" }, { color: "#ffd23f", duration: 0.15, ease: "none" }, 1.14);
+      tl.fromTo("#why-sub", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 2.6);
+      tl.to("#root", { xPercent: -100, filter: "blur(16px)", duration: 0.3, ease: "power3.in" }, 5.7);
+      window.__timelines["why"] = tl;
+    })();
+  </script>
+</template>

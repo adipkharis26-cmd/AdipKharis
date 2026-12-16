@@ -1,0 +1,51 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; }
+    #root .lbl { position: absolute; left: 120px; font-family: "Space Mono", monospace; font-weight: 700; font-size: 34px; letter-spacing: 0.14em; }
+    #root .big { position: absolute; left: 120px; width: 700px; font-family: "Archivo Black", sans-serif; line-height: 1.02; letter-spacing: -0.03em; }
+    #root .body { position: absolute; left: 120px; width: 660px; font-weight: 700; font-size: 46px; line-height: 1.25; }
+    #root .bg-num { position: absolute; right: -60px; bottom: 120px; font-family: "Archivo Black", sans-serif; font-size: 520px; line-height: 1; opacity: 0.07; color: #fff; }
+    #root { background: var(--night, #0f1226); color: #fff; }
+    #timer-lbl { top: 320px; color: var(--gold, #ffd23f); }
+    #timer-title { top: 380px; font-size: 96px; }
+    #timer-card { position: absolute; left: 120px; top: 640px; width: 660px; padding: 36px 40px; border-radius: 28px; background: #1c2142; }
+    #timer-card .cap { font-family: "Space Mono", monospace; font-size: 30px; color: #c9cbe0; }
+    #timer-clock { font-family: "Space Mono", monospace; font-weight: 700; font-size: 104px; color: var(--accent, #ff5a1f); margin-top: 6px; }
+    #timer-track { margin-top: 18px; height: 20px; border-radius: 10px; background: #2c3260; overflow: hidden; }
+    #timer-bar { height: 100%; width: 100%; background: var(--accent, #ff5a1f); transform-origin: left center; }
+    #timer-badge { position: absolute; left: 470px; top: 600px; padding: 14px 26px; border-radius: 16px; background: var(--gold, #ffd23f); color: #0f1226; font-family: "Archivo Black", sans-serif; font-size: 36px; transform: rotate(6deg); }
+    #timer-l1 { top: 970px; }
+    #timer-l2 { top: 1100px; color: var(--gold, #ffd23f); }
+  </style>
+  <div id="root" data-composition-id="timer" data-width="1080" data-height="1920">
+    <div class="bg-num" data-layout-ignore>#1</div>
+    <div class="lbl" id="timer-lbl">TRIK #1</div>
+    <div class="big" id="timer-title">Hitung mundur.</div>
+    <div id="timer-card">
+      <div class="cap">Flash sale berakhir dalam</div>
+      <div id="timer-clock">00:09:59</div>
+      <div id="timer-track"><div id="timer-bar"></div></div>
+    </div>
+    <div id="timer-badge" data-layout-allow-overlap>Stok tinggal 3!</div>
+    <div class="body" id="timer-l1">Takut ketinggalan alias FOMO bikin otak buru-buru.</div>
+    <div class="body" id="timer-l2">Logikanya ketinggalan.</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const clock = document.querySelector("#timer-clock");
+      const fmt = (s) => "00:" + String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+      const state = { v: 599 };
+      tl.fromTo("#timer-lbl", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 0.2);
+      tl.fromTo("#timer-title", { opacity: 0, x: 80, filter: "blur(12px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0.2);
+      tl.fromTo("#timer-card", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.8);
+      tl.fromTo(state, { v: 599 }, { v: 590, duration: 9, ease: "none", onUpdate: () => { clock.textContent = fmt(Math.ceil(state.v)); } }, 0.9);
+      tl.fromTo("#timer-bar", { scaleX: 1 }, { scaleX: 0.15, duration: 9, ease: "none" }, 0.9);
+      tl.fromTo("#timer-badge", { opacity: 0, scale: 2, rotation: 18 }, { opacity: 1, scale: 1, rotation: 6, duration: 0.3, ease: "back.out(1.6)" }, 2.2);
+      tl.fromTo("#timer-l1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 3.4);
+      tl.fromTo("#timer-l2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 6.2);
+      tl.to("#root", { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power3.in" }, 9.75);
+      window.__timelines["timer"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,40 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; }
+    #root .lbl { position: absolute; left: 120px; font-family: "Space Mono", monospace; font-weight: 700; font-size: 34px; letter-spacing: 0.14em; }
+    #root .big { position: absolute; left: 120px; width: 700px; font-family: "Archivo Black", sans-serif; line-height: 1.02; letter-spacing: -0.03em; }
+    #root .body { position: absolute; left: 120px; width: 660px; font-weight: 700; font-size: 46px; line-height: 1.25; }
+    #root .bg-num { position: absolute; right: -60px; bottom: 120px; font-family: "Archivo Black", sans-serif; font-size: 520px; line-height: 1; opacity: 0.07; color: #fff; }
+    #root { background: var(--paper, #fff3e6); color: var(--night, #0f1226); }
+    #tips-lbl { top: 320px; color: #c43c08; }
+    #tips-ok { position: absolute; left: 120px; top: 1160px; padding: 12px 26px; border: 6px solid #c43c08; color: #c43c08; font-family: "Space Mono", monospace; font-weight: 700; font-size: 38px; letter-spacing: 0.1em; transform: rotate(-4deg); }
+    #tips-title { top: 380px; font-size: 96px; }
+    #root .tip { position: absolute; left: 120px; width: 660px; display: flex; gap: 28px; align-items: flex-start; }
+    #root .tip .n { flex: none; width: 84px; height: 84px; border-radius: 42px; background: var(--accent, #ff5a1f); color: #fff; font-family: "Archivo Black", sans-serif; font-size: 46px; display: flex; align-items: center; justify-content: center; }
+    #root .tip .t { font-family: "Archivo Black", sans-serif; font-size: 54px; line-height: 1.1; letter-spacing: -0.02em; }
+    #tips-1 { top: 625px; } #tips-2 { top: 840px; } #tips-3 { top: 1000px; }
+  </style>
+  <div id="root" data-composition-id="tips" data-width="1080" data-height="1920">
+    <div class="lbl" id="tips-lbl">CARA MELAWANNYA</div>
+    <div class="big" id="tips-title">Tahan jempolmu.</div>
+    <div class="tip" id="tips-1"><div class="n">1</div><div class="t">Tulis daftar belanja sebelum 00.00.</div></div>
+    <div class="tip" id="tips-2"><div class="n">2</div><div class="t">Diamkan 24 jam di keranjang.</div></div>
+    <div class="tip" id="tips-3"><div class="n">3</div><div class="t">Tanya: butuh, atau cuma murah?</div></div>
+    <div id="tips-ok">✓ DOMPET AMAN</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#root", { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(120% at 50% 50%)", duration: 0.45, ease: "power2.inOut" }, 0);
+      tl.fromTo("#tips-lbl", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 0.35);
+      tl.fromTo("#tips-title", { opacity: 0, filter: "blur(12px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.4);
+      ["#tips-1", "#tips-2", "#tips-3"].forEach((s, i) => {
+        tl.fromTo(s, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "power4.out" }, 1.2 + i * 2.8);
+        tl.fromTo(s + " .n", { scale: 0.3 }, { scale: 1, duration: 0.4, ease: "back.out(1.8)" }, 1.2 + i * 2.8);
+      });
+      tl.fromTo("#tips-ok", { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.in" }, 9.0);
+      tl.to("#root", { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power3.in" }, 11.75);
+      window.__timelines["tips"] = tl;
+    })();
+  </script>
+</template>

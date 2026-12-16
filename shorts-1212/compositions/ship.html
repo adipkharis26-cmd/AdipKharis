@@ -1,0 +1,50 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; }
+    #root .lbl { position: absolute; left: 120px; font-family: "Space Mono", monospace; font-weight: 700; font-size: 34px; letter-spacing: 0.14em; }
+    #root .big { position: absolute; left: 120px; width: 700px; font-family: "Archivo Black", sans-serif; line-height: 1.02; letter-spacing: -0.03em; }
+    #root .body { position: absolute; left: 120px; width: 660px; font-weight: 700; font-size: 46px; line-height: 1.25; }
+    #root .bg-num { position: absolute; right: -60px; bottom: 120px; font-family: "Archivo Black", sans-serif; font-size: 520px; line-height: 1; opacity: 0.07; color: #fff; }
+    #root { background: var(--night, #0f1226); color: #fff; }
+    #ship-lbl { top: 320px; color: var(--gold, #ffd23f); }
+    #ship-title { top: 380px; font-size: 96px; }
+    #ship-card { position: absolute; left: 120px; top: 640px; width: 660px; padding: 36px 40px; border-radius: 28px; background: #1c2142; }
+    #ship-amt { font-family: "Space Mono", monospace; font-weight: 700; font-size: 40px; }
+    #ship-amt span { color: #8a8fb5; }
+    #ship-track { margin-top: 20px; height: 26px; border-radius: 13px; background: #2c3260; overflow: hidden; }
+    #ship-bar { height: 100%; width: 100%; background: var(--gold, #ffd23f); transform-origin: left center; }
+    #ship-nudge { margin-top: 22px; font-size: 34px; font-weight: 700; color: var(--accent, #ff5a1f); }
+    #ship-l1 { top: 950px; }
+    #ship-l2 { top: 1040px; color: var(--gold, #ffd23f); }
+    #ship-l3 { top: 1190px; font-family: "Space Mono", monospace; font-size: 30px; font-weight: 400; color: #c9cbe0; }
+  </style>
+  <div id="root" data-composition-id="ship" data-width="1080" data-height="1920">
+    <div class="bg-num" data-layout-ignore>#3</div>
+    <div class="lbl" id="ship-lbl">TRIK #3</div>
+    <div class="big" id="ship-title">Gratis ongkir.</div>
+    <div id="ship-card">
+      <div id="ship-amt">Rp 77.000 <span>/ Rp 100.000</span></div>
+      <div id="ship-track"><div id="ship-bar"></div></div>
+      <div id="ship-nudge">Tambah Rp 23.000 lagi biar gratis ongkir!</div>
+    </div>
+    <div class="body" id="ship-l1">Ongkirnya cuma Rp 15.000.</div>
+    <div class="body" id="ship-l2">Tapi kamu nambah belanja Rp 23.000.</div>
+    <div class="body" id="ship-l3">nambah barang ≠ hemat</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#root", { yPercent: 100 }, { yPercent: 0, duration: 0.4, ease: "power3.out" }, 0);
+      tl.fromTo("#ship-lbl", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 0.35);
+      tl.fromTo("#ship-title", { opacity: 0, filter: "blur(12px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.4);
+      tl.fromTo("#ship-card", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.9);
+      tl.fromTo("#ship-bar", { scaleX: 0 }, { scaleX: 0.77, duration: 1.2, ease: "power2.out" }, 1.3);
+      tl.fromTo("#ship-nudge", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 2.5);
+      tl.fromTo("#ship-l1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 4.3);
+      tl.fromTo("#ship-l2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 6.0);
+      tl.fromTo("#ship-l3", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 7.8);
+      tl.to("#root", { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power3.in" }, 9.75);
+      window.__timelines["ship"] = tl;
+    })();
+  </script>
+</template>

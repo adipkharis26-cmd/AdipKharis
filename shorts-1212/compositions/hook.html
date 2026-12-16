@@ -1,0 +1,40 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; }
+    #root .lbl { position: absolute; left: 120px; font-family: "Space Mono", monospace; font-weight: 700; font-size: 34px; letter-spacing: 0.14em; }
+    #root .big { position: absolute; left: 120px; width: 700px; font-family: "Archivo Black", sans-serif; line-height: 1.02; letter-spacing: -0.03em; }
+    #root .body { position: absolute; left: 120px; width: 660px; font-weight: 700; font-size: 46px; line-height: 1.25; }
+    #root .bg-num { position: absolute; right: -60px; bottom: 120px; font-family: "Archivo Black", sans-serif; font-size: 520px; line-height: 1; opacity: 0.07; color: #fff; }
+    #root { background: var(--night, #0f1226); color: #fff; }
+    #hook-tag { top: 330px; color: var(--gold, #ffd23f); }
+    #root .clk { position: absolute; left: 120px; top: 400px; font-family: "Space Mono", monospace; font-weight: 700; font-size: 112px; letter-spacing: -0.02em; }
+    #hook-c4 { color: var(--accent, #ff5a1f); transform-origin: left center; }
+    #hook-title { top: 600px; font-size: 100px; }
+    #hook-title span { display: inline-block; }
+    #hook-cart { top: 920px; font-family: "Space Mono", monospace; font-size: 38px; color: #c9cbe0; }
+    #hook-cart b { color: #fff; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div class="bg-num" data-layout-ignore>12.12</div>
+    <div class="lbl" id="hook-tag">12.12 · TENGAH MALAM</div>
+    <div class="clk" id="hook-c1">23:59:57</div>
+    <div class="clk" id="hook-c2">23:59:58</div>
+    <div class="clk" id="hook-c3">23:59:59</div>
+    <div class="clk" id="hook-c4">00:00:00</div>
+    <div class="big" id="hook-title"><span>Keranjangmu</span> <span>penuh.</span></div>
+    <div class="lbl" id="hook-cart">🛒 <b>12 barang</b> · Rp 1.284.000</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const c = ["#hook-c1", "#hook-c2", "#hook-c3", "#hook-c4"];
+      tl.set(c, { opacity: 0 }, 0).set("#hook-c1", { opacity: 1 }, 0);
+      [0.8, 1.6, 2.4].forEach((t, i) => { tl.set(c[i], { opacity: 0 }, t).set(c[i + 1], { opacity: 1 }, t); });
+      tl.fromTo("#hook-c4", { scale: 1.25 }, { scale: 1, duration: 0.4, ease: "expo.out" }, 2.4);
+      tl.fromTo("#hook-title span", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power4.out", stagger: 0.12 }, 2.7);
+      tl.fromTo("#hook-cart", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 3.3);
+      tl.to("#root", { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power3.in" }, 5.25);
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>
