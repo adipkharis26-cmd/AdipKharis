@@ -1,6 +1,6 @@
 # Panduan pasang aplikasi di laptop presentasi (Windows)
 
-Folder tujuan: **`C:\S5 UNISS\App UAS YO Koin`**
+Folder tujuan: **`C:\S5 UNISS\App UAS YO Koin`** (hanya berisi aplikasi, tanpa laporan dan notebook)
 Alamat ini berisi spasi, jadi selalu tulis di dalam tanda kutip `"..."` di terminal.
 
 Prasyarat (sudah dicek): Python 3.12.10 dan Git 2.56. Terminal yang dipakai: **Command Prompt (cmd)** di VS Code, bukan PowerShell.
@@ -13,17 +13,18 @@ tunjukkan hasil setiap perintah. Python 3.12.10 dan Git sudah terpasang.
 Pakai terminal Command Prompt (cmd), bukan PowerShell.
 Folder tujuan berisi spasi: "C:\S5 UNISS\App UAS YO Koin". Selalu tulis alamat dalam tanda kutip.
 
-1. Masuk ke folder tujuan (folder ini sudah ada dan masih kosong):
+1. Masuk ke folder tujuan (folder ini sudah ada dan masih kosong). Semua langkah berikutnya dikerjakan di folder ini:
    cd /d "C:\S5 UNISS\App UAS YO Koin"
-   lalu unduh kode ke folder ini (perhatikan titik di akhir):
-   git clone --depth 1 --branch claude/jolly-wozniak-b2qj60 https://github.com/adipkharis26-cmd/AdipKharis.git .
-2. Masuk ke folder aplikasi:
-   cd /d "C:\S5 UNISS\App UAS YO Koin\TA_KOIN\app"
    dan buka folder itu di VS Code.
-3. Di folder app, buat dan aktifkan virtual environment:
+2. Unduh HANYA dua file aplikasi (jangan clone seluruh repositori), lalu buat folder models:
+   curl -L -o app_koin.py https://raw.githubusercontent.com/adipkharis26-cmd/AdipKharis/claude/jolly-wozniak-b2qj60/TA_KOIN/app/app_koin.py
+   curl -L -o requirements.txt https://raw.githubusercontent.com/adipkharis26-cmd/AdipKharis/claude/jolly-wozniak-b2qj60/TA_KOIN/app/requirements.txt
+   mkdir models
+   Pastikan kedua file berisi kode Python/teks, bukan halaman error "404".
+3. Di folder ini, buat dan aktifkan virtual environment:
    python -m venv venv
    venv\Scripts\activate
-4. Masih di folder app (venv aktif), jalankan:
+4. Masih di folder ini (venv aktif), jalankan:
    git clone --depth 1 https://github.com/iMoonLab/yolov13 yolov13
    pip install -r requirements.txt
    pip install --no-deps -e yolov13
@@ -46,7 +47,7 @@ ATURAN PENTING:
    (Bukan `04_model`. Itu model lama.)
 2. Klik kanan **best.pt** > **Download**. Ukurannya sekitar 20 MB.
 3. Salin `best.pt` dari folder Downloads ke:
-   `C:\S5 UNISS\App UAS YO Koin\TA_KOIN\app\models\`
+   `C:\S5 UNISS\App UAS YO Koin\models\`
 4. Pastikan namanya persis `best.pt` (bukan `best (1).pt`).
 
 ## Menjalankan aplikasi (setiap kali dipakai)
@@ -54,7 +55,7 @@ ATURAN PENTING:
 Di terminal Command Prompt VS Code:
 
 ```
-cd /d "C:\S5 UNISS\App UAS YO Koin\TA_KOIN\app"
+cd /d "C:\S5 UNISS\App UAS YO Koin"
 venv\Scripts\activate
 python app_koin.py
 ```
