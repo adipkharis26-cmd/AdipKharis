@@ -37,7 +37,7 @@ Dalam penelitian ini, R/C dihitung atas biaya tunai dan atas biaya total. Kedua 
 
 ### 2.1.4 Harga Pokok Produksi dan Titik Impas
 
-Harga pokok produksi (HPP) adalah biaya yang dikeluarkan untuk menghasilkan setiap satu kilogram hasil panen. Titik impas atau *break even point* (BEP) menunjukkan batas produksi atau harga ketika usaha tidak untung maupun rugi (Rahmah dkk., 2024).
+Full costing adalah penentuan harga pokok produk yang memperhitungkan semua unsur biaya produksi, yaitu biaya bahan baku, biaya tenaga kerja, dan biaya overhead yang bersifat variabel maupun yang bersifat tetap. Metode full costing dipilih karena metode ini lebih rinci dalam memasukkan komponen-komponen biaya yang diperlukan dalam suatu proses produksi. Break Even Point (BEP) adalah besarnya jumlah pengeluaran yang dikeluarkan untuk biaya produksi sama dengan jumlah pendapatan yang diterima dari hasil penjualan (Rahmah dkk., 2024).
 
 ::rumus HPP = TC ÷ Q | (2.5)
 ::rumus BEP produksi = TC ÷ P | (2.6)

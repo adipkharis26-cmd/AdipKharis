@@ -185,3 +185,18 @@ Catatan: salah ketik "peerimaan" dibiarkan. Saat parafrase, *revenue cost ratio*
 | 3 | 447 | sama | Biaya total merupakan total biaya dibayarkan dengan biaya tidak dibayarkan. |
 
 Catatan: Ingesti & Saragih (2025) dan Nirmala & Hardjanto (2022) tidak dipakai lagi di 2.1.3 (studi kasus kopi; PDF Nirmala tidak bisa diunduh karena server IPB galat). Rumus (2.1)–(2.4) dan paragraf "Dalam penelitian ini, R/C dihitung ..." adalah tulisan penulis sendiri.
+
+## 2.1.4 Paragraf 1 — Harga pokok produksi (full costing) dan titik impas (BEP)
+
+**Jurnal:** Rahmah, A. F., Mandamdari, A. N., & Sukmaya, S. G. (2024). Analisis usahatani dan perhitungan harga pokok produksi padi Protani di Kecamatan Kemangkon dan Kecamatan Padamara Kabupaten Purbalingga. *Mimbar Agribisnis: Jurnal Pemikiran Masyarakat Ilmiah Berwawasan Agribisnis, 10*(2), 1843–1851. https://doi.org/10.25157/ma.v10i2.13643
+
+- **Status:** terdaftar di Crossref (penulis dan judul cocok), terbitan Universitas Galuh. Komoditas padi.
+- **PDF bertanda:** `jurnal/Rahmah_2024_stabilo.pdf`
+
+| No | Halaman | Bagian jurnal | Kalimat asli (salin persis) |
+|---|---|---|---|
+| 1 | 1846 | Metode (analisis harga pokok produksi) | Full costing adalah penentuan harga pokok produk yang memperhitungkan semua unsur biaya produksi, yaitu biaya bahan baku, biaya tenaga kerja, dan biaya overhead yang bersifat variabel maupun yang bersifat tetap. |
+| 2 | 1846 | sama | Metode full costing dipilih karena metode ini lebih rinci dalam memasukkan komponen-komponen biaya yang diperlukan dalam suatu proses produksi. |
+| 3 | 1849 | Hasil dan Pembahasan (d. Break Even Point) | Break Even Point (BEP) adalah besarnya jumlah pengeluaran yang dikeluarkan untuk biaya produksi sama dengan jumlah pendapatan yang diterima dari hasil penjualan. |
+
+Catatan: kalimat HPP dan BEP di Pendahuluan (hlm. 1845) tidak dipakai karena paragrafnya diakhiri sitasi Sudrajat (2020) dan Alexandro & Uda (2020), sehingga menjadi kutipan kedua tangan. Saat parafrase, *full costing* dan *break even point* ditulis miring, dan tulis kepanjangan "harga pokok produksi (HPP)" lebih dulu.

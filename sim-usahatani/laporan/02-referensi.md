@@ -83,7 +83,7 @@ Prayoga, A., Sujono, Fauziah, N. O., & Nalinda, R. (2026). Implementasi usahatan
 
 Purnamayani, N. P. A., Susrusa, K. B., & Parining, N. (2022). Asuransi usahatani padi (AUTP) di Subak Gede Penarungan. *Jurnal Agribisnis dan Agrowisata, 11*(2), 552–564. https://doi.org/10.24843/JAA.2022.v11.i02.p07
 
-Rahmah, A. F., Mandamdari, A. N., & Sukmaya, S. G. (2024). Analisis usahatani dan perhitungan harga pokok produksi padi Protani di Kecamatan Kemangkon dan Kecamatan Padamara Kabupaten Purbalingga. *Mimbar Agribisnis, 10*(2), 1843. https://doi.org/10.25157/ma.v10i2.13643
+Rahmah, A. F., Mandamdari, A. N., & Sukmaya, S. G. (2024). Analisis usahatani dan perhitungan harga pokok produksi padi Protani di Kecamatan Kemangkon dan Kecamatan Padamara Kabupaten Purbalingga. *Mimbar Agribisnis: Jurnal Pemikiran Masyarakat Ilmiah Berwawasan Agribisnis, 10*(2), 1843–1851. https://doi.org/10.25157/ma.v10i2.13643
 
 Rayhan, M., Fahrudin, T., Sukawati, R., & Hardiansyah, H. (2024). Analisis biaya produksi, pendapatan, dan R/C pada usahatani jagung dan padi: Studi kasus di Desa Selaawi Kecamatan Selaawi Kabupaten Garut. *Jurnal Ilmiah Manajemen, Ekonomi, & Akuntansi (MEA), 8*(3), 919–931. https://doi.org/10.31955/mea.v8i3.4428
 
