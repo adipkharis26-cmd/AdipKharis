@@ -87,4 +87,4 @@ Catatan: kutipan 2 adalah potongan kalimat (bagian yang distabilo saja).
 
 ## Paragraf 5 — Gap research
 
-Paragraf ini ditulis penulis sendiri tanpa sitasi, karena isinya pembeda penelitian ini dari Hermawan dkk. (2022).
+Paragraf ini ditulis penulis sendiri tanpa sitasi, karena isinya pembeda penelitian ini dari Hermawan dkk. (2022). Dasarnya: naskah Hermawan dkk. tidak menyebut komoditas, musim tanam, HPP, maupun R/C sama sekali (dicek dengan pencarian kata di PDF). Data lahan bertanda [isi nanti] menunggu jawaban pemilik lahan.
