@@ -24,7 +24,7 @@ Pengumpulan data dilakukan di Lahan Tegal Miring, Desa Sidomulyo, Kabupaten Bata
 
 ### a. Ruang Lingkup Proyek
 
-Proyek ini merancang dan membuat purwarupa web responsif untuk mencatat dan melaporkan keuangan usaha tani di Lahan Tegal Miring, Desa Sidomulyo, Kabupaten Batang. Cakupan pekerjaan adalah sebagai berikut:
+Proyek ini merancang dan membuat purwarupa web responsif untuk mencatat dan melaporkan keuangan usaha tani padi, jagung, dan pisang di Lahan Tegal Miring, Desa Sidomulyo, Kabupaten Batang. Cakupan pekerjaan adalah sebagai berikut:
 
 1. Pencatatan biaya dan pendapatan per komoditas (padi, jagung, pisang) dan per musim tanam.
 2. Pencatatan harga panen harian dari pengepul.

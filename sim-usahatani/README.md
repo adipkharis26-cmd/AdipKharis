@@ -3,7 +3,7 @@
 Proyek UAS Sistem Informasi Manajemen.
 
 **Judul:**
-Perancangan Sistem Informasi Manajemen Keuangan Usaha Tani Multi-Komoditas Berbasis Web Responsif
+Perancangan Sistem Informasi Manajemen Keuangan Usaha Tani Padi, Jagung, dan Pisang Berbasis Web Responsif
 (Studi Kasus: Lahan Tegal Miring, Desa Sidomulyo, Kabupaten Batang)
 
 **Penulis:** Adip Kharis Sofan (20124501) — Teknik Informatika, Universitas Selamat Sri Kendal

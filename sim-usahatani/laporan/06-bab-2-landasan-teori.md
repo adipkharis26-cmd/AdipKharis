@@ -74,4 +74,4 @@ Perbandingan penelitian terdahulu dengan penelitian ini disajikan pada Tabel 2.1
 | 2 | Pertiwi & Wulandari (2022) | Petani kentang, Pangalengan | Survei, regresi logit | Pencatatan berbasis teknologi berkaitan dengan pendapatan dan pelatihan | Penelitian sosial, tidak merancang sistem |
 | 3 | Siswanto dkk. (2023) | UMKM (aplikasi KasirTa) | Prototype | Laporan laba rugi berbasis web | Objek usaha dagang, bukan usaha tani |
 | 4 | Hasugian dkk. (2026) | Gapoktan Lembang Agri | Prototyping, UML | SIM dari pendaftaran anggota hingga penjualan | Fokus kelembagaan, belum menganalisis HPP dan R/C |
-| 5 | **Penelitian ini** | Lahan Tegal Miring, Batang | Prototyping, UML, Figma | Rancangan SIM keuangan multi-komoditas | Pola tanam bergiliran, pembagian biaya bersama, HPP dibandingkan harga harian |
+| 5 | **Penelitian ini** | Lahan Tegal Miring, Batang | Prototyping, UML, Figma | Rancangan SIM keuangan usaha tani padi, jagung, dan pisang | Pola tanam bergiliran, pembagian biaya bersama, HPP dibandingkan harga harian |

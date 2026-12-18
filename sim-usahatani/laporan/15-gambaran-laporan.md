@@ -14,7 +14,7 @@ Dokumen ini hanya kerangka. Isi lengkap ditulis setelah format disetujui.
 
 | Bagian artikel | Isi singkat | Diambil dari | Perkiraan panjang |
 |---|---|---|---|
-| **Judul** | Perancangan SIM Keuangan Usaha Tani Multi-Komoditas Berbasis Web Responsif (Studi Kasus: Lahan Tegal Miring, Desa Sidomulyo, Kabupaten Batang) | Judul sekarang | 1 baris |
+| **Judul** | Perancangan SIM Keuangan Usaha Tani Padi, Jagung, dan Pisang Berbasis Web Responsif (Studi Kasus: Lahan Tegal Miring, Desa Sidomulyo, Kabupaten Batang) | Judul sekarang | 1 baris |
 | **Abstrak** | Masalah (1 kalimat), tujuan (1), metode (1–2), hasil (2), simpulan (1) | Ringkasan semua bab | 150–200 kata |
 | **Kata kunci** | Sistem informasi manajemen; usaha tani; harga pokok produksi; R/C ratio; web responsif | Baru | 5 kata kunci |
 | **1. Pendahuluan** | Masalah pencatatan petani → kondisi di lahan Bapak → perlunya analisis biaya, HPP, dan R/C → peran SIM → celah penelitian terdahulu → tujuan | BAB I 1.1–1.3 dan BAB II 2.1.9 | ± 1 halaman |
