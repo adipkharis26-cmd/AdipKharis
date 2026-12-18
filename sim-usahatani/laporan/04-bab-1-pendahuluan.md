@@ -16,6 +16,8 @@ Penelitian tersebut belum membahas usaha tani yang menanam beberapa komoditas se
 
 ## 1.2 Rumusan Masalah
 
+Berdasarkan latar belakang yang telah diuraikan, rumusan masalah dalam penelitian ini adalah sebagai berikut.
+
 1. Bagaimana merancang sistem informasi berbasis web responsif untuk mencatat transaksi usaha tani per komoditas dan per musim tanam, termasuk pembagian biaya bersama?
 2. Bagaimana merancang fitur pencatatan harga jual harian dari pengepul sebagai acuan nilai jual hasil panen?
 3. Bagaimana merancang penyajian HPP, pendapatan, *Revenue Cost Ratio* (R/C ratio), dan laporan laba rugi per komoditas untuk mendukung keputusan pemilik lahan?
