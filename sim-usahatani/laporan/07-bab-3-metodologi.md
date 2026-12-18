@@ -14,7 +14,7 @@ Penelitian ini menggunakan metode prototyping karena rancangan dapat diperlihatk
 
 ## 3.2 Metode Pengumpulan Data
 
-Pengumpulan data dilakukan di Lahan Tegal Miring, Desa Sidomulyo, Kabupaten Batang, pada **[isi nanti: bulan]** 2026 dengan tiga teknik berikut.
+Pengumpulan data dilakukan di Lahan Tegal Miring, Desa Sidomulyo, Kabupaten Batang, pada **[isi nanti: bulan]** 2026 dengan tiga teknik berikut:
 
 1. **Observasi.** Penulis mengamati langsung kondisi lahan, pembagian petak padi, jagung, dan pisang, kegiatan tanam dan panen, serta bukti transaksi seperti nota pembelian pupuk dan benih.
 2. **Wawancara.** Wawancara dilakukan dengan pemilik lahan menggunakan pedoman pertanyaan yang mencakup pola tanam, rincian biaya, tenaga kerja, penjualan ke pengepul, cara pencatatan selama ini, serta kebutuhan terhadap sistem. Pedoman wawancara dilampirkan pada bagian Lampiran.
@@ -24,7 +24,7 @@ Pengumpulan data dilakukan di Lahan Tegal Miring, Desa Sidomulyo, Kabupaten Bata
 
 ### a. Ruang Lingkup Proyek
 
-Proyek ini merancang dan membuat purwarupa web responsif untuk mencatat dan melaporkan keuangan usaha tani di Lahan Tegal Miring, Desa Sidomulyo, Kabupaten Batang. Cakupan pekerjaan adalah sebagai berikut.
+Proyek ini merancang dan membuat purwarupa web responsif untuk mencatat dan melaporkan keuangan usaha tani di Lahan Tegal Miring, Desa Sidomulyo, Kabupaten Batang. Cakupan pekerjaan adalah sebagai berikut:
 
 1. Pencatatan biaya dan pendapatan per komoditas (padi, jagung, pisang) dan per musim tanam.
 2. Pencatatan harga panen harian dari pengepul.

@@ -2,7 +2,7 @@
 
 ## 5.1 Kesimpulan
 
-Berdasarkan hasil perancangan pada BAB IV, penelitian ini menyimpulkan hal-hal berikut.
+Berdasarkan hasil perancangan pada BAB IV, penelitian ini menyimpulkan hal-hal berikut:
 
 1. Pencatatan transaksi per komoditas dan per musim tanam sudah dirancang melalui use case Catat Pengeluaran, Catat Hasil Panen, Catat Penjualan ke Pengepul, dan Kelola Musim Tanam. Biaya yang dipakai bersama, seperti pajak lahan, dibagi ke setiap tanaman menurut luas petak dan lama tanam dengan rumus (2.8).
 2. Fitur harga harian dari pengepul sudah dirancang melalui use case Update Harga Harian. Harga yang dimasukkan dibandingkan dengan biaya produksi per kilogram (HPP), sehingga pemilik langsung tahu apakah harga hari itu menguntungkan atau belum menutup modal.
