@@ -13,7 +13,8 @@
 
 1. Terbit 5 tahun terakhir (2021–2026) dan sah (punya DOI dan terdaftar di Crossref).
 2. Satu paragraf memakai satu jurnal.
-3. Kalimat yang dikutip diberi stabilo kuning di PDF (folder `jurnal/`) dan disalin persis di bawah ini. Parafrase dikerjakan sendiri oleh penulis.
+3. Sitasi ditulis **sekali per paragraf**, di akhir kalimat terakhir sebelum titik, mis. (Johan dkk., 2022). Seluruh isi paragraf harus berasal dari jurnal itu saja; pendapat atau data dari sumber lain dipisah ke paragraf lain.
+4. Kalimat yang dikutip diberi stabilo kuning di PDF (folder `jurnal/`) dan disalin persis di bawah ini. Parafrase dikerjakan sendiri oleh penulis.
 
 ---
 
