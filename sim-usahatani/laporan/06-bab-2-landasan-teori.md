@@ -10,6 +10,8 @@ Dalam penelitian ini, SIM berperan mengubah catatan transaksi harian di lahan me
 
 ### 2.1.2 Usaha Tani dan Pencatatan Keuangan
 
+Usahatani adalah suatu tempat dimana seorang atau sekumpulan orang berusaha mengelola unsur-unsur produksi seperti alam, tenaga kerja, modal, dan keterampilan dengan tujuan berproduksi untuk menghasilkan sesuatu dilapangan pertanian (Purnamayani dkk., 2022).
+
 Manajemen pencatatan usahatani merupakan dokumentasi administratif dari suatu usaha bisnis di sektor pertanian, dimana dasar aplikasinya menggunakan sistem akuntansi. Tujuan utama pencatatan dalam sektor pertanian adalah untuk mengetahui penggunaan alat produksi, tenaga kerja, dan tingkat pengeluaran dan pendapatan pertanian. Pencatatan dalam bisnis usahatani memiliki beberapa keuntungan penting, diantaranya adalah; 1) Untuk mengetahui besarnya keuntungan atau kerugian dalam usahatani. 2) Mengetahui jenis transaksi yang dilakukan petani. 3) Mengevaluasi kemajuan usahatani (Septiadi dkk., 2021).
 
 ### 2.1.3 Analisis Biaya dan Pendapatan Usaha Tani

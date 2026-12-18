@@ -1,6 +1,6 @@
 # Tahap 2 — Referensi Jurnal 2021–2026 (APA 7)
 
-> **Status pemakaian (update):** laporan kini memakai **15 jurnal inti**: Hermawan (2022), Pertiwi & Wulandari (2022), Ingesti & Saragih (2025), Septiadi (2021), Nurcahya (2022), Siswanto (2023), Rayhan (2024), Rahmah (2024), Nirmala & Hardjanto (2022), Johan (2022), Syahputra (2022), Hasugian (2026), Sarfiah (2023), Setiaji & Sastra (2021), Tazkiyah & Arifin (2022).
+> **Status pemakaian (update):** laporan kini memakai **15 jurnal inti**: Hermawan (2022), Pertiwi & Wulandari (2022), Ingesti & Saragih (2025), Septiadi (2021), Nurcahya (2022), Siswanto (2023), Rayhan (2024), Rahmah (2024), Nirmala & Hardjanto (2022), Johan (2022), Syahputra (2022), Purnamayani (2022), Hasugian (2026), Sarfiah (2023), Setiaji & Sastra (2021), Tazkiyah & Arifin (2022).
 > Jurnal lain di daftar ini adalah **cadangan** — tidak masuk Daftar Pustaka karena tidak dikutip. Daftar Pustaka di docx dibuat otomatis hanya dari jurnal yang dikutip.
 
 > Catatan: kopi sudah dihapus dari objek penelitian. Jurnal dengan studi kasus kopi (Ingesti & Saragih, 2025; Nirmala & Hardjanto, 2022; Dolorosa dkk., 2024) tetap dipakai hanya untuk **konsep umum** (rumus usaha tani, R/C tunai vs total, pentingnya pencatatan), bukan untuk data kopi.
@@ -26,6 +26,7 @@ Sebelum mengutip sebuah klaim spesifik (angka, kesimpulan), **buka DOI-nya dan b
 | R11 | Nirmala & Hardjanto (2022) | R/C atas biaya tunai vs biaya total (studi kasus kopi, konsepnya berlaku umum) | BAB I, BAB II |
 | R12 | Rahmah dkk. (2024) | HPP padi (Purbalingga, Jawa Tengah) | BAB II teori HPP |
 | R13 | Harun dkk. (2024) | HPP jagung | BAB II teori HPP |
+| R28 | Purnamayani dkk. (2022) | Asuransi usahatani padi, definisi usahatani | BAB II 2.1.2 pengertian usaha tani |
 | R14 | Syahputra dkk. (2022) | Peran SIM dalam pengambilan keputusan | BAB I paragraf 2, BAB II 2.1.1 pengertian SIM |
 | R15 | Fadila dkk. (2025) | SIM untuk keputusan strategis usaha kecil | BAB II teori SIM |
 | R16 | Hasugian dkk. (2026) | SIM pertanian Gapoktan Lembang Agri (UML) | BAB II penelitian terdahulu |
@@ -76,6 +77,8 @@ Nurcahya, A., Noor, T. I., & Novianty, A. (2022). Analisis pendapatan usahatani 
 Nurhadi, N., & Ridwan, M. (2022). Sistem informasi inventaris berbasis web menggunakan metode prototype. *Jurnal Multidisiplin Madani, 2*(9), 3543–3550. https://doi.org/10.55927/mudima.v2i9.1143
 
 Pertiwi, Y. Z., & Wulandari, E. (2022). Faktor-faktor yang berkaitan dengan aktivitas pencatatan dan analisis keuangan berbasis teknologi pada usahatani kentang di Kecamatan Pangalengan Kabupaten Bandung. *Jurnal Agrikultura, 33*(1), 89–96. https://doi.org/10.24198/agrikultura.v33i1.38042
+
+Purnamayani, N. P. A., Susrusa, K. B., & Parining, N. (2022). Asuransi usahatani padi (AUTP) di Subak Gede Penarungan. *Jurnal Agribisnis dan Agrowisata, 11*(2), 552–564. https://doi.org/10.24843/JAA.2022.v11.i02.p07
 
 Rahmah, A. F., Mandamdari, A. N., & Sukmaya, S. G. (2024). Analisis usahatani dan perhitungan harga pokok produksi padi Protani di Kecamatan Kemangkon dan Kecamatan Padamara Kabupaten Purbalingga. *Mimbar Agribisnis, 10*(2), 1843. https://doi.org/10.25157/ma.v10i2.13643
 

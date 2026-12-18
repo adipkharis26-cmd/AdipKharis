@@ -110,7 +110,20 @@ Paragraf ini ditulis penulis sendiri tanpa sitasi, karena isinya pembeda penelit
 
 Catatan: kalimat 2 terpotong pergantian halaman (hlm. 29 ke 30). Kalimat "Dalam penelitian ini, SIM berperan ..." adalah tulisan penulis sendiri, dipisah tanpa sitasi.
 
-## 2.1.2 Paragraf 1 — Pengertian pencatatan usaha tani
+## 2.1.2 Paragraf 1 — Pengertian usaha tani
+
+**Jurnal:** Purnamayani, N. P. A., Susrusa, K. B., & Parining, N. (2022). Asuransi usahatani padi (AUTP) di Subak Gede Penarungan. *Jurnal Agribisnis dan Agrowisata, 11*(2), 552–564. https://doi.org/10.24843/JAA.2022.v11.i02.p07
+
+- **Status:** terdaftar di Crossref, terbitan Program Studi Agribisnis Universitas Udayana (ISSN 2685-3809). Penulis sesuai Crossref.
+- **PDF bertanda:** `jurnal/Purnamayani_2022_stabilo.pdf`
+
+| No | Halaman | Bagian jurnal | Kalimat asli (salin persis) |
+|---|---|---|---|
+| 1 | 554 | 2.3 Definisi Operasional Variabel | Usahatani adalah suatu tempat dimana seorang atau sekumpulan orang berusaha mengelola unsur-unsur produksi seperti alam, tenaga kerja, modal, dan keterampilan dengan tujuan berproduksi untuk menghasilkan sesuatu dilapangan pertanian |
+
+Catatan: di jurnal aslinya kalimat ini tidak diakhiri titik. Kalimat ini tulisan penulis jurnal sendiri (tanpa sitasi di dalamnya). Salah tulis "dimana" dan "dilapangan" dibiarkan sesuai aslinya.
+
+## 2.1.2 Paragraf 2 — Pengertian pencatatan usaha tani
 
 **Jurnal:** Septiadi, D., Rosmilawati, Tanaya, I. G. L. P., Hidayati, A., & Usman, A. (2021). Penyuluhan manajemen pencatatan usahatani sebagai upaya peningkatan kompetensi petani di Desa Otak Rarangan Kabupaten Lombok Timur. *Jurnal Siar Ilmuwan Tani, 2*(2), 93–100. https://doi.org/10.29303/jsit.v2i2.52
 
