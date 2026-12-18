@@ -5,7 +5,7 @@ Pemakaian (dari folder sim-usahatani):
     python tools/build_docx.py
 
 Hasil: output/Laporan_SIM_Usaha_Tani.docx
-Format: A4, margin 4-3-3-3 cm, Times New Roman 12, spasi 1,5, rata kiri-kanan,
+Format: A4, margin atas 4, bawah 4, kiri 3, kanan 3 cm, Times New Roman 12, spasi 1,5, rata kiri-kanan,
 nomor halaman romawi (bagian awal) lalu angka (mulai BAB I), daftar pustaka APA 7.
 
 Daftar isi berisi nomor halaman yang dihitung dari hasil render. Jika LibreOffice
@@ -131,8 +131,8 @@ def add_page_number_footer(section, fmt, start=None):
 
 def margins(section):
     section.page_width, section.page_height = Cm(21), Cm(29.7)
-    section.left_margin, section.top_margin = Cm(4), Cm(4)
-    section.right_margin, section.bottom_margin = Cm(3), Cm(3)
+    section.left_margin, section.top_margin = Cm(3), Cm(4)
+    section.right_margin, section.bottom_margin = Cm(3), Cm(4)
 
 
 # ---------- konten ----------

@@ -67,7 +67,7 @@ Hidayat, S. W., & Warnaen, A. (2026). Digitalisasi sektor pertanian pada penggun
 
 Ingesti, P. S. V. R., & Saragih, T. H. (2025). Analisis usahatani tumpang sari tani kopi arabika di Desa Babadan, Kecamatan Dukun, Kabupaten Magelang. *VIGOR: Jurnal Ilmu Pertanian Tropika dan Subtropika, 10*(2), 43–54.
 
-Johan, D., Maarif, M. S., & Zulbainarni, N. (2022). Persepsi petani terhadap digitalisasi pertanian untuk mendukung kemandirian petani. *Jurnal Aplikasi Bisnis dan Manajemen, 8*(1), 203. https://doi.org/10.17358/jabm.8.1.203
+Johan, D., Maarif, M. S., & Zulbainarni, N. (2022). Persepsi petani terhadap digitalisasi pertanian untuk mendukung kemandirian petani. *Jurnal Aplikasi Bisnis dan Manajemen, 8*(1), 203–216. https://doi.org/10.17358/jabm.8.1.203
 
 Nirmala, B., & Hardjanto, A. (2022). Analisis efisiensi usahatani kopi robusta di Desa Purwabakti Kecamatan Pamijahan Kabupaten Bogor. *Indonesian Journal of Agricultural Resource and Environmental Economics, 1*(1), 1–10. https://doi.org/10.29244/ijaree.v1i1.40137
 
@@ -97,7 +97,7 @@ Srigiardita, C. S. B., Kharisma, A. P., & Al Huda, F. (2026). Analisis pengalama
 
 Sugiarto, W. B., Hamdani, M. K., & Prasetyo, T. B. (2022). MR.AGAIN (Monitoring, Report and Accumulate of Green AccountINg): Sistem pengolahan informasi masyarakat berbasis responsive web design di Kabupaten Pasuruan. *Jurnal Akuntansi dan Audit Syariah (JAAiS), 3*(2), 163–180. https://doi.org/10.28918/jaais.v3i2.5961
 
-Syahputra, A. W., Wiranti, R., & Astita, W. (2022). Peran sistem informasi manajemen organisasi dalam pengambilan keputusan. *Jurnal Manajemen Sistem Informasi (JMASIF), 1*(1), 26–31. https://doi.org/10.35870/jmasif.v1i1.67
+Syahputra, A., Wiranti, R., & Astita, W. (2022). Peran sistem informasi manajemen organisasi dalam pengambilan keputusan. *Jurnal Manajemen Sistem Informasi (JMASIF), 1*(1), 26–31. https://doi.org/10.35870/jmasif.v1i1.67
 
 Syaikhuddin, M. M., Wardhana, E. D., Balafif, N., & Utomo, T. P. (2022). Perancangan user interface aplikasi TypeofLife menggunakan Figma dengan metode prototype. *Teknologi, 12*(2), 54–61. https://doi.org/10.26594/teknologi.v12i2.3347
 
