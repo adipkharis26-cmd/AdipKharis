@@ -4,7 +4,7 @@
 
 ### 2.1.1 Sistem Informasi Manajemen
 
-Melalui integrasi teknologi informasi dan proses manajerial, SIM memungkinkan organisasi untuk memperoleh informasi yang relevan secara tepat waktu sehingga dapat meningkatkan kualitas keputusan yang diambil oleh pimpinan organisasi. Sebelum penggunaan sistem informasi secara terintegrasi, proses pengelolaan data organisasi sering kali dilakukan secara manual yang membutuhkan waktu lebih lama dan berpotensi menimbulkan kesalahan dalam pengolahan data. Dengan adanya sistem informasi manajemen, berbagai proses administrasi organisasi dapat dilakukan secara lebih cepat dan sistematis (Iman dkk., 2026).
+Sistem Informasi Manajemen (MIS) pada dasarnya berkaitan dengan proses pengumpulan, pengolahan, penyimpanan dan transmisi informasi yang relevan untuk mendukung manajemen operasi dalam organisasi apapun. MIS berbeda dari sistem informasi biasa karena tujuan utama dari sistem ini adalah untuk menganalisis sistem lain yang berhubungan dengan kegiatan operasional dalam organisasi (Syahputra dkk., 2022).
 
 Dalam penelitian ini, SIM berperan mengubah catatan transaksi harian di lahan menjadi informasi biaya, keuntungan, dan kelayakan setiap komoditas bagi pemilik.
 
