@@ -201,7 +201,7 @@ Catatan: Ingesti & Saragih (2025) dan Nirmala & Hardjanto (2022) tidak dipakai l
 
 Catatan: di jurnal, kalimat 2 diakhiri tanda kutip yang tidak berpasangan (`dikeluarkan."`), tanda kutip itu tidak disalin. Kalimat di Pendahuluan tidak dipakai karena setiap paragrafnya diakhiri sitasi penulis lain (Mulyadi, 2015; Harun dkk., 2024; Soekartawi, 2016).
 
-## 2.1.4 Paragraf 2 — Full costing dan titik impas (BEP)
+## 2.1.4 Paragraf 2 — Titik impas (BEP)
 
 **Jurnal:** Rahmah, A. F., Mandamdari, A. N., & Sukmaya, S. G. (2024). Analisis usahatani dan perhitungan harga pokok produksi padi Protani di Kecamatan Kemangkon dan Kecamatan Padamara Kabupaten Purbalingga. *Mimbar Agribisnis: Jurnal Pemikiran Masyarakat Ilmiah Berwawasan Agribisnis, 10*(2), 1843–1851. https://doi.org/10.25157/ma.v10i2.13643
 
@@ -210,8 +210,6 @@ Catatan: di jurnal, kalimat 2 diakhiri tanda kutip yang tidak berpasangan (`dike
 
 | No | Halaman | Bagian jurnal | Kalimat asli (salin persis) |
 |---|---|---|---|
-| 1 | 1846 | Metode (analisis harga pokok produksi) | Full costing adalah penentuan harga pokok produk yang memperhitungkan semua unsur biaya produksi, yaitu biaya bahan baku, biaya tenaga kerja, dan biaya overhead yang bersifat variabel maupun yang bersifat tetap. |
-| 2 | 1846 | sama | Metode full costing dipilih karena metode ini lebih rinci dalam memasukkan komponen-komponen biaya yang diperlukan dalam suatu proses produksi. |
-| 3 | 1849 | Hasil dan Pembahasan (d. Break Even Point) | Break Even Point (BEP) adalah besarnya jumlah pengeluaran yang dikeluarkan untuk biaya produksi sama dengan jumlah pendapatan yang diterima dari hasil penjualan. |
+| 1 | 1849 | Hasil dan Pembahasan (d. Break Even Point) | Break Even Point (BEP) adalah besarnya jumlah pengeluaran yang dikeluarkan untuk biaya produksi sama dengan jumlah pendapatan yang diterima dari hasil penjualan. |
 
-Catatan: kalimat HPP dan BEP di Pendahuluan (hlm. 1845) tidak dipakai karena paragrafnya diakhiri sitasi Sudrajat (2020) dan Alexandro & Uda (2020), sehingga menjadi kutipan kedua tangan. Saat parafrase, *full costing* dan *break even point* ditulis miring, dan tulis kepanjangan "harga pokok produksi (HPP)" lebih dulu.
+Catatan: kalimat tentang full costing (hlm. 1846) dibuang karena melenceng dari judul 2.1.4. Paragraf ini hanya 1 kalimat; saat parafrase boleh dijelaskan dengan bahasa sendiri (tanpa sitasi tambahan), misalnya contoh 800 kg. *Break even point* ditulis miring.

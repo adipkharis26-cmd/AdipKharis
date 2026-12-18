@@ -41,7 +41,7 @@ Harga pokok produksi adalah besarnya jumlah biaya total dibagi dengan jumlah pro
 
 ::rumus HPP = TC ÷ Q | (2.5)
 
-Full costing adalah penentuan harga pokok produk yang memperhitungkan semua unsur biaya produksi, yaitu biaya bahan baku, biaya tenaga kerja, dan biaya overhead yang bersifat variabel maupun yang bersifat tetap. Metode full costing dipilih karena metode ini lebih rinci dalam memasukkan komponen-komponen biaya yang diperlukan dalam suatu proses produksi. Break Even Point (BEP) adalah besarnya jumlah pengeluaran yang dikeluarkan untuk biaya produksi sama dengan jumlah pendapatan yang diterima dari hasil penjualan (Rahmah dkk., 2024).
+Break Even Point (BEP) adalah besarnya jumlah pengeluaran yang dikeluarkan untuk biaya produksi sama dengan jumlah pendapatan yang diterima dari hasil penjualan (Rahmah dkk., 2024).
 
 ::rumus BEP produksi = TC ÷ P | (2.6)
 
