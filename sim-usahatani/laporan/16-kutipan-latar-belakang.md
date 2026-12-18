@@ -85,6 +85,8 @@ Catatan: kutipan 2 adalah potongan kalimat (bagian yang distabilo saja).
 | 4 | 780 | Kesimpulan dan Saran (hasil) | Hasil Pengujian kelayakan ini didukung berdasarkan hasil pengujian blackbox testing sebesar 90,909%, juga pengujian oleh pengguna dan alhi IT dengan jumlah persentase angket pengujian dengan yang dihasilkan adalah sebesar 85,42% yang dapat disimpulkan bahwa aplikasi keuangan pertanian memasuki kategori “Layak”. |
 | 5 | 780 | Kesimpulan dan Saran (kekurangan) | Aplikasi ini masih sangat sederhana, maka kedepannya bisa menambah kriteria yang lebih luas guna menghasilkan output yang lebih baik. |
 
+Di laporan, paragraf ini diawali "Menurut Hermawan dkk. (2022)," dan sitasi di akhir paragraf dihapus, sehingga tetap satu sitasi.
+
 ## Paragraf 5 — Gap research
 
 Paragraf ini ditulis penulis sendiri tanpa sitasi, karena isinya pembeda penelitian ini dari Hermawan dkk. (2022). Dasarnya: naskah Hermawan dkk. tidak menyebut komoditas, musim tanam, HPP, maupun R/C sama sekali (dicek dengan pencarian kata di PDF). Data lahan bertanda [isi nanti] menunggu jawaban pemilik lahan.
