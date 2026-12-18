@@ -37,9 +37,12 @@ Dalam penelitian ini, R/C dihitung atas biaya tunai dan atas biaya total. Kedua 
 
 ### 2.1.4 Harga Pokok Produksi dan Titik Impas
 
-Full costing adalah penentuan harga pokok produk yang memperhitungkan semua unsur biaya produksi, yaitu biaya bahan baku, biaya tenaga kerja, dan biaya overhead yang bersifat variabel maupun yang bersifat tetap. Metode full costing dipilih karena metode ini lebih rinci dalam memasukkan komponen-komponen biaya yang diperlukan dalam suatu proses produksi. Break Even Point (BEP) adalah besarnya jumlah pengeluaran yang dikeluarkan untuk biaya produksi sama dengan jumlah pendapatan yang diterima dari hasil penjualan (Rahmah dkk., 2024).
+Harga pokok produksi adalah besarnya jumlah biaya total dibagi dengan jumlah produk total dinyatakan dalam rupiah per kilogram. Nilai ini merupakan batas harga jual minimum bagi petani untuk mencapai titik impas (break-even point), sekaligus menjadi indikator efisiensi biaya produksi yang telah dikeluarkan. Petani harus memastikan harga jual di tingkat lapangan tetap berada di atas nilai HPP tersebut, serta diimbangi dengan perbaikan kualitas pascapanen (seperti penurunan kadar air) agar memiliki daya tawar yang lebih kuat dalam menjaga batas minimum harga jual (Pardani dkk., 2026).
 
 ::rumus HPP = TC ÷ Q | (2.5)
+
+Full costing adalah penentuan harga pokok produk yang memperhitungkan semua unsur biaya produksi, yaitu biaya bahan baku, biaya tenaga kerja, dan biaya overhead yang bersifat variabel maupun yang bersifat tetap. Metode full costing dipilih karena metode ini lebih rinci dalam memasukkan komponen-komponen biaya yang diperlukan dalam suatu proses produksi. Break Even Point (BEP) adalah besarnya jumlah pengeluaran yang dikeluarkan untuk biaya produksi sama dengan jumlah pendapatan yang diterima dari hasil penjualan (Rahmah dkk., 2024).
+
 ::rumus BEP produksi = TC ÷ P | (2.6)
 
 Dalam penelitian ini, HPP dibandingkan dengan harga jual harian dari pengepul. Selisih keduanya menunjukkan keuntungan per kilogram apabila hasil panen dijual pada hari tersebut.

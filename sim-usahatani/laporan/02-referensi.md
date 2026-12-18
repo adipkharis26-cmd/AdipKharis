@@ -1,6 +1,6 @@
 # Tahap 2 — Referensi Jurnal 2021–2026 (APA 7)
 
-> **Status pemakaian (update):** laporan kini memakai **15 jurnal inti**: Hermawan (2022), Pertiwi & Wulandari (2022), Septiadi (2021), Nurcahya (2022), Siswanto (2023), Rayhan (2024), Rahmah (2024), Johan (2022), Syahputra (2022), Purnamayani (2022), Syapitri (2025), Prayoga (2026), Fadil (2025), Hasugian (2026), Sarfiah (2023), Setiaji & Sastra (2021), Tazkiyah & Arifin (2022).
+> **Status pemakaian (update):** laporan kini memakai **15 jurnal inti**: Hermawan (2022), Pertiwi & Wulandari (2022), Septiadi (2021), Nurcahya (2022), Siswanto (2023), Rayhan (2024), Rahmah (2024), Johan (2022), Syahputra (2022), Purnamayani (2022), Syapitri (2025), Prayoga (2026), Fadil (2025), Pardani (2026), Hasugian (2026), Sarfiah (2023), Setiaji & Sastra (2021), Tazkiyah & Arifin (2022).
 > Jurnal lain di daftar ini adalah **cadangan** — tidak masuk Daftar Pustaka karena tidak dikutip. Daftar Pustaka di docx dibuat otomatis hanya dari jurnal yang dikutip.
 
 > Catatan: kopi sudah dihapus dari objek penelitian. Jurnal dengan studi kasus kopi (Ingesti & Saragih, 2025; Nirmala & Hardjanto, 2022; Dolorosa dkk., 2024) tetap dipakai hanya untuk **konsep umum** (rumus usaha tani, R/C tunai vs total, pentingnya pencatatan), bukan untuk data kopi.
@@ -27,6 +27,7 @@ Sebelum mengutip sebuah klaim spesifik (angka, kesimpulan), **buka DOI-nya dan b
 | R9 | Nurcahya dkk. (2022) | Pendapatan jagung lahan kering (tegal) | BAB II |
 | R10 | Wardhani dkk. (2023) | Usahatani pisang | BAB II |
 | R11 | ~~Nirmala & Hardjanto (2022)~~ | Tidak dipakai lagi (studi kasus kopi, PDF tidak bisa diunduh), diganti Fadil dkk. (2025) | — |
+| R32 | Pardani dkk. (2026) | Pengertian HPP dan HPP sebagai batas harga jual minimum (jagung) | BAB II 2.1.4 paragraf 1 |
 | R12 | Rahmah dkk. (2024) | HPP padi (Purbalingga, Jawa Tengah) | BAB II teori HPP |
 | R13 | Harun dkk. (2024) | HPP jagung | BAB II teori HPP |
 | R28 | Purnamayani dkk. (2022) | Asuransi usahatani padi, definisi usahatani | BAB II 2.1.2 pengertian usaha tani |
@@ -76,6 +77,8 @@ Johan, D., Maarif, M. S., & Zulbainarni, N. (2022). Persepsi petani terhadap dig
 Nurcahya, A., Noor, T. I., & Novianty, A. (2022). Analisis pendapatan usahatani jagung pada lahan kering. *Jurnal Ilmiah Mahasiswa Agroinfo Galuh, 9*(1), 246–256. https://jurnal.unigal.ac.id/agroinfogaluh/article/view/6669
 
 Nurhadi, N., & Ridwan, M. (2022). Sistem informasi inventaris berbasis web menggunakan metode prototype. *Jurnal Multidisiplin Madani, 2*(9), 3543–3550. https://doi.org/10.55927/mudima.v2i9.1143
+
+Pardani, C., Sujaya, D. H., Khairina, A., & Falah, R. M. (2026). Penetapan harga pokok produksi usahatani jagung sebagai upaya untuk meningkatkan pendapatan petani di Desa Payungagung Kecamatan Panumbangan Kabupaten Ciamis. *Mimbar Agribisnis: Jurnal Pemikiran Masyarakat Ilmiah Berwawasan Agribisnis, 12*(2), 2550–2556. https://doi.org/10.25157/ma.v12i2.24214
 
 Pertiwi, Y. Z., & Wulandari, E. (2022). Faktor-faktor yang berkaitan dengan aktivitas pencatatan dan analisis keuangan berbasis teknologi pada usahatani kentang di Kecamatan Pangalengan Kabupaten Bandung. *Jurnal Agrikultura, 33*(1), 89–96. https://doi.org/10.24198/agrikultura.v33i1.38042
 

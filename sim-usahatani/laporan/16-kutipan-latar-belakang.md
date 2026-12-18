@@ -186,7 +186,22 @@ Catatan: salah ketik "peerimaan" dibiarkan. Saat parafrase, *revenue cost ratio*
 
 Catatan: Ingesti & Saragih (2025) dan Nirmala & Hardjanto (2022) tidak dipakai lagi di 2.1.3 (studi kasus kopi; PDF Nirmala tidak bisa diunduh karena server IPB galat). Rumus (2.1)–(2.4) dan paragraf "Dalam penelitian ini, R/C dihitung ..." adalah tulisan penulis sendiri.
 
-## 2.1.4 Paragraf 1 — Harga pokok produksi (full costing) dan titik impas (BEP)
+## 2.1.4 Paragraf 1 — Pengertian harga pokok produksi (HPP)
+
+**Jurnal:** Pardani, C., Sujaya, D. H., Khairina, A., & Falah, R. M. (2026). Penetapan harga pokok produksi usahatani jagung sebagai upaya untuk meningkatkan pendapatan petani di Desa Payungagung Kecamatan Panumbangan Kabupaten Ciamis. *Mimbar Agribisnis: Jurnal Pemikiran Masyarakat Ilmiah Berwawasan Agribisnis, 12*(2), 2550–2556. https://doi.org/10.25157/ma.v12i2.24214
+
+- **Status:** terdaftar di Crossref (4 penulis cocok), terbitan Universitas Galuh. Komoditas jagung.
+- **PDF bertanda:** `jurnal/Pardani_2026_stabilo.pdf`
+
+| No | Halaman | Bagian jurnal | Kalimat asli (salin persis) |
+|---|---|---|---|
+| 1 | 2552 | Metode (definisi operasional, butir e) | Harga pokok produksi adalah besarnya jumlah biaya total dibagi dengan jumlah produk total dinyatakan dalam rupiah per kilogram. |
+| 2 | 2554 | Hasil dan Pembahasan (Analisis HPP) | Nilai ini merupakan batas harga jual minimum bagi petani untuk mencapai titik impas (break-even point), sekaligus menjadi indikator efisiensi biaya produksi yang telah dikeluarkan. |
+| 3 | 2555 | Saran | Petani harus memastikan harga jual di tingkat lapangan tetap berada di atas nilai HPP tersebut, serta diimbangi dengan perbaikan kualitas pascapanen (seperti penurunan kadar air) agar memiliki daya tawar yang lebih kuat dalam menjaga batas minimum harga jual. |
+
+Catatan: di jurnal, kalimat 2 diakhiri tanda kutip yang tidak berpasangan (`dikeluarkan."`), tanda kutip itu tidak disalin. Kalimat di Pendahuluan tidak dipakai karena setiap paragrafnya diakhiri sitasi penulis lain (Mulyadi, 2015; Harun dkk., 2024; Soekartawi, 2016).
+
+## 2.1.4 Paragraf 2 — Full costing dan titik impas (BEP)
 
 **Jurnal:** Rahmah, A. F., Mandamdari, A. N., & Sukmaya, S. G. (2024). Analisis usahatani dan perhitungan harga pokok produksi padi Protani di Kecamatan Kemangkon dan Kecamatan Padamara Kabupaten Purbalingga. *Mimbar Agribisnis: Jurnal Pemikiran Masyarakat Ilmiah Berwawasan Agribisnis, 10*(2), 1843–1851. https://doi.org/10.25157/ma.v10i2.13643
 
