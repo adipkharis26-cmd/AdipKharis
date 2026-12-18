@@ -6,7 +6,7 @@ Berdasarkan hasil perancangan pada BAB IV, penelitian ini menyimpulkan hal-hal b
 
 1. Pencatatan transaksi per komoditas dan per musim tanam sudah dirancang melalui use case Catat Pengeluaran, Catat Hasil Panen, Catat Penjualan ke Pengepul, dan Kelola Musim Tanam. Biaya yang dipakai bersama, seperti pajak lahan, dibagi ke setiap tanaman menurut luas petak dan lama tanam dengan rumus (2.8).
 2. Fitur harga harian dari pengepul sudah dirancang melalui use case Update Harga Harian. Harga yang dimasukkan dibandingkan dengan biaya produksi per kilogram (HPP), sehingga pemilik langsung tahu apakah harga hari itu menguntungkan atau belum menutup modal.
-3. Penyajian hasil usaha sudah dirancang melalui use case Lihat Dashboard dan Lihat Laporan Laba Rugi. Keduanya menampilkan HPP, pendapatan, dan R/C ratio untuk setiap tanaman, dan laporannya dapat dicetak dalam bentuk PDF.
+3. Penyajian hasil usaha sudah dirancang melalui use case Lihat Dashboard dan Lihat Laporan Laba Rugi. Keduanya menampilkan HPP, pendapatan, dan R/C *ratio* untuk setiap tanaman, dan laporannya dapat dicetak dalam bentuk PDF.
 4. Sistem dibagi untuk dua pengguna. Admin hanya menyiapkan akun dan data petak, sedangkan Pemilik Kebun mengerjakan pencatatan sehari-hari. Catatan yang salah dapat diperbaiki atau dihapus, dan laporan dihitung ulang secara otomatis.
 5. Rancangan dituangkan dalam satu use case diagram, tiga belas activity diagram, dan desain antarmuka yang ramah bagi pengguna yang belum terbiasa dengan aplikasi: langkah demi langkah, angka terbilang, serta huruf dan tombol besar. Purwarupa web responsif berbasis Flask dan SQLite sudah dibuat dan lulus pengujian otomatis. **[isi nanti: hasil uji coba dan penilaian pemilik lahan]**
 

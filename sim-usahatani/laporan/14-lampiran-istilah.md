@@ -8,7 +8,7 @@
 | Penerimaan (TR) | Uang hasil menjual panen |
 | Pendapatan (π) | Untung atau rugi: penerimaan dikurangi biaya |
 | HPP | Modal untuk menghasilkan 1 kilogram panen |
-| R/C ratio | Setiap Rp1 modal kembali berapa. Lebih dari 1 berarti untung |
+| R/C *ratio* | Setiap Rp1 modal kembali berapa. Lebih dari 1 berarti untung |
 | BEP (titik impas) | Batas ketika usaha tidak untung dan tidak rugi |
 | Use case diagram | Gambar yang menunjukkan siapa memakai sistem dan apa yang bisa dilakukan |
 | Activity diagram | Gambar urutan langkah di dalam satu fungsi |

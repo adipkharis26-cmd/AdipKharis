@@ -67,11 +67,11 @@ Pemilik membuka menu Catat lalu memilih Harga hari ini, kemudian sistem memperli
 
 ### 4.2.4 Activity Diagram Lihat Laporan Laba Rugi
 
-Diagram ini menjawab rumusan masalah ketiga tentang penyajian HPP, pendapatan, R/C ratio, dan laporan laba rugi.
+Diagram ini menjawab rumusan masalah ketiga tentang penyajian HPP, pendapatan, R/C *ratio*, dan laporan laba rugi.
 
 ::gambar assets/05-activity-laporan-laba-rugi.png | Gambar 4.6 Activity Diagram Lihat Laporan Laba Rugi
 
-Pemilik memilih menu Laporan dan menentukan komoditas serta periode yang ingin dilihat. Sistem lalu mengumpulkan data pengeluaran, panen, dan penjualan pada periode itu, membagi biaya bersama dengan rumus (2.8), serta menghitung TC, TR, pendapatan, R/C ratio, dan HPP. Hasil perhitungan ditampilkan dalam bentuk laporan laba rugi. Pemilik dapat memilih untuk mencetak laporan, sehingga sistem membuat file PDF untuk diunduh, atau langsung mengakhiri proses tanpa mencetak.
+Pemilik memilih menu Laporan dan menentukan komoditas serta periode yang ingin dilihat. Sistem lalu mengumpulkan data pengeluaran, panen, dan penjualan pada periode itu, membagi biaya bersama dengan rumus (2.8), serta menghitung TC, TR, pendapatan, R/C *ratio*, dan HPP. Hasil perhitungan ditampilkan dalam bentuk laporan laba rugi. Pemilik dapat memilih untuk mencetak laporan, sehingga sistem membuat file PDF untuk diunduh, atau langsung mengakhiri proses tanpa mencetak.
 
 Sembilan use case lainnya memiliki alur yang lebih sederhana. Diagramnya disajikan pada Lampiran 2 agar bab ini tetap ringkas, dan seluruhnya juga tersedia dalam satu berkas draw.io. Ringkasan alurnya:
 
@@ -119,7 +119,7 @@ Halaman ini dibuka dari menu Catat. Pemilik lebih dulu memilih tanggal (hari ini
 
 ::gambar assets/11-ui-laporan.png | Gambar 4.11 Tampilan Halaman Laporan Laba Rugi
 
-Laporan dibuka dengan untung musim ini dan status kelayakan. R/C ratio disampaikan dalam kalimat sehari-hari, misalnya "setiap Rp100 modal kembali jadi Rp129". Di bawahnya terdapat tiga angka utama, yaitu uang masuk dari penjualan, modal yang keluar, dan modal per kilo, lalu rincian biaya dan batang yang menunjukkan untuk apa saja modal dipakai. Istilah ilmiah (TR, TC, π, R/C, HPP, dan BEP) tetap tersedia pada bagian yang dapat dibuka untuk keperluan laporan ilmiah. Tombol Unduh PDF dipakai untuk mencetak laporan.
+Laporan dibuka dengan untung musim ini dan status kelayakan. R/C *ratio* disampaikan dalam kalimat sehari-hari, misalnya "setiap Rp100 modal kembali jadi Rp129". Di bawahnya terdapat tiga angka utama, yaitu uang masuk dari penjualan, modal yang keluar, dan modal per kilo, lalu rincian biaya dan batang yang menunjukkan untuk apa saja modal dipakai. Istilah ilmiah (TR, TC, π, R/C, HPP, dan BEP) tetap tersedia pada bagian yang dapat dibuka untuk keperluan laporan ilmiah. Tombol Unduh PDF dipakai untuk mencetak laporan.
 
 ### 4.3.6 Halaman Catatan Sebelumnya, Ubah, dan Hapus
 

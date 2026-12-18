@@ -20,7 +20,7 @@ Biaya usaha tani terdiri atas biaya tetap, yaitu biaya yang besarnya tidak berga
 
 ::ket Keterangan: TC = total biaya (Rp); FC = biaya tetap (Rp); VC = biaya variabel (Rp); TR = penerimaan (Rp); P = harga jual (Rp/kg); Q = jumlah produksi (kg); π = pendapatan (Rp).
 
-Kelayakan usaha tani diukur dengan R/C ratio, yaitu perbandingan antara penerimaan dan biaya. Usaha dinyatakan layak apabila R/C lebih dari 1, impas apabila sama dengan 1, dan rugi apabila kurang dari 1 (Ingesti & Saragih, 2025).
+Kelayakan usaha tani diukur dengan R/C *ratio*, yaitu perbandingan antara penerimaan dan biaya. Usaha dinyatakan layak apabila R/C lebih dari 1, impas apabila sama dengan 1, dan rugi apabila kurang dari 1 (Ingesti & Saragih, 2025).
 
 ::rumus R/C = TR ÷ TC | (2.4)
 
@@ -51,8 +51,8 @@ Prototyping adalah metode pengembangan sistem yang membuat rancangan awal secara
 
 UML merupakan notasi standar untuk menggambarkan kebutuhan dan jalannya sistem sebelum dibuat, sehingga pengembang dan pengguna memiliki gambaran yang sama sejak awal perancangan (Setiaji & Sastra, 2021). Penelitian ini menggunakan dua diagram berikut:
 
-1. **Use case diagram**, yang menggambarkan interaksi antara aktor (Admin dan Pemilik Kebun) dengan fungsi-fungsi sistem.
-2. **Activity diagram**, yang menggambarkan urutan aktivitas dalam setiap fungsi, mulai dari input data hingga laporan ditampilkan.
+1. *Use case diagram*, yang menggambarkan interaksi antara aktor (Admin dan Pemilik Kebun) dengan fungsi-fungsi sistem.
+2. *Activity diagram*, yang menggambarkan urutan aktivitas dalam setiap fungsi, mulai dari pengisian data hingga laporan ditampilkan.
 
 ### 2.1.7 Web Responsif
 

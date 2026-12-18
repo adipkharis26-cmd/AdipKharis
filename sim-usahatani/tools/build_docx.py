@@ -8,8 +8,8 @@ Hasil: output/Laporan_SIM_Usaha_Tani.docx
 Format: A4, margin atas 4, bawah 4, kiri 3, kanan 3 cm, Times New Roman 12, spasi 1,5, rata kiri-kanan,
 nomor halaman romawi (bagian awal) lalu angka (mulai BAB I), daftar pustaka APA 7.
 
-Daftar isi berisi nomor halaman yang dihitung dari hasil render. Jika LibreOffice
-(soffice) dan pdftotext tidak tersedia, nomor halaman daftar isi dikosongkan.
+Judul bab dan subbab memakai Heading 1/2/3 Word dengan penomoran otomatis (BAB I, 1.1, 1.1.1).
+Isi Daftar Isi dan Daftar Pustaka sementara dikosongkan.
 """
 import os
 import re
@@ -21,9 +21,10 @@ import tempfile
 from docx import Document
 from docx.enum.section import WD_SECTION
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK, WD_COLOR_INDEX, WD_TAB_ALIGNMENT, WD_TAB_LEADER
-from docx.oxml import OxmlElement
+from docx.oxml import OxmlElement, parse_xml
+from docx.oxml.ns import nsdecls
 from docx.oxml.ns import qn
-from docx.shared import Cm, Pt
+from docx.shared import Cm, Pt, RGBColor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LAPORAN = os.path.join(ROOT, "laporan")
@@ -47,6 +48,62 @@ def set_base_styles(doc):
     pf.line_spacing = 1.5
     pf.space_before = Pt(0)
     pf.space_after = Pt(0)
+
+
+NUM_ID = "90"  # penomoran bertingkat milik judul bab/subbab
+
+
+def setup_headings(doc):
+    """Heading 1/2/3 bawaan Word: Times New Roman hitam tebal, bernomor otomatis
+    BAB I / 1.1 / 1.1.1 (navigasi dan daftar isi otomatis Word ikut terbaca)."""
+    for name, size, align, before, after in [("Heading 1", 14, WD_ALIGN_PARAGRAPH.CENTER, 0, 24),
+                                             ("Heading 2", 12, WD_ALIGN_PARAGRAPH.LEFT, 12, 0),
+                                             ("Heading 3", 12, WD_ALIGN_PARAGRAPH.LEFT, 6, 0)]:
+        st = doc.styles[name]
+        st.font.name = FONT
+        st.font.size = Pt(size)
+        st.font.bold = True
+        st.font.italic = False
+        st.font.color.rgb = RGBColor(0, 0, 0)
+        rf = st.element.rPr.rFonts
+        for a in ("asciiTheme", "hAnsiTheme", "eastAsiaTheme", "cstheme"):
+            rf.attrib.pop(qn("w:" + a), None)
+        for a in ("ascii", "hAnsi", "eastAsia", "cs"):
+            rf.set(qn("w:" + a), FONT)
+        pf = st.paragraph_format
+        pf.alignment = align
+        pf.space_before, pf.space_after = Pt(before), Pt(after)
+        pf.line_spacing = 1.5
+        pf.keep_with_next = True
+        pf.left_indent = pf.first_line_indent = Cm(0)
+    lv = []
+    for i, (fmt, txt, suff, jc, style, size) in enumerate([
+            ("upperRoman", "BAB %1", "nothing", "center", "Heading1", 14),
+            ("decimal", "%1.%2", "space", "left", "Heading2", 12),
+            ("decimal", "%1.%2.%3", "space", "left", "Heading3", 12)]):
+        lv.append(f'<w:lvl w:ilvl="{i}"><w:start w:val="1"/><w:numFmt w:val="{fmt}"/>'
+                  f'<w:pStyle w:val="{style}"/>' + ('<w:isLgl/>' if i else '') +
+                  f'<w:suff w:val="{suff}"/><w:lvlText w:val="{txt}"/><w:lvlJc w:val="{jc}"/>'
+                  '<w:pPr><w:ind w:left="0" w:firstLine="0"/></w:pPr>'
+                  f'<w:rPr><w:rFonts w:ascii="{FONT}" w:hAnsi="{FONT}"/><w:b/><w:sz w:val="{size*2}"/></w:rPr></w:lvl>')
+    numbering = doc.part.numbering_part.element
+    numbering.insert(0, parse_xml(f'<w:abstractNum {nsdecls("w")} w:abstractNumId="{NUM_ID}">'
+                                  '<w:multiLevelType w:val="multilevel"/>' + "".join(lv) + '</w:abstractNum>'))
+    numbering.append(parse_xml(f'<w:num {nsdecls("w")} w:numId="{NUM_ID}"><w:abstractNumId w:val="{NUM_ID}"/></w:num>'))
+    for i, name in enumerate(("Heading 1", "Heading 2", "Heading 3")):
+        pPr = doc.styles[name].element.get_or_add_pPr()
+        pPr.insert(0, parse_xml(f'<w:numPr {nsdecls("w")}><w:ilvl w:val="{i}"/><w:numId w:val="{NUM_ID}"/></w:numPr>'))
+
+
+def heading(doc, text, level, numbered=True):
+    """Judul memakai style Heading; judul tanpa nomor (DAFTAR ISI, LAMPIRAN, dll.) mematikan nomornya."""
+    p = doc.add_paragraph(style=f"Heading {level}")
+    if not numbered:
+        p._p.get_or_add_pPr().insert(0, parse_xml(f'<w:numPr {nsdecls("w")}><w:ilvl w:val="0"/><w:numId w:val="0"/></w:numPr>'))
+    elif level == 1:
+        p.add_run().add_break()  # "BAB I" di baris pertama, judul bab di baris kedua
+    p.add_run(text)
+    return p
 
 
 def add_runs(p, text):
@@ -155,10 +212,7 @@ def cover(doc):
 
 
 def heading_center(doc, text):
-    p = para(doc, "", WD_ALIGN_PARAGRAPH.CENTER, space_after=12, keep_next=True)
-    r = p.add_run(text)
-    r.bold = True
-    return p
+    return heading(doc, text, 1, numbered=False)
 
 
 def toc(doc, entries, pages):
@@ -223,21 +277,20 @@ def parse_bab(path):
     return blocks
 
 
-def render_bab(doc, blocks, toc_entries):
+def render_bab(doc, blocks, toc_entries, numbered=True):
     for kind, lvl, text in blocks:
-        if kind == "h" and lvl == 1:
-            m = re.match(r"^(BAB\s+[IVX]+)\s+(.*)$", text)
-            heading_center(doc, m.group(1) if m else text)._p  # baris "BAB I"
-            if m:
-                heading_center(doc, m.group(2))
-                toc_entries.append((0, f"{m.group(1)} {m.group(2)}"))
-            else:
-                toc_entries.append((0, text))
-        elif kind == "h":
+        if kind == "h" and not numbered:
             p = para(doc, "", WD_ALIGN_PARAGRAPH.LEFT, keep_next=True)
-            p.paragraph_format.space_before = Pt(12 if lvl == 2 else 6)
-            r = p.add_run(text)
-            r.bold = True
+            p.paragraph_format.space_before = Pt(6)
+            p.add_run(text).bold = True
+        elif kind == "h" and lvl == 1:
+            m = re.match(r"^BAB\s+[IVX]+\s+(.*)$", text)
+            heading(doc, m.group(1) if m else text, 1)
+            toc_entries.append((0, text))
+        elif kind == "h":
+            # nomor 1.1 / 1.1.1 / a. dari draf dibuang; Word yang menomori otomatis
+            judul = re.sub(r"^(\d+(\.\d+)*|[a-z])\.?\s+", "", text)
+            heading(doc, judul, lvl)
             toc_entries.append((lvl - 1, text))
         elif kind == "rumus":
             expr, _, num = text.partition("|")
@@ -403,6 +456,7 @@ def build(pages=None):
     pages = pages or {}
     doc = Document()
     set_base_styles(doc)
+    setup_headings(doc)
     margins(doc.sections[0])
     cover(doc)
 
@@ -427,7 +481,8 @@ def build(pages=None):
         render_bab(doc, blocks, toc_entries)
     page_break(doc)
     toc_entries.append((0, "DAFTAR PUSTAKA"))
-    n = daftar_pustaka(doc, cited_authors(texts))
+    heading_center(doc, "DAFTAR PUSTAKA")  # isi dikosongkan dulu atas permintaan penulis
+    n = 0
 
     # Lampiran: pedoman wawancara (dari 05-pertanyaan-untuk-bapak.md, bagian A–E)
     page_break(doc)
@@ -442,7 +497,7 @@ def build(pages=None):
         if (kind == "h" and lvl == 1) or (kind == "p" and re.match(r"^(Tujuan:|Tips:|\*\*Tanggal)", text)):
             continue
         blocks.append((kind, lvl, text))
-    render_bab(doc, blocks, [])
+    render_bab(doc, blocks, [], numbered=False)
 
     # Lampiran 2: activity diagram lainnya; Lampiran 3: daftar istilah
     for judul_l, berkas in [("Lampiran 2. Activity Diagram Use Case Lainnya", "13-lampiran-activity.md"),
@@ -450,12 +505,13 @@ def build(pages=None):
         page_break(doc)
         p = para(doc, "", WD_ALIGN_PARAGRAPH.LEFT, space_after=6)
         p.add_run(judul_l).bold = True
-        render_bab(doc, parse_bab(os.path.join(LAPORAN, berkas)), [])
+        render_bab(doc, parse_bab(os.path.join(LAPORAN, berkas)), [], numbered=False)
 
     # Sisipkan daftar isi di bagian romawi
     tmp = Document()
     set_base_styles(tmp)
-    toc(tmp, toc_entries, pages)
+    setup_headings(tmp)
+    heading_center(tmp, "DAFTAR ISI")  # isi dikosongkan dulu atas permintaan penulis
     anchor = doc.paragraphs[toc_placeholder_index - 1]._p  # paragraf terakhir sampul
     sectbreak_par = anchor  # daftar isi masuk setelah pemisah bagian sampul
     for el in reversed(list(tmp.element.body)):
@@ -493,7 +549,5 @@ def page_map(entries):
 
 if __name__ == "__main__":
     entries, n = build()
-    pages = page_map(entries)
-    build(pages)
     print(f"OK: {OUT}  ({len(entries)} entri daftar isi, {n} referensi)")
     sys.exit(0)
