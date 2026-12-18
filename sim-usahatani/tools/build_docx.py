@@ -358,6 +358,9 @@ def render_bab(doc, blocks, toc_entries):
                         c.width = w
             doc.add_paragraph()
         elif kind == "li":
+            # kalimat pengantar (berakhir titik dua) tidak boleh terpisah halaman dari butir pertama
+            if lvl == 1 and doc.paragraphs and doc.paragraphs[-1].text.rstrip().endswith(":"):
+                doc.paragraphs[-1].paragraph_format.keep_with_next = True
             p = para(doc, "", left_indent=Cm(0.75), hanging=Cm(0.75))
             p.paragraph_format.tab_stops.add_tab_stop(Cm(0.75))
             p.add_run(f"{lvl}.\t")
