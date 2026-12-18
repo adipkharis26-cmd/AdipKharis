@@ -16,7 +16,9 @@ Penelitian tersebut belum membahas usaha tani yang menanam beberapa komoditas se
 
 ## 1.2 Rumusan Masalah
 
-Berdasarkan latar belakang tersebut, masalah dalam penelitian ini adalah bagaimana merancang Sistem Informasi Manajemen Keuangan Usaha Tani Multi-Komoditas Berbasis Web Responsif untuk Lahan Tegal Miring, Desa Sidomulyo, Kabupaten Batang. Sistem tersebut perlu mampu mencatat transaksi usaha tani per komoditas dan per musim tanam termasuk pembagian biaya bersama, mencatat harga jual harian dari pengepul sebagai acuan nilai jual hasil panen, serta menyajikan HPP, pendapatan, *Revenue Cost Ratio* (R/C ratio), dan laporan laba rugi per komoditas untuk mendukung keputusan pemilik lahan.
+1. Bagaimana merancang sistem informasi berbasis web responsif untuk mencatat transaksi usaha tani per komoditas dan per musim tanam, termasuk pembagian biaya bersama?
+2. Bagaimana merancang fitur pencatatan harga jual harian dari pengepul sebagai acuan nilai jual hasil panen?
+3. Bagaimana merancang penyajian HPP, pendapatan, *Revenue Cost Ratio* (R/C ratio), dan laporan laba rugi per komoditas untuk mendukung keputusan pemilik lahan?
 
 ## 1.3 Tujuan dan Manfaat
 

@@ -4,7 +4,7 @@
 
 1. Susunan Pendahuluan: (1) pentingnya SIM di bidang yang diteliti, (2) landasan atau dasar SIM, (3) permasalahan, (4) kajian terdahulu dan *gap research*.
 2. Kalimat sesudah sitasi tidak boleh diawali kata penghubung (misalnya "Kenyataannya", "Oleh karena itu").
-3. Rumusan masalah diambil dari judul atau pendahuluan dan ditulis sebagai paragraf, bukan bernomor.
+3. Rumusan masalah tetap bernomor (keputusan penulis), isinya diambil dari judul dan pendahuluan.
 4. Penelitian terdahulu disalin dari paper penelitian aslinya.
 5. Tulis kepanjangan dulu, baru singkatannya. Contoh: Sistem Informasi Manajemen (SIM).
 6. Margin: atas 4 cm, bawah 4 cm, kiri 3 cm, kanan 3 cm.

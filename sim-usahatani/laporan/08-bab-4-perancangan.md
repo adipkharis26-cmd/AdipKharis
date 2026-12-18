@@ -51,7 +51,7 @@ Pengguna membuka halaman login lalu memasukkan nama pengguna dan kata sandi. Sis
 
 ### 4.2.2 Activity Diagram Catat Pengeluaran
 
-Diagram ini menjawab bagian rumusan masalah tentang pencatatan transaksi per komoditas dan per musim tanam.
+Diagram ini menjawab rumusan masalah pertama tentang pencatatan transaksi per komoditas dan per musim tanam.
 
 ::gambar assets/03-activity-catat-pengeluaran.png | Gambar 4.4 Activity Diagram Catat Pengeluaran
 
@@ -59,7 +59,7 @@ Alur dimulai ketika pemilik memilih menu Catat Pengeluaran dan sistem menyiapkan
 
 ### 4.2.3 Activity Diagram Update Harga Harian
 
-Diagram ini menjawab bagian rumusan masalah tentang pencatatan harga jual harian sebagai acuan nilai jual.
+Diagram ini menjawab rumusan masalah kedua tentang pencatatan harga jual harian sebagai acuan nilai jual.
 
 ::gambar assets/04-activity-update-harga.png | Gambar 4.5 Activity Diagram Update Harga Harian
 
@@ -67,7 +67,7 @@ Pemilik membuka menu Catat lalu memilih Harga hari ini, kemudian sistem memperli
 
 ### 4.2.4 Activity Diagram Lihat Laporan Laba Rugi
 
-Diagram ini menjawab bagian rumusan masalah tentang penyajian HPP, pendapatan, R/C ratio, dan laporan laba rugi.
+Diagram ini menjawab rumusan masalah ketiga tentang penyajian HPP, pendapatan, R/C ratio, dan laporan laba rugi.
 
 ::gambar assets/05-activity-laporan-laba-rugi.png | Gambar 4.6 Activity Diagram Lihat Laporan Laba Rugi
 
