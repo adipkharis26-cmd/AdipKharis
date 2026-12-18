@@ -74,14 +74,16 @@ Catatan: kutipan 2 adalah potongan kalimat (bagian yang distabilo saja).
 - **Status:** terdaftar di Crossref. Penerbit Institut Teknologi Nasional Malang.
 - **PDF bertanda:** `jurnal/Hermawan_2022_stabilo.pdf`
 - **Nama penulis kedua:** di jurnal tertulis "Abdi Pandu Kusum", sehingga Daftar Pustaka mengikuti tulisan itu ("Kusum, A. P.").
-- **Salah ketik di naskah asli:** "di gunakan" (digunakan) dan "alhi" (ahli) disalin apa adanya.
+- **Salah ketik di naskah asli:** "di gunakan" (digunakan), "di inginkan" (diinginkan), "penetitian" (penelitian), dan "alhi" (ahli) disalin apa adanya.
 - Kalimat diambil dari isi jurnal, bukan dari Abstrak.
 
 | No | Halaman | Bagian | Kalimat asli (salin persis) |
 |---|---|---|---|
-| 1 | 777 | Hasil dan Pembahasan | Teknologi yang di gunakan dalam pengembangan sistem keuangan pertanian adalah aplikasi berbasis web. |
-| 2 | 780 | Kesimpulan dan Saran | Hasil Pengujian kelayakan ini didukung berdasarkan hasil pengujian blackbox testing sebesar 90,909%, juga pengujian oleh pengguna dan alhi IT dengan jumlah persentase angket pengujian dengan yang dihasilkan adalah sebesar 85,42% yang dapat disimpulkan bahwa aplikasi keuangan pertanian memasuki kategori “Layak”. |
-| 3 | 780 | Kesimpulan dan Saran | Aplikasi ini masih sangat sederhana, maka kedepannya bisa menambah kriteria yang lebih luas guna menghasilkan output yang lebih baik. |
+| 1 | 773 | Pendahuluan (objek) | Pada desa sidodadi belum memiliki sistem pengelolaan keuangan hasil panen pertanian, disana masih menggunakan pencatatan manual dan kebanyakan petani mengeluh sistem tersebut karena banyak kerugian-kerugian yang tidak terduga akan mengakibatkan kegagalan panen atau kurang mendapatkan hasil yang di inginkan oleh para petani. |
+| 2 | 777 | Hasil dan Pembahasan (bentuk sistem) | Teknologi yang di gunakan dalam pengembangan sistem keuangan pertanian adalah aplikasi berbasis web. |
+| 3 | 780 | Kesimpulan dan Saran (metode) | Metode penetitian menggunakan Research and Development (RnD) model waterfall, dengan tahapan Requirements, analisis, desain, coding, testing dan operasi. |
+| 4 | 780 | Kesimpulan dan Saran (hasil) | Hasil Pengujian kelayakan ini didukung berdasarkan hasil pengujian blackbox testing sebesar 90,909%, juga pengujian oleh pengguna dan alhi IT dengan jumlah persentase angket pengujian dengan yang dihasilkan adalah sebesar 85,42% yang dapat disimpulkan bahwa aplikasi keuangan pertanian memasuki kategori “Layak”. |
+| 5 | 780 | Kesimpulan dan Saran (kekurangan) | Aplikasi ini masih sangat sederhana, maka kedepannya bisa menambah kriteria yang lebih luas guna menghasilkan output yang lebih baik. |
 
 ## Paragraf 5 — Gap research
 
