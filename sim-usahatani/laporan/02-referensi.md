@@ -1,6 +1,6 @@
 # Tahap 2 — Referensi Jurnal 2021–2026 (APA 7)
 
-> **Status pemakaian (update):** laporan kini memakai **15 jurnal inti**: Hermawan (2022), Pertiwi & Wulandari (2022), Ingesti & Saragih (2025), Septiadi (2021), Nurcahya (2022), Siswanto (2023), Rayhan (2024), Rahmah (2024), Nirmala & Hardjanto (2022), Johan (2022), Syahputra (2022), Purnamayani (2022), Hasugian (2026), Sarfiah (2023), Setiaji & Sastra (2021), Tazkiyah & Arifin (2022).
+> **Status pemakaian (update):** laporan kini memakai **15 jurnal inti**: Hermawan (2022), Pertiwi & Wulandari (2022), Septiadi (2021), Nurcahya (2022), Siswanto (2023), Rayhan (2024), Rahmah (2024), Johan (2022), Syahputra (2022), Purnamayani (2022), Syapitri (2025), Prayoga (2026), Fadil (2025), Hasugian (2026), Sarfiah (2023), Setiaji & Sastra (2021), Tazkiyah & Arifin (2022).
 > Jurnal lain di daftar ini adalah **cadangan** — tidak masuk Daftar Pustaka karena tidak dikutip. Daftar Pustaka di docx dibuat otomatis hanya dari jurnal yang dikutip.
 
 > Catatan: kopi sudah dihapus dari objek penelitian. Jurnal dengan studi kasus kopi (Ingesti & Saragih, 2025; Nirmala & Hardjanto, 2022; Dolorosa dkk., 2024) tetap dipakai hanya untuk **konsep umum** (rumus usaha tani, R/C tunai vs total, pentingnya pencatatan), bukan untuk data kopi.
@@ -15,7 +15,10 @@ Sebelum mengutip sebuah klaim spesifik (angka, kesimpulan), **buka DOI-nya dan b
 |---|---|---|---|
 | R1 | Hermawan dkk. (2022) **(PDF)** | Sistem keuangan hasil panen berbasis web (waterfall) | BAB I latar belakang, BAB II penelitian terdahulu |
 | R2 | Pertiwi & Wulandari (2022) **(PDF)** | Pencatatan keuangan berbasis teknologi pada petani | BAB I, BAB II |
-| R3 | Ingesti & Saragih (2025) **(PDF)** | Rumus TC, TR, π, R/C (studi kasus kopi, rumusnya berlaku umum) | BAB II teori biaya usahatani |
+| R3 | ~~Ingesti & Saragih (2025)~~ | Tidak dipakai lagi (studi kasus kopi), diganti Syapitri, Prayoga, Fadil | — |
+| R29 | Syapitri dkk. (2025) | Biaya tetap dan biaya variabel (jagung) | BAB II 2.1.3 |
+| R30 | Prayoga dkk. (2026) | Pendapatan dan kelayakan R/C (padi) | BAB II 2.1.3 |
+| R31 | Fadil dkk. (2025) | Biaya dibayarkan dan tidak dibayarkan (jagung) | BAB II 2.1.3 |
 | R4 | Septiadi dkk. (2021) | Rendahnya pencatatan usahatani petani | BAB I |
 | R5 | Dolorosa dkk. (2024) | Catatan usahatani & literasi keuangan petani kopi | BAB I |
 | R6 | Johan dkk. (2022) | Persepsi petani terhadap digitalisasi pertanian | BAB I |
@@ -23,7 +26,7 @@ Sebelum mengutip sebuah klaim spesifik (angka, kesimpulan), **buka DOI-nya dan b
 | R8 | Rayhan dkk. (2024) | Biaya, pendapatan, R/C padi & jagung | BAB II teori usahatani |
 | R9 | Nurcahya dkk. (2022) | Pendapatan jagung lahan kering (tegal) | BAB II |
 | R10 | Wardhani dkk. (2023) | Usahatani pisang | BAB II |
-| R11 | Nirmala & Hardjanto (2022) | R/C atas biaya tunai vs biaya total (studi kasus kopi, konsepnya berlaku umum) | BAB I, BAB II |
+| R11 | ~~Nirmala & Hardjanto (2022)~~ | Tidak dipakai lagi (studi kasus kopi, PDF tidak bisa diunduh), diganti Fadil dkk. (2025) | — |
 | R12 | Rahmah dkk. (2024) | HPP padi (Purbalingga, Jawa Tengah) | BAB II teori HPP |
 | R13 | Harun dkk. (2024) | HPP jagung | BAB II teori HPP |
 | R28 | Purnamayani dkk. (2022) | Asuransi usahatani padi, definisi usahatani | BAB II 2.1.2 pengertian usaha tani |
@@ -56,6 +59,8 @@ Anardani, S., Yunitasari, Y., & Sussolaikah, K. (2023). Analisis perancangan sis
 
 Dolorosa, E., Kurniati, D., & Sawerah, S. (2024). Pelatihan pembuatan catatan usahatani dan literasi keuangan bagi petani kopi. *JMM (Jurnal Masyarakat Mandiri), 8*(4), 4062. https://doi.org/10.31764/jmm.v8i4.25103
 
+Fadil, M., Fitriana, W., & Khairati, R. (2025). Analisis pendapatan dan kelayakan usahatani jagung hibrida. *Mimbar Agribisnis: Jurnal Pemikiran Masyarakat Ilmiah Berwawasan Agribisnis, 11*(1), 444–452. https://doi.org/10.25157/ma.v11i1.15653
+
 Fadila, I. L., Elin, E., Nestiti, I. L., & Maulana, A. (2025). Optimalisasi sistem informasi manajemen dalam pengambilan keputusan strategis UMKM. *Jurnal Sistem Informasi Bisnis (JUNSIBI), 6*(1), 78–85. https://doi.org/10.55122/junsibi.v6i1.1568
 
 Harun, S., Amaliah, T. H., & Taruh, V. (2024). Analisis penentuan harga pokok produksi dan harga pokok penjualan pada usahatani jagung di Desa Owalanga Kecamatan Bongomeme. *El-Mal: Jurnal Kajian Ekonomi & Bisnis Islam, 5*(4), 3402–3411. https://doi.org/10.47467/elmal.v5i4.2090
@@ -66,17 +71,15 @@ Hermawan, M. K., Kusum, A. P., & Febrinita, F. (2022). Perancangan sistem pengel
 
 Hidayat, S. W., & Warnaen, A. (2026). Digitalisasi sektor pertanian pada penggunaan aplikasi pencatatan keuangan petani muda: Systematic literature review. *Journal of Transformational Human Resource Management, 2*(1), 17–25. https://doi.org/10.64118/jthrm.v2i1.151
 
-Ingesti, P. S. V. R., & Saragih, T. H. (2025). Analisis usahatani tumpang sari tani kopi arabika di Desa Babadan, Kecamatan Dukun, Kabupaten Magelang. *VIGOR: Jurnal Ilmu Pertanian Tropika dan Subtropika, 10*(2), 43–54.
-
 Johan, D., Maarif, M. S., & Zulbainarni, N. (2022). Persepsi petani terhadap digitalisasi pertanian untuk mendukung kemandirian petani. *Jurnal Aplikasi Bisnis dan Manajemen, 8*(1), 203–216. https://doi.org/10.17358/jabm.8.1.203
-
-Nirmala, B., & Hardjanto, A. (2022). Analisis efisiensi usahatani kopi robusta di Desa Purwabakti Kecamatan Pamijahan Kabupaten Bogor. *Indonesian Journal of Agricultural Resource and Environmental Economics, 1*(1), 1–10. https://doi.org/10.29244/ijaree.v1i1.40137
 
 Nurcahya, A., Noor, T. I., & Novianty, A. (2022). Analisis pendapatan usahatani jagung pada lahan kering. *Jurnal Ilmiah Mahasiswa Agroinfo Galuh, 9*(1), 246–256. https://jurnal.unigal.ac.id/agroinfogaluh/article/view/6669
 
 Nurhadi, N., & Ridwan, M. (2022). Sistem informasi inventaris berbasis web menggunakan metode prototype. *Jurnal Multidisiplin Madani, 2*(9), 3543–3550. https://doi.org/10.55927/mudima.v2i9.1143
 
 Pertiwi, Y. Z., & Wulandari, E. (2022). Faktor-faktor yang berkaitan dengan aktivitas pencatatan dan analisis keuangan berbasis teknologi pada usahatani kentang di Kecamatan Pangalengan Kabupaten Bandung. *Jurnal Agrikultura, 33*(1), 89–96. https://doi.org/10.24198/agrikultura.v33i1.38042
+
+Prayoga, A., Sujono, Fauziah, N. O., & Nalinda, R. (2026). Implementasi usahatani padi sehat mendukung ketahanan pangan di Kabupaten Sleman, Yogyakarta. *Jurnal Ketahanan Nasional, 32*(1), 22–37. https://doi.org/10.22146/jkn.116969
 
 Purnamayani, N. P. A., Susrusa, K. B., & Parining, N. (2022). Asuransi usahatani padi (AUTP) di Subak Gede Penarungan. *Jurnal Agribisnis dan Agrowisata, 11*(2), 552–564. https://doi.org/10.24843/JAA.2022.v11.i02.p07
 
@@ -103,6 +106,8 @@ Sugiarto, W. B., Hamdani, M. K., & Prasetyo, T. B. (2022). MR.AGAIN (Monitoring,
 Syahputra, A., Wiranti, R., & Astita, W. (2022). Peran sistem informasi manajemen organisasi dalam pengambilan keputusan. *Jurnal Manajemen Sistem Informasi (JMASIF), 1*(1), 26–31. https://doi.org/10.35870/jmasif.v1i1.67
 
 Syaikhuddin, M. M., Wardhana, E. D., Balafif, N., & Utomo, T. P. (2022). Perancangan user interface aplikasi TypeofLife menggunakan Figma dengan metode prototype. *Teknologi, 12*(2), 54–61. https://doi.org/10.26594/teknologi.v12i2.3347
+
+Syapitri, E. Y., Isyanto, A. Y., & Aziz, S. (2025). Analisis pendapatana usahatani jagung (*Zea mays* L.) di Desa Sukamaju Kecamatan Baregbeg Kabupaten Ciamis. *Jurnal Ilmiah Mahasiswa Agroinfo Galuh, 12*(1), 307–317. https://doi.org/10.25157/jimag.v12i1.16535
 
 Tazkiyah, S., & Arifin, A. (2022). Perancangan UI/UX pada website laboratorium energy menggunakan aplikasi Figma. *Jurnal Teknologi Terpadu, 8*(2), 72–78. https://doi.org/10.54914/jtt.v8i2.513
 

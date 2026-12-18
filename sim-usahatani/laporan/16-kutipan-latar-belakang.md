@@ -137,3 +137,51 @@ Catatan: di jurnal aslinya kalimat ini tidak diakhiri titik. Kalimat ini tulisan
 | 3 | 94 | Pendahuluan | Pencatatan dalam bisnis usahatani memiliki beberapa keuntungan penting, diantaranya adalah; 1) Untuk mengetahui besarnya keuntungan atau kerugian dalam usahatani. 2) Mengetahui jenis transaksi yang dilakukan petani. 3) Mengevaluasi kemajuan usahatani. |
 
 Catatan: kalimat lama "Usaha tani adalah kegiatan mengelola lahan ..." (tanpa sumber) dan kalimat Pertiwi dan Wulandari (2022) (PDF tidak bisa diunduh) dihapus dari 2.1.2.
+
+## 2.1.3 Paragraf 1 — Biaya tetap dan biaya variabel
+
+**Jurnal:** Syapitri, E. Y., Isyanto, A. Y., & Aziz, S. (2025). Analisis pendapatana usahatani jagung (*Zea mays* L.) di Desa Sukamaju Kecamatan Baregbeg Kabupaten Ciamis. *Jurnal Ilmiah Mahasiswa Agroinfo Galuh, 12*(1), 307–317. https://doi.org/10.25157/jimag.v12i1.16535
+
+- **Status:** terdaftar di Crossref, terbitan Universitas Galuh. Jurnal mahasiswa (banyak salah ketik), komoditas jagung. "Pendapatana" memang ejaan judul aslinya.
+- **PDF bertanda:** `jurnal/Syapitri_2025_stabilo.pdf`
+
+| No | Halaman | Bagian jurnal | Kalimat asli (salin persis) |
+|---|---|---|---|
+| 1 | 313 | Hasil dan Pembahasan (Biaya Produksi) | Biaya tetap adalah biaya yang relatif tetap jumlahnya dan terus dikeluarkan walaupun produksi yang diperoleh banyak atau sedikit. |
+| 2 | 313 | sama | Contohnya biaya tetap antara lain: sewa tanah, pajak, alat pertanian, dan iuran irigasi. |
+| 3 | 313 | sama | Biaya tidak tetap atau biaya variabel adalah biaya besar kecilnya dipengaruhi oleh produksi yang diperoleh. |
+| 4 | 314 | sama | Contohnya biaya untuk sarana produksi. |
+
+Catatan: kalimat "Jadi besarnya biaya tetap ini tergantung pada besar kecilnya produksi diperoleh" sengaja tidak dipakai karena isinya bertentangan dengan pengertian biaya tetap.
+
+## 2.1.3 Paragraf 2 dan 3 — Pendapatan dan kelayakan (R/C)
+
+**Jurnal:** Prayoga, A., Sujono, Fauziah, N. O., & Nalinda, R. (2026). Implementasi usahatani padi sehat mendukung ketahanan pangan di Kabupaten Sleman, Yogyakarta. *Jurnal Ketahanan Nasional, 32*(1), 22–37. https://doi.org/10.22146/jkn.116969
+
+- **Status:** terdaftar di Crossref, terbitan Universitas Gadjah Mada. Komoditas padi. Urutan penulis mengikuti PDF.
+- **PDF bertanda:** `jurnal/Prayoga_2026_stabilo.pdf`
+
+| No | Halaman | Bagian jurnal | Kalimat asli (salin persis) |
+|---|---|---|---|
+| 1 | 28 | Metode (Analisis Pendapatan) | Pendapatan usahatani merupakan hasil selisih antara total penerimaan (hasil penjualan produk) dengan total biaya (biaya produksi) yang dikeluarkan dalam satu musim tanam atau periode produksi. |
+| 2 | 28 | sama | Pendapatan suatu usahatani mencerminkan imbalan bagi petani atau pengusaha atas pengelolaan, tenaga kerja, dan modal yang digunakan. |
+| 3 | 29 | Metode (Analisis Kelayakan Usaha) | Kelayakan usahatani adalah suatu ukuran untuk mengetahui usaha ini layak untuk diusahakan atau tidak layak. |
+| 4 | 29 | sama | R/C adalah singkatan dari revenue cost ratio atau dikenal dengan perbandingan antara total peerimaan (R) dan total biaya (C). |
+| 5 | 29 | sama (Keputusan) | Jika R/C < 1, maka usaha dapat dikatakan tidak efisien dan usaha tersebut tidak menguntungkan serta tidak layak untuk dikembangkan. Jika R/C > 1, maka usaha dapat dikatakan efisien dan usaha tersebut menguntungkan serta layak untuk dikembangkan. Jika R/C = 1, maka kegiatan usaha tersebut tidak mendapatkan keuntungan maupun kerugian |
+
+Catatan: salah ketik "peerimaan" dibiarkan. Saat parafrase, *revenue cost ratio* ditulis miring.
+
+## 2.1.3 Paragraf 4 — Biaya tunai dan biaya diperhitungkan
+
+**Jurnal:** Fadil, M., Fitriana, W., & Khairati, R. (2025). Analisis pendapatan dan kelayakan usahatani jagung hibrida. *Mimbar Agribisnis: Jurnal Pemikiran Masyarakat Ilmiah Berwawasan Agribisnis, 11*(1), 444–452. https://doi.org/10.25157/ma.v11i1.15653
+
+- **Status:** terdaftar di Crossref, penulis dari Universitas Andalas, terbitan Universitas Galuh. Komoditas jagung.
+- **PDF bertanda:** `jurnal/Fadil_2025_stabilo.pdf`
+
+| No | Halaman | Bagian jurnal | Kalimat asli (salin persis) |
+|---|---|---|---|
+| 1 | 447 | Metode | Biaya dibayarkan merupakan komponen biaya yang dibayarkan oleh petani dalam menjalankan aktivitas usahatani. |
+| 2 | 447 | sama | Biaya yang tidak dibayarkan merupakan komponen biaya usahatani yang dikeluarkan oleh petani namun tidak diperhitungkan sebagai biaya tunai, seperi upah tenaga kerja dalam keluarga, sewa lahan milik sendiri, bunga modal pribadi, dan lainnya. |
+| 3 | 447 | sama | Biaya total merupakan total biaya dibayarkan dengan biaya tidak dibayarkan. |
+
+Catatan: Ingesti & Saragih (2025) dan Nirmala & Hardjanto (2022) tidak dipakai lagi di 2.1.3 (studi kasus kopi; PDF Nirmala tidak bisa diunduh karena server IPB galat). Rumus (2.1)–(2.4) dan paragraf "Dalam penelitian ini, R/C dihitung ..." adalah tulisan penulis sendiri.

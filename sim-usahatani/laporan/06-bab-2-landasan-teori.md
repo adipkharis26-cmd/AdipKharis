@@ -16,19 +16,24 @@ Manajemen pencatatan usahatani merupakan dokumentasi administratif dari suatu us
 
 ### 2.1.3 Analisis Biaya dan Pendapatan Usaha Tani
 
-Biaya usaha tani terdiri atas biaya tetap, yaitu biaya yang besarnya tidak bergantung pada jumlah produksi, dan biaya variabel, yaitu biaya yang berubah mengikuti jumlah produksi (Ingesti & Saragih, 2025). Total biaya, penerimaan, dan pendapatan dihitung dengan rumus berikut.
+Biaya tetap adalah biaya yang relatif tetap jumlahnya dan terus dikeluarkan walaupun produksi yang diperoleh banyak atau sedikit. Contohnya biaya tetap antara lain: sewa tanah, pajak, alat pertanian, dan iuran irigasi. Biaya tidak tetap atau biaya variabel adalah biaya besar kecilnya dipengaruhi oleh produksi yang diperoleh. Contohnya biaya untuk sarana produksi (Syapitri dkk., 2025).
 
 ::rumus TC = FC + VC | (2.1)
+
+Pendapatan usahatani merupakan hasil selisih antara total penerimaan (hasil penjualan produk) dengan total biaya (biaya produksi) yang dikeluarkan dalam satu musim tanam atau periode produksi. Pendapatan suatu usahatani mencerminkan imbalan bagi petani atau pengusaha atas pengelolaan, tenaga kerja, dan modal yang digunakan (Prayoga dkk., 2026).
+
 ::rumus TR = P × Q | (2.2)
 ::rumus π = TR − TC | (2.3)
 
 ::ket Keterangan: TC = total biaya (Rp); FC = biaya tetap (Rp); VC = biaya variabel (Rp); TR = penerimaan (Rp); P = harga jual (Rp/kg); Q = jumlah produksi (kg); π = pendapatan (Rp).
 
-Kelayakan usaha tani diukur dengan R/C *ratio*, yaitu perbandingan antara penerimaan dan biaya. Usaha dinyatakan layak apabila R/C lebih dari 1, impas apabila sama dengan 1, dan rugi apabila kurang dari 1 (Ingesti & Saragih, 2025).
+Kelayakan usahatani adalah suatu ukuran untuk mengetahui usaha ini layak untuk diusahakan atau tidak layak. R/C adalah singkatan dari revenue cost ratio atau dikenal dengan perbandingan antara total peerimaan (R) dan total biaya (C). Jika R/C < 1, maka usaha dapat dikatakan tidak efisien dan usaha tersebut tidak menguntungkan serta tidak layak untuk dikembangkan. Jika R/C > 1, maka usaha dapat dikatakan efisien dan usaha tersebut menguntungkan serta layak untuk dikembangkan. Jika R/C = 1, maka kegiatan usaha tersebut tidak mendapatkan keuntungan maupun kerugian (Prayoga dkk., 2026).
 
 ::rumus R/C = TR ÷ TC | (2.4)
 
-Nirmala dan Hardjanto (2022) membedakan R/C atas biaya tunai dan R/C atas biaya total. Biaya tunai adalah biaya yang benar-benar dibayarkan, seperti upah buruh harian dan pembelian pupuk, sedangkan biaya total juga memasukkan biaya yang diperhitungkan, seperti tenaga kerja keluarga dan penyusutan alat. Kedua nilai ini disajikan dalam sistem agar keuntungan tidak terlihat lebih besar daripada kenyataannya.
+Biaya dibayarkan merupakan komponen biaya yang dibayarkan oleh petani dalam menjalankan aktivitas usahatani. Biaya yang tidak dibayarkan merupakan komponen biaya usahatani yang dikeluarkan oleh petani namun tidak diperhitungkan sebagai biaya tunai, seperi upah tenaga kerja dalam keluarga, sewa lahan milik sendiri, bunga modal pribadi, dan lainnya. Biaya total merupakan total biaya dibayarkan dengan biaya tidak dibayarkan (Fadil dkk., 2025).
+
+Dalam penelitian ini, R/C dihitung atas biaya tunai dan atas biaya total. Kedua nilai ini disajikan dalam sistem agar keuntungan tidak terlihat lebih besar daripada kenyataannya.
 
 ### 2.1.4 Harga Pokok Produksi dan Titik Impas
 
