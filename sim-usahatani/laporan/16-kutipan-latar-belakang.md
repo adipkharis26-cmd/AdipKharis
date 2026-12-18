@@ -91,3 +91,22 @@ Di laporan, paragraf ini diawali "Menurut Hermawan dkk. (2022)," dan sitasi di a
 ## Paragraf 5 — Gap research
 
 Paragraf ini ditulis penulis sendiri tanpa sitasi, karena isinya pembeda penelitian ini dari Hermawan dkk. (2022). Dasarnya: naskah Hermawan dkk. tidak menyebut komoditas, musim tanam, HPP, maupun R/C sama sekali (dicek dengan pencarian kata di PDF). Data lahan bertanda [isi nanti] menunggu jawaban pemilik lahan.
+
+---
+
+# BAB II LANDASAN TEORI
+
+## 2.1.1 Paragraf 1 — Sistem Informasi Manajemen
+
+**Jurnal:** Syahputra, A., Wiranti, R., & Astita, W. (2022). Peran sistem informasi manajemen organisasi dalam pengambilan keputusan. *Jurnal Manajemen Sistem Informasi (JMASIF), 1*(1), 26–31. https://doi.org/10.35870/jmasif.v1i1.67
+
+- **Status:** jurnal yang sama dengan BAB I paragraf 2, tetapi kalimatnya berbeda (tidak ada kalimat yang dipakai dua kali). Status akreditasi SINTA belum terverifikasi.
+- **PDF bertanda:** `jurnal/Syahputra_2022_BAB2_stabilo.pdf`
+
+| No | Halaman | Bagian jurnal | Kalimat asli (salin persis) |
+|---|---|---|---|
+| 1 | 29 | 3.3 MIS and Decision Making | Sistem Informasi Manajemen (MIS) pada dasarnya berkaitan dengan proses pengumpulan, pengolahan, penyimpanan dan transmisi informasi yang relevan untuk mendukung manajemen operasi dalam organisasi apapun. |
+| 2 | 27 | Pendahuluan | Manajemen membutuhkan banyak informasi agar dapat bekerja secara efisien dan efektif. |
+| 3 | 27 | Pendahuluan | Sistem informasi manajemen berbasis komputer dalam kenyataannya banyak membantu pekerjaan manusia, jika dibandingkan dengan system informasi yang masih menggunakan cara-cara manual. |
+
+Catatan: salah ketik "system informasi" dibiarkan sesuai aslinya. Kalimat "Dalam penelitian ini, SIM berperan ..." adalah tulisan penulis sendiri dan dipisah menjadi paragraf tanpa sitasi.

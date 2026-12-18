@@ -4,7 +4,9 @@
 
 ### 2.1.1 Sistem Informasi Manajemen
 
-Sistem Informasi Manajemen (SIM) merupakan rangkaian pengolahan data yang menghasilkan informasi benar dan siap pakai, sehingga pengelola lebih mudah menyusun rencana, mengawasi kegiatan, dan memutuskan langkah usaha (Syahputra dkk., 2022). Dalam penelitian ini, SIM berperan mengubah catatan transaksi harian di lahan menjadi informasi biaya, keuntungan, dan kelayakan setiap komoditas bagi pemilik.
+Sistem Informasi Manajemen (MIS) pada dasarnya berkaitan dengan proses pengumpulan, pengolahan, penyimpanan dan transmisi informasi yang relevan untuk mendukung manajemen operasi dalam organisasi apapun. Manajemen membutuhkan banyak informasi agar dapat bekerja secara efisien dan efektif. Sistem informasi manajemen berbasis komputer dalam kenyataannya banyak membantu pekerjaan manusia, jika dibandingkan dengan system informasi yang masih menggunakan cara-cara manual (Syahputra dkk., 2022).
+
+Dalam penelitian ini, SIM berperan mengubah catatan transaksi harian di lahan menjadi informasi biaya, keuntungan, dan kelayakan setiap komoditas bagi pemilik.
 
 ### 2.1.2 Usaha Tani dan Pencatatan Keuangan
 
