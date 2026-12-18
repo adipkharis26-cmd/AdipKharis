@@ -14,7 +14,8 @@
 1. Terbit 5 tahun terakhir (2021–2026) dan sah (punya DOI dan terdaftar di Crossref).
 2. Satu paragraf memakai satu jurnal.
 3. Sitasi ditulis **sekali per paragraf**, di akhir kalimat terakhir sebelum titik, mis. (Johan dkk., 2022). Seluruh isi paragraf harus berasal dari jurnal itu saja; pendapat atau data dari sumber lain dipisah ke paragraf lain.
-4. Kalimat yang dikutip diberi stabilo kuning di PDF (folder `jurnal/`) dan disalin persis di bawah ini. Parafrase dikerjakan sendiri oleh penulis.
+4. Kalimat tidak diambil dari Abstrak. Kutipan diambil dari isi jurnal (Pendahuluan, Tinjauan Pustaka, Hasil dan Pembahasan, atau Kesimpulan).
+5. Kalimat yang dikutip diberi stabilo kuning di PDF (folder `jurnal/`) dan disalin persis di bawah ini. Parafrase dikerjakan sendiri oleh penulis.
 
 ---
 
@@ -73,13 +74,14 @@ Catatan: kutipan 2 adalah potongan kalimat (bagian yang distabilo saja).
 - **Status:** terdaftar di Crossref. Penerbit Institut Teknologi Nasional Malang.
 - **PDF bertanda:** `jurnal/Hermawan_2022_stabilo.pdf`
 - **Nama penulis kedua:** di jurnal tertulis "Abdi Pandu Kusum", sehingga Daftar Pustaka mengikuti tulisan itu ("Kusum, A. P.").
-- **Salah ketik di naskah asli:** "panan" (panen) dan "Researth" (Research) disalin apa adanya.
+- **Salah ketik di naskah asli:** "di gunakan" (digunakan) dan "alhi" (ahli) disalin apa adanya.
+- Kalimat diambil dari isi jurnal, bukan dari Abstrak.
 
-| No | Halaman | Kalimat asli (salin persis) |
-|---|---|---|
-| 1 | 773 (Abstrak) | Penelitian ini bertujuan untuk membangun suatu aplikasi yang dapat membantu petani lebih maju dan sukses. |
-| 2 | 773 (Abstrak) | Sistem keuangan pertanian di desa sidodadi garum yang selama ini masih mempunyai banyak kendala yaitu banyak petani yang melaporkan hasil panen tidak sesuai yang dilaporkan kepada desa, laba untung setelah panan sedikit, sistem pengeluaran dan pemasukan keuangan belum ada dan kurang jelas. |
-| 3 | 773 (Abstrak) | Penelitian ini menghasilkan sebuah aplikasi pengelolaan keuangan pertanian berbasis web dengan menggunakan metode Researth and Development dan model waterfall di desa Sidodadi Blitar. |
+| No | Halaman | Bagian | Kalimat asli (salin persis) |
+|---|---|---|---|
+| 1 | 777 | Hasil dan Pembahasan | Teknologi yang di gunakan dalam pengembangan sistem keuangan pertanian adalah aplikasi berbasis web. |
+| 2 | 780 | Kesimpulan dan Saran | Hasil Pengujian kelayakan ini didukung berdasarkan hasil pengujian blackbox testing sebesar 90,909%, juga pengujian oleh pengguna dan alhi IT dengan jumlah persentase angket pengujian dengan yang dihasilkan adalah sebesar 85,42% yang dapat disimpulkan bahwa aplikasi keuangan pertanian memasuki kategori “Layak”. |
+| 3 | 780 | Kesimpulan dan Saran | Aplikasi ini masih sangat sederhana, maka kedepannya bisa menambah kriteria yang lebih luas guna menghasilkan output yang lebih baik. |
 
 ## Paragraf 5 — Gap research
 

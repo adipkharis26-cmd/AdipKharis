@@ -10,7 +10,7 @@ Sistem Informasi Manajemen (M.I.S.) adalah pada dasarnya berkaitan dengan pengol
 
 Untuk mencapai tujuan tersebut petani selalu memperhitungkan untung ruginya walaupun tidak secara tertulis. Petani tidak dapat memahami pentingnya pembukuan dan analisis usahatani. Keadaan ini disebabkan oleh rendahnya tingkat perilaku, sikap, pengetahuan dan keterampilan petani terkait akuntansi dan analisis usahatani (Septiadi dkk., 2021).
 
-Penelitian ini bertujuan untuk membangun suatu aplikasi yang dapat membantu petani lebih maju dan sukses. Sistem keuangan pertanian di desa sidodadi garum yang selama ini masih mempunyai banyak kendala yaitu banyak petani yang melaporkan hasil panen tidak sesuai yang dilaporkan kepada desa, laba untung setelah panan sedikit, sistem pengeluaran dan pemasukan keuangan belum ada dan kurang jelas. Penelitian ini menghasilkan sebuah aplikasi pengelolaan keuangan pertanian berbasis web dengan menggunakan metode Researth and Development dan model waterfall di desa Sidodadi Blitar (Hermawan dkk., 2022).
+Teknologi yang di gunakan dalam pengembangan sistem keuangan pertanian adalah aplikasi berbasis web. Hasil Pengujian kelayakan ini didukung berdasarkan hasil pengujian blackbox testing sebesar 90,909%, juga pengujian oleh pengguna dan alhi IT dengan jumlah persentase angket pengujian dengan yang dihasilkan adalah sebesar 85,42% yang dapat disimpulkan bahwa aplikasi keuangan pertanian memasuki kategori “Layak”. Aplikasi ini masih sangat sederhana, maka kedepannya bisa menambah kriteria yang lebih luas guna menghasilkan output yang lebih baik (Hermawan dkk., 2022).
 
 **[Paragraf 5 – gap research: ditulis penulis sendiri tanpa sitasi]**
 
