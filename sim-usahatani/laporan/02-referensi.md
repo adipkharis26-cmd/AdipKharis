@@ -61,7 +61,7 @@ Harun, S., Amaliah, T. H., & Taruh, V. (2024). Analisis penentuan harga pokok pr
 
 Hasugian, L. P., Nugraha, E., Sari, D. P., Ramadan, M. R., & Kachundu, V. (2026). Sistem informasi manajemen pertanian: Studi kasus Lembang Agri Gapoktan. *Jurnal Manajemen Informatika (JAMIKA), 16*(1), 53–66. https://doi.org/10.34010/jamika.v16i1.21245
 
-Hermawan, M. K., Kusuma, A. P., & Febrinita, F. (2022). Perancangan sistem pengelolaan keuangan hasil panen pertanian di Desa Sidodadi Kabupaten Blitar. *JATI (Jurnal Mahasiswa Teknik Informatika), 6*(2), 773–781. https://doi.org/10.36040/jati.v6i2.5716
+Hermawan, M. K., Kusum, A. P., & Febrinita, F. (2022). Perancangan sistem pengelolaan keuangan hasil panen pertanian di Desa Sidodadi Kabupaten Blitar. *JATI (Jurnal Mahasiswa Teknik Informatika), 6*(2), 773–781. https://doi.org/10.36040/jati.v6i2.5716
 
 Hidayat, S. W., & Warnaen, A. (2026). Digitalisasi sektor pertanian pada penggunaan aplikasi pencatatan keuangan petani muda: Systematic literature review. *Journal of Transformational Human Resource Management, 2*(1), 17–25. https://doi.org/10.64118/jthrm.v2i1.151
 

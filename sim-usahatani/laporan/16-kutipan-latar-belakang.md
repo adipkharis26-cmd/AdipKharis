@@ -63,3 +63,24 @@ Catatan: kutipan 2 adalah potongan kalimat (bagian yang distabilo saja).
 | 1 | 94 | Untuk mencapai tujuan tersebut petani selalu memperhitungkan untung ruginya walaupun tidak secara tertulis. |
 | 2 | 94 | Petani tidak dapat memahami pentingnya pembukuan dan analisis usahatani. |
 | 3 | 94 | Keadaan ini disebabkan oleh rendahnya tingkat perilaku, sikap, pengetahuan dan keterampilan petani terkait akuntansi dan analisis usahatani. |
+
+---
+
+## Paragraf 4 — Kajian terdahulu
+
+**Jurnal:** Hermawan, M. K., Kusum, A. P., & Febrinita, F. (2022). Perancangan sistem pengelolaan keuangan hasil panen pertanian di Desa Sidodadi Kabupaten Blitar. *JATI (Jurnal Mahasiswa Teknik Informatika), 6*(2), 773–781. https://doi.org/10.36040/jati.v6i2.5716
+
+- **Status:** terdaftar di Crossref. Penerbit Institut Teknologi Nasional Malang.
+- **PDF bertanda:** `jurnal/Hermawan_2022_stabilo.pdf`
+- **Nama penulis kedua:** di jurnal tertulis "Abdi Pandu Kusum", sehingga Daftar Pustaka mengikuti tulisan itu ("Kusum, A. P.").
+- **Salah ketik di naskah asli:** "panan" (panen) dan "Researth" (Research) disalin apa adanya.
+
+| No | Halaman | Kalimat asli (salin persis) |
+|---|---|---|
+| 1 | 773 (Abstrak) | Penelitian ini bertujuan untuk membangun suatu aplikasi yang dapat membantu petani lebih maju dan sukses. |
+| 2 | 773 (Abstrak) | Sistem keuangan pertanian di desa sidodadi garum yang selama ini masih mempunyai banyak kendala yaitu banyak petani yang melaporkan hasil panen tidak sesuai yang dilaporkan kepada desa, laba untung setelah panan sedikit, sistem pengeluaran dan pemasukan keuangan belum ada dan kurang jelas. |
+| 3 | 773 (Abstrak) | Penelitian ini menghasilkan sebuah aplikasi pengelolaan keuangan pertanian berbasis web dengan menggunakan metode Researth and Development dan model waterfall di desa Sidodadi Blitar. |
+
+## Paragraf 5 — Gap research
+
+Paragraf ini ditulis penulis sendiri tanpa sitasi, karena isinya pembeda penelitian ini dari Hermawan dkk. (2022).
