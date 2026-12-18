@@ -98,15 +98,16 @@ Paragraf ini ditulis penulis sendiri tanpa sitasi, karena isinya pembeda penelit
 
 ## 2.1.1 Paragraf 1 — Sistem Informasi Manajemen
 
-**Jurnal:** Syahputra, A., Wiranti, R., & Astita, W. (2022). Peran sistem informasi manajemen organisasi dalam pengambilan keputusan. *Jurnal Manajemen Sistem Informasi (JMASIF), 1*(1), 26–31. https://doi.org/10.35870/jmasif.v1i1.67
+**Jurnal:** Iman, N., Wijaya, A. H., & Rahman, E. (2026). Konstruksi pemanfaatan sistem informasi manajemen dalam proses pengambilan keputusan organisasi. *JAMBURA: Jurnal Ilmiah Manajemen dan Bisnis, 9*(1), 1037–1045. https://doi.org/10.37479/jimb.v9i1.38837
 
-- **Status:** jurnal yang sama dengan BAB I paragraf 2, tetapi kalimatnya berbeda (tidak ada kalimat yang dipakai dua kali). Status akreditasi SINTA belum terverifikasi.
-- **PDF bertanda:** `jurnal/Syahputra_2022_BAB2_stabilo.pdf`
+- **Status:** terdaftar di Crossref, jurnal Universitas Negeri Gorontalo (P-ISSN 2620-9551, E-ISSN 2622-1616). Peringkat SINTA belum bisa dicek dari sini.
+- **Alasan:** pengganti Syahputra (2022) agar BAB I dan BAB II memakai jurnal berbeda.
+- **PDF bertanda:** `jurnal/Iman_2026_stabilo.pdf`
 
 | No | Halaman | Bagian jurnal | Kalimat asli (salin persis) |
 |---|---|---|---|
-| 1 | 29 | 3.3 MIS and Decision Making | Sistem Informasi Manajemen (MIS) pada dasarnya berkaitan dengan proses pengumpulan, pengolahan, penyimpanan dan transmisi informasi yang relevan untuk mendukung manajemen operasi dalam organisasi apapun. |
-| 2 | 27 | Pendahuluan | Manajemen membutuhkan banyak informasi agar dapat bekerja secara efisien dan efektif. |
-| 3 | 27 | Pendahuluan | Sistem informasi manajemen berbasis komputer dalam kenyataannya banyak membantu pekerjaan manusia, jika dibandingkan dengan system informasi yang masih menggunakan cara-cara manual. |
+| 1 | 1038 | Pendahuluan | Melalui integrasi teknologi informasi dan proses manajerial, SIM memungkinkan organisasi untuk memperoleh informasi yang relevan secara tepat waktu sehingga dapat meningkatkan kualitas keputusan yang diambil oleh pimpinan organisasi. |
+| 2 | 1041 | Hasil Penelitian (Sistem Informasi sebagai Alat Peningkatan Efisiensi Kerja) | Sebelum penggunaan sistem informasi secara terintegrasi, proses pengelolaan data organisasi sering kali dilakukan secara manual yang membutuhkan waktu lebih lama dan berpotensi menimbulkan kesalahan dalam pengolahan data. |
+| 3 | 1041 | Hasil Penelitian (sama) | Dengan adanya sistem informasi manajemen, berbagai proses administrasi organisasi dapat dilakukan secara lebih cepat dan sistematis. |
 
-Catatan: salah ketik "system informasi" dibiarkan sesuai aslinya. Kalimat "Dalam penelitian ini, SIM berperan ..." adalah tulisan penulis sendiri dan dipisah menjadi paragraf tanpa sitasi.
+Catatan: kalimat definisi SIM di jurnal ini (hlm. 1038) tidak dipakai karena di dalamnya ada sitasi O'Brien & Marakas (2011), sehingga menjadi kutipan kedua tangan. Kalimat 1 memakai singkatan "SIM"; saat parafrase, tulis dulu kepanjangannya, yaitu Sistem Informasi Manajemen (SIM). Kalimat "Dalam penelitian ini, SIM berperan ..." adalah tulisan penulis sendiri dan dipisah menjadi paragraf tanpa sitasi.

@@ -1,6 +1,6 @@
 # Tahap 2 — Referensi Jurnal 2021–2026 (APA 7)
 
-> **Status pemakaian (update):** laporan kini memakai **15 jurnal inti**: Hermawan (2022), Pertiwi & Wulandari (2022), Ingesti & Saragih (2025), Septiadi (2021), Nurcahya (2022), Siswanto (2023), Rayhan (2024), Rahmah (2024), Nirmala & Hardjanto (2022), Johan (2022), Syahputra (2022), Hasugian (2026), Sarfiah (2023), Setiaji & Sastra (2021), Tazkiyah & Arifin (2022).
+> **Status pemakaian (update):** laporan kini memakai **15 jurnal inti**: Hermawan (2022), Pertiwi & Wulandari (2022), Ingesti & Saragih (2025), Septiadi (2021), Nurcahya (2022), Siswanto (2023), Rayhan (2024), Rahmah (2024), Nirmala & Hardjanto (2022), Johan (2022), Syahputra (2022), Iman (2026), Hasugian (2026), Sarfiah (2023), Setiaji & Sastra (2021), Tazkiyah & Arifin (2022).
 > Jurnal lain di daftar ini adalah **cadangan** — tidak masuk Daftar Pustaka karena tidak dikutip. Daftar Pustaka di docx dibuat otomatis hanya dari jurnal yang dikutip.
 
 > Catatan: kopi sudah dihapus dari objek penelitian. Jurnal dengan studi kasus kopi (Ingesti & Saragih, 2025; Nirmala & Hardjanto, 2022; Dolorosa dkk., 2024) tetap dipakai hanya untuk **konsep umum** (rumus usaha tani, R/C tunai vs total, pentingnya pencatatan), bukan untuk data kopi.
@@ -26,7 +26,8 @@ Sebelum mengutip sebuah klaim spesifik (angka, kesimpulan), **buka DOI-nya dan b
 | R11 | Nirmala & Hardjanto (2022) | R/C atas biaya tunai vs biaya total (studi kasus kopi, konsepnya berlaku umum) | BAB I, BAB II |
 | R12 | Rahmah dkk. (2024) | HPP padi (Purbalingga, Jawa Tengah) | BAB II teori HPP |
 | R13 | Harun dkk. (2024) | HPP jagung | BAB II teori HPP |
-| R14 | Syahputra dkk. (2022) | Peran SIM dalam pengambilan keputusan | BAB II teori SIM |
+| R14 | Syahputra dkk. (2022) | Peran SIM dalam pengambilan keputusan | BAB I paragraf 2 |
+| R28 | Iman dkk. (2026) | Pemanfaatan SIM dalam pengambilan keputusan organisasi | BAB II 2.1.1 teori SIM |
 | R15 | Fadila dkk. (2025) | SIM untuk keputusan strategis usaha kecil | BAB II teori SIM |
 | R16 | Hasugian dkk. (2026) | SIM pertanian Gapoktan Lembang Agri (UML) | BAB II penelitian terdahulu |
 | R17 | Srigiardita dkk. (2026) | Website pencatatan panen & keuangan padi (UX) | BAB II penelitian terdahulu |
@@ -66,6 +67,8 @@ Hermawan, M. K., Kusum, A. P., & Febrinita, F. (2022). Perancangan sistem pengel
 Hidayat, S. W., & Warnaen, A. (2026). Digitalisasi sektor pertanian pada penggunaan aplikasi pencatatan keuangan petani muda: Systematic literature review. *Journal of Transformational Human Resource Management, 2*(1), 17–25. https://doi.org/10.64118/jthrm.v2i1.151
 
 Ingesti, P. S. V. R., & Saragih, T. H. (2025). Analisis usahatani tumpang sari tani kopi arabika di Desa Babadan, Kecamatan Dukun, Kabupaten Magelang. *VIGOR: Jurnal Ilmu Pertanian Tropika dan Subtropika, 10*(2), 43–54.
+
+Iman, N., Wijaya, A. H., & Rahman, E. (2026). Konstruksi pemanfaatan sistem informasi manajemen dalam proses pengambilan keputusan organisasi. *JAMBURA: Jurnal Ilmiah Manajemen dan Bisnis, 9*(1), 1037–1045. https://doi.org/10.37479/jimb.v9i1.38837
 
 Johan, D., Maarif, M. S., & Zulbainarni, N. (2022). Persepsi petani terhadap digitalisasi pertanian untuk mendukung kemandirian petani. *Jurnal Aplikasi Bisnis dan Manajemen, 8*(1), 203–216. https://doi.org/10.17358/jabm.8.1.203
 
