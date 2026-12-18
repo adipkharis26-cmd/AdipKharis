@@ -8,7 +8,7 @@ Digitalisasi itu sendiri mengacu pada penggunaan berbagai teknologi dan data dig
 
 Sistem Informasi Manajemen (M.I.S.) adalah pada dasarnya berkaitan dengan pengolahan data menjadi informasi. Untuk tujuan penelitian ini, MIS dapat didefinisikan sebagai sistem yang menyediakan manajemen dengan informasi yang akurat dan tepat waktu yang diperlukan untuk memfasilitasi proses pengambilan keputusan dan memungkinkan organisasi perencanaan, pengendalian, dan fungsi operasional harus dilaksanakan secara efektif. Dengan cara ini, MIS adalah bagian dari keseluruhan kegiatan perencanaan dan pengendalian yang mencakup penerapan manusia, teknologi, dan prosedur organisasi (Syahputra dkk., 2022).
 
-**[Paragraf 3 – permasalahan: menunggu jurnal]**
+Untuk mencapai tujuan tersebut petani selalu memperhitungkan untung ruginya walaupun tidak secara tertulis. Petani tidak dapat memahami pentingnya pembukuan dan analisis usahatani. Keadaan ini disebabkan oleh rendahnya tingkat perilaku, sikap, pengetahuan dan keterampilan petani terkait akuntansi dan analisis usahatani (Septiadi dkk., 2021).
 
 **[Paragraf 4 – kajian terdahulu dan gap research: menunggu jurnal]**
 

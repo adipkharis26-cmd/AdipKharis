@@ -47,3 +47,19 @@ Catatan: kutipan 2 adalah potongan kalimat (bagian yang distabilo saja).
 | 2 | 29 | MIS dapat didefinisikan sebagai sistem yang menyediakan manajemen dengan informasi yang akurat dan tepat waktu yang diperlukan untuk memfasilitasi proses pengambilan keputusan |
 
 Catatan: kutipan 2 adalah potongan kalimat (bagian yang distabilo saja).
+
+---
+
+## Paragraf 3 — Permasalahan
+
+**Jurnal:** Septiadi, D., Rosmilawati, Tanaya, I. G. L. P., Hidayati, A., & Usman, A. (2021). Penyuluhan manajemen pencatatan usahatani sebagai upaya peningkatan kompetensi petani di Desa Otak Rarangan Kabupaten Lombok Timur. *Jurnal Siar Ilmuwan Tani, 2*(2), 93–100. https://doi.org/10.29303/jsit.v2i2.52
+
+- **Status:** terdaftar di Crossref. Penerbit Universitas Mataram.
+- **PDF bertanda:** `jurnal/Septiadi_2021_stabilo.pdf`
+- **Catatan pemilihan:** jurnal pilihan pertama, Pertiwi & Wulandari (2022) di Jurnal Agrikultura Unpad, tidak bisa diunduh karena servernya memakai pemeriksaan anti-bot. Kalimat Leatemia dan Sari (2012) di halaman yang sama tidak dipakai karena merupakan kutipan kedua dan terbit lebih dari 5 tahun lalu.
+
+| No | Halaman | Kalimat asli (salin persis) |
+|---|---|---|
+| 1 | 94 | Untuk mencapai tujuan tersebut petani selalu memperhitungkan untung ruginya walaupun tidak secara tertulis. |
+| 2 | 94 | Petani tidak dapat memahami pentingnya pembukuan dan analisis usahatani. |
+| 3 | 94 | Keadaan ini disebabkan oleh rendahnya tingkat perilaku, sikap, pengetahuan dan keterampilan petani terkait akuntansi dan analisis usahatani. |
