@@ -15,7 +15,8 @@
 2. Satu paragraf memakai satu jurnal.
 3. Sitasi ditulis **sekali per paragraf**, di akhir kalimat terakhir sebelum titik, mis. (Johan dkk., 2022). Seluruh isi paragraf harus berasal dari jurnal itu saja; pendapat atau data dari sumber lain dipisah ke paragraf lain.
 4. Kalimat tidak diambil dari Abstrak. Kutipan diambil dari isi jurnal (Pendahuluan, Tinjauan Pustaka, Hasil dan Pembahasan, atau Kesimpulan).
-5. Kalimat yang dikutip diberi stabilo kuning di PDF (folder `jurnal/`) dan disalin persis di bawah ini. Parafrase dikerjakan sendiri oleh penulis.
+5. Kalimat jurnal di laporan dibiarkan persis seperti aslinya. Claude tidak memparafrase kalimat jurnal; parafrase dikerjakan penulis sendiri.
+6. Kalimat yang dikutip diberi stabilo kuning di PDF (folder `jurnal/`) dan disalin persis di bawah ini. Parafrase dikerjakan sendiri oleh penulis.
 
 ---
 
