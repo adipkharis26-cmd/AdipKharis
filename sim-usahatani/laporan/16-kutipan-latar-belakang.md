@@ -27,11 +27,10 @@
 
 | No | Halaman | Kalimat asli (salin persis) |
 |---|---|---|
-| 1 | 204 | Digitalisasi itu sendiri mengacu pada penggunaan berbagai teknologi dan data digital dengan tujuan agar bisa efektif dan efisien dalam meningkatkan proses kegiatan yang ada. |
-| 2 | 204 | Digitalisasi pertanian menjadi keniscayaan dalam membangun pertanian saat ini dikarenakan kebutuhan akan pangan semakin meningkat sementara lahan pertanian semakin menyusut. |
-| 3 | 206 | Tujuan dari adanya digitalisasi pertanian diharapkan dapat meningkatkan ketidakefektifan jalur pemasaran yang telah ada selama ini, selain itu petani diharapkan dapat lebih mengetahui dan transparansi terhadap informasi seputar harga-harga produk pertanian, kondisi pasar, bahan baku dan perkembangan pasar atau pertaniannya agar petani lebih efisien dan mewujudkan kemandirian petani. |
+| 1 | 204 | Digitalisasi pertanian menjadi keniscayaan dalam membangun pertanian saat ini dikarenakan kebutuhan akan pangan semakin meningkat sementara lahan pertanian semakin menyusut. |
+| 2 | 206 | petani diharapkan dapat lebih mengetahui dan transparansi terhadap informasi seputar harga-harga produk pertanian, kondisi pasar |
 
-Catatan: kalimat 3 disalin lengkap dari awal kalimat. Bagian yang diberi stabilo di PDF dimulai dari "petani diharapkan dapat lebih mengetahui...".
+Catatan: kutipan 2 adalah potongan kalimat (bagian yang distabilo saja).
 
 ---
 
@@ -45,5 +44,6 @@ Catatan: kalimat 3 disalin lengkap dari awal kalimat. Bagian yang diberi stabilo
 | No | Halaman | Kalimat asli (salin persis) |
 |---|---|---|
 | 1 | 28 | Sistem Informasi Manajemen (M.I.S.) adalah pada dasarnya berkaitan dengan pengolahan data menjadi informasi. |
-| 2 | 29 | Untuk tujuan penelitian ini, MIS dapat didefinisikan sebagai sistem yang menyediakan manajemen dengan informasi yang akurat dan tepat waktu yang diperlukan untuk memfasilitasi proses pengambilan keputusan dan memungkinkan organisasi perencanaan, pengendalian, dan fungsi operasional harus dilaksanakan secara efektif. |
-| 3 | 30 | Dengan cara ini, MIS adalah bagian dari keseluruhan kegiatan perencanaan dan pengendalian yang mencakup penerapan manusia, teknologi, dan prosedur organisasi. |
+| 2 | 29 | MIS dapat didefinisikan sebagai sistem yang menyediakan manajemen dengan informasi yang akurat dan tepat waktu yang diperlukan untuk memfasilitasi proses pengambilan keputusan |
+
+Catatan: kutipan 2 adalah potongan kalimat (bagian yang distabilo saja).
