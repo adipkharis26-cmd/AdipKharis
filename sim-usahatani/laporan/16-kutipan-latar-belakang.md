@@ -32,3 +32,18 @@
 | 3 | 206 | Tujuan dari adanya digitalisasi pertanian diharapkan dapat meningkatkan ketidakefektifan jalur pemasaran yang telah ada selama ini, selain itu petani diharapkan dapat lebih mengetahui dan transparansi terhadap informasi seputar harga-harga produk pertanian, kondisi pasar, bahan baku dan perkembangan pasar atau pertaniannya agar petani lebih efisien dan mewujudkan kemandirian petani. |
 
 Catatan: kalimat 3 disalin lengkap dari awal kalimat. Bagian yang diberi stabilo di PDF dimulai dari "petani diharapkan dapat lebih mengetahui...".
+
+---
+
+## Paragraf 2 — Landasan atau dasar SIM
+
+**Jurnal:** Syahputra, A., Wiranti, R., & Astita, W. (2022). Peran sistem informasi manajemen organisasi dalam pengambilan keputusan. *Jurnal Manajemen Sistem Informasi (JMASIF), 1*(1), 26–31. https://doi.org/10.35870/jmasif.v1i1.67
+
+- **Status:** terdaftar di Crossref, E-ISSN 2829-1735. Status akreditasi SINTA belum bisa dicek karena situs SINTA menolak akses dari sini.
+- **PDF bertanda:** `jurnal/Syahputra_2022_stabilo.pdf`
+
+| No | Halaman | Kalimat asli (salin persis) |
+|---|---|---|
+| 1 | 28 | Sistem Informasi Manajemen (M.I.S.) adalah pada dasarnya berkaitan dengan pengolahan data menjadi informasi. |
+| 2 | 29 | Untuk tujuan penelitian ini, MIS dapat didefinisikan sebagai sistem yang menyediakan manajemen dengan informasi yang akurat dan tepat waktu yang diperlukan untuk memfasilitasi proses pengambilan keputusan dan memungkinkan organisasi perencanaan, pengendalian, dan fungsi operasional harus dilaksanakan secara efektif. |
+| 3 | 30 | Dengan cara ini, MIS adalah bagian dari keseluruhan kegiatan perencanaan dan pengendalian yang mencakup penerapan manusia, teknologi, dan prosedur organisasi. |
