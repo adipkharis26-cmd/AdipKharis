@@ -109,3 +109,18 @@ Paragraf ini ditulis penulis sendiri tanpa sitasi, karena isinya pembeda penelit
 | 2 | 29–30 | 3.4 Pembahasan | MIS berbeda dari sistem informasi biasa karena tujuan utama dari sistem ini adalah untuk menganalisis sistem lain yang berhubungan dengan kegiatan operasional dalam organisasi. |
 
 Catatan: kalimat 2 terpotong pergantian halaman (hlm. 29 ke 30). Kalimat "Dalam penelitian ini, SIM berperan ..." adalah tulisan penulis sendiri, dipisah tanpa sitasi.
+
+## 2.1.2 Paragraf 1 — Pengertian pencatatan usaha tani
+
+**Jurnal:** Septiadi, D., Rosmilawati, Tanaya, I. G. L. P., Hidayati, A., & Usman, A. (2021). Penyuluhan manajemen pencatatan usahatani sebagai upaya peningkatan kompetensi petani di Desa Otak Rarangan Kabupaten Lombok Timur. *Jurnal Siar Ilmuwan Tani, 2*(2), 93–100. https://doi.org/10.29303/jsit.v2i2.52
+
+- **Status:** jurnal yang sama dengan BAB I paragraf 3, kalimatnya berbeda. Penerbit Universitas Mataram, terdaftar di Crossref.
+- **PDF bertanda:** `jurnal/Septiadi_2021_BAB2_stabilo.pdf`
+
+| No | Halaman | Bagian jurnal | Kalimat asli (salin persis) |
+|---|---|---|---|
+| 1 | 94 | Pendahuluan | Manajemen pencatatan usahatani merupakan dokumentasi administratif dari suatu usaha bisnis di sektor pertanian, dimana dasar aplikasinya menggunakan sistem akuntansi. |
+| 2 | 94 | Pendahuluan | Tujuan utama pencatatan dalam sektor pertanian adalah untuk mengetahui penggunaan alat produksi, tenaga kerja, dan tingkat pengeluaran dan pendapatan pertanian. |
+| 3 | 94 | Pendahuluan | Pencatatan dalam bisnis usahatani memiliki beberapa keuntungan penting, diantaranya adalah; 1) Untuk mengetahui besarnya keuntungan atau kerugian dalam usahatani. 2) Mengetahui jenis transaksi yang dilakukan petani. 3) Mengevaluasi kemajuan usahatani. |
+
+Catatan: kalimat lama "Usaha tani adalah kegiatan mengelola lahan ..." (tanpa sumber) dan kalimat Pertiwi dan Wulandari (2022) (PDF tidak bisa diunduh) dihapus dari 2.1.2.
