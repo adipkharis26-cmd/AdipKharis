@@ -334,14 +334,14 @@ Catatan: jurnal SQLite dari Universitas Negeri Makassar dan Universitas Lambung 
 
 ## 2.1.10 Tabel 2.1 Penelitian Terdahulu
 
-Kolom "Hasil" disalin persis dari bagian Kesimpulan tiap jurnal (sudah distabilo di PDF masing-masing). Kolom "Perbedaan" adalah analisis penulis sendiri.
+Urutan kolom: No, Judul Penelitian, Nama Peneliti (Tahun), Metode, Hasil, Perbedaan. Kolom Judul, Metode, dan Hasil **disalin dari paper asli** dan **distabilo** di PDF. Kolom Perbedaan adalah analisis penulis sendiri. Baris "Penelitian ini" dihapus dari tabel (tabel khusus penelitian orang lain).
 
-| No | Jurnal | Halaman Kesimpulan | PDF bertanda |
-|---|---|---|---|
-| 1 | Hermawan dkk. (2022) | 780 (metode dan hasil, sama dengan BAB I paragraf 4) | `jurnal/Hermawan_2022_stabilo.pdf` |
-| 2 | Faturrokhman & Ridho (2023) | 25 | `jurnal/Faturrokhman_2023_stabilo.pdf` |
-| 3 | Hakim & Primajaya (2025) | 10094 | `jurnal/Hakim_2025_stabilo.pdf` |
-| 4 | Ariferdinand dkk. (2026) | 153 | `jurnal/Ariferdinand_2026_stabilo.pdf` |
-| 5 | Pardani dkk. (2026) | 2555 | `jurnal/Pardani_2026_stabilo.pdf` |
+| No | Jurnal | Judul (hlm.) | Metode (hlm., bagian) | Hasil (hlm., bagian) | PDF bertanda |
+|---|---|---|---|---|---|
+| 1 | Hermawan dkk. (2022) | 773 | 780, Kesimpulan | 780, Kesimpulan | `jurnal/Hermawan_2022_stabilo.pdf` |
+| 2 | Faturrokhman & Ridho (2023) | 15 | 17, Metode Penelitian | 25, Kesimpulan | `jurnal/Faturrokhman_2023_stabilo.pdf` |
+| 3 | Hakim & Primajaya (2025) | 10087 | 10089, Metode Penelitian | 10094, Kesimpulan | `jurnal/Hakim_2025_stabilo.pdf` |
+| 4 | Ariferdinand dkk. (2026) | 146 | 153, Kesimpulan | 153, Kesimpulan | `jurnal/Ariferdinand_2026_stabilo.pdf` |
+| 5 | Pardani dkk. (2026) | 2550 | 2551, Metode Penelitian | 2555, Kesimpulan | `jurnal/Pardani_2026_stabilo.pdf` |
 
-Catatan: baris lama Pertiwi & Wulandari (2022), Siswanto dkk. (2023), dan Hasugian dkk. (2026) dihapus karena PDF-nya tidak bisa diunduh sehingga isinya tidak bisa disalin dari paper asli (aturan dosen). Ketiganya juga dihapus dari Daftar Pustaka. Pada baris 1, tanda "..." menandai bagian kalimat yang dilewati.
+Catatan: judul ditulis dengan kata-kata persis seperti di paper; hanya huruf kapital disesuaikan (di paper ditulis huruf besar semua). Pada baris 1 kolom Hasil, tanda "..." menandai bagian kalimat yang dilewati. Baris lama Pertiwi & Wulandari (2022), Siswanto dkk. (2023), dan Hasugian dkk. (2026) dihapus karena PDF-nya tidak bisa diunduh sehingga tidak bisa disalin dari paper asli.
