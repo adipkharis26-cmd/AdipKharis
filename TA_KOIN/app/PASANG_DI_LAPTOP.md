@@ -19,6 +19,8 @@ Folder tujuan berisi spasi: "C:\S5 UNISS\App UAS YO Koin". Selalu tulis alamat d
 2. Unduh HANYA dua file aplikasi (jangan clone seluruh repositori), lalu buat folder models:
    curl -L -o app_koin.py https://raw.githubusercontent.com/adipkharis26-cmd/AdipKharis/claude/jolly-wozniak-b2qj60/TA_KOIN/app/app_koin.py
    curl -L -o requirements.txt https://raw.githubusercontent.com/adipkharis26-cmd/AdipKharis/claude/jolly-wozniak-b2qj60/TA_KOIN/app/requirements.txt
+   curl -L -o skala.py https://raw.githubusercontent.com/adipkharis26-cmd/AdipKharis/claude/jolly-wozniak-b2qj60/TA_KOIN/app/skala.py
+   curl -L -o marka_skala.png https://raw.githubusercontent.com/adipkharis26-cmd/AdipKharis/claude/jolly-wozniak-b2qj60/TA_KOIN/app/marka_skala.png
    mkdir models
    Pastikan kedua file berisi kode Python/teks, bukan halaman error "404".
 3. Di folder ini, buat dan aktifkan virtual environment:

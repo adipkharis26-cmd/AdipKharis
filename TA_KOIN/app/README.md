@@ -57,6 +57,18 @@ Pilihan penting:
 - `--conf 0.50` ambang koin dijumlahkan. Naikkan bila sering salah hitung, turunkan bila banyak koin tidak terhitung.
 - `--log hasil.csv` mencatat total tiap detik (bahan BAB IV).
 
+## C2. Penanda skala (sisi Garuda di jarak kamera berapa pun)
+Sisi Garuda Rp100, Rp200, dan Rp500 hampir kembar; pembedanya ukuran koin (sekitar 23 : 25 : 27 mm). Agar ukuran bisa dipakai di jarak
+berapa pun, aplikasi perlu tahu skala setiap foto:
+1. Cetak `marka_skala.png` di kertas A4, **ukuran 100%** (jangan "fit to page"). Kotak hitam harus tepat 40 mm (cek garis 100 mm dengan penggaris).
+2. Letakkan lembar itu rata di dekat koin, seluruh kotak hitam terlihat kamera.
+3. Jalankan seperti biasa. Layar menampilkan "skala: penanda terbaca" dan diameter tiap koin (mm).
+4. **Ukur diameter asli koin Anda** dengan jangka sorong, lalu jalankan misalnya `python app_koin.py --diameter rp100=23,rp200=25,rp500=27`.
+
+Dengan model 5 kelas (E6): koin sisi Garuda ditandai `sisi_garuda`, lalu nominalnya ditentukan dari ukuran. Tanpa penanda di foto, koin itu ditampilkan
+"BALIK koin" dan tidak dijumlahkan. Dengan model 4 kelas (E1 sampai E5): peluang model digabung dengan peluang dari ukuran; model yang sangat yakin tetap menang.
+Matikan dengan `--tanpa-skala`. Ketelitian: selisih ukuran hanya sekitar 8%, jadi koin harus terlihat utuh (tidak terpotong tepi) dan kamera tegak lurus.
+
 ## D. HP sebagai kamera
 
 Laptop dan HP harus **satu Wi-Fi**. Wi-Fi kampus kadang memblokir antarperangkat. Cadangannya: hotspot dari HP lain.

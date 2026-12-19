@@ -24,6 +24,11 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+try:                                   # penanda skala (opsional): lihat skala.py
+    import skala as skala_mod
+except ImportError:
+    skala_mod = None
+
 DIR_APP = Path(__file__).resolve().parent
 
 # Nilai rupiah per kelas. Model 4 kelas: sisi Garuda ikut dikenali sebagai nominalnya,
@@ -97,11 +102,14 @@ class Penghitung:
         self.imgsz, self.iou, self.device = imgsz, iou, device
         self.conf_hitung, self.conf_min = conf_hitung, min(conf_min, conf_hitung)
         self.names = self.model.names
-        tak_dikenal = [n for n in self.names.values() if n not in NILAI]
+        tak_dikenal = [n for n in self.names.values() if n not in NILAI and n != "sisi_garuda"]
         if tak_dikenal:
             print(f"PERINGATAN: kelas model {tak_dikenal} tidak ada di tabel nilai; tidak akan dihitung.")
         self.ms_inferensi = deque(maxlen=60)
         self.panas = False
+        self.pakai_skala = skala_mod is not None      # koreksi ukuran bila penanda skala terlihat di foto
+        self.marka_mm = skala_mod.MARKA_MM if skala_mod else 40.0
+        self.ref = None                               # diameter asli per kelas (mm); None = bawaan skala.py
 
     def proses(self, frame):
         t0 = time.perf_counter()
@@ -123,6 +131,11 @@ class Penghitung:
             else:
                 status = "ragu"
             deteksi.append(dict(nama=nama, conf=c, box=(x1, y1, x2, y2), status=status))
+        if self.pakai_skala and deteksi:
+            skala_mod.koreksi(deteksi, frame, self.ref, self.marka_mm)       # gabung peluang model dengan ukuran koin
+            for d in deteksi:
+                if d["nama"] in NILAI:
+                    d["status"] = "hitung" if d["conf"] >= self.conf_hitung else "ragu"
         return deteksi
 
 
@@ -186,10 +199,14 @@ def gambar_hasil(frame, deteksi, r: dict, fps: float | None, ms: float | None):
         x1, y1, x2, y2 = d["box"]
         warna = WARNA["ragu"] if d["status"] == "ragu" else WARNA.get(d["nama"], (255, 255, 255))
         cv2.rectangle(out, (x1, y1), (x2, y2), warna, tebal)
-        if d["status"] == "ragu":
+        if d["nama"] == "sisi_garuda":
+            teks = f"BALIK koin (sisi Garuda) {d['conf']:.2f}"
+        elif d["status"] == "ragu":
             teks = f"ragu {d['nama']} {d['conf']:.2f}"
         else:
             teks = f"{rupiah(NILAI[d['nama']])} {d['conf']:.2f}"
+        if "d_mm" in d:
+            teks += f" {d['d_mm']:.0f}mm"
         (tw, th), _ = cv2.getTextSize(teks, cv2.FONT_HERSHEY_SIMPLEX, skala, tebal)
         cv2.rectangle(out, (x1, max(0, y1 - th - 8)), (x1 + tw + 6, y1), warna, -1)
         cv2.putText(out, teks, (x1 + 3, y1 - 5), cv2.FONT_HERSHEY_SIMPLEX, skala, (0, 0, 0), tebal)
@@ -202,6 +219,8 @@ def gambar_hasil(frame, deteksi, r: dict, fps: float | None, ms: float | None):
     n_koin = sum(r["jumlah"].values()) + r["ragu"]
     if n_koin > BATAS_KOIN:
         baris.append(f"> {BATAS_KOIN} koin: di luar cakupan")
+    if any("d_mm" in d for d in deteksi):
+        baris.append("skala: penanda terbaca")
     if fps is not None:
         baris.append(f"{fps:.1f} FPS" + (f" ({ms:.0f} ms)" if ms else ""))
     pw = max(320, int(W * 0.30))
@@ -291,6 +310,9 @@ def main():
     ap.add_argument("--tanpa-jendela", action="store_true", help="tanpa tampilan (untuk mengukur FPS)")
     ap.add_argument("--maks-frame", type=int, default=0, help="berhenti setelah N frame (0 = tanpa batas)")
     ap.add_argument("--log", help="simpan total per detik ke file CSV")
+    ap.add_argument("--tanpa-skala", action="store_true", help="matikan koreksi ukuran dari penanda skala")
+    ap.add_argument("--marka-mm", type=float, default=40.0, help="sisi kotak hitam penanda skala hasil cetak, mm (bawaan 40)")
+    ap.add_argument("--diameter", default="", help="diameter asli koin dalam mm, misal rp100=23,rp200=25,rp500=27 (UKUR SENDIRI)")
     a = ap.parse_args()
 
     if not 0 < a.conf_min <= a.conf <= 1:
@@ -298,6 +320,12 @@ def main():
 
     pc = Penghitung(cari_model(a.model), a.imgsz, a.conf, a.conf_min, a.iou, a.device)
     print("Model dimuat. Kelas:", pc.names, "| imgsz", pc.imgsz)
+    pc.pakai_skala = pc.pakai_skala and not a.tanpa_skala
+    pc.marka_mm = a.marka_mm
+    if a.diameter:
+        pc.ref = {k: float(v) for k, v in (x.split("=") for x in a.diameter.split(","))}
+    print("Koreksi ukuran dari penanda skala:", "AKTIF" if pc.pakai_skala else "mati",
+          "(berlaku hanya bila penanda `marka_skala.png` terlihat di foto)" if pc.pakai_skala else "")
     folder_hasil = DIR_APP / "hasil"
     folder_hasil.mkdir(exist_ok=True)
 
