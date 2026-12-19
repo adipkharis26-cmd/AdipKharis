@@ -57,7 +57,7 @@ Karena padi dan jagung ditanam bergantian pada petak yang sama, biaya bersama ta
 
 ### 2.1.5 Metode Prototyping
 
-Prototyping adalah metode pengembangan sistem yang membuat rancangan awal secara cepat, lalu menyempurnakannya berdasarkan masukan pengguna. Sarfiah dkk. (2023) menerapkan empat tahap, yaitu identifikasi kebutuhan, perancangan prototipe, pengujian dan evaluasi, serta penarikan kesimpulan. Pendekatan ini mempercepat penyusunan rancangan sekaligus menjaga agar fitur yang dibuat tetap berfokus pada kebutuhan utama pengguna (Siswanto dkk., 2023). Pada bidang pertanian, Hasugian dkk. (2026) menerapkan pendekatan serupa dalam beberapa putaran, yaitu menggali kebutuhan, menyusun lalu menyempurnakan *mock-up*, kemudian mengujinya.
+Metode pengembangan perangkat lunak yang digunakan dalam penelitian ini adalah prototyping. Metode ini menekankan pembuatan versi awal dari sistem (prototype) yang kemudian dievaluasi bersama pengguna secara iteratif. Tujuannya adalah untuk menghasilkan sistem akhir yang benar-benar sesuai dengan kebutuhan pengguna di lapangan. Proses penyempurnaan dilakukan mengikuti prinsip metode prototyping, yaitu memperbaiki dan menambahkan fitur sesuai masukan pengguna hingga sistem dinyatakan sesuai kebutuhan (Hakim & Primajaya, 2025).
 
 ### 2.1.6 Unified Modeling Language (UML)
 

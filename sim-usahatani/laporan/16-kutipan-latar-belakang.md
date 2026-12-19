@@ -213,3 +213,19 @@ Catatan: di jurnal, kalimat 2 diakhiri tanda kutip yang tidak berpasangan (`dike
 | 1 | 1849 | Hasil dan Pembahasan (d. Break Even Point) | Break Even Point (BEP) adalah besarnya jumlah pengeluaran yang dikeluarkan untuk biaya produksi sama dengan jumlah pendapatan yang diterima dari hasil penjualan. |
 
 Catatan: kalimat tentang full costing (hlm. 1846) dibuang karena melenceng dari judul 2.1.4. Paragraf ini hanya 1 kalimat; saat parafrase boleh dijelaskan dengan bahasa sendiri (tanpa sitasi tambahan), misalnya contoh 800 kg. *Break even point* ditulis miring.
+
+## 2.1.5 Paragraf 1 — Metode prototyping
+
+**Jurnal:** Hakim, A. Z. T., & Primajaya, A. (2025). Rancang bangun sistem monitoring kegiatan ubinan berbasis web dengan metode prototyping (Studi kasus: BPS Kabupaten Bekasi). *JATI (Jurnal Mahasiswa Teknik Informatika), 9*(6), 10087–10094. https://doi.org/10.36040/jati.v9i6.16341
+
+- **Status:** terdaftar di Crossref (penulis dan judul cocok). Penulis dari Universitas Singaperbangsa Karawang. Jurnal mahasiswa (JATI, ITN Malang), topik pertanian (ubinan) dan web responsif.
+- **PDF bertanda:** `jurnal/Hakim_2025_stabilo.pdf`
+
+| No | Halaman | Bagian jurnal | Kalimat asli (salin persis) |
+|---|---|---|---|
+| 1 | 10089 | 3. Metode Penelitian | Metode pengembangan perangkat lunak yang digunakan dalam penelitian ini adalah prototyping. |
+| 2 | 10089 | sama | Metode ini menekankan pembuatan versi awal dari sistem (prototype) yang kemudian dievaluasi bersama pengguna secara iteratif. |
+| 3 | 10089 | sama | Tujuannya adalah untuk menghasilkan sistem akhir yang benar-benar sesuai dengan kebutuhan pengguna di lapangan. |
+| 4 | 10090 | 3.4 Penyempurnaan Sistem | Proses penyempurnaan dilakukan mengikuti prinsip metode prototyping, yaitu memperbaiki dan menambahkan fitur sesuai masukan pengguna hingga sistem dinyatakan sesuai kebutuhan. |
+
+Catatan: definisi prototype di bagian 2.3 (hlm. 10088) tidak dipakai karena paragrafnya diakhiri sitasi [6], [7] (kutipan kedua tangan). Paragraf lama 2.1.5 (Sarfiah dkk., 2023; Siswanto dkk., 2023; Hasugian dkk., 2026, tiga sitasi dalam satu paragraf) diganti. PDF Siswanto masih ditolak server (403), Sarfiah situsnya belum diizinkan, Hasugian sertifikat situsnya bermasalah.
