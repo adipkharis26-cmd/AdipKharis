@@ -230,18 +230,34 @@ Catatan: kalimat tentang full costing (hlm. 1846) dibuang karena melenceng dari 
 
 Catatan: definisi prototype di bagian 2.3 (hlm. 10088) tidak dipakai karena paragrafnya diakhiri sitasi [6], [7] (kutipan kedua tangan). Paragraf lama 2.1.5 (Sarfiah dkk., 2023; Siswanto dkk., 2023; Hasugian dkk., 2026, tiga sitasi dalam satu paragraf) diganti. PDF Siswanto masih ditolak server (403), Sarfiah situsnya belum diizinkan, Hasugian sertifikat situsnya bermasalah.
 
-## 2.1.6 Paragraf 1 — Unified Modeling Language (UML)
+## 2.1.6 Paragraf 1–3 — UML, use case diagram, activity diagram
 
 **Jurnal:** Khairunnisa, G., & Voutama, A. (2024). Penerapan UML dalam perancangan sistem informasi peminjaman inventaris berbasis web di BEM Fasilkom Unsika. *JATI (Jurnal Mahasiswa Teknik Informatika), 8*(3), 2748–2755. https://doi.org/10.36040/jati.v8i3.9538
 
 - **Status:** terdaftar di Crossref (penulis dan judul cocok). Penulis dari Universitas Singaperbangsa Karawang. Jurnal mahasiswa (JATI).
 - **PDF bertanda:** `jurnal/Khairunnisa_2024_stabilo.pdf`
 
+**Paragraf 1 — UML**
+
 | No | Halaman | Bagian jurnal | Kalimat asli (salin persis) |
 |---|---|---|---|
 | 1 | 2749 | 3. Metode Penelitian | Pengembangan sebuah sistem informasi memerlukan perancangan desain sistem yang baik, dalam hal ini UML adalah bahasa pemodelan yang ideal untuk membantu pengembangan suatau sistem informasi. |
-| 2 | 2750 | 4.1 Use Case Diagram | Untuk merancang sistem yang akan dibuat, UML menyediakan berbagai macam diagram, salah satunya adalah Use case Diagram. |
-| 3 | 2750 | 4.1 Use Case Diagram | Use case Diagram ini menggambarkan bagaimana aktor sistem berinteraksi satu sama lain dan menunjukkan fungsi-fungsi yang ada dalam sistem informasi yang sedang dikembangkan. |
-| 4 | 2750 | 4.2 Activity Diagram | Activity Diagram digunakan untuk menjelaskan urutan kegiatan dalam proses sistem, baik secara berurutan maupun paralel. |
+| 2 | 2750 | 3.3 Design System | Tahap perancangan merupakan langkah penting dalam membangun sistem, di mana gambaran konseptual tentang struktur sistem yang akan dibangun mulai terbentuk. |
+| 3 | 2750 | 3.3 Design System | Pemodelan dengan Unified Modeling Language (UML) menjadi alat yang vital dalam proses ini. |
+
+**Paragraf 2 — Use case diagram**
+
+| No | Halaman | Bagian jurnal | Kalimat asli (salin persis) |
+|---|---|---|---|
+| 1 | 2750 | 4.1 Use Case Diagram | Untuk merancang sistem yang akan dibuat, UML menyediakan berbagai macam diagram, salah satunya adalah Use case Diagram. |
+| 2 | 2750 | sama | Use case Diagram ini menggambarkan bagaimana aktor sistem berinteraksi satu sama lain dan menunjukkan fungsi-fungsi yang ada dalam sistem informasi yang sedang dikembangkan. |
+| 3 | 2750 | sama | Identitas aktor sistem dan manusia dijelaskan dalam sebuah Use case. |
+
+**Paragraf 3 — Activity diagram**
+
+| No | Halaman | Bagian jurnal | Kalimat asli (salin persis) |
+|---|---|---|---|
+| 1 | 2750 | 4.2 Activity Diagram | Setelah menyelesaikan Use case diagram, langkah berikutnya adalah membuat model untuk setiap aktivitas yang terjadi. |
+| 2 | 2750 | sama | Activity Diagram digunakan untuk menjelaskan urutan kegiatan dalam proses sistem, baik secara berurutan maupun paralel. |
 
 Catatan: definisi UML di Tinjauan Pustaka (2.2, hlm. 2749) tidak dipakai karena diakhiri sitasi [13]. Setiaji & Sastra (2021) diganti karena PDF-nya ditolak server BSI (403). Salah ketik "suatau" dibiarkan. Kalimat "Penelitian ini menggunakan dua diagram berikut:" beserta daftarnya adalah tulisan penulis sendiri.
