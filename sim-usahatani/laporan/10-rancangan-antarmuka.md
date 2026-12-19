@@ -8,7 +8,7 @@ Berkas **Catat Tuai - Rancangan Antarmuka** (https://www.figma.com/design/inLHvZ
 
 - Warna F disimpan sebagai *variable* (koleksi "Catat Tuai / Warna F"), jadi semua bingkai memakai warna yang sama.
 - Komponen: 30 ikon garis (`ikon/...`), Tombol Utama, Baris Mutasi, Nav Bawah.
-- Bingkai HP (13 layar): Beranda, Uang Keluar 1–4 (Pilih, Jumlah, Periksa, Tersimpan), Panen & Jual 2, Masuk, Harga Hari Ini, Laporan, Riwayat, Ubah Catatan + Konfirmasi Hapus, Admin - Kelola Pengguna.
+- Bingkai HP (12 layar): Beranda, Uang Keluar 1–4 (Pilih, Jumlah, Periksa, Tersimpan), Panen & Jual 2, Masuk, Harga Hari Ini, Laporan, Riwayat, Ubah Catatan + Konfirmasi Hapus, Admin - Kelola Pengguna.
 - Bingkai komputer: Beranda dan Laporan (menu samping).
 
 ## Ukuran bingkai
