@@ -61,7 +61,7 @@ Metode pengembangan perangkat lunak yang digunakan dalam penelitian ini adalah p
 
 ### 2.1.6 Unified Modeling Language (UML)
 
-Pengembangan sebuah sistem informasi memerlukan perancangan desain sistem yang baik, dalam hal ini UML adalah bahasa pemodelan yang ideal untuk membantu pengembangan suatau sistem informasi. Tahap perancangan merupakan langkah penting dalam membangun sistem, di mana gambaran konseptual tentang struktur sistem yang akan dibangun mulai terbentuk. Pemodelan dengan Unified Modeling Language (UML) menjadi alat yang vital dalam proses ini (Khairunnisa & Voutama, 2024).
+Adapun model diagram yang digunakan adalah menggunakan behavioral diagrams unified modeling language antara lain use case diagram digunakan untuk menggambarkan interaksi antar aktor atau pengguna pada sistem, activity diagram untuk menggambarkan proses bisnis atau urutan-urutan aktivitas pada sebuah proses yang dilakukan oleh aktor, dan state machine diagram atau statechart diagram untuk mendeskripsikan kondisi dinamik atau perubahan-perubahan yang terjadi pada setiap objek tertentu oleh peristiwa-peristiwa tertentu (Irawan, 2023).
 
 Untuk merancang sistem yang akan dibuat, UML menyediakan berbagai macam diagram, salah satunya adalah Use case Diagram. Use case Diagram ini menggambarkan bagaimana aktor sistem berinteraksi satu sama lain dan menunjukkan fungsi-fungsi yang ada dalam sistem informasi yang sedang dikembangkan. Identitas aktor sistem dan manusia dijelaskan dalam sebuah Use case (Khairunnisa & Voutama, 2024).
 
