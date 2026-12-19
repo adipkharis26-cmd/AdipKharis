@@ -198,15 +198,22 @@ def efek_kamera(img):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--sumber", required=True, help="folder gambar internet")
+    ap.add_argument("--sumber", help="folder gambar internet (tidak perlu bila memakai --potongan)")
     ap.add_argument("--label", help="folder label YOLO milik gambar internet (disarankan)")
     ap.add_argument("--referensi", required=True, help="folder foto TRAIN milik sendiri (images/ dan labels/)")
     ap.add_argument("--keluar", required=True)
-    ap.add_argument("--kelas-sumber", nargs="+", required=True,
+    ap.add_argument("--kelas-sumber", nargs="*", default=[],
                     help="pemetaan nama kelas sumber=kelas kita, misal coin_200_e2003=rp200")
     ap.add_argument("--kelas-sumber-id", nargs="*", default=[],
                     help="bila label sumber berupa angka: 3=rp200 ...")
-    ap.add_argument("--diameter-mm", nargs="+", required=True, help="rp200=24 rp500=27 (ukur sendiri!)")
+    ap.add_argument("--diameter-mm", nargs="+", default=[], help="rp200=24 rp500=27 (ukur sendiri!)")
+    ap.add_argument("--lebar-relatif", nargs="+", default=[],
+                    help="JARAK KAMERA TETAP: lebar koin sebagai pecahan lebar bingkai, misal rp100=0.116 rp200=0.126 "
+                         "rp500=0.136 (ambil dari median kotak foto Anda pada jarak 'jauh'). Menggantikan --diameter-mm.")
+    ap.add_argument("--bobot", nargs="*", default=[], help="peluang relatif tiap kelas, misal rp100=1 rp200=3 rp500=2")
+    ap.add_argument("--jitter", type=float, default=0.03, help="variasi acak ukuran pada --lebar-relatif")
+    ap.add_argument("--simpan-potongan", help="simpan koin hasil potong (PNG RGBA) ke folder ini untuk disaring manual")
+    ap.add_argument("--potongan", help="pakai koin PNG yang sudah disaring (nama berkas: kelas__apa-saja.png)")
     ap.add_argument("--jumlah", type=int, default=400)
     ap.add_argument("--lebar", type=int, default=1280)
     ap.add_argument("--tinggi", type=int, default=720)
@@ -221,6 +228,10 @@ def main():
     peta = dict(x.split("=") for x in a.kelas_sumber)
     peta_id = dict(x.split("=") for x in a.kelas_sumber_id)
     mm = {k: float(v) for k, v in (x.split("=") for x in a.diameter_mm)}
+    lr = {k: float(v) for k, v in (x.split("=") for x in a.lebar_relatif)}
+    kelas_aktif = list(lr) if lr else list(mm)
+    if not kelas_aktif:
+        raise SystemExit("Isi --lebar-relatif (jarak kamera tetap) atau --diameter-mm.")
     lo, hi = [int(v) for v in a.koin_per_gambar.split(",")]
 
     koin_ref, kertas, skala = muat_referensi(a.referensi, a.lebar / a.tinggi)
@@ -233,9 +244,16 @@ def main():
     print(f"Referensi: {len(semua)} koin, {len(kertas)} potongan kertas.")
 
     # potongan koin internet
-    pool = {k: [] for k in mm}
-    nama_kelas = {}
-    semua_gambar = daftar_gambar(a.sumber)
+    pool = {k: [] for k in kelas_aktif}
+    tm, ts = np.mean([s[0] for s in semua], 0), np.mean([s[1] for s in semua], 0)
+    if a.potongan:
+        for p in sorted(Path(a.potongan).glob("*.png")):
+            k = p.stem.split("__")[0]
+            im = cv2.imread(str(p), cv2.IMREAD_UNCHANGED)
+            if k in pool and im is not None and im.shape[2] == 4:
+                al = im[..., 3].astype(np.float32) / 255
+                pool[k].append((transfer_warna(im[..., :3], al, tm, ts), al))
+    semua_gambar = [] if a.potongan else daftar_gambar(a.sumber)
     for no, p in enumerate(semua_gambar):
         if no % 25 == 0:
             print(f"  memotong koin internet {no}/{len(semua_gambar)}", flush=True)
@@ -255,14 +273,18 @@ def main():
                 tujuan = peta.get(p.stem.split("__")[0]) or peta.get("*")
             else:
                 tujuan = peta_id.get(str(c))
-            if tujuan not in mm:
+            if tujuan not in pool:
                 continue
             kotak = ((cx - bw / 2) * w, (cy - bh / 2) * h, (cx + bw / 2) * w, (cy + bh / 2) * h)
             lk = lingkaran_koin(img, kotak)
             if lk is None:
                 continue
             crop, al = potong_bulat(img, *lk)
-            tm, ts = np.mean([s[0] for s in semua], 0), np.mean([s[1] for s in semua], 0)
+            if a.simpan_potongan:
+                Path(a.simpan_potongan).mkdir(parents=True, exist_ok=True)
+                n_ = len(list(Path(a.simpan_potongan).glob(tujuan + "__*.png")))
+                cv2.imwrite(str(Path(a.simpan_potongan) / f"{tujuan}__{n_:03d}.png"),
+                            np.dstack([crop, (al * 255).astype(np.uint8)]))
             crop = transfer_warna(crop, al, tm, ts)
             pool[tujuan].append((crop, al))
     for k, v in pool.items():
@@ -273,24 +295,32 @@ def main():
     out = Path(a.keluar)
     (out / "images" / "train").mkdir(parents=True, exist_ok=True)
     (out / "labels" / "train").mkdir(parents=True, exist_ok=True)
-    ks = skala.get(KELAS[a.kelas_skala])
-    if not ks:
-        raise SystemExit(f"Referensi tidak punya kotak kelas {a.kelas_skala}; ganti --kelas-skala.")
-    ppm = np.array(ks) / mm[a.kelas_skala] if a.kelas_skala in mm else None
-    if ppm is None:
-        raise SystemExit("--diameter-mm harus memuat kelas yang dipakai di --kelas-skala.")
-    p10, p90 = np.percentile(ppm, [10, 90])                       # lebar koin relatif per mm
-    print(f"Rentang jarak kamera dari data Anda: koin {a.kelas_skala} = {np.percentile(ks, 10):.2f}-{np.percentile(ks, 90):.2f} lebar bingkai")
-    kelas_list = list(mm)
+    if lr:
+        p10 = p90 = None
+        print("Jarak kamera TETAP, lebar koin (pecahan lebar bingkai):", lr)
+    else:
+        ks = skala.get(KELAS[a.kelas_skala])
+        if not ks:
+            raise SystemExit(f"Referensi tidak punya kotak kelas {a.kelas_skala}; ganti --kelas-skala.")
+        if a.kelas_skala not in mm:
+            raise SystemExit("--diameter-mm harus memuat kelas yang dipakai di --kelas-skala.")
+        ppm = np.array(ks) / mm[a.kelas_skala]
+        p10, p90 = np.percentile(ppm, [10, 90])                   # lebar koin relatif per mm
+        print(f"Rentang jarak kamera dari data Anda: koin {a.kelas_skala} = {np.percentile(ks, 10):.2f}-{np.percentile(ks, 90):.2f} lebar bingkai")
+    bobot = {k: float(v) for k, v in (x.split("=") for x in a.bobot)}
+    kelas_list = [k for k in kelas_aktif for _ in range(int(round(2 * bobot.get(k, 1))))]
     for i in range(a.jumlah):
         bg = latar_dari_kertas(kertas, a.lebar, a.tinggi)
-        ppm_img = np.exp(random.uniform(np.log(p10), np.log(p90)))       # satu jarak kamera per gambar
+        ppm_img = np.exp(random.uniform(np.log(p10), np.log(p90))) if not lr else None   # satu jarak kamera per gambar
         n = random.randint(lo, hi)
         baris, ada = [], []
         for _ in range(n):
             k = random.choice(kelas_list)
             crop, al = random.choice(pool[k])
-            d = int(mm[k] * ppm_img * a.lebar * random.uniform(0.96, 1.04))     # skala jujur menurut ukuran asli
+            if lr:
+                d = int(lr[k] * a.lebar * random.uniform(1 - a.jitter, 1 + a.jitter))
+            else:
+                d = int(mm[k] * ppm_img * a.lebar * random.uniform(0.96, 1.04))     # skala jujur menurut ukuran asli
             if d < 24:
                 continue
             crop = cv2.resize(crop, (d, d), interpolation=cv2.INTER_AREA)
