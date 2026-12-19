@@ -268,3 +268,19 @@ Catatan: kalimat Khairunnisa & Voutama "Pengembangan sebuah sistem informasi ...
 | 2 | 2750 | sama | Activity Diagram digunakan untuk menjelaskan urutan kegiatan dalam proses sistem, baik secara berurutan maupun paralel. |
 
 Kalimat "Penelitian ini menggunakan dua diagram berikut:" beserta daftarnya adalah tulisan penulis sendiri.
+
+## 2.1.7 Paragraf 1 — Web responsif
+
+**Jurnal:** Faturrokhman, & Ridho, F. (2023). Perancangan prototipe web diseminasi Sensus Pertanian 2023 dengan responsive web design. *Jurnal Aplikasi Statistika & Komputasi Statistik, 15*(1), 15–26. https://doi.org/10.34123/jurnalasks.v15i1.444
+
+- **Status:** terdaftar di Crossref (penulis dan judul cocok). Terbitan Politeknik Statistika STIS (perguruan tinggi kedinasan BPS). Topik pertanian, prototipe, dan web responsif. Penulis pertama memakai satu nama (Faturrokhman).
+- **PDF bertanda:** `jurnal/Faturrokhman_2023_stabilo.pdf`
+- **Cek sitasi:** kedua blok paragraf yang dipakai tidak memuat sitasi.
+
+| No | Halaman | Bagian jurnal | Kalimat asli (salin persis) |
+|---|---|---|---|
+| 1 | 17 | Pendahuluan | Banyaknya pengguna dengan ukuran perangkat yang sangat beragam membuat web tidak lagi cukup memiliki desain web statis yang hanya terlihat bagus di layar desktop. |
+| 2 | 17 | Pendahuluan | Web harus bisa menampilkan antarmuka yang responsif di semua ukuran layar pengguna. |
+| 3 | 25 | Kesimpulan | Pembangunan prototipe menggunakan teknik Responsive Web Design dan Mobile First Design untuk memastikan prototipe dapat diakses dengan nyaman oleh pengguna perangkat seluler. |
+
+Catatan: definisi Responsive Web Design di jurnal ini (hlm. 17–18) tidak dipakai karena diakhiri sitasi (Shandi, 2017). Kalimat lama 2.1.7 (definisi tanpa sumber dan Sarfiah dkk., 2023) dihapus. Kalimat "Bagi pengguna di lahan, pendekatan ini ..." adalah tulisan penulis sendiri.

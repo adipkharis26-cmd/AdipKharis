@@ -1,6 +1,6 @@
 # Tahap 2 — Referensi Jurnal 2021–2026 (APA 7)
 
-> **Status pemakaian (update):** laporan kini memakai **15 jurnal inti**: Hermawan (2022), Pertiwi & Wulandari (2022), Septiadi (2021), Nurcahya (2022), Siswanto (2023), Rayhan (2024), Rahmah (2024), Johan (2022), Syahputra (2022), Purnamayani (2022), Syapitri (2025), Prayoga (2026), Fadil (2025), Pardani (2026), Hakim & Primajaya (2025), Khairunnisa & Voutama (2024), Irawan (2023), Hasugian (2026), Sarfiah (2023), Setiaji & Sastra (2021), Tazkiyah & Arifin (2022).
+> **Status pemakaian (update):** laporan kini memakai **15 jurnal inti**: Hermawan (2022), Pertiwi & Wulandari (2022), Septiadi (2021), Nurcahya (2022), Siswanto (2023), Rayhan (2024), Rahmah (2024), Johan (2022), Syahputra (2022), Purnamayani (2022), Syapitri (2025), Prayoga (2026), Fadil (2025), Pardani (2026), Hakim & Primajaya (2025), Khairunnisa & Voutama (2024), Irawan (2023), Faturrokhman & Ridho (2023), Hasugian (2026), Sarfiah (2023), Setiaji & Sastra (2021), Tazkiyah & Arifin (2022).
 > Jurnal lain di daftar ini adalah **cadangan** — tidak masuk Daftar Pustaka karena tidak dikutip. Daftar Pustaka di docx dibuat otomatis hanya dari jurnal yang dikutip.
 
 > Catatan: kopi sudah dihapus dari objek penelitian. Jurnal dengan studi kasus kopi (Ingesti & Saragih, 2025; Nirmala & Hardjanto, 2022; Dolorosa dkk., 2024) tetap dipakai hanya untuk **konsep umum** (rumus usaha tani, R/C tunai vs total, pentingnya pencatatan), bukan untuk data kopi.
@@ -27,6 +27,7 @@ Sebelum mengutip sebuah klaim spesifik (angka, kesimpulan), **buka DOI-nya dan b
 | R9 | Nurcahya dkk. (2022) | Pendapatan jagung lahan kering (tegal) | BAB II |
 | R10 | Wardhani dkk. (2023) | Usahatani pisang | BAB II |
 | R11 | ~~Nirmala & Hardjanto (2022)~~ | Tidak dipakai lagi (studi kasus kopi, PDF tidak bisa diunduh), diganti Fadil dkk. (2025) | — |
+| R36 | Faturrokhman & Ridho (2023) | Web responsif dan mobile-first pada prototipe web Sensus Pertanian | BAB II 2.1.7 paragraf 1 |
 | R35 | Irawan (2023) | Behavioral diagrams UML: use case, activity, state machine | BAB II 2.1.6 paragraf 1 |
 | R34 | Khairunnisa & Voutama (2024) | Use case diagram dan activity diagram pada sistem berbasis web | BAB II 2.1.6 paragraf 2–3 |
 | R33 | Hakim & Primajaya (2025) | Metode prototyping pada sistem monitoring ubinan (pertanian) berbasis web | BAB II 2.1.5 paragraf 1 |
@@ -66,6 +67,8 @@ Dolorosa, E., Kurniati, D., & Sawerah, S. (2024). Pelatihan pembuatan catatan us
 Fadil, M., Fitriana, W., & Khairati, R. (2025). Analisis pendapatan dan kelayakan usahatani jagung hibrida. *Mimbar Agribisnis: Jurnal Pemikiran Masyarakat Ilmiah Berwawasan Agribisnis, 11*(1), 444–452. https://doi.org/10.25157/ma.v11i1.15653
 
 Fadila, I. L., Elin, E., Nestiti, I. L., & Maulana, A. (2025). Optimalisasi sistem informasi manajemen dalam pengambilan keputusan strategis UMKM. *Jurnal Sistem Informasi Bisnis (JUNSIBI), 6*(1), 78–85. https://doi.org/10.55122/junsibi.v6i1.1568
+
+Faturrokhman, & Ridho, F. (2023). Perancangan prototipe web diseminasi Sensus Pertanian 2023 dengan responsive web design. *Jurnal Aplikasi Statistika & Komputasi Statistik, 15*(1), 15–26. https://doi.org/10.34123/jurnalasks.v15i1.444
 
 Hakim, A. Z. T., & Primajaya, A. (2025). Rancang bangun sistem monitoring kegiatan ubinan berbasis web dengan metode prototyping (Studi kasus: BPS Kabupaten Bekasi). *JATI (Jurnal Mahasiswa Teknik Informatika), 9*(6), 10087–10094. https://doi.org/10.36040/jati.v9i6.16341
 

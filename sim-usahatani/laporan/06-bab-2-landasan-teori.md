@@ -74,7 +74,9 @@ Penelitian ini menggunakan dua diagram berikut:
 
 ### 2.1.7 Web Responsif
 
-Web responsif adalah situs web yang tampilannya menyesuaikan ukuran layar perangkat, baik komputer maupun ponsel. Sarfiah dkk. (2023) menunjukkan bahwa aplikasi keuangan berbasis web dapat dijalankan dari HP maupun komputer, sehingga pemilik usaha bisa memantau keuangannya dari mana saja. Bagi pengguna di lahan, pendekatan ini menghilangkan kebutuhan memasang aplikasi khusus.
+Banyaknya pengguna dengan ukuran perangkat yang sangat beragam membuat web tidak lagi cukup memiliki desain web statis yang hanya terlihat bagus di layar desktop. Web harus bisa menampilkan antarmuka yang responsif di semua ukuran layar pengguna. Pembangunan prototipe menggunakan teknik Responsive Web Design dan Mobile First Design untuk memastikan prototipe dapat diakses dengan nyaman oleh pengguna perangkat seluler (Faturrokhman & Ridho, 2023).
+
+Bagi pengguna di lahan, pendekatan ini menghilangkan kebutuhan memasang aplikasi khusus.
 
 ### 2.1.8 Figma
 
