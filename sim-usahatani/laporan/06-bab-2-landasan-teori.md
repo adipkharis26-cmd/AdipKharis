@@ -82,7 +82,11 @@ Bagi pengguna di lahan, pendekatan ini menghilangkan kebutuhan memasang aplikasi
 
 Proses prototyping dilakukan menggunakan aplikasi Figma untuk membuat desain antarmuka dalam bentuk high-fidelity prototype. Prototipe ini memuat halaman-halaman utama yang telah disusun pada tahap sebelumnya dan dirancang agar menyerupai tampilan akhir dari sistem yang akan dibangun. Tujuan dari tahap ini adalah untuk menguji kelayakan desain secara visual dan interaktif, sebelum dilakukan pengujian kepada pengguna secara langsung (Kurniawan dkk., 2025).
 
-### 2.1.9 Penelitian Terdahulu
+### 2.1.9 Python, Flask, dan SQLite
+
+Flask adalah sebuah aplikasi dalam bahasan pemrograman python yang memiliki tiga dependensi utama, antara lain subsistem routing, debugging, dan Web Server GateWay Interface (WSGI). Dengan menggunakan flask dan bahasa python, web developer dapat membuat sebuah situs web yang terstruktur dan dapat mengatur behaviour suatu web dengan lebih mudah (Izzati & Kartikasari, 2022).
+
+### 2.1.10 Penelitian Terdahulu
 
 Perbandingan penelitian terdahulu dengan penelitian ini disajikan pada Tabel 2.1.
 

@@ -300,3 +300,18 @@ Catatan: definisi Responsive Web Design di jurnal ini (hlm. 17–18) tidak dipak
 | 3 | 17 | sama | Tujuan dari tahap ini adalah untuk menguji kelayakan desain secara visual dan interaktif, sebelum dilakukan pengujian kepada pengguna secara langsung. |
 
 Catatan: paragraf lama 2.1.8 (definisi Figma tanpa sumber dan Tazkiyah & Arifin, 2022) dihapus. Saat parafrase, *prototyping* dan *high-fidelity prototype* ditulis miring.
+
+## 2.1.9 Paragraf 1 — Python dan Flask
+
+**Jurnal:** Izzati, M. D., & Kartikasari, M. D. (2022). Implementasi metode perhitungan aktuaria program dana pensiun menggunakan Flask. *Jambura Journal of Mathematics, 4*(2), 247–264. https://doi.org/10.34312/jjom.v4i2.12954
+
+- **Status:** terdaftar di Crossref (penulis dan judul cocok). Jurnal terbitan Universitas Negeri Gorontalo; penulis dari Universitas Islam Indonesia.
+- **PDF bertanda:** `jurnal/Izzati_2022_stabilo.pdf`
+- **Cek sitasi:** paragraf yang dipakai (paragraf pertama subbab 2.6 Flask) tidak memuat sitasi. Paragraf sesudahnya (keunggulan Flask) diakhiri sitasi [17] dan **tidak dipakai**.
+
+| No | Halaman | Bagian jurnal | Kalimat asli (salin persis) |
+|---|---|---|---|
+| 1 | 255 | 2.6 Flask | Flask adalah sebuah aplikasi dalam bahasan pemrograman python yang memiliki tiga dependensi utama, antara lain subsistem routing, debugging, dan Web Server GateWay Interface (WSGI). |
+| 2 | 255 | sama | Dengan menggunakan flask dan bahasa python, web developer dapat membuat sebuah situs web yang terstruktur dan dapat mengatur behaviour suatu web dengan lebih mudah. |
+
+Catatan: "bahasan pemrograman" adalah salah ketik asli (seharusnya "bahasa pemrograman"). Saat parafrase, istilah asing (*routing*, *debugging*, *Web Server Gateway Interface*, *web developer*, *behaviour*) ditulis miring. Subbab Penelitian Terdahulu bergeser menjadi 2.1.10.
