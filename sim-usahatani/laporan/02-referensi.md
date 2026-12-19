@@ -1,6 +1,6 @@
 # Tahap 2 — Referensi Jurnal 2021–2026 (APA 7)
 
-> **Status pemakaian (update):** laporan kini memakai **15 jurnal inti**: Hermawan (2022), Pertiwi & Wulandari (2022), Septiadi (2021), Nurcahya (2022), Siswanto (2023), Rayhan (2024), Rahmah (2024), Johan (2022), Syahputra (2022), Purnamayani (2022), Syapitri (2025), Prayoga (2026), Fadil (2025), Pardani (2026), Hakim & Primajaya (2025), Khairunnisa & Voutama (2024), Irawan (2023), Faturrokhman & Ridho (2023), Kurniawan (2025), Izzati & Kartikasari (2022), Hasugian (2026), Sarfiah (2023), Setiaji & Sastra (2021), Tazkiyah & Arifin (2022).
+> **Status pemakaian (update):** laporan kini memakai **15 jurnal inti**: Hermawan (2022), Pertiwi & Wulandari (2022), Septiadi (2021), Nurcahya (2022), Siswanto (2023), Rayhan (2024), Rahmah (2024), Johan (2022), Syahputra (2022), Purnamayani (2022), Syapitri (2025), Prayoga (2026), Fadil (2025), Pardani (2026), Hakim & Primajaya (2025), Khairunnisa & Voutama (2024), Irawan (2023), Faturrokhman & Ridho (2023), Kurniawan (2025), Izzati & Kartikasari (2022), Ariferdinand (2026), Hasugian (2026), Sarfiah (2023), Setiaji & Sastra (2021), Tazkiyah & Arifin (2022).
 > Jurnal lain di daftar ini adalah **cadangan** — tidak masuk Daftar Pustaka karena tidak dikutip. Daftar Pustaka di docx dibuat otomatis hanya dari jurnal yang dikutip.
 
 > Catatan: kopi sudah dihapus dari objek penelitian. Jurnal dengan studi kasus kopi (Ingesti & Saragih, 2025; Nirmala & Hardjanto, 2022; Dolorosa dkk., 2024) tetap dipakai hanya untuk **konsep umum** (rumus usaha tani, R/C tunai vs total, pentingnya pencatatan), bukan untuk data kopi.
@@ -27,6 +27,7 @@ Sebelum mengutip sebuah klaim spesifik (angka, kesimpulan), **buka DOI-nya dan b
 | R9 | Nurcahya dkk. (2022) | Pendapatan jagung lahan kering (tegal) | BAB II |
 | R10 | Wardhani dkk. (2023) | Usahatani pisang | BAB II |
 | R11 | ~~Nirmala & Hardjanto (2022)~~ | Tidak dipakai lagi (studi kasus kopi, PDF tidak bisa diunduh), diganti Fadil dkk. (2025) | — |
+| R39 | Ariferdinand dkk. (2026) | SQLite sebagai basis data ringan pada web Flask (UMKM) | BAB II 2.1.9 paragraf 2 |
 | R38 | Izzati & Kartikasari (2022) | Pengertian Flask dan Python untuk membangun web | BAB II 2.1.9 paragraf 1 |
 | R37 | Kurniawan dkk. (2025) | Figma untuk high-fidelity prototype antarmuka | BAB II 2.1.8 paragraf 1 |
 | R36 | Faturrokhman & Ridho (2023) | Web responsif dan mobile-first pada prototipe web Sensus Pertanian | BAB II 2.1.7 paragraf 1 |
@@ -63,6 +64,8 @@ Sebelum mengutip sebuah klaim spesifik (angka, kesimpulan), **buka DOI-nya dan b
 ## C. Daftar Pustaka (APA 7, urut abjad)
 
 Anardani, S., Yunitasari, Y., & Sussolaikah, K. (2023). Analisis perancangan sistem informasi monitoring dan evaluasi kerjasama menggunakan UML. *REMIK: Riset dan E-Jurnal Manajemen Informatika Komputer, 7*(1), 522–532. https://doi.org/10.33395/remik.v7i1.12070
+
+Ariferdinand, V., Indahyanti, U., Sumarno, S., & Azizah, N. L. (2026). Rancang bangun website Dapur Mama Wiwit menggunakan metode agile. *JATI (Jurnal Mahasiswa Teknik Informatika), 10*(1), 146–154. https://doi.org/10.36040/jati.v10i1.16647
 
 Dolorosa, E., Kurniati, D., & Sawerah, S. (2024). Pelatihan pembuatan catatan usahatani dan literasi keuangan bagi petani kopi. *JMM (Jurnal Masyarakat Mandiri), 8*(4), 4062. https://doi.org/10.31764/jmm.v8i4.25103
 

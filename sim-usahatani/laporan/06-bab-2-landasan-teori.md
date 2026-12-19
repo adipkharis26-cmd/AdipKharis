@@ -86,6 +86,8 @@ Proses prototyping dilakukan menggunakan aplikasi Figma untuk membuat desain ant
 
 Flask adalah sebuah aplikasi dalam bahasan pemrograman python yang memiliki tiga dependensi utama, antara lain subsistem routing, debugging, dan Web Server GateWay Interface (WSGI). Dengan menggunakan flask dan bahasa python, web developer dapat membuat sebuah situs web yang terstruktur dan dapat mengatur behaviour suatu web dengan lebih mudah (Izzati & Kartikasari, 2022).
 
+Untuk penyimpanan data, sistem menggunakan SQLite, yaitu sistem manajemen basis data relasional yang ringan dan tidak memerlukan server terpisah. SQLite dipilih karena sifatnya yang portable, mudah dikonfigurasi, serta sangat sesuai untuk aplikasi skala UMKM atau pengembangan awal (prototype). Backend Flask berkomunikasi dengan SQLite melalui query SQL untuk menambah, mengubah, mengambil, atau menghapus data (Ariferdinand dkk., 2026).
+
 ### 2.1.10 Penelitian Terdahulu
 
 Perbandingan penelitian terdahulu dengan penelitian ini disajikan pada Tabel 2.1.

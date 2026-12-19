@@ -315,3 +315,19 @@ Catatan: paragraf lama 2.1.8 (definisi Figma tanpa sumber dan Tazkiyah & Arifin,
 | 2 | 255 | sama | Dengan menggunakan flask dan bahasa python, web developer dapat membuat sebuah situs web yang terstruktur dan dapat mengatur behaviour suatu web dengan lebih mudah. |
 
 Catatan: "bahasan pemrograman" adalah salah ketik asli (seharusnya "bahasa pemrograman"). Saat parafrase, istilah asing (*routing*, *debugging*, *Web Server Gateway Interface*, *web developer*, *behaviour*) ditulis miring. Subbab Penelitian Terdahulu bergeser menjadi 2.1.10.
+
+## 2.1.9 Paragraf 2 — SQLite
+
+**Jurnal:** Ariferdinand, V., Indahyanti, U., Sumarno, S., & Azizah, N. L. (2026). Rancang bangun website Dapur Mama Wiwit menggunakan metode agile. *JATI (Jurnal Mahasiswa Teknik Informatika), 10*(1), 146–154. https://doi.org/10.36040/jati.v10i1.16647
+
+- **Status:** terdaftar di Crossref (4 penulis dan judul cocok). Penulis dari Universitas Muhammadiyah Sidoarjo. Jurnal mahasiswa (JATI). Web UMKM dengan Flask, SQLite, dan Figma (sama dengan alat penelitian ini).
+- **PDF bertanda:** `jurnal/Ariferdinand_2026_stabilo.pdf`
+- **Cek sitasi:** kedua blok paragraf yang dipakai tidak memuat sitasi.
+
+| No | Halaman | Bagian jurnal | Kalimat asli (salin persis) |
+|---|---|---|---|
+| 1 | 150 | Metode (implementasi) | Untuk penyimpanan data, sistem menggunakan SQLite, yaitu sistem manajemen basis data relasional yang ringan dan tidak memerlukan server terpisah. |
+| 2 | 150 | sama | SQLite dipilih karena sifatnya yang portable, mudah dikonfigurasi, serta sangat sesuai untuk aplikasi skala UMKM atau pengembangan awal (prototype). |
+| 3 | 150 | 3.17 Arsitektur Sistem | Backend Flask berkomunikasi dengan SQLite melalui query SQL untuk menambah, mengubah, mengambil, atau menghapus data. |
+
+Catatan: jurnal SQLite dari Universitas Negeri Makassar dan Universitas Lambung Mangkurat tidak bisa diunduh (Cloudflare). Saat parafrase, *portable*, *prototype*, *backend*, dan *query* ditulis miring; kalimat ini juga menjawab pertanyaan "mengapa SQLite, bukan MySQL" (tidak perlu server terpisah).
