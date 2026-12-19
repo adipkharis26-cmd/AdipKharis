@@ -13,13 +13,13 @@ dan jangan menyebutnya data milik sendiri.
 1. Unduh dataset format YOLOv8 dari halaman Universe (perlu login Roboflow), ekstrak.
 2. Periksa gambar secara manual. Buang yang dicerminkan (tulisan terbalik), berwatermark besar, atau berisi dua koin
    dengan label salah.
-3. Ukur diameter asli koin dengan jangka sorong, dan ukur lebar area yang terlihat kamera pada tinggi tetap (mm).
+3. Ukur diameter asli koin Rp200 dan Rp500 dengan jangka sorong (mm). Rentang jarak kamera dihitung otomatis dari label foto Anda.
 4. Jalankan:
    ```bash
    python scripts/samakan_data_internet.py --sumber internet/images --label internet/labels \
        --referensi dataset/asli_train --keluar dataset/internet_selaras \
-       --kelas-sumber-id 0=rp200 1=rp500 --kelas-sumber coin_200_e2003=rp200 \
-       --diameter-mm rp200=<ukuran> rp500=<ukuran> --mm-per-bingkai <lebar_mm> --jumlah 600
+       --kelas-sumber-id 4=rp200 6=rp500 --kelas-sumber x=rp200 \
+       --diameter-mm rp200=<ukuran> rp500=<ukuran> --jumlah 600
    ```
    `--kelas-sumber-id` memetakan nomor kelas di label sumber (lihat `data.yaml` unduhan). `--referensi` harus
    foto TRAIN sendiri (folder `images/` dan `labels/`).
@@ -27,4 +27,4 @@ dan jangan menyebutnya data milik sendiri.
 
 ## Aturan
 - Skala koin mengikuti diameter asli, sehingga petunjuk ukuran Rp200 vs Rp500 (sisi Garuda) tetap ada.
-- Ukuran bingkai harus sama dengan saat merekam (tinggi kamera ±30 cm). Kalau berbeda, ukurannya salah.
+- Jarak kamera di foto Anda bervariasi (koin Rp500 = 0,13 sampai 0,43 lebar bingkai), dan skrip meniru rentang itu.
