@@ -282,7 +282,7 @@ def main():
     ap.add_argument("--folder", help="jalankan pada semua foto di satu folder (uji untuk laporan)")
     ap.add_argument("--kunci", help="CSV kunci jawaban untuk --folder: kolom nama_file,total_benar")
     ap.add_argument("--model", help="jalur file .pt (bawaan: app/models/best.pt)")
-    ap.add_argument("--imgsz", type=int, default=None, help="ukuran input; bawaan = ukuran saat model dilatih (640 untuk E4)")
+    ap.add_argument("--imgsz", type=int, default=None, help="ukuran input; bawaan = ukuran saat model dilatih (sesuai model yang dipakai)")
     ap.add_argument("--conf", type=float, default=0.50, help="keyakinan minimum agar koin DIJUMLAHKAN (bawaan 0,50)")
     ap.add_argument("--conf-min", type=float, default=0.25, help="keyakinan minimum agar koin DITAMPILKAN sebagai 'ragu'")
     ap.add_argument("--iou", type=float, default=0.70)

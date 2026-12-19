@@ -26,7 +26,7 @@ Harus menampilkan versi `8.3.63` dan jalur di dalam folder `yolov13`.
 
 ## B. Taruh model
 
-Unduh `best.pt` model final E4 dari Google Drive (`TA_KOIN_Dataset/04_model_4kelas/E4/train/weights/best.pt`),
+Unduh `best.pt` model final E1 dari Google Drive (`TA_KOIN_Dataset/04_model_4kelas/E1/train/weights/best.pt`),
 lalu simpan ke `app/models/best.pt`. Jangan bawa data foto. Cukup file ini.
 
 ## C. Jalankan
@@ -52,7 +52,7 @@ Aplikasi mencetak berapa foto yang totalnya tepat, lalu menyimpan gambar hasil d
 Tombol di jendela: **Q** keluar, **S** simpan screenshot (ke `app/hasil/`), **SPASI** bekukan atau lanjut.
 
 Pilihan penting:
-- `--imgsz` bawaan mengikuti ukuran latih model (640 untuk E4). Tidak perlu diubah.
+- `--imgsz` bawaan mengikuti ukuran latih model (sesuai model E1). Tidak perlu diubah.
 - `--device 0` memakai GPU NVIDIA bila ada. Bawaan `cpu`.
 - `--conf 0.50` ambang koin dijumlahkan. Naikkan bila sering salah hitung, turunkan bila banyak koin tidak terhitung.
 - `--log hasil.csv` mencatat total tiap detik (bahan BAB IV).
