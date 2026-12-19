@@ -77,7 +77,7 @@ Pemilik menekan tombol Harga di Beranda, lalu sistem menampilkan harga terakhir 
 
 ### 4.2.5 Activity Diagram Lihat Laporan Untung Rugi
 
-Diagram ini menjawab rumusan masalah ketiga tentang penyajian HPP, pendapatan, R/C *ratio*, dan laporan untung rugi.
+Diagram ini menjawab rumusan masalah ketiga tentang penyajian HPP, pendapatan, R/C *ratio*, dan laporan laba rugi per komoditas. Di web, laporan ini diberi nama Laporan Untung Rugi agar mudah dipahami petani.
 
 ::gambar assets/act-06-lihat-laporan.png | Gambar 4.7 Activity Diagram Lihat Laporan Untung Rugi
 
