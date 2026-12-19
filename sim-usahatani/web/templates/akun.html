@@ -1,14 +1,17 @@
-{% extends "base.html" %}{% set aktif = 'akun' %}
+{% from "_ikon.html" import ikon %}{% extends "base.html" %}{% set aktif = 'akun' %}
 {% block judul %}Akun{% endblock %}
 {% block isi %}
-<div class="kepala"><div><div class="kecil">{{ 'Pemilik Kebun' if g.user['peran'] == 'pemilik' else 'Admin' }}</div><h1>{{ g.user['nama'].split(' (')[0] }}</h1></div></div>
-<section class="kartu daftar">
+<div class="sempit" style="display:flex;flex-direction:column;gap:16px">
+<div class="salam"><div><div class="kecil">{{ 'Pemilik Kebun' if g.user['peran'] == 'pemilik' else 'Admin' }}</div><div class="n">{{ g.user['nama'].split(' (')[0] }}</div></div></div>
+<div class="daftar">
   {% if g.user['peran'] == 'pemilik' %}
-  <a class="baris antara" href="{{ url_for('kelola_musim') }}"><span><b>Musim tanam</b><br><span class="kecil">buka musim baru atau tutup setelah panen</span></span><span class="kecil">›</span></a>
+  <a href="{{ url_for('kelola_musim') }}"><span class="bul">{{ ikon('musim') }}</span><span><b>Musim tanam</b><small>buka musim baru atau tutup setelah panen</small></span><span class="chev">{{ ikon('lanjut') }}</span></a>
+  <a href="{{ url_for('harga') }}"><span class="bul">{{ ikon('harga') }}</span><span><b>Harga hari ini</b><small>harga dari pengepul per kilo</small></span><span class="chev">{{ ikon('lanjut') }}</span></a>
   {% else %}
-  <a class="baris antara" href="{{ url_for('kelola_pengguna') }}"><span><b>Kelola pengguna</b><br><span class="kecil">tambah atau hapus akun</span></span><span class="kecil">›</span></a>
-  <a class="baris antara" href="{{ url_for('kelola_petak') }}"><span><b>Kelola petak lahan</b><br><span class="kecil">luas tiap petak</span></span><span class="kecil">›</span></a>
+  <a href="{{ url_for('kelola_pengguna') }}"><span class="bul">{{ ikon('orang') }}</span><span><b>Kelola pengguna</b><small>tambah atau hapus akun</small></span><span class="chev">{{ ikon('lanjut') }}</span></a>
+  <a href="{{ url_for('kelola_petak') }}"><span class="bul">{{ ikon('lahan') }}</span><span><b>Kelola petak lahan</b><small>luas tiap petak</small></span><span class="chev">{{ ikon('lanjut') }}</span></a>
   {% endif %}
-  <a class="baris antara tanah" href="{{ url_for('keluar') }}"><span><b>Keluar</b></span><span class="kecil">›</span></a>
-</section>
+  <a href="{{ url_for('keluar') }}" style="color:var(--keluar)"><span class="bul" style="background:var(--keluar-muda);color:var(--keluar)">{{ ikon('pintu') }}</span><span><b>Keluar</b></span></a>
+</div>
+</div>
 {% endblock %}

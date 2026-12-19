@@ -1,0 +1,33 @@
+{% from "_ikon.html" import ikon %}{% extends "base.html" %}{% set aktif = 'catat' %}
+{% block judul %}Tersimpan{% endblock %}
+{% block pesan %}{% endblock %}
+{% block isi %}
+<div class="struk sempit" role="status">
+  <span class="ok">{{ ikon('centang') }}</span>
+  <div class="judul">
+    <div>Catatan tersimpan</div>
+    {% if jenis == 'biaya' %}<div class="jml keluar-teks angka">{{ (-b['jumlah'])|rp(true) }}</div>
+    {% elif jenis == 'jual' %}<div class="jml masuk-teks angka">{{ (b['kg'] * b['harga_per_kg'])|rp(true) }}</div>
+    {% else %}<div class="jml angka">{{ b['kg']|angka }} kg</div>{% endif %}
+    {% for kat, isi in get_flashed_messages(with_categories=true) %}<div class="kecil" style="margin-top:4px">{{ isi }}</div>{% endfor %}
+  </div>
+  <div class="kv">
+    <div><span>Tanaman</span><b>{{ m['komoditas']|capitalize if m else 'Semua lahan' }}</b></div>
+    {% if jenis == 'biaya' %}<div><span>Untuk</span><b>{{ 'Obat hama' if b['jenis'] == 'Obat' else b['jenis'] }}{{ ' (tidak bayar uang)' if b['sifat'] == 'diperhitungkan' }}</b></div>
+    {% elif jenis == 'jual' %}<div><span>Dijual</span><b>{{ b['kg']|angka }} kg × {{ b['harga_per_kg']|rp }}</b></div>{% if b['pengepul'] %}<div><span>Pembeli</span><b>{{ b['pengepul'] }}</b></div>{% endif %}
+    {% else %}<div><span>Hasil panen</span><b>{{ b['kg']|angka }} kg</b></div>{% endif %}
+    <div><span>Tanggal</span><b>{{ b['tanggal']|tgl }}</b></div>
+  </div>
+  <div class="info">
+    {% if r %}
+      {% if jenis == 'biaya' %}Modal {{ m['komoditas'] }} musim ini sekarang <b>{{ r.TC|rp }}</b>.
+      {% elif jenis == 'jual' %}Uang masuk {{ m['komoditas'] }} musim ini <b>{{ r.TR|rp }}</b>. {{ 'Untung' if r.pendapatan >= 0 else 'Rugi' }} sementara <b>{{ r.pendapatan|abs|rp }}</b>.
+      {% else %}Total panen {{ m['komoditas'] }} musim ini <b>{{ r.panen_kg|angka }} kg</b>.{% endif %}
+      {% if r.hpp %}<br>Modal per kilo kira-kira <b>{{ r.hpp|rp }}</b>.{% endif %}
+    {% else %}Biaya bersama dibagi ke setiap tanaman menurut luas petak dan lama tanamnya.{% endif %}
+  </div>
+  {% if not harga_lengkap %}<a class="pujian" href="{{ url_for('harga') }}">Jangan lupa isi harga pengepul hari ini ›</a>{% else %}<div class="pujian">Bagus, harga hari ini sudah diisi.</div>{% endif %}
+  <a class="tombol besar penuh" href="{{ url_for('beranda') }}">Selesai</a>
+  <a class="tombol sek besar penuh" href="{{ url_for('catat' if jenis == 'biaya' else 'catat_panen' if jenis == 'panen' else 'catat_jual') }}">Catat lagi</a>
+</div>
+{% endblock %}

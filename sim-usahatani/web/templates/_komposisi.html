@@ -1,9 +1,0 @@
-{% set r = rb if rb is defined and rb else r %}
-<div class="batang" role="img" aria-label="Komposisi modal">
-  <i style="flex:{{ r.tunai }};background:var(--daun)"></i>
-  <i style="flex:{{ r.diperhitungkan }};background:var(--padi)"></i>
-  <i style="flex:{{ r.bersama }};background:var(--tanah)"></i>
-</div>
-<div class="baris antara kecil"><span><span class="titik" style="background:var(--daun)"></span> Dibayar pakai uang</span><span class="angka" style="color:var(--tinta)">{{ r.tunai|rp }}</span></div>
-<div class="baris antara kecil"><span><span class="titik" style="background:var(--padi)"></span> Tenaga sendiri (tidak bayar uang)</span><span class="angka" style="color:var(--tinta)">{{ r.diperhitungkan|rp }}</span></div>
-<div class="baris antara kecil"><span><span class="titik" style="background:var(--tanah)"></span> Bagian pajak dan biaya bersama</span><span class="angka" style="color:var(--tinta)">{{ r.bersama|rp }}</span></div>

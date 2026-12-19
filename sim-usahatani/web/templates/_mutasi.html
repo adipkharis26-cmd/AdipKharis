@@ -1,0 +1,18 @@
+{% from "_ikon.html" import ikon %}
+{% macro tab_tanaman(t, ep, kunci='t', semua=True) -%}
+<nav class="seg" aria-label="Pilih tanaman">
+  {% if semua %}<a class="{{ 'on' if not t }}" href="{{ url_for(ep) }}">{{ ikon('semua') }}Semua</a>{% endif %}
+  {% for k in ['padi','jagung','pisang'] %}<a class="{{ 'on' if t == k }}" href="{{ url_for(ep, **{kunci: k}) }}">{{ ikon(k) }}{{ k|capitalize }}</a>{% endfor %}
+</nav>
+{%- endmacro %}
+{% macro baris_mutasi(x) -%}
+<a class="m" href="{{ url_for('ubah_catatan', jenis=x['jenis'], cid=x['id']) }}">
+  {% if x['jenis'] == 'biaya' %}<span class="bul out">{{ ikon('keluar') }}</span>
+  {% elif x['jenis'] == 'jual' %}<span class="bul in">{{ ikon('masuk') }}</span>
+  {% else %}<span class="bul netral">{{ ikon('panen') }}</span>{% endif %}
+  <span class="t"><b>{% if x['jenis'] == 'biaya' %}{{ 'Obat hama' if x['judul'] == 'Obat' else x['judul'] }}{% elif x['jenis'] == 'jual' %}Jual {{ x['komoditas'] }} {{ x['kg']|angka }} kg{% else %}Panen {{ x['komoditas'] }}{% endif %}</b>
+    <span>{% if x['komoditas'] %}{{ ikon(x['komoditas']) }}{{ x['komoditas']|capitalize }}{% else %}{{ ikon('bersama') }}Semua lahan{% endif %}{% if x['jenis'] == 'jual' and x['ket'] %} · {{ x['ket'] }}{% endif %}{% if x['jenis'] == 'biaya' and x['ket'] == 'diperhitungkan' %} · tidak bayar uang{% endif %}</span></span>
+  {% if x['jenis'] == 'panen' %}<span class="rp netral">{{ x['kg']|angka }} kg</span>
+  {% else %}<span class="rp {{ 'in' if x['nilai'] > 0 else 'out' }}">{{ x['nilai']|rp(true) }}</span>{% endif %}
+</a>
+{%- endmacro %}

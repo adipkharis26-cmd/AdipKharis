@@ -3,40 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#2E6B3F">
+<meta name="theme-color" content="#127A43">
 <title>{% block judul %}Catat Tuai{% endblock %} · Catat Tuai</title>
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 <script src="{{ url_for('static', filename='langkah.js') }}" defer></script>
 </head>
 <body>
 {% set aktif = aktif|default('') %}
 {% set pemilik = g.user and g.user['peran'] == 'pemilik' %}
-{# (kunci, endpoint, label pendek HP, label komputer, ikon) #}
-{% if pemilik %}
-  {% set menu = [('beranda','beranda','Beranda','Beranda','beranda'), ('catat','catat_menu','Catat','Catat','catat'),
-                 ('laporan','laporan','Laporan','Laporan','laporan'),
-                 ('akun','akun','Akun','Akun','akun')] %}
-{% else %}
-  {% set menu = [('pengguna','kelola_pengguna','Pengguna','Pengguna','orang'), ('petak','kelola_petak','Petak','Petak lahan','lahan'),
-                 ('akun','akun','Akun','Akun','akun')] %}
-{% endif %}
 <div class="app">
   <nav class="samping" aria-label="Menu utama">
-    <div class="merek"><span class="logo">{{ ikon('tunas', '#fff') }}</span>Catat Tuai</div>
-    {% for kunci, ep, pendek, panjang, ik in menu %}
-      <a class="menu {{ 'aktif' if aktif == kunci }}" href="{{ url_for(ep) }}">{{ ikon(ik) }}{{ panjang }}</a>
-    {% endfor %}
-    {% if g.user %}<div class="bawah-samping kecil" style="padding:0 12px">{{ g.user['nama'].split(' (')[0] }}</div>{% endif %}
+    <div class="merek"><span class="logo">{{ ikon('padi') }}</span>Catat Tuai</div>
+    {% if pemilik %}
+      <a class="menu {{ 'aktif' if aktif == 'beranda' }}" href="{{ url_for('beranda') }}">{{ ikon('beranda') }}Beranda</a>
+      <a class="menu {{ 'aktif' if aktif == 'laporan' }}" href="{{ url_for('laporan') }}">{{ ikon('laporan') }}Laporan</a>
+      <a class="menu {{ 'aktif' if aktif == 'riwayat' }}" href="{{ url_for('catatan') }}">{{ ikon('riwayat') }}Riwayat</a>
+      <a class="menu {{ 'aktif' if aktif == 'akun' }}" href="{{ url_for('akun') }}">{{ ikon('akun') }}Akun</a>
+      <a class="tombol" href="{{ url_for('catat_menu') }}">{{ ikon('tambah') }}Catat</a>
+    {% elif g.user %}
+      <a class="menu {{ 'aktif' if aktif == 'pengguna' }}" href="{{ url_for('kelola_pengguna') }}">{{ ikon('orang') }}Pengguna</a>
+      <a class="menu {{ 'aktif' if aktif == 'petak' }}" href="{{ url_for('kelola_petak') }}">{{ ikon('lahan') }}Petak lahan</a>
+      <a class="menu {{ 'aktif' if aktif == 'akun' }}" href="{{ url_for('akun') }}">{{ ikon('akun') }}Akun</a>
+    {% endif %}
+    <div class="bawah-samping kecil">Lahan Tegal Miring, Sidomulyo</div>
   </nav>
   <main class="isi">
     {% block pesan %}{% for kat, isi in get_flashed_messages(with_categories=true) %}<div class="pesan {{ kat }}" role="status">{{ isi }}</div>{% endfor %}{% endblock %}
     {% block isi %}{% endblock %}
   </main>
   <nav class="bawah" aria-label="Menu bawah">
-    {% for kunci, ep, pendek, panjang, ik in menu %}<a class="{{ 'aktif' if aktif == kunci }}" href="{{ url_for(ep) }}">{{ ikon(ik) }}{{ pendek }}</a>{% endfor %}
+    {% if pemilik %}
+      <a class="{{ 'aktif' if aktif == 'beranda' }}" href="{{ url_for('beranda') }}">{{ ikon('beranda') }}Beranda</a>
+      <a class="{{ 'aktif' if aktif == 'laporan' }}" href="{{ url_for('laporan') }}">{{ ikon('laporan') }}Laporan</a>
+      <a class="plus {{ 'aktif' if aktif == 'catat' }}" href="{{ url_for('catat_menu') }}" aria-label="Catat"><span class="bulat">{{ ikon('tambah') }}</span><span class="sr">Catat</span></a>
+      <a class="{{ 'aktif' if aktif == 'riwayat' }}" href="{{ url_for('catatan') }}">{{ ikon('riwayat') }}Riwayat</a>
+      <a class="{{ 'aktif' if aktif == 'akun' }}" href="{{ url_for('akun') }}">{{ ikon('akun') }}Akun</a>
+    {% elif g.user %}
+      <a class="{{ 'aktif' if aktif == 'pengguna' }}" href="{{ url_for('kelola_pengguna') }}">{{ ikon('orang') }}Pengguna</a>
+      <a class="{{ 'aktif' if aktif == 'petak' }}" href="{{ url_for('kelola_petak') }}">{{ ikon('lahan') }}Petak</a>
+      <a class="{{ 'aktif' if aktif == 'akun' }}" href="{{ url_for('akun') }}">{{ ikon('akun') }}Akun</a>
+    {% endif %}
   </nav>
 </div>
 </body>

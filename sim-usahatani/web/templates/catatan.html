@@ -1,25 +1,15 @@
-{% extends "base.html" %}{% set aktif = 'catat' %}
-{% block judul %}Catatan sebelumnya<style>.catatan-baris{flex-wrap:wrap;row-gap:8px}.catatan-baris .tumbuh{flex:1 1 220px}</style>
-{% endblock %}
+{% from "_ikon.html" import ikon %}{% from "_mutasi.html" import tab_tanaman, baris_mutasi %}{% extends "base.html" %}{% set aktif = 'riwayat' %}
+{% block judul %}Riwayat{% endblock %}
 {% block isi %}
-<div class="atas-langkah"><a class="kembali" href="{{ url_for('catat_menu') }}" style="display:inline-flex;align-items:center">‹ Kembali</a></div>
-<h1 class="tanya">Catatan sebelumnya</h1>
-<p class="kecil">Salah catat? Pilih <b>Ubah</b> untuk memperbaiki atau <b>Hapus</b> untuk membuangnya. Hitungan laporan ikut diperbarui.</p>
-{% for kunci, (nama, _) in jenis.items() %}
-<details class="lipat kartu" {{ 'open' if loop.first }}><summary>{{ nama }}</summary>
-  <div class="daftar">{% for b in data[kunci] %}
-    <div class="baris antara catatan-baris">
-      <div class="tumbuh">{{ ringkas(kunci, b) }}{% if b['diubah'] %}<div class="kecil">diubah {{ b['diubah']|tgl }}</div>{% endif %}</div>
-      <div style="display:flex;gap:8px">
-        <a class="tombol lembut kecil-t" style="height:44px" href="{{ url_for('ubah_catatan', jenis=kunci, cid=b['id']) }}">Ubah</a>
-        <form method="post" action="{{ url_for('hapus_catatan', jenis=kunci, cid=b['id']) }}">
-          <input type="hidden" name="csrf" value="{{ csrf_token() }}">
-          <button class="tombol lembut kecil-t" style="height:44px;color:#b3261e" data-tanya="Hapus catatan ini?" data-rinci="{{ ringkas(kunci, b) }}" data-ya="Ya, hapus">Hapus</button>
-        </form>
-      </div>
-    </div>{% else %}<div class="kecil">Belum ada catatan.</div>{% endfor %}
-  </div>
-</details>
-{% endfor %}
-<style>.catatan-baris{flex-wrap:wrap;row-gap:8px}.catatan-baris .tumbuh{flex:1 1 220px}</style>
+<div class="sempit" style="display:flex;flex-direction:column;gap:14px">
+<div class="kepala"><div><h1>Riwayat</h1><p class="kecil">Semua catatan, seperti mutasi rekening. Ketuk catatan untuk mengubah atau menghapus.</p></div></div>
+{{ tab_tanaman(t, 'catatan') }}
+<div class="mutasi">
+  {% set ns = namespace(tgl='') %}
+  {% for x in data %}
+    {% if x['tanggal'] != ns.tgl %}{% set ns.tgl = x['tanggal'] %}<div class="tgl">{{ x['tanggal']|tgl_hari }}</div>{% endif %}
+    {{ baris_mutasi(x) }}
+  {% else %}<div class="kosong">Belum ada catatan.</div>{% endfor %}
+</div>
+</div>
 {% endblock %}

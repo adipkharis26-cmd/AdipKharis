@@ -37,9 +37,9 @@ app.secret_key = _kunci_rahasia()
 KOMODITAS = ["padi", "jagung", "pisang"]
 JENIS_BIAYA = ["Benih", "Pupuk", "Obat", "Upah buruh", "Sewa alat", "Tenaga keluarga", "Pajak lahan", "Penyusutan alat", "Lainnya"]
 # ubin pilihan di layar "Untuk apa uangnya?": (nilai disimpan, label ramah, keterangan)
-UBIN_BIAYA = [("Benih", "Benih", "bibit"), ("Pupuk", "Pupuk", "urea, phonska"), ("Obat", "Obat hama", "semprot"),
-              ("Upah buruh", "Upah buruh", "tanam, panen"), ("Sewa alat", "Sewa alat", "traktor, perontok"),
-              ("Tenaga keluarga", "Tenaga sendiri", "tidak bayar uang"), ("Pajak lahan", "Pajak lahan", "untuk semua lahan"),
+UBIN_BIAYA = [("Pupuk", "Pupuk", "urea, phonska"), ("Benih", "Benih", "bibit"), ("Obat", "Obat hama", "semprot"),
+              ("Upah buruh", "Upah buruh", "tanam, panen"), ("Tenaga keluarga", "Tenaga keluarga", "tidak bayar uang"),
+              ("Sewa alat", "Sewa alat", "traktor, perontok"), ("Pajak lahan", "Pajak lahan", "untuk semua lahan"),
               ("Lainnya", "Lainnya", "")]
 
 
@@ -183,6 +183,66 @@ def keluar():
     return redirect(url_for("login"))
 
 
+# ---------------------------------------------------------------- bantuan tampilan
+HARI = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]
+BULAN_PENDEK = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"]
+BULAN_PANJANG = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"]
+
+
+@app.template_filter("tgl_hari")
+def tgl_hari(s):
+    """Judul kelompok riwayat: Hari ini / Kemarin / Rabu, 16 Des."""
+    try:
+        d = date.fromisoformat(s)
+    except (TypeError, ValueError):
+        return s or "–"
+    selisih = (date.today() - d).days
+    if selisih == 0:
+        return "Hari ini"
+    if selisih == 1:
+        return "Kemarin"
+    return f"{HARI[d.weekday()]}, {d.day} {BULAN_PENDEK[d.month - 1]}" + ("" if d.year == date.today().year else f" {d.year}")
+
+
+def tanggal_panjang(d):
+    return f"{HARI[d.weekday()]}, {d.day} {BULAN_PANJANG[d.month - 1]} {d.year}"
+
+
+def salam():
+    from datetime import datetime
+    jam = datetime.now().hour
+    return "Selamat pagi" if jam < 11 else "Selamat siang" if jam < 15 else "Selamat sore" if jam < 18 else "Selamat malam"
+
+
+def pilih_tanaman(nilai):
+    return nilai if nilai in KOMODITAS else None
+
+
+def musim_kini(c, komoditas):
+    """Musim yang ditampilkan untuk satu tanaman: yang sedang berjalan, atau yang terakhir."""
+    return c.execute("SELECT * FROM musim WHERE komoditas=? ORDER BY (selesai IS NULL) DESC, mulai DESC LIMIT 1",
+                     (komoditas,)).fetchone()
+
+
+def mutasi(c, komoditas=None, batas=None):
+    """Riwayat seperti mutasi rekening: uang keluar (−), hasil dijual (+), dan panen (kg)."""
+    sql = """SELECT * FROM (
+        SELECT 'biaya' AS jenis, b.id, b.tanggal, b.jenis AS judul, -b.jumlah AS nilai, m.komoditas, NULL AS kg, b.sifat AS ket, b.diubah
+          FROM biaya b LEFT JOIN musim m ON m.id=b.musim_id
+        UNION ALL SELECT 'jual', j.id, j.tanggal, 'Jual ' || m.komoditas, j.kg*j.harga_per_kg, m.komoditas, j.kg, j.pengepul, j.diubah
+          FROM penjualan j JOIN musim m ON m.id=j.musim_id
+        UNION ALL SELECT 'panen', p.id, p.tanggal, 'Panen ' || m.komoditas, 0, m.komoditas, p.kg, NULL, p.diubah
+          FROM panen p JOIN musim m ON m.id=p.musim_id)"""
+    args = []
+    if komoditas:
+        sql += " WHERE komoditas=?"
+        args.append(komoditas)
+    sql += " ORDER BY tanggal DESC, id DESC"
+    if batas:
+        sql += f" LIMIT {int(batas)}"
+    return c.execute(sql, args).fetchall()
+
+
 # ---------------------------------------------------------------- beranda
 @app.route("/")
 @perlu_login()
@@ -190,23 +250,30 @@ def beranda():
     if g.user["peran"] != "pemilik":
         return redirect(url_for("kelola_pengguna"))
     c = conn()
-    aktif = musim_aktif()
-    berjalan = next((m for m in aktif if m["komoditas"] != "pisang"), None)
-    ring_berjalan = hitung.ringkasan(c, berjalan["id"]) if berjalan else None
-    lalu = c.execute("SELECT id FROM musim WHERE selesai IS NOT NULL ORDER BY selesai DESC LIMIT 1").fetchone()
-    ring_lalu = hitung.ringkasan(c, lalu["id"]) if lalu else None
-    harga = [hitung.harga_terakhir(c, k) for k in KOMODITAS]
+    t = pilih_tanaman(request.args.get("t"))
+    ring = {}
+    for k in KOMODITAS:
+        m = musim_kini(c, k)
+        if m:
+            ring[k] = hitung.ringkasan(c, m["id"])
+    dipilih = [ring[t]] if t and t in ring else ([] if t else list(ring.values()))
+    saldo = {"untung": sum(r["pendapatan"] for r in dipilih), "masuk": sum(r["TR"] for r in dipilih),
+             "modal": sum(r["TC"] for r in dipilih)}
     hari_ini = date.today().isoformat()
-    # langkah awal untuk pengguna baru: tampil selama salah satu belum dikerjakan
-    mulai = [("Buka musim tanam", "padi atau jagung yang sedang ditanam", url_for("kelola_musim"), bool(aktif)),
+    k_harga = t or "padi"
+    h = hitung.harga_terakhir(c, k_harga)
+    harga_hari_ini = h["sekarang"] if h["sekarang"] and h["sekarang"]["tanggal"] == hari_ini else None
+    naik = (h["sekarang"]["harga_per_kg"] - h["kemarin"]["harga_per_kg"]) if (h["sekarang"] and h["kemarin"]) else None
+    mulai = [("Buka musim tanam", "padi atau jagung yang sedang ditanam", url_for("kelola_musim"), bool(musim_aktif())),
              ("Catat uang keluar pertama", "misalnya beli benih atau pupuk", url_for("catat"),
               c.execute("SELECT 1 FROM biaya LIMIT 1").fetchone() is not None),
              ("Isi harga dari pengepul", "supaya kelihatan untung atau rugi", url_for("harga"),
               c.execute("SELECT 1 FROM harga_harian LIMIT 1").fetchone() is not None)]
-    harga_belum = not c.execute("SELECT 1 FROM harga_harian WHERE tanggal=?", (hari_ini,)).fetchone()
-    return render_template("beranda.html", berjalan=berjalan, rb=ring_berjalan, rl=ring_lalu, harga=harga,
-                           mulai=mulai if not all(x[3] for x in mulai) else None, harga_belum=harga_belum,
-                           hari_ini=hari_ini)
+    nama = g.user["nama"].split(" (")[0]
+    return render_template("beranda.html", t=t, saldo=saldo, ring=ring, h=h, harga_hari_ini=harga_hari_ini, naik=naik,
+                           k_harga=k_harga, riwayat=mutasi(c, t, 5), mulai=None if all(x[3] for x in mulai) else mulai,
+                           salam=salam(), nama=nama, inisial="".join(w[0] for w in nama.split()[:2]).upper(),
+                           tanggal=tanggal_panjang(date.today()))
 
 
 # ---------------------------------------------------------------- pencatatan
@@ -222,15 +289,25 @@ def num(s):
         return 0.0
 
 
+def sifat_dari_jenis(jenis):
+    """Tenaga keluarga tidak dibayar dengan uang (biaya diperhitungkan); jenis lain dibayar tunai."""
+    return "diperhitungkan" if jenis == "Tenaga keluarga" else "tunai"
+
+
 @app.route("/catat/menu")
 @perlu_login("pemilik")
 def catat_menu():
-    return render_template("catat_menu.html")
+    return render_template("catat_menu.html", t=pilih_tanaman(request.args.get("t")))
 
 
 def _musim_pilihan(c):
     """Musim untuk dipilih saat catat panen/jual: yang berjalan dulu, lalu yang sudah selesai."""
     return c.execute("SELECT * FROM musim ORDER BY selesai IS NULL DESC, komoditas = 'pisang', mulai DESC").fetchall()
+
+
+def _harga_prefill(c):
+    """Harga terakhir per tanaman, untuk mengisi otomatis harga jual."""
+    return {k: (hitung.harga_terakhir(c, k)["sekarang"] or {"harga_per_kg": 0})["harga_per_kg"] for k in KOMODITAS}
 
 
 @app.route("/catat", methods=["GET", "POST"])
@@ -239,70 +316,94 @@ def catat():
     c = conn()
     if request.method == "POST":
         f = request.form
-        kurang = _wajib(f, "tanggal", "jenis", "jumlah", "sifat", "tujuan")
+        kurang = _wajib(f, "tanggal", "jenis", "jumlah", "tujuan")
         jumlah = num(f.get("jumlah"))
+        sifat = f.get("sifat") or sifat_dari_jenis(f.get("jenis"))
         musim_id = None if f.get("tujuan") == "bersama" else ke_int(f.get("tujuan"))
         tujuan_ok = f.get("tujuan") == "bersama" or musim_ada(musim_id, aktif_saja=True)
         if kurang or jumlah <= 0:
-            flash("Data belum lengkap. Isi tanggal, jumlah, jenis, cara bayar, dan tujuan biaya.", "galat")
-        elif not tanggal_valid(f["tanggal"]) or f["sifat"] not in ("tunai", "diperhitungkan") or not tujuan_ok:
-            flash("Data tidak valid. Periksa tanggal, cara bayar, dan tujuan biaya.", "galat")
+            flash("Data belum lengkap. Isi tanaman, untuk apa, jumlah, dan tanggal.", "galat")
+        elif not tanggal_valid(f["tanggal"]) or sifat not in ("tunai", "diperhitungkan") or not tujuan_ok:
+            flash("Data tidak valid. Periksa tanggal, jenis, dan tanamannya.", "galat")
         else:
-            c.execute("INSERT INTO biaya (tanggal,jenis,jumlah,sifat,musim_id,keterangan,dicatat_oleh) VALUES (?,?,?,?,?,?,?)",
-                      (f["tanggal"], f["jenis"], jumlah, f["sifat"], musim_id, f.get("keterangan"), g.user["id"]))
+            cur = c.execute("INSERT INTO biaya (tanggal,jenis,jumlah,sifat,musim_id,keterangan,dicatat_oleh) VALUES (?,?,?,?,?,?,?)",
+                            (f["tanggal"], f["jenis"], jumlah, sifat, musim_id, f.get("keterangan"), g.user["id"]))
             c.commit()
             flash(f"Tersimpan: {f['jenis']} {rp(jumlah)}", "sukses")
-            return redirect(url_for("catat", ok=1))
-    terakhir = c.execute("SELECT b.*, m.komoditas FROM biaya b LEFT JOIN musim m ON m.id=b.musim_id "
-                         "ORDER BY b.tanggal DESC, b.id DESC LIMIT 6").fetchall()
-    return render_template("catat.html", musim=musim_aktif(), ubin=UBIN_BIAYA, terakhir=terakhir,
-                           hari_ini=date.today().isoformat(), isi=request.form if request.method == "POST" else {},
-                           ok=request.args.get("ok"))
+            return redirect(url_for("tersimpan", jenis="biaya", cid=cur.lastrowid))
+    aktif = musim_aktif()
+    t = pilih_tanaman(request.args.get("t"))
+    awal = next((m["id"] for m in aktif if m["komoditas"] == t), aktif[0]["id"] if aktif else "bersama")
+    isi = request.form if request.method == "POST" else {"tujuan": str(awal)}
+    return render_template("catat.html", musim=aktif, ubin=UBIN_BIAYA, hari_ini=date.today().isoformat(), isi=isi)
 
 
 @app.route("/catat/panen", methods=["GET", "POST"])
 @perlu_login("pemilik")
 def catat_panen():
+    """Panen & Jual: catat hasil panen, dan bila langsung dijual, uang masuknya sekaligus."""
     c = conn()
     if request.method == "POST":
         f = request.form
-        if _wajib(f, "tanggal", "musim_id", "kg") or num(f.get("kg")) <= 0:
-            flash("Data belum lengkap. Isi tanggal, komoditas, dan jumlah panen.", "galat")
+        dijual = f.get("dijual") == "ya"
+        if _wajib(f, "tanggal", "musim_id", "kg") or num(f.get("kg")) <= 0 or (dijual and num(f.get("harga")) <= 0):
+            flash("Data belum lengkap. Isi tanaman, berapa kilo, dan harga bila dijual.", "galat")
         elif not tanggal_valid(f["tanggal"]) or not musim_ada(ke_int(f["musim_id"])):
             flash("Data tidak valid. Periksa tanggal dan musim.", "galat")
         else:
-            c.execute("INSERT INTO panen (musim_id,tanggal,kg,dicatat_oleh) VALUES (?,?,?,?)",
-                      (ke_int(f["musim_id"]), f["tanggal"], num(f["kg"]), g.user["id"]))
+            mid, kg = ke_int(f["musim_id"]), num(f["kg"])
+            cur = c.execute("INSERT INTO panen (musim_id,tanggal,kg,dicatat_oleh) VALUES (?,?,?,?)", (mid, f["tanggal"], kg, g.user["id"]))
+            jenis, cid = "panen", cur.lastrowid
+            pesan = f"Tersimpan: panen {angka(kg)} kg"
+            if dijual:
+                cur = c.execute("INSERT INTO penjualan (musim_id,tanggal,kg,harga_per_kg,pengepul,dicatat_oleh) VALUES (?,?,?,?,?,?)",
+                                (mid, f["tanggal"], kg, num(f["harga"]), f.get("pengepul"), g.user["id"]))
+                jenis, cid = "jual", cur.lastrowid
+                pesan += f", dijual {rp(kg * num(f['harga']))}"
             c.commit()
-            flash(f"Tersimpan: panen {angka(num(f['kg']))} kg", "sukses")
-            return redirect(url_for("catat_panen", ok=1))
-    terakhir = c.execute("SELECT p.*, m.komoditas FROM panen p JOIN musim m ON m.id=p.musim_id ORDER BY p.tanggal DESC LIMIT 6").fetchall()
-    return render_template("catat_panen.html", musim=_musim_pilihan(c), terakhir=terakhir, hari_ini=date.today().isoformat(),
-                           isi=request.form if request.method == "POST" else {}, ok=request.args.get("ok"))
+            flash(pesan, "sukses")
+            return redirect(url_for("tersimpan", jenis=jenis, cid=cid))
+    return render_template("catat_panen.html", musim=_musim_pilihan(c), harga=_harga_prefill(c), hari_ini=date.today().isoformat(),
+                           isi=request.form if request.method == "POST" else {})
 
 
 @app.route("/catat/jual", methods=["GET", "POST"])
 @perlu_login("pemilik")
 def catat_jual():
+    """Menjual hasil panen yang sudah dicatat sebelumnya."""
     c = conn()
     if request.method == "POST":
         f = request.form
         if _wajib(f, "tanggal", "musim_id", "kg", "harga") or num(f.get("kg")) <= 0 or num(f.get("harga")) <= 0:
-            flash("Data belum lengkap. Isi tanggal, komoditas, jumlah, dan harga per kg.", "galat")
+            flash("Data belum lengkap. Isi tanaman, berapa kilo, dan harga per kg.", "galat")
         elif not tanggal_valid(f["tanggal"]) or not musim_ada(ke_int(f["musim_id"])):
             flash("Data tidak valid. Periksa tanggal dan musim.", "galat")
         else:
-            c.execute("INSERT INTO penjualan (musim_id,tanggal,kg,harga_per_kg,pengepul,dicatat_oleh) VALUES (?,?,?,?,?,?)",
-                      (ke_int(f["musim_id"]), f["tanggal"], num(f["kg"]), num(f["harga"]), f.get("pengepul"), g.user["id"]))
+            cur = c.execute("INSERT INTO penjualan (musim_id,tanggal,kg,harga_per_kg,pengepul,dicatat_oleh) VALUES (?,?,?,?,?,?)",
+                            (ke_int(f["musim_id"]), f["tanggal"], num(f["kg"]), num(f["harga"]), f.get("pengepul"), g.user["id"]))
             c.commit()
             flash(f"Tersimpan: penjualan {angka(num(f['kg']))} kg", "sukses")
-            return redirect(url_for("catat_jual", ok=1))
-    terakhir = c.execute("SELECT j.*, m.komoditas FROM penjualan j JOIN musim m ON m.id=j.musim_id ORDER BY j.tanggal DESC LIMIT 6").fetchall()
-    return render_template("catat_jual.html", musim=_musim_pilihan(c), terakhir=terakhir, hari_ini=date.today().isoformat(),
-                           isi=request.form if request.method == "POST" else {}, ok=request.args.get("ok"))
+            return redirect(url_for("tersimpan", jenis="jual", cid=cur.lastrowid))
+    return render_template("catat_jual.html", musim=_musim_pilihan(c), harga=_harga_prefill(c), hari_ini=date.today().isoformat(),
+                           isi=request.form if request.method == "POST" else {})
 
 
-# ---------------------------------------------------------------- ubah / hapus catatan
+@app.route("/catat/tersimpan/<jenis>/<int:cid>")
+@perlu_login("pemilik")
+def tersimpan(jenis, cid):
+    """Bukti tersimpan seperti struk, lengkap dengan modal terbaru tanaman itu."""
+    if jenis not in ("biaya", "panen", "jual"):
+        abort(404)
+    c = conn()
+    b = _ambil_catatan(jenis, cid)
+    m = c.execute("SELECT * FROM musim WHERE id=?", (b["musim_id"],)).fetchone() if b["musim_id"] else None
+    r = hitung.ringkasan(c, m["id"]) if m else None
+    hari_ini = date.today().isoformat()
+    lengkap = (c.execute("SELECT 1 FROM harga_harian WHERE tanggal=?", (hari_ini,)).fetchone() is not None)
+    return render_template("tersimpan.html", jenis=jenis, b=b, m=m, r=r, harga_lengkap=lengkap)
+
+
+# ---------------------------------------------------------------- riwayat, ubah, hapus
 JENIS_CATATAN = {
     "biaya": ("Uang keluar", "biaya"), "panen": ("Hasil panen", "panen"),
     "jual": ("Hasil dijual", "penjualan"), "harga": ("Harga pengepul", "harga_harian"),
@@ -319,7 +420,7 @@ def _ambil_catatan(jenis, cid):
 
 
 def _ringkas(jenis, b):
-    """Satu kalimat pendek untuk daftar dan pertanyaan konfirmasi hapus."""
+    """Satu kalimat pendek untuk pertanyaan konfirmasi hapus."""
     if jenis == "biaya":
         return f"{b['jenis']} {rp(b['jumlah'])}, {tgl(b['tanggal'])}"
     if jenis == "panen":
@@ -335,14 +436,8 @@ app.jinja_env.globals.update(ringkas=_ringkas)
 @app.route("/catatan")
 @perlu_login("pemilik")
 def catatan():
-    c = conn()
-    data = {
-        "biaya": c.execute("SELECT * FROM biaya ORDER BY tanggal DESC, id DESC LIMIT 30").fetchall(),
-        "panen": c.execute("SELECT * FROM panen ORDER BY tanggal DESC, id DESC LIMIT 30").fetchall(),
-        "jual": c.execute("SELECT * FROM penjualan ORDER BY tanggal DESC, id DESC LIMIT 30").fetchall(),
-        "harga": c.execute("SELECT * FROM harga_harian ORDER BY tanggal DESC, id DESC LIMIT 30").fetchall(),
-    }
-    return render_template("catatan.html", data=data, jenis=JENIS_CATATAN)
+    t = pilih_tanaman(request.args.get("t"))
+    return render_template("catatan.html", t=t, data=mutasi(conn(), t, 300))
 
 
 def _baca_ubahan(jenis, f, lama):
@@ -351,11 +446,12 @@ def _baca_ubahan(jenis, f, lama):
         return None, "Tanggal tidak valid."
     if jenis == "biaya":
         jumlah = num(f.get("jumlah"))
+        sifat = f.get("sifat") or sifat_dari_jenis(f.get("jenis"))
         musim_id = None if f.get("tujuan") == "bersama" else ke_int(f.get("tujuan"))
         tujuan_ok = f.get("tujuan") == "bersama" or musim_ada(musim_id, aktif_saja=musim_id != lama["musim_id"])
-        if jumlah <= 0 or f.get("jenis") not in JENIS_BIAYA or f.get("sifat") not in ("tunai", "diperhitungkan") or not tujuan_ok:
-            return None, "Data tidak valid. Periksa jumlah, jenis, cara bayar, dan tujuan biaya."
-        return {"tanggal": f["tanggal"], "jenis": f["jenis"], "jumlah": jumlah, "sifat": f["sifat"],
+        if jumlah <= 0 or f.get("jenis") not in JENIS_BIAYA or sifat not in ("tunai", "diperhitungkan") or not tujuan_ok:
+            return None, "Data tidak valid. Periksa jumlah, jenis, dan tanamannya."
+        return {"tanggal": f["tanggal"], "jenis": f["jenis"], "jumlah": jumlah, "sifat": sifat,
                 "musim_id": musim_id, "keterangan": f.get("keterangan")}, None
     if jenis == "panen":
         if num(f.get("kg")) <= 0 or not musim_ada(ke_int(f.get("musim_id"))):
@@ -369,6 +465,10 @@ def _baca_ubahan(jenis, f, lama):
     if f.get("komoditas") not in KOMODITAS or num(f.get("harga")) <= 0:
         return None, "Data tidak valid. Periksa tanaman dan harganya."
     return {"tanggal": f["tanggal"], "komoditas": f["komoditas"], "harga_per_kg": num(f["harga"])}, None
+
+
+def _kembali_ke(jenis):
+    return url_for("harga") if jenis == "harga" else url_for("catatan")
 
 
 @app.route("/catatan/<jenis>/<int:cid>/ubah", methods=["GET", "POST"])
@@ -391,7 +491,7 @@ def ubah_catatan(jenis, cid):
                 flash("Harga untuk tanggal dan tanaman itu sudah ada. Ubah yang itu saja.", "galat")
             else:
                 flash("Perubahan tersimpan.", "sukses")
-                return redirect(url_for("catatan"))
+                return redirect(_kembali_ke(jenis))
     if request.method == "POST":
         isi = request.form
     else:
@@ -400,7 +500,7 @@ def ubah_catatan(jenis, cid):
         isi["tujuan"] = "bersama" if jenis == "biaya" and lama["musim_id"] is None else lama["musim_id"] if jenis == "biaya" else ""
         isi["musim_id"] = lama["musim_id"] if jenis != "biaya" else ""
     return render_template("ubah_catatan.html", jenis=jenis, judul=JENIS_CATATAN[jenis][0], b=lama, isi=isi,
-                           musim=_musim_pilihan(c), jenis_biaya=JENIS_BIAYA, komoditas=KOMODITAS)
+                           musim=_musim_pilihan(c), ubin=UBIN_BIAYA, komoditas=KOMODITAS, kembali=_kembali_ke(jenis))
 
 
 @app.route("/catatan/<jenis>/<int:cid>/hapus", methods=["POST"])
@@ -411,7 +511,7 @@ def hapus_catatan(jenis, cid):
     c.execute(f"DELETE FROM {JENIS_CATATAN[jenis][1]} WHERE id=?", (cid,))
     c.commit()
     flash("Catatan dihapus.", "sukses")
-    return redirect(url_for("catatan"))
+    return redirect(_kembali_ke(jenis))
 
 
 # ---------------------------------------------------------------- harga harian
@@ -435,11 +535,7 @@ def harga():
         flash("Harga tersimpan." if n else "Belum ada harga yang diisi.", "sukses" if n else "galat")
         return redirect(url_for("harga"))
     data = [hitung.harga_terakhir(c, k) for k in KOMODITAS]
-    riwayat = c.execute("""SELECT tanggal,
-        MAX(CASE WHEN komoditas='padi' THEN harga_per_kg END) padi,
-        MAX(CASE WHEN komoditas='jagung' THEN harga_per_kg END) jagung,
-        MAX(CASE WHEN komoditas='pisang' THEN harga_per_kg END) pisang
-        FROM harga_harian GROUP BY tanggal ORDER BY tanggal DESC LIMIT 7""").fetchall()
+    riwayat = c.execute("SELECT * FROM harga_harian ORDER BY tanggal DESC, komoditas LIMIT 21").fetchall()
     return render_template("harga.html", data=data, riwayat=riwayat, hari_ini=date.today().isoformat())
 
 
@@ -450,12 +546,28 @@ def laporan():
     c = conn()
     semua = c.execute("SELECT * FROM musim ORDER BY mulai DESC").fetchall()
     if not semua:
-        return render_template("laporan.html", r=None, semua=[])
-    pilih = request.args.get("musim", type=int) or next((m["id"] for m in semua if m["selesai"]), semua[0]["id"])
-    r = hitung.ringkasan(c, pilih)
-    if r is None:
-        abort(404)
-    return render_template("laporan.html", r=r, semua=semua)
+        return render_template("laporan.html", r=None, semua=[], k=None, ada={})
+    ada = {k: [m for m in semua if m["komoditas"] == k] for k in KOMODITAS}
+    pilih = request.args.get("musim", type=int)
+    if pilih:
+        m = next((x for x in semua if x["id"] == pilih), None)
+        if m is None:
+            abort(404)
+        k = m["komoditas"]
+    else:
+        k = pilih_tanaman(request.args.get("k")) or next(x for x in KOMODITAS if ada[x])
+        daftar = ada[k]
+        if not daftar:
+            return render_template("laporan.html", r=None, semua=semua, k=k, ada=ada)
+        m = next((x for x in daftar if x["selesai"]), daftar[0])
+    r = hitung.ringkasan(c, m["id"])
+    pakai = c.execute("SELECT jenis, SUM(jumlah) jml FROM biaya WHERE musim_id=? GROUP BY jenis ORDER BY jml DESC", (m["id"],)).fetchall()
+    komposisi = [(x["jenis"], x["jml"]) for x in pakai] + ([("Bagian pajak dan biaya bersama", r["bersama"])] if r["bersama"] else [])
+    from urllib.parse import quote
+    hasil = ("Untung" if r["pendapatan"] >= 0 else "Rugi") + " " + rp(abs(r["pendapatan"]))
+    teks = (f"Laporan Catat Tuai\n{k.capitalize()} · musim {tgl(m['mulai'])} – {tgl(m['selesai']) if m['selesai'] else 'berjalan'}\n"
+            f"Uang masuk: {rp(r['TR'])}\nModal: {rp(r['TC'])}\nModal per kilo: {rp(r['hpp'])}\n{hasil}")
+    return render_template("laporan.html", r=r, semua=semua, k=k, ada=ada, komposisi=komposisi, wa="https://wa.me/?text=" + quote(teks))
 
 
 # ---------------------------------------------------------------- pengelolaan (pemilik)

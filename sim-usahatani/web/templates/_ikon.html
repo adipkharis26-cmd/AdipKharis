@@ -1,23 +1,37 @@
 {% macro ikon(nama, warna="currentColor") -%}
-<svg viewBox="0 0 24 24" fill="none" stroke="{{ warna }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-{%- if nama == 'beranda' %}<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>
-{%- elif nama == 'catat' %}<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>
-{%- elif nama == 'harga' %}<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>
-{%- elif nama == 'laporan' %}<path d="M5 20V11M11 20V5M17 20v-6M21 20H3"/>
-{%- elif nama == 'akun' %}<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>
-{%- elif nama == 'tunas' or nama == 'Benih' %}<path d="M12 21v-9"/><path d="M12 12C12 7 8 4 3 4c0 5 4 8 9 8z"/><path d="M12 10c0-4 3-7 8-7 0 4-3 7-8 7z"/>
-{%- elif nama == 'Pupuk' %}<path d="M7 4h10l2 4v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8z"/><path d="M5 8h14M10 13h4"/>
-{%- elif nama == 'Obat' %}<path d="M9 3h4v4H9z"/><path d="M8 7h6l1 3v10a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V10z"/><path d="M13 5h3l2-1M16 7l2 1"/>
-{%- elif nama == 'Upah buruh' or nama == 'orang' %}<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 15c3 0 5 2 5 4"/>
-{%- elif nama == 'Sewa alat' %}<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/>
-{%- elif nama == 'Tenaga keluarga' %}<path d="M7 11V6a2 2 0 0 1 4 0v5M11 10V4a2 2 0 0 1 4 0v6M15 10V6a2 2 0 0 1 4 0v8a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-3l-2.6-4.3a1.8 1.8 0 0 1 3-2L7 14"/>
-{%- elif nama == 'Pajak lahan' %}<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>
-{%- elif nama == 'Lainnya' %}<circle cx="6" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/>
-{%- elif nama == 'lahan' %}<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M3 12h18"/>
+<svg class="ik" viewBox="0 0 24 24" fill="none" stroke="{{ warna }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{%- if nama == 'beranda' %}<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+{%- elif nama == 'laporan' %}<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>
+{%- elif nama == 'riwayat' %}<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>
+{%- elif nama == 'akun' or nama == 'orang1' %}<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>
+{%- elif nama == 'tambah' %}<path d="M12 5v14M5 12h14"/>
+{%- elif nama == 'keluar' %}<path d="M7 17 17 7M9 7h8v8"/>
+{%- elif nama == 'masuk' %}<path d="M17 7 7 17M15 17H7V9"/>
 {%- elif nama == 'panen' %}<path d="M4 10h16l-2 9H6z"/><path d="M8 10l4-6 4 6"/>
-{%- elif nama == 'jual' %}<path d="M12 3v9M8.5 8.5 12 12l3.5-3.5"/><path d="M3 14h5l1.5 2h5L16 14h5v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-{%- elif nama == 'riwayat' %}<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>
-{%- elif nama == 'uang' %}<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/>
-{%- elif nama == 'centang' %}<path d="M5 12l5 5L20 7"/>
+{%- elif nama == 'harga' %}<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/>
+{%- elif nama == 'kembali' %}<path d="M15 18 9 12l6-6"/>
+{%- elif nama == 'lanjut' %}<path d="m9 6 6 6-6 6"/>
+{%- elif nama == 'centang' %}<path d="M5 12.5 9.5 17 19 7.5"/>
+{%- elif nama == 'mata' %}<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>
+{%- elif nama == 'bagikan' %}<path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/>
+{%- elif nama == 'unduh' %}<path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4M8 11l4 4 4-4M12 4v11"/>
+{%- elif nama == 'musim' %}<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>
+{%- elif nama == 'pintu' %}<path d="M15 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3M10 17l5-5-5-5M15 12H4"/>
+{%- elif nama == 'lahan' or nama == 'semua' or nama == 'bersama' %}<rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>
+{%- elif nama == 'padi' %}<path d="M12 21V9"/><path d="M12 9c0-3 1.5-5 3.5-6 .3 2.6-1 4.8-3.5 6z"/><path d="M12 13c-2.2-.3-4-2-4.4-4.4 2.3.1 4 1.8 4.4 4.4z"/><path d="M12 16.5c2.2-.3 4-2 4.4-4.4-2.3.1-4 1.8-4.4 4.4z"/>
+{%- elif nama == 'jagung' %}<ellipse cx="12" cy="10.5" rx="4" ry="7.5"/><path d="M8.3 8h7.4M8 11h8M8.3 14h7.4M12 3v15"/><path d="M8.5 15.5C7 17.5 7 20 8 21.5M15.5 15.5c1.5 2 1.5 4.5.5 6"/>
+{%- elif nama == 'pisang' %}<path d="M5 6c-.5 6 3 12 10 13.5 2 .4 3.5 0 4-1-6-1-10-5-11.5-12.5"/><path d="M5 6l-.8-2.2 2.3.4z"/>
+{%- elif nama == 'Benih' or nama == 'tunas' %}<path d="M12 21V11M12 11C12 7 9 4 5 4c0 4 3 7 7 7zM12 13c0-3 2.5-5.5 6-5.5 0 3.5-2.5 5.5-6 5.5"/>
+{%- elif nama == 'Pupuk' %}<path d="M9 3h6l-1.5 3h-3zM10.5 6C6 8 4 12 4 15.5 4 19 7 21 12 21s8-2 8-5.5C20 12 18 8 13.5 6"/>
+{%- elif nama == 'Obat' %}<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>
+{%- elif nama == 'Upah buruh' or nama == 'orang' %}<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5c2.5 0 4.5 1.5 5.5 4"/>
+{%- elif nama == 'Tenaga keluarga' %}<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>
+{%- elif nama == 'Sewa alat' or nama == 'Penyusutan alat' %}<path d="M14.5 6.5a4 4 0 0 0-5.6 5.1L3 17.5 6.5 21l5.9-5.9a4 4 0 0 0 5.1-5.6l-2.6 2.6-2.5-.6-.6-2.5z"/>
+{%- elif nama == 'Pajak lahan' %}<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>
+{%- elif nama == 'Lainnya' %}<circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/>
 {%- endif %}</svg>
+{%- endmacro %}
+
+{% macro batang_padi() -%}
+<svg class="hias" viewBox="0 0 120 140" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M30 140V60M30 60c0-14 7-24 16-28 1 12-5 22-16 28zM30 80c-10-1-18-9-20-20 11 1 19 9 20 20zM30 98c10-1 18-9 20-20-11 1-19 9-20 20z"/><path d="M70 140V40M70 40c0-14 7-24 16-28 1 12-5 22-16 28zM70 62c-10-1-18-9-20-20 11 1 19 9 20 20zM70 82c10-1 18-9 20-20-11 1-19 9-20 20zM70 102c-10-1-18-9-20-20 11 1 19 9 20 20z"/><path d="M104 140V72M104 72c0-12 6-20 13-24 1 10-4 19-13 24zM104 92c-9-1-15-8-17-17 9 1 16 8 17 17z"/></g></svg>
 {%- endmacro %}

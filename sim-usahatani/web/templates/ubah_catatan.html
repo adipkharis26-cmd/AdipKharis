@@ -1,34 +1,36 @@
-{% extends "base.html" %}{% set aktif = 'catat' %}
+{% from "_ikon.html" import ikon %}{% extends "base.html" %}{% set aktif = 'riwayat' %}
 {% block judul %}Ubah {{ judul }}{% endblock %}
 {% block isi %}
-<div class="atas-langkah"><a class="kembali" href="{{ url_for('catatan') }}" style="display:inline-flex;align-items:center">‹ Kembali</a></div>
-<div><h1 class="tanya">Perbaiki catatan</h1>
-<p class="kecil" style="margin:6px 0 0">{{ judul }} yang tercatat sekarang: <b style="color:var(--tinta)">{{ ringkas(jenis, b) }}</b></p></div>
-<form method="post" class="kartu" style="gap:16px;max-width:640px" novalidate>
+<div class="sempit" style="display:flex;flex-direction:column;gap:14px">
+<div class="atas"><a href="{{ kembali }}" aria-label="Kembali">{{ ikon('kembali') }}</a><span>Ubah catatan</span></div>
+<div class="kv"><div><span>{{ judul }}</span><b>{{ ringkas(jenis, b) }}</b></div>{% if b['diubah'] %}<div><span>Terakhir diubah</span><b>{{ b['diubah']|tgl }}</b></div>{% endif %}</div>
+<form method="post" class="kartu" style="gap:14px" novalidate>
   <input type="hidden" name="csrf" value="{{ csrf_token() }}">
   {% if jenis == 'biaya' %}
-  <label class="isian">Untuk apa uangnya?<select name="jenis">{% for j in jenis_biaya %}<option {{ 'selected' if isi.get('jenis') == j }}>{{ j }}</option>{% endfor %}</select></label>
-  <label class="isian">Berapa rupiah?<input name="jumlah" inputmode="numeric" data-angka value="{{ isi.get('jumlah', '')|int if isi.get('jumlah') != '' and isi.get('jumlah') is number else isi.get('jumlah', '') }}"></label>
-  <label class="isian">Dibayar pakai apa?<select name="sifat">
-    <option value="tunai" {{ 'selected' if isi.get('sifat') == 'tunai' }}>Bayar pakai uang</option>
-    <option value="diperhitungkan" {{ 'selected' if isi.get('sifat') == 'diperhitungkan' }}>Tenaga sendiri, tidak bayar uang</option></select></label>
-  <label class="isian">Untuk tanaman apa?<select name="tujuan">
+  <label class="isian">Untuk apa<select name="jenis">{% for nilai, label, ket in ubin %}<option value="{{ nilai }}" {{ 'selected' if isi.get('jenis') == nilai }}>{{ label }}</option>{% endfor %}
+    {% if isi.get('jenis') == 'Penyusutan alat' %}<option value="Penyusutan alat" selected>Penyusutan alat</option>{% endif %}</select></label>
+  <label class="isian">Jumlah (Rp)<input name="jumlah" inputmode="numeric" data-angka value="{{ isi.get('jumlah', '')|int if isi.get('jumlah') is number else isi.get('jumlah', '') }}"></label>
+  <label class="isian">Untuk tanaman<select name="tujuan">
     <option value="bersama" {{ 'selected' if isi.get('tujuan') == 'bersama' }}>Semua lahan</option>
     {% for m in musim %}<option value="{{ m['id'] }}" {{ 'selected' if isi.get('tujuan')|string == m['id']|string }}>{{ m['komoditas']|capitalize }}{% if m['selesai'] %} (musim {{ m['mulai']|tgl }}, selesai){% endif %}</option>{% endfor %}</select></label>
   <label class="isian">Keterangan (boleh dikosongkan)<input name="keterangan" value="{{ isi.get('keterangan') or '' }}"></label>
   {% elif jenis == 'harga' %}
-  <label class="isian">Tanaman apa?<select name="komoditas">{% for k in komoditas %}<option value="{{ k }}" {{ 'selected' if isi.get('komoditas') == k }}>{{ k|capitalize }}</option>{% endfor %}</select></label>
-  <label class="isian">Harga per kg (Rp)<input name="harga" inputmode="numeric" data-angka value="{{ isi.get('harga', '')|int if isi.get('harga') != '' and isi.get('harga') is number else isi.get('harga', '') }}"></label>
+  <label class="isian">Tanaman<select name="komoditas">{% for k in komoditas %}<option value="{{ k }}" {{ 'selected' if isi.get('komoditas') == k }}>{{ k|capitalize }}</option>{% endfor %}</select></label>
+  <label class="isian">Harga per kg (Rp)<input name="harga" inputmode="numeric" data-angka value="{{ isi.get('harga', '')|int if isi.get('harga') is number else isi.get('harga', '') }}"></label>
   {% else %}
-  <label class="isian">Tanaman apa?<select name="musim_id">{% for m in musim %}<option value="{{ m['id'] }}" {{ 'selected' if isi.get('musim_id')|string == m['id']|string }}>{{ m['komoditas']|capitalize }}{% if m['selesai'] %} (musim {{ m['mulai']|tgl }}, selesai){% endif %}</option>{% endfor %}</select></label>
-  <label class="isian">Berapa kilo?<input name="kg" inputmode="numeric" data-angka data-satuan="kilogram" value="{{ isi.get('kg', '')|int if isi.get('kg') != '' and isi.get('kg') is number else isi.get('kg', '') }}"></label>
+  <label class="isian">Tanaman<select name="musim_id">{% for m in musim %}<option value="{{ m['id'] }}" {{ 'selected' if isi.get('musim_id')|string == m['id']|string }}>{{ m['komoditas']|capitalize }}{% if m['selesai'] %} (musim {{ m['mulai']|tgl }}, selesai){% endif %}</option>{% endfor %}</select></label>
+  <label class="isian">Berapa kilo<input name="kg" inputmode="numeric" data-angka data-satuan="kilogram" value="{{ isi.get('kg', '')|int if isi.get('kg') is number else isi.get('kg', '') }}"></label>
   {% if jenis == 'jual' %}
-  <label class="isian">Harga per kg (Rp)<input name="harga" inputmode="numeric" data-angka value="{{ isi.get('harga', '')|int if isi.get('harga') != '' and isi.get('harga') is number else isi.get('harga', '') }}"></label>
-  <label class="isian">Nama pengepul<input name="pengepul" value="{{ isi.get('pengepul') or '' }}"></label>
+  <label class="isian">Harga per kg (Rp)<input name="harga" inputmode="numeric" data-angka value="{{ isi.get('harga', '')|int if isi.get('harga') is number else isi.get('harga', '') }}"></label>
+  <label class="isian">Pembeli<input name="pengepul" value="{{ isi.get('pengepul') or '' }}"></label>
   {% endif %}
   {% endif %}
   <label class="isian">Tanggal<input type="date" name="tanggal" value="{{ isi.get('tanggal', '') }}" required></label>
   <button type="submit" class="tombol besar penuh">Simpan perubahan</button>
-  <a class="tombol lembut besar penuh" href="{{ url_for('catatan') }}">Batal</a>
 </form>
+<form method="post" action="{{ url_for('hapus_catatan', jenis=jenis, cid=b['id']) }}">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <button class="tombol sek besar penuh" style="color:var(--keluar)" data-tanya="Hapus catatan ini?" data-rinci="{{ ringkas(jenis, b) }}" data-ya="Ya, hapus">Hapus catatan</button>
+</form>
+</div>
 {% endblock %}

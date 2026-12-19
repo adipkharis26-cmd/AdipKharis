@@ -6,30 +6,34 @@
   {%- else %}<div class="status-harga turun" id="st-{{ h.komoditas }}">Rugi {{ (-h.margin)|rp }} setiap kg</div>{% endif %}
 {%- endmacro %}
 {% block isi %}
-<div class="atas-langkah"><a class="kembali" href="{{ url_for('catat_menu') }}" style="display:inline-flex;align-items:center">‹ Kembali</a></div>
-<div><h1 class="tanya">Harga dari pengepul</h1><p class="kecil" style="margin:6px 0 0">Isi harga per kilo. Tanaman yang harganya tidak berubah boleh dikosongkan.</p></div>
-<form method="post" style="display:flex;flex-direction:column;gap:18px" novalidate>
+<div class="sempit" style="display:flex;flex-direction:column;gap:14px">
+<div class="atas"><a href="{{ url_for('beranda') }}" aria-label="Kembali">{{ ikon('kembali') }}</a><span>Harga hari ini</span></div>
+<p class="kecil">Isi harga dari pengepul per kilo. Tanaman yang harganya tidak berubah boleh dikosongkan.</p>
+<form method="post" style="display:flex;flex-direction:column;gap:14px" novalidate>
   <input type="hidden" name="csrf" value="{{ csrf_token() }}">
-  {% set isi = {} %}{% include "_tanggal.html" %}
-  <div class="grid tiga">
+  <div class="daftar">
     {% for h in data %}
-    <section class="kartu">
-      <div><h2 style="font-size:22px">{{ h.komoditas|capitalize }}</h2>
-        <div class="kecil">Harga terakhir: <b style="color:var(--tinta)">{{ h.sekarang and (h.sekarang['harga_per_kg']|rp) or 'belum ada' }}</b>{% if h.sekarang %} ({{ h.sekarang['tanggal']|tgl }}){% endif %}</div></div>
-      <label class="layar-angka" style="background:var(--latar);padding:12px 16px"><b>Rp</b>
-        <input name="{{ h.komoditas }}" inputmode="numeric" autocomplete="off" placeholder="ketik harga"
-          data-angka data-hpp="{{ h.hpp or 0 }}" data-sekarang="{{ h.sekarang['harga_per_kg'] if h.sekarang else 0 }}" data-status="#st-{{ h.komoditas }}"
-          aria-label="Harga {{ h.komoditas }} per kilo" style="font-size:30px"></label>
-      {{ status(h) }}
-      <div class="kecil">Modal Bapak: <b style="color:var(--tinta)">{{ h.hpp|rp }}</b> per kg</div>
-    </section>
+    <div class="harga-isian">
+      <span class="bul" style="width:38px;height:38px;border-radius:12px;background:var(--mint-2);color:var(--hijau);display:grid;place-items:center">{{ ikon(h.komoditas) }}</span>
+      <div class="t"><b>{{ h.komoditas|capitalize }}</b>
+        <div class="kecil">Terakhir {{ h.sekarang and (h.sekarang['harga_per_kg']|rp) or 'belum ada' }}{% if h.sekarang %} · {{ h.sekarang['tanggal']|tgl_hari }}{% endif %} · modal {{ h.hpp|rp }}/kg</div>
+        {{ status(h) }}</div>
+      <input name="{{ h.komoditas }}" inputmode="numeric" autocomplete="off" placeholder="Rp" data-angka data-hpp="{{ h.hpp or 0 }}"
+        data-sekarang="{{ h.sekarang['harga_per_kg'] if h.sekarang else 0 }}" data-status="#st-{{ h.komoditas }}" aria-label="Harga {{ h.komoditas }} per kilo">
+    </div>
     {% endfor %}
   </div>
-  <button class="tombol besar penuh" type="submit">Simpan Harga</button>
+  {% set isi = {} %}{% include "_tanggal.html" %}
+  <button class="tombol besar penuh" type="submit">Simpan harga</button>
 </form>
-<details class="lipat kartu">
-  <summary>Lihat harga hari-hari sebelumnya</summary>
-  <table><thead><tr><th>Tanggal</th><th>Padi</th><th>Jagung</th><th>Pisang</th></tr></thead>
-  <tbody>{% for r in riwayat %}<tr><td>{{ r['tanggal']|tgl }}</td><td>{{ r['padi']|angka }}</td><td>{{ r['jagung']|angka }}</td><td>{{ r['pisang']|angka }}</td></tr>{% endfor %}</tbody></table>
-</details>
+<div class="judul-sek" style="margin-top:6px">Harga sebelumnya</div>
+<div class="mutasi">
+  {% set ns = namespace(tgl='') %}
+  {% for x in riwayat %}
+    {% if x['tanggal'] != ns.tgl %}{% set ns.tgl = x['tanggal'] %}<div class="tgl">{{ x['tanggal']|tgl_hari }}</div>{% endif %}
+    <a class="m" href="{{ url_for('ubah_catatan', jenis='harga', cid=x['id']) }}"><span class="bul netral">{{ ikon(x['komoditas']) }}</span>
+      <span class="t"><b>{{ x['komoditas']|capitalize }}</b><span>per kg{{ ' · diubah ' ~ (x['diubah']|tgl) if x['diubah'] }}</span></span><span class="rp netral">{{ x['harga_per_kg']|rp }}</span></a>
+  {% else %}<div class="kosong">Belum ada harga.</div>{% endfor %}
+</div>
+</div>
 {% endblock %}

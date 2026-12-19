@@ -1,21 +1,19 @@
 {% from "_ikon.html" import ikon %}{% extends "base.html" %}{% set aktif = 'catat' %}
 {% block judul %}Catat{% endblock %}
 {% block isi %}
-<h1 class="tanya">Mau catat apa?</h1>
-<div class="ubin satu">
-  <a href="{{ url_for('catat') }}" class="ubin-link"><span>{{ ikon('uang') }}<span class="teks-ubin"><b>Uang keluar</b><small>beli pupuk, bayar buruh, pajak</small></span></span></a>
-  <a href="{{ url_for('catat_panen') }}" class="ubin-link"><span>{{ ikon('panen') }}<span class="teks-ubin"><b>Hasil panen</b><small>berapa kilo yang dipanen</small></span></span></a>
-  <a href="{{ url_for('catat_jual') }}" class="ubin-link"><span>{{ ikon('jual') }}<span class="teks-ubin"><b>Hasil dijual</b><small>uang masuk dari pengepul</small></span></span></a>
-  <a href="{{ url_for('harga') }}" class="ubin-link"><span>{{ ikon('harga') }}<span class="teks-ubin"><b>Harga hari ini</b><small>harga dari pengepul per kilo</small></span></span></a>
+<div class="sempit" style="display:flex;flex-direction:column;gap:16px">
+<h1>Mau catat apa?</h1>
+<div class="daftar">
+  <a href="{{ url_for('catat', t=t) if t else url_for('catat') }}"><span class="bul" style="background:var(--keluar-muda);color:var(--keluar)">{{ ikon('keluar') }}</span>
+    <span><b>Uang Keluar</b><small>beli pupuk, benih, obat, bayar buruh, pajak</small></span><span class="chev">{{ ikon('lanjut') }}</span></a>
+  <a href="{{ url_for('catat_panen') }}"><span class="bul" style="background:var(--mint-2);color:var(--masuk)">{{ ikon('masuk') }}</span>
+    <span><b>Panen &amp; Jual</b><small>hasil panen dan uang dari pengepul</small></span><span class="chev">{{ ikon('lanjut') }}</span></a>
 </div>
-<a class="baris catatan-lama" href="{{ url_for('catatan') }}">{{ ikon('riwayat') }}<span class="tumbuh"><b>Salah catat?</b><br><span class="kecil">Lihat, ubah, atau hapus catatan sebelumnya</span></span><span class="kecil">›</span></a>
-<style>
-  .ubin-link > span { display:flex; align-items:center; gap:16px; min-height:88px; padding:16px 18px; border-radius:20px; background:var(--permukaan); }
-  .ubin-link > span:hover { background: var(--daun-muda); }
-  .ubin-link svg { width:44px; height:44px; color:var(--daun); flex:none; }
-  .teks-ubin { display:flex; flex-direction:column; gap:2px; font-size:20px; }
-  .teks-ubin small { font-size:15px; color:var(--redup); font-weight:500; }
-  .catatan-lama { padding: 14px 18px; border-radius: 20px; border: 2px dashed var(--garis); }
-  .catatan-lama svg { width: 32px; height: 32px; color: var(--redup); flex: none; }
-</style>
+<div class="label">Lainnya</div>
+<div class="daftar">
+  <a href="{{ url_for('harga') }}"><span class="bul">{{ ikon('harga') }}</span><span><b>Harga hari ini</b><small>harga dari pengepul per kilo</small></span><span class="chev">{{ ikon('lanjut') }}</span></a>
+  <a href="{{ url_for('catat_jual') }}"><span class="bul">{{ ikon('masuk') }}</span><span><b>Jual hasil panen sebelumnya</b><small>panen sudah dicatat, baru dijual sekarang</small></span><span class="chev">{{ ikon('lanjut') }}</span></a>
+  <a href="{{ url_for('catatan') }}"><span class="bul">{{ ikon('riwayat') }}</span><span><b>Salah catat?</b><small>buka Riwayat untuk mengubah atau menghapus</small></span><span class="chev">{{ ikon('lanjut') }}</span></a>
+</div>
+</div>
 {% endblock %}

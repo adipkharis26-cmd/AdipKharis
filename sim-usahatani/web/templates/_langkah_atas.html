@@ -1,4 +1,5 @@
-<div class="atas-langkah">
-  <button type="button" class="kembali" data-kembali data-batal="{{ url_for('catat_menu') }}">‹ Kembali</button>
+{% from "_ikon.html" import ikon %}<div class="atas">
+  <button type="button" data-kembali data-batal="{{ batal|default(url_for('catat_menu')) }}" aria-label="Kembali">{{ ikon('kembali') }}</button>
+  <span>{{ judul_atas }}</span>
   <div class="titik-langkah" aria-hidden="true"></div>
 </div>

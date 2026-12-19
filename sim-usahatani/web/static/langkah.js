@@ -75,7 +75,7 @@
       i = Math.max(0, Math.min(k, langkah.length - 1));
       langkah.forEach(function (s, j) { s.classList.toggle('aktif', j === i); });
       if (titik) Array.prototype.forEach.call(titik.children, function (t, j) { t.classList.toggle('sudah', j <= i); });
-      if (kembali) kembali.textContent = i === 0 ? '‹ Batal' : '‹ Kembali';
+      if (kembali) kembali.setAttribute('aria-label', i === 0 ? 'Batal' : 'Kembali');
       perbaruiRingkasan();
       var fokus = langkah[i].querySelector('[data-fokus]');
       if (fokus) setTimeout(function () { fokus.focus(); }, 50);
@@ -102,6 +102,7 @@
         if (!src) return;
         if (src.type === 'radio') el.textContent = teksPilihan(nama);
         else if (src.hasAttribute('data-angka')) el.textContent = src.dataset.satuan === 'kilogram' ? (angka(src).toLocaleString('id-ID') + ' kg') : rupiah(angka(src));
+        else if (src.type === 'date') { var tb = src.parentNode.querySelector('.tanggal-baca'); el.textContent = tb ? tb.textContent : src.value; }
         else el.textContent = src.value;
       });
       var total = form.querySelector('[data-total]');
@@ -112,8 +113,8 @@
     }
     form.addEventListener('angka-berubah', perbaruiRingkasan);
 
-    // pilih ubin = otomatis lanjut
-    form.querySelectorAll('.ubin input[type=radio]').forEach(function (r) {
+    // pilih dari daftar bertanda data-maju = otomatis lanjut
+    form.querySelectorAll('[data-maju] input[type=radio], .ubin input[type=radio]').forEach(function (r) {
       r.addEventListener('change', function () {
         if (r.dataset.atur) { // mis. Pajak lahan -> otomatis "Semua lahan"
           r.dataset.atur.split(';').forEach(function (pasangan) {
@@ -121,7 +122,7 @@
             if (t) t.checked = true;
           });
         }
-        if (r.closest('.langkah') === langkah[i] && i < langkah.length - 1) setTimeout(function () { tampil(i + 1); }, 180);
+        if (r.closest('.langkah') === langkah[i] && i < langkah.length - 1 && cekLangkah()) setTimeout(function () { tampil(i + 1); }, 180);
       });
     });
     form.querySelectorAll('[data-lanjut]').forEach(function (b) {
@@ -157,6 +158,35 @@
       out.textContent = (s >= 0 ? 'Untung ' : 'Rugi ') + rupiah(Math.abs(s)) + ' setiap kg';
     }
     el.addEventListener('angka-berubah', segarkan); el.addEventListener('input', segarkan); segarkan();
+  });
+  // sembunyikan angka saldo (seperti aplikasi bank)
+  document.querySelectorAll('[data-tutup-saldo]').forEach(function (b) {
+    var kartu = b.closest('[data-saldo]');
+    if (localStorage.getItem('saldoTertutup') === '1') kartu.classList.add('tertutup');
+    b.addEventListener('click', function () {
+      kartu.classList.toggle('tertutup');
+      localStorage.setItem('saldoTertutup', kartu.classList.contains('tertutup') ? '1' : '0');
+    });
+  });
+  // Panen & Jual: harga per kg terisi otomatis dari harga hari ini tanaman yang dipilih
+  document.querySelectorAll('input[data-harga-awal]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      var h = document.querySelector('[name=harga]');
+      if (h && !h.dataset.diubah && Number(r.dataset.hargaAwal)) { h.value = r.dataset.hargaAwal; h.dispatchEvent(new Event('input')); }
+    });
+  });
+  var hg = document.querySelector('[name=harga]');
+  if (hg) hg.addEventListener('keydown', function () { hg.dataset.diubah = '1'; });
+  // Dijual sekarang? Belum = bagian harga disembunyikan
+  document.querySelectorAll('input[name=dijual]').forEach(function (r) {
+    function atur() {
+      var ya = document.querySelector('input[name=dijual][value=ya]:checked');
+      document.querySelectorAll('[data-bila-dijual]').forEach(function (el) { el.hidden = !ya; });
+      document.querySelectorAll('[data-bila-dijual] [data-wajib-jual]').forEach(function (el) {
+        if (ya) el.setAttribute('data-wajib', el.dataset.wajibJual); else el.removeAttribute('data-wajib');
+      });
+    }
+    r.addEventListener('change', atur); atur();
   });
   // tanggal dibaca dalam bahasa Indonesia, apa pun bahasa HP/browser (mis. "Senin, 14 Desember 2026")
   var HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];

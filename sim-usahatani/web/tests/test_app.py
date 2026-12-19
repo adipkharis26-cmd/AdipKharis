@@ -73,7 +73,7 @@ def test_login_gagal_dan_berhasil(klien):
     r = kirim(klien, "/login", {"username": "bapak", "password": "salah"}, follow_redirects=True)
     assert "salah" in r.get_data(as_text=True)
     r = masuk(klien)
-    assert "Harga pengepul hari ini" in r.get_data(as_text=True)
+    assert "musim ini" in r.get_data(as_text=True) and "Riwayat" in r.get_data(as_text=True)
 
 
 def test_admin_tidak_bisa_buka_halaman_pemilik(klien):
@@ -234,7 +234,8 @@ def test_hapus_catatan_dan_hak_akses(klien):
     masuk(klien, "bapak")
     kirim(klien, "/catat/panen", {"tanggal": "2026-11-28", "musim_id": "2", "kg": "100"})
     pid = _id_terakhir("panen")
-    assert "Hapus" in klien.get("/catatan").get_data(as_text=True)
+    assert "Panen jagung" in klien.get("/catatan").get_data(as_text=True)
+    assert "Hapus catatan" in klien.get(f"/catatan/panen/{pid}/ubah").get_data(as_text=True)
     kirim(klien, f"/catatan/panen/{pid}/hapus", {})
     import db
     assert db.connect().execute("SELECT 1 FROM panen WHERE id=?", (pid,)).fetchone() is None
@@ -286,3 +287,44 @@ def test_musim_selesai_dipisah_saat_catat_panen(klien):
     t = klien.get("/catat/panen").get_data(as_text=True)
     assert "Musim yang sudah selesai" in t
     assert t.index("musim sekarang") < t.index("Musim yang sudah selesai")
+
+
+# ---- tampilan baru Catat Tuai (acuan-sinkron.md)
+def test_panen_dan_jual_sekaligus(klien):
+    import db
+    masuk(klien)
+    r = kirim(klien, "/catat/panen", {"tanggal": "2026-12-10", "musim_id": "2", "kg": "500", "dijual": "ya", "harga": "5.000", "pengepul": "Pak Karto"},
+              follow_redirects=True)
+    t = r.get_data(as_text=True)
+    assert "Catatan tersimpan" in t and "+Rp2.500.000" in t
+    c = db.connect()
+    assert c.execute("SELECT COUNT(*) FROM panen WHERE kg=500").fetchone()[0] == 1
+    assert c.execute("SELECT COUNT(*) FROM penjualan WHERE kg=500 AND harga_per_kg=5000").fetchone()[0] == 1
+    r = kirim(klien, "/catat/panen", {"tanggal": "2026-12-10", "musim_id": "2", "kg": "300", "dijual": "ya", "harga": ""}, follow_redirects=True)
+    assert "belum lengkap" in r.get_data(as_text=True)          # dijual tanpa harga ditolak
+
+
+def test_tenaga_keluarga_otomatis_tidak_bayar_uang(klien):
+    import db
+    masuk(klien)
+    r = kirim(klien, "/catat", {"tanggal": "2026-12-10", "jenis": "Tenaga keluarga", "jumlah": "100.000", "tujuan": "2"}, follow_redirects=True)
+    t = r.get_data(as_text=True)
+    assert "Catatan tersimpan" in t and "Modal jagung musim ini sekarang" in t
+    b = db.connect().execute("SELECT sifat FROM biaya ORDER BY id DESC LIMIT 1").fetchone()
+    assert b["sifat"] == "diperhitungkan"
+
+
+def test_riwayat_seperti_mutasi_dan_filter_tanaman(klien):
+    masuk(klien)
+    t = klien.get("/catatan").get_data(as_text=True)
+    assert "−Rp" in t and "+Rp" in t
+    t = klien.get("/catatan?t=pisang").get_data(as_text=True)
+    assert "Panen padi" not in t and "Jual padi" not in t
+
+
+def test_laporan_per_tanaman_dan_kirim_wa(klien):
+    masuk(klien)
+    t = klien.get("/laporan?k=padi").get_data(as_text=True)
+    assert "Rp1.800.000" in t and "https://wa.me/?text=" in t and "Unduh PDF" in t
+    assert klien.get("/laporan?k=jagung").status_code == 200
+    assert klien.get("/?t=jagung").status_code == 200
