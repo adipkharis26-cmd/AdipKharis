@@ -44,7 +44,7 @@ Kalau dosen tanya *"kenapa dibagi T, bukan 12?"* → jawab: kalau dibagi 12, bia
 - **Admin** = yang menyiapkan sistem (akun & luas petak, jarang dipakai). **Pemilik Kebun** = yang memakai sehari-hari. Tidak ada garis generalisasi: tugas keduanya terpisah, jadi diagram mudah dibaca.
 - **Elips** = fungsi sistem. **Kotak besar** = batas sistem.
 - **«include»** = pasti dijalankan. Buka laporan → sistem **pasti** menghitung HPP & R/C.
-- **«extend»** = pilihan. Buka laporan → **boleh** dicetak, boleh tidak.
+- **«extend»** = pilihan. Buka laporan → **boleh** dibagikan (PDF/WhatsApp), boleh tidak. Buka Riwayat → **boleh** ubah atau hapus catatan.
 - Arah panah: include dari use case utama ke yang di-include; extend dari use case pilihan ke use case utama.
 
 ## 4b. Cara menjelaskan Activity Diagram
@@ -52,15 +52,15 @@ Kalau dosen tanya *"kenapa dibagi T, bukan 12?"* → jawab: kalau dibagi 12, bia
 - **Bulatan hitam** = mulai. **Bulatan hitam bercincin** = selesai.
 - **Kotak sudut bulat** = satu langkah/aksi. **Belah ketupat** = keputusan (Ya/Tidak).
 - **Lajur kiri** = yang dilakukan orang (Admin/Pemilik Kebun). **Lajur kanan** = yang dilakukan sistem.
-- Kenapa 4? → **Login** sebagai pintu masuk, lalu 3 diagram yang masing-masing menjawab **satu rumusan masalah**: (1) catat pengeluaran, (2) update harga harian, (3) laporan laba rugi. Use case lain alurnya mirip (isi formulir → simpan), jadi tidak perlu digambar semua.
-- Poin menarik untuk ditunjukkan: di activity harga harian, sistem **langsung membandingkan harga dengan HPP** dan memberi peringatan kalau harga di bawah modal — ini inti "manajemen"-nya.
+- Ada 13 diagram, satu per use case. Yang dibahas di BAB IV ada 5: **Masuk** sebagai pintu masuk, lalu diagram yang menjawab rumusan masalah: (1) Catat Uang Keluar dan Catat Panen dan Jual, (2) Isi Harga Hari Ini, (3) Lihat Laporan Untung Rugi. Delapan sisanya ada di Lampiran 2.
+- Poin menarik untuk ditunjukkan: di activity Isi Harga Hari Ini, sistem **langsung membandingkan harga dengan modal per kilo (HPP)** dan menampilkan untung atau rugi per kg — ini inti "manajemen"-nya. Di Catat Panen dan Jual, ada keputusan **"Dijual sekarang?"** sehingga panen dan jual cukup sekali catat.
 
 ## 4c. Cara menjelaskan desain antarmuka
 
 - **Responsif** = satu web, dua susunan: HP pakai menu bawah (mudah dijangkau jempol di lahan), komputer pakai menu samping dan beberapa kolom (enak untuk baca laporan).
-- **Prinsip desain:** satu angka penting dibuat besar, teks sesedikit mungkin, satu warna utama (hijau daun), status untung/rugi pakai pil hijau/cokelat.
-- **Menu dibuat empat saja:** Beranda, Catat, Laporan, Akun. *Catat Pengeluaran* ada di menu **Catat → Uang keluar**; *Update Harga Harian* ada di **Catat → Harga hari ini**. Istilah ilmiah diganti bahasa petani (pendapatan = untung, HPP = modal per kilo); istilah aslinya tetap ada di bagian "Istilah untuk laporan ilmiah" pada halaman Laporan.
-- **Font Plus Jakarta Sans** dibuat oleh desainer Indonesia — bisa disebut kalau ditanya alasan memilih font.
+- **Prinsip desain:** meniru aplikasi bank. Untung musim ini tampil besar seperti **saldo**, catatan tampil seperti **mutasi rekening**, setelah simpan muncul bukti seperti **struk transfer**. Warna hijau sawah #127A43, uang masuk hijau, uang keluar jingga tanah.
+- **Menu:** Beranda, Laporan, **(+) Catat** di tengah, Riwayat, Akun. (+) membuka Uang Keluar atau Panen & Jual; Harga hari ini dari tombol Harga di Beranda; ubah/hapus dari Riwayat. Istilah ilmiah diganti bahasa petani (pendapatan = untung, HPP = modal per kilo); istilah aslinya tetap ada di bagian "Istilah untuk laporan ilmiah" pada halaman Laporan.
+- **Font Inter** dibuat khusus untuk layar sehingga angka tetap jelas di HP — bisa disebut kalau ditanya alasan memilih font.
 - **Angka di desain konsisten:** Rp8.040.000 − Rp6.240.000 = Rp1.800.000; HPP = 6.240.000 ÷ 1.200 kg = Rp5.200; R/C = 1,29 (angka ilustrasi).
 
 ## 5. Pertanyaan dosen yang mungkin muncul + jawaban

@@ -34,7 +34,7 @@ Proyek ini merancang dan membuat purwarupa web responsif untuk mencatat dan mela
 
 1. Pencatatan biaya dan pendapatan per komoditas dan per musim tanam.
 2. Pencatatan harga panen harian dari pengepul.
-3. Laporan untung rugi per komoditas dan per musim, termasuk penutupan musim.
+3. Laporan untung rugi per komoditas dan per musim, termasuk penutupan musim serta berbagi laporan dalam bentuk PDF atau lewat WhatsApp.
 4. Pengelolaan pengguna dengan dua peran, yaitu Admin dan Pemilik Kebun.
 5. Tampilan yang nyaman dipakai di ponsel, dengan huruf dan tombol besar serta istilah sehari-hari petani.
 

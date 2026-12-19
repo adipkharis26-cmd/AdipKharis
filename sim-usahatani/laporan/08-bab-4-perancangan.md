@@ -4,7 +4,7 @@ Sistem yang dirancang dalam penelitian ini diberi nama *Catat Tuai*. Kata *tuai*
 
 ## 4.1 Diagram Use Case
 
-Use case diagram dipakai untuk menunjukkan siapa yang memakai sistem dan apa saja yang bisa mereka lakukan. Ada dua pengguna (aktor), yaitu Admin dan Pemilik Kebun. Tugas keduanya dipisah supaya jelas, sehingga diagramnya juga dibuat sendiri-sendiri. Dengan pembagian ini, menu yang dilihat pemilik menjadi sedikit dan mudah dimengerti.
+*Use case diagram* dipakai untuk menunjukkan siapa yang memakai sistem dan apa saja yang bisa mereka lakukan. Ada dua pengguna (aktor), yaitu Admin dan Pemilik Kebun. Tugas keduanya dipisah supaya jelas, sehingga diagramnya juga dibuat sendiri-sendiri. Kotak batas sistem pada kedua diagram diberi label *Catat Tuai*, dan nama setiap *use case* dibuat sama dengan nama tombol atau menu di web agar mudah dicocokkan.
 
 ### 4.1.1 Use Case Admin
 
@@ -12,135 +12,152 @@ Admin hanya menyiapkan sistem, yaitu mengurus akun dan data luas petak. Admin ti
 
 ::gambar assets/02-use-case-admin.png | Gambar 4.1 Use Case Diagram Admin
 
-Penjelasan use case Admin:
+Penjelasan *use case* Admin:
 
-1. **Login.** Admin masuk ke sistem dengan nama pengguna dan kata sandi. Menu yang muncul sesuai dengan perannya.
-2. **Kelola Pengguna.** Admin menambah akun Pemilik Kebun dan menghapus akun yang tidak dipakai lagi. Catatan dari akun yang dihapus tetap tersimpan.
+1. **Masuk.** Admin masuk ke sistem dengan nama pengguna dan kata sandi, lalu sistem membuka menu Pengguna.
+2. **Kelola Pengguna.** Admin menambah akun Pemilik Kebun dan menghapus akun yang tidak dipakai lagi.
 3. **Kelola Petak Lahan.** Admin mengisi luas petak utama dan petak pisang. Luas ini dipakai untuk membagi biaya yang dipakai bersama.
 
 ### 4.1.2 Use Case Pemilik Kebun
 
-Pemilik Kebun mengerjakan pekerjaan sehari-hari di kebun, dari mencatat sampai membaca laporan untung rugi.
+Pemilik Kebun mengerjakan pekerjaan sehari-hari di kebun, dari mencatat sampai membaca dan membagikan laporan untung rugi.
 
 ::gambar assets/02-use-case-pemilik.png | Gambar 4.2 Use Case Diagram Pemilik Kebun
 
-Penjelasan use case Pemilik Kebun:
+Penjelasan *use case* Pemilik Kebun:
 
-1. **Login.** Pemilik masuk ke sistem dengan nama pengguna dan kata sandi.
-2. **Catat Pengeluaran.** Mencatat uang yang keluar, misalnya untuk benih, pupuk, obat, dan upah buruh. Biaya ditandai dibayar uang atau tenaga sendiri, lalu dikaitkan ke satu tanaman atau ke seluruh lahan.
-3. **Catat Hasil Panen.** Mencatat berapa kilogram yang dipanen dari suatu tanaman.
-4. **Catat Penjualan ke Pengepul.** Mencatat berapa kilogram yang dijual, harganya per kilogram, dan nama pengepulnya.
-5. **Update Harga Harian.** Mengisi harga dari pengepul pada hari itu untuk tiap tanaman.
-6. **Kelola Musim Tanam.** Memulai musim tanam baru (padi atau jagung) dan menutupnya setelah panen selesai.
-7. **Lihat Dashboard.** Melihat ringkasan biaya musim ini, harga hari ini, dan perbandingannya dengan biaya produksi per kilogram.
-8. **Lihat Laporan Laba Rugi.** Melihat hasil jual, biaya, untung, dan biaya produksi per kilogram untuk tiap tanaman atau musim.
-9. **Hitung Biaya dan Untung Otomatis** (include). Perhitungan yang selalu berjalan ketika dashboard atau laporan dibuka, memakai rumus (2.1)–(2.8).
-10. **Cetak Laporan** (extend). Pilihan tambahan untuk mengunduh laporan dalam bentuk PDF.
-11. **Ubah Catatan** (extend). Pilihan tambahan untuk memperbaiki catatan yang salah. Formulir sudah berisi data lama, dan laporan dihitung ulang setelah disimpan.
-12. **Hapus Catatan** (extend). Pilihan tambahan untuk membuang catatan yang salah setelah pemilik menyetujui konfirmasi. Laporan dihitung ulang setelah itu.
+1. **Masuk.** Pemilik masuk ke sistem dengan nama pengguna dan kata sandi, lalu sistem membuka Beranda.
+2. **Catat Uang Keluar.** Mencatat uang yang keluar, misalnya untuk pupuk, benih, obat hama, dan upah buruh, untuk satu tanaman atau untuk semua lahan. Jenis Tenaga keluarga otomatis dicatat sebagai biaya yang tidak dibayar dengan uang (biaya diperhitungkan).
+3. **Catat Panen dan Jual.** Mencatat berapa kilogram yang dipanen. Bila hasilnya langsung dijual, harga per kilogram dan nama pembeli diisi pada langkah yang sama.
+4. **Isi Harga Hari Ini.** Mengisi harga dari pengepul pada hari itu untuk tanaman yang harganya berubah.
+5. **Kelola Musim Tanam.** Membuka musim tanam baru dan menutupnya setelah panen selesai.
+6. **Lihat Beranda.** Melihat untung atau rugi musim ini seperti saldo rekening, ditambah uang masuk, modal, harga hari ini, dan riwayat terakhir.
+7. **Lihat Laporan Untung Rugi.** Melihat uang masuk, modal, untung bersih, modal per kilo, dan rinciannya untuk tiap tanaman dan musim.
+8. **Lihat Riwayat.** Melihat semua catatan yang diurutkan per tanggal, seperti mutasi rekening.
+9. **Hitung Untung Rugi Otomatis** («*include*»). Perhitungan yang selalu berjalan ketika Beranda atau Laporan dibuka, memakai rumus (2.1) sampai (2.8).
+10. **Bagikan Laporan** («*extend*»). Pilihan tambahan di halaman Laporan untuk mengunduh laporan sebagai PDF atau mengirim ringkasannya lewat WhatsApp.
+11. **Ubah Catatan** («*extend*»). Pilihan tambahan di Riwayat untuk memperbaiki catatan yang salah. Formulir sudah berisi data lama, dan untung rugi dihitung ulang setelah disimpan.
+12. **Hapus Catatan** («*extend*»). Pilihan tambahan di Riwayat untuk membuang catatan yang salah setelah pemilik menyetujui pertanyaan konfirmasi.
 
 ## 4.2 Diagram Activity
 
-Activity diagram memperlihatkan alur kerja di dalam sebuah use case secara berurutan, dari tindakan pengguna hingga tanggapan sistem. Setiap diagram dibagi menjadi dua lajur: lajur kiri berisi kegiatan pengguna, sedangkan lajur kanan berisi proses yang dijalankan sistem. Setiap use case pada Gambar 4.2 dan 4.2 memiliki satu activity diagram, sehingga ada tiga belas diagram. Empat yang utama dibahas di bawah ini. Use case Hitung Biaya dan Untung Otomatis tidak digambar tersendiri karena prosesnya sudah tampak di dalam diagram Lihat Dashboard dan Lihat Laporan Laba Rugi.
+*Activity diagram* memperlihatkan alur kerja di dalam sebuah *use case* secara berurutan, dari tindakan pengguna hingga tanggapan sistem. Setiap diagram dibagi menjadi dua lajur: lajur kiri berisi kegiatan pengguna, sedangkan lajur kanan berisi proses yang dijalankan sistem. Ada tiga belas *activity diagram*, yaitu satu untuk setiap *use case* pada Gambar 4.1 dan Gambar 4.2. *Use case* Hitung Untung Rugi Otomatis tidak digambar tersendiri karena prosesnya sudah tampak di dalam diagram Lihat Beranda dan Lihat Laporan Untung Rugi. Lima diagram utama dibahas di bawah ini.
 
-### 4.2.1 Activity Diagram Login
+### 4.2.1 Activity Diagram Masuk
 
-Login menjadi langkah awal sebelum pengguna dapat memakai fungsi lain di dalam sistem.
+Masuk menjadi langkah awal sebelum pengguna dapat memakai fungsi lain di dalam sistem.
 
-::gambar assets/06-activity-login.png | Gambar 4.3 Activity Diagram Login
+::gambar assets/act-01-masuk.png | Gambar 4.3 Activity Diagram Masuk
 
-Pengguna membuka halaman login lalu memasukkan nama pengguna dan kata sandi. Sistem mencocokkan data tersebut dengan data yang tersimpan. Bila tidak cocok, sistem memberi tahu bahwa login gagal dan pengguna diminta mengisi ulang. Bila cocok, sistem membuka dashboard yang menunya disesuaikan dengan peran pengguna, yaitu Admin atau Pemilik Kebun.
+Pengguna membuka halaman Masuk lalu mengisi nama pengguna dan kata sandi. Sistem mencocokkan data tersebut dengan data yang tersimpan. Bila tidak cocok, sistem memberi tahu bahwa nama pengguna atau kata sandi salah dan pengguna diminta mengisi ulang. Bila cocok, sistem membuka halaman awal sesuai peran, yaitu Beranda untuk Pemilik Kebun dan menu Pengguna untuk Admin.
 
-### 4.2.2 Activity Diagram Catat Pengeluaran
+### 4.2.2 Activity Diagram Catat Uang Keluar
 
 Diagram ini menjawab rumusan masalah pertama tentang pencatatan transaksi per komoditas dan per musim tanam.
 
-::gambar assets/03-activity-catat-pengeluaran.png | Gambar 4.4 Activity Diagram Catat Pengeluaran
+::gambar assets/act-03-catat-uang-keluar.png | Gambar 4.4 Activity Diagram Catat Uang Keluar
 
-Alur dimulai ketika pemilik memilih menu Catat Pengeluaran dan sistem menyiapkan formulir isian. Pemilik kemudian melengkapi tanggal, jenis biaya, nominal, sifat biaya (tunai atau diperhitungkan), serta tujuan pembebanannya, yakni musim tanam, petak pisang, atau biaya bersama. Saat tombol Simpan ditekan, sistem memeriksa apakah semua isian sudah terisi. Isian yang belum lengkap membuat sistem menampilkan pemberitahuan dan pemilik kembali ke formulir, sedangkan isian yang lengkap langsung disimpan lalu sistem menampilkan pesan berhasil.
+Pemilik menekan tombol (+) lalu memilih Uang Keluar, kemudian sistem menampilkan pilihan tanaman dan jenis biaya. Pemilik memilih tanaman dan jenis biaya, lalu mengisi jumlah rupiah dan tanggal. Sistem menampilkan ringkasan agar pemilik dapat memeriksa isiannya sebelum menekan Simpan. Bila isian belum lengkap, sistem menampilkan pesan dan pemilik kembali mengisi jumlah. Bila lengkap, sistem menyimpan catatan. Jenis Tenaga keluarga otomatis dicatat sebagai biaya yang tidak dibayar dengan uang, sehingga pemilik tidak perlu memilih sifat biaya sendiri. Terakhir, sistem menampilkan bukti tersimpan beserta modal tanaman yang terbaru.
 
-### 4.2.3 Activity Diagram Update Harga Harian
+### 4.2.3 Activity Diagram Catat Panen dan Jual
+
+Diagram ini juga menjawab rumusan masalah pertama, khususnya pencatatan hasil panen dan penjualan.
+
+::gambar assets/act-04-catat-panen-jual.png | Gambar 4.5 Activity Diagram Catat Panen dan Jual
+
+Pemilik menekan tombol (+) lalu memilih Panen & Jual, kemudian memilih tanaman dan mengisi berat panen serta tanggal. Pemilik lalu menjawab apakah hasil panen dijual sekarang. Bila ya, pemilik mengisi harga per kilogram, yang sudah terisi dengan harga hari ini, dan nama pembeli. Bila belum, langkah harga dilewati. Sistem menampilkan ringkasan, pemilik menekan Simpan, dan sistem memeriksa kelengkapan isian. Isian yang lengkap disimpan sebagai catatan panen, ditambah catatan penjualan bila dijual, lalu sistem menampilkan bukti tersimpan beserta modal per kilo yang terbaru.
+
+### 4.2.4 Activity Diagram Isi Harga Hari Ini
 
 Diagram ini menjawab rumusan masalah kedua tentang pencatatan harga jual harian sebagai acuan nilai jual.
 
-::gambar assets/04-activity-update-harga.png | Gambar 4.5 Activity Diagram Update Harga Harian
+::gambar assets/act-05-isi-harga.png | Gambar 4.6 Activity Diagram Isi Harga Hari Ini
 
-Pemilik membuka menu Catat lalu memilih Harga hari ini, kemudian sistem memperlihatkan harga terakhir yang tercatat untuk padi, jagung, dan pisang. Pemilik memasukkan harga yang diperoleh dari pengepul pada hari itu kemudian menyimpannya. Sistem merekam harga tersebut bersama tanggalnya dan menghitung selisihnya terhadap HPP menggunakan rumus (2.7). Apabila harga berada di atas HPP, sistem menampilkan besar keuntungan per kilogram; apabila berada di bawahnya, sistem memberikan peringatan bahwa harga belum menutup modal.
+Pemilik menekan tombol Harga di Beranda, lalu sistem menampilkan harga terakhir dan modal per kilo untuk padi, jagung, dan pisang. Pemilik mengisi harga per kilogram hanya untuk tanaman yang harganya berubah, memilih tanggal, lalu menekan Simpan harga. Bila belum ada harga yang diisi, sistem menampilkan pesan. Bila ada, sistem menyimpan harga beserta tanggalnya, lalu menampilkan untung atau rugi per kilogram dibandingkan modal per kilo dengan rumus (2.7).
 
-### 4.2.4 Activity Diagram Lihat Laporan Laba Rugi
+### 4.2.5 Activity Diagram Lihat Laporan Untung Rugi
 
-Diagram ini menjawab rumusan masalah ketiga tentang penyajian HPP, pendapatan, R/C *ratio*, dan laporan laba rugi.
+Diagram ini menjawab rumusan masalah ketiga tentang penyajian HPP, pendapatan, R/C *ratio*, dan laporan untung rugi.
 
-::gambar assets/05-activity-laporan-laba-rugi.png | Gambar 4.6 Activity Diagram Lihat Laporan Laba Rugi
+::gambar assets/act-06-lihat-laporan.png | Gambar 4.7 Activity Diagram Lihat Laporan Untung Rugi
 
-Pemilik memilih menu Laporan dan menentukan komoditas serta periode yang ingin dilihat. Sistem lalu mengumpulkan data pengeluaran, panen, dan penjualan pada periode itu, membagi biaya bersama dengan rumus (2.8), serta menghitung TC, TR, pendapatan, R/C *ratio*, dan HPP. Hasil perhitungan ditampilkan dalam bentuk laporan laba rugi. Pemilik dapat memilih untuk mencetak laporan, sehingga sistem membuat file PDF untuk diunduh, atau langsung mengakhiri proses tanpa mencetak.
+Pemilik membuka menu Laporan lalu memilih tanaman dan musim. Sistem mengambil catatan biaya, panen, dan penjualan pada musim itu, membagi biaya bersama dengan rumus (2.8), lalu menghitung biaya total, penerimaan, pendapatan, R/C *ratio*, HPP, dan titik impas dengan rumus (2.1) sampai (2.7). Hasilnya ditampilkan sebagai untung bersih, modal per kilo, dan rincian biaya.
 
-Sembilan use case lainnya memiliki alur yang lebih sederhana. Diagramnya disajikan pada Lampiran 2 agar bab ini tetap ringkas, dan seluruhnya juga tersedia dalam satu berkas draw.io. Ringkasan alurnya:
+Delapan *use case* lainnya memiliki alur yang lebih sederhana. Diagramnya disajikan pada Lampiran 2 agar bab ini tetap ringkas, dan seluruhnya juga tersedia dalam satu berkas draw.io. Ringkasan alurnya adalah sebagai berikut:
 
-1. **Kelola Pengguna (L2.1).** Admin membuka menu, mengisi akun baru atau memilih akun yang dihapus, sistem memeriksa lalu menyimpan.
-2. **Kelola Petak Lahan (L2.2).** Admin mengisi luas petak, sistem memeriksa angkanya lalu menyimpan.
-3. **Catat Hasil Panen (L2.3).** Pemilik memilih tanaman, mengisi kilogram dan tanggal, sistem memeriksa lalu menyimpan.
-4. **Catat Penjualan ke Pengepul (L2.4).** Sama dengan catat panen, ditambah harga per kilogram dan nama pengepul.
-5. **Kelola Musim Tanam (L2.5).** Pemilik memulai musim baru atau menutup musim yang selesai, sistem memeriksa lalu menyimpan.
-6. **Lihat Dashboard (L2.6).** Sistem mengambil data, menghitung biaya dan untung otomatis, lalu menampilkan ringkasan.
-7. **Cetak Laporan (L2.7).** Pemilik menekan Cetak, sistem membuat berkas PDF untuk diunduh.
-8. **Ubah Catatan (L2.8).** Pemilik memilih catatan, memperbaiki isian di formulir yang sudah terisi, sistem menyimpan dan menghitung ulang laporan.
-9. **Hapus Catatan (L2.9).** Pemilik memilih catatan, sistem meminta konfirmasi, bila setuju catatan dihapus dan laporan dihitung ulang.
+1. **Lihat Beranda (L2.1).** Sistem mengambil catatan musim yang berjalan, menghitung untung rugi otomatis, lalu menampilkan ringkasannya. Pemilik dapat memilih tab tanaman.
+2. **Bagikan Laporan (L2.2).** Pemilik memilih Kirim WA, sehingga sistem membuka WhatsApp berisi ringkasan laporan, atau Unduh PDF, sehingga sistem menampilkan laporan siap cetak untuk disimpan sebagai PDF.
+3. **Lihat Riwayat (L2.3).** Sistem menampilkan semua catatan per tanggal, dan pemilik dapat memilih tab tanaman.
+4. **Ubah Catatan (L2.4).** Pemilik menekan catatan di Riwayat, memperbaiki isian di formulir yang sudah terisi, lalu sistem menyimpan dan menghitung ulang untung rugi.
+5. **Hapus Catatan (L2.5).** Pemilik menekan Hapus catatan, sistem meminta konfirmasi, dan bila disetujui catatan dihapus lalu untung rugi dihitung ulang.
+6. **Kelola Musim Tanam (L2.6).** Pemilik membuka musim baru atau menutup musim yang selesai, lalu sistem memeriksa dan menyimpannya.
+7. **Kelola Pengguna (L2.7).** Admin mengisi akun baru atau memilih akun yang dihapus, lalu sistem memeriksa dan menyimpannya.
+8. **Kelola Petak Lahan (L2.8).** Admin mengisi luas petak, lalu sistem memeriksa angkanya dan menyimpannya.
 
 ## 4.3 Tampilan Antarmuka Pengguna
 
-Antarmuka dirancang di Figma sebagai web responsif, yaitu satu rancangan yang menyesuaikan diri dengan dua ukuran layar. Pada HP (360 piksel), isi disusun dalam satu kolom dengan menu di bagian bawah agar mudah dijangkau ibu jari saat mencatat di lahan. Pada komputer (1280 piksel), menu berpindah ke sisi kiri dan isi dibagi menjadi beberapa kolom sehingga ringkasan dan tabel dapat dibaca sekaligus. Gaya visual dibuat sederhana: latar abu kehijauan, kartu putih bersudut bulat, satu warna utama hijau daun, huruf Plus Jakarta Sans, serta label status berbentuk pil berwarna hijau untuk harga di atas modal dan cokelat untuk harga di bawah modal. Rancangan Figma tersebut kemudian diwujudkan menjadi prototipe web, dan gambar pada subbab ini diambil langsung dari prototipe itu. Setiap gambar menampilkan versi komputer di kiri dan versi HP di kanan.
+Antarmuka dirancang di Figma sebagai web responsif, yaitu satu rancangan yang menyesuaikan diri dengan dua ukuran layar. Pada HP, isi disusun dalam satu kolom dengan menu di bagian bawah agar mudah dijangkau ibu jari saat mencatat di lahan. Pada komputer, menu berpindah ke sisi kiri dan isi dibagi menjadi dua kolom sehingga ringkasan dan rincian dapat dibaca sekaligus. Rancangan Figma tersebut kemudian diwujudkan menjadi purwarupa web, dan gambar pada subbab ini diambil langsung dari purwarupa itu. Gambar satu halaman menampilkan versi komputer di kiri dan versi HP di kanan, sedangkan gambar alur pencatatan menampilkan beberapa layar HP secara berurutan.
 
-Agar mudah dipakai oleh pemilik yang tidak terbiasa dengan aplikasi, menu utama dibatasi menjadi empat, yaitu Beranda, Catat, Laporan, dan Akun. Semua kegiatan mencatat dikumpulkan di menu Catat, termasuk use case Update Harga Harian yang tampil sebagai pilihan Harga hari ini. Istilah ilmiah juga diganti dengan bahasa sehari-hari petani, misalnya pendapatan ditulis sebagai untung dan HPP ditulis sebagai modal per kilo.
+Gaya tampilan meniru aplikasi bank di ponsel yang sudah akrab bagi banyak orang. Angka utama di Beranda, yaitu untung atau rugi musim ini, ditampilkan besar seperti saldo rekening, dan daftar catatan ditampilkan seperti mutasi rekening. Warna utama adalah hijau sawah (#127A43) di atas latar putih kehijauan, uang masuk ditulis hijau, dan uang keluar ditulis jingga tanah (#C2410C). Huruf yang dipakai adalah Inter, dan ikon dibuat berupa garis sederhana, termasuk ikon khusus padi, jagung, dan pisang. Menu pemilik dibatasi menjadi Beranda, Laporan, Riwayat, dan Akun, ditambah tombol (+) Catat di tengah. Istilah ilmiah diganti dengan bahasa sehari-hari petani, misalnya pendapatan ditulis untung, biaya total ditulis modal, dan HPP ditulis modal per kilo.
 
-### 4.3.1 Halaman Login
+### 4.3.1 Halaman Masuk
 
-::gambar assets/07-ui-login.png | Gambar 4.7 Tampilan Halaman Login
+::gambar assets/ui-01-masuk.png | Gambar 4.8 Tampilan Halaman Masuk
 
-Halaman login hanya memuat logo, nama sistem (*Catat Tuai*), dua isian, dan tombol Masuk agar pengguna langsung tahu apa yang harus dilakukan.
+Halaman Masuk hanya memuat logo, nama sistem (*Catat Tuai*), dua isian, dan tombol Masuk agar pengguna langsung tahu apa yang harus dilakukan.
 
-### 4.3.2 Halaman Dashboard
+### 4.3.2 Halaman Beranda
 
-::gambar assets/08-ui-dashboard.png | Gambar 4.8 Tampilan Halaman Dashboard
+::gambar assets/ui-02-beranda.png | Gambar 4.9 Tampilan Halaman Beranda
 
-Beranda dibuka dengan sapaan dan tanggal hari ini. Kartu hijau memperlihatkan untung musim yang lalu, jumlah panen, dan modal per kilo, disertai tautan ke laporan. Di sebelahnya terdapat tombol Catat yang besar dan kartu musim yang sedang berjalan beserta modal yang sudah keluar. Bagian bawah memuat harga pengepul hari ini untuk tiap tanaman dengan label Untung atau Rugi per kilogram. Jika harga hari ini belum diisi, sistem menampilkan pengingat. Bagi pengguna baru, Beranda juga menampilkan tiga langkah awal: membuka musim tanam, mencatat uang keluar pertama, dan mengisi harga.
+Beranda dibuka dengan sapaan dan tab tanaman (Semua, Padi, Jagung, Pisang). Kartu hijau muda menampilkan untung atau rugi musim ini sebagai angka utama, disertai uang masuk dan modal. Angka tersebut dapat disembunyikan dengan ikon mata. Di bawahnya ada empat tombol cepat, yaitu Uang Keluar, Panen & Jual, Harga, dan Laporan, lalu pengingat harga hari ini dan riwayat catatan terakhir. Pada komputer, Beranda juga menampilkan untung per tanaman.
 
-### 4.3.3 Halaman Catat Pengeluaran
+### 4.3.3 Halaman Catat Uang Keluar
 
-::gambar assets/09-ui-catat-pengeluaran.png | Gambar 4.9 Tampilan Halaman Catat Pengeluaran
+::gambar assets/ui-03-catat-uang-keluar.png | Gambar 4.10 Tampilan Alur Catat Uang Keluar
 
-Pencatatan dibuat satu pertanyaan per layar. Langkah pertama menanyakan untuk apa uangnya, dan pemilik cukup menekan salah satu kotak bergambar, misalnya Benih, Pupuk, atau Tenaga sendiri. Langkah berikutnya menanyakan jumlah rupiah, cara pembayaran, tanaman yang dibiayai, dan tanggal. Tautan Salah catat? di bagian bawah membawa pemilik ke catatan sebelumnya bila ada data yang perlu diperbaiki.
+Pencatatan dibuat bertahap dengan garis kemajuan di bagian atas. Layar pertama menanyakan tanaman dan untuk apa uangnya, dan pemilik cukup menekan salah satu pilihan berikon. Layar kedua menanyakan jumlah rupiah dengan tombol cepat (+10 rb, +50 rb, dan seterusnya) serta tanggal. Layar ketiga menampilkan ringkasan untuk diperiksa sebelum disimpan. Setelah disimpan, sistem menampilkan bukti seperti struk transfer, lengkap dengan modal tanaman yang terbaru.
 
-### 4.3.4 Halaman Update Harga Harian
+### 4.3.4 Halaman Catat Panen dan Jual
 
-::gambar assets/10-ui-harga-harian.png | Gambar 4.10 Tampilan Halaman Update Harga Harian
+::gambar assets/ui-04-catat-panen-jual.png | Gambar 4.11 Tampilan Alur Catat Panen dan Jual
 
-Halaman ini dibuka dari menu Catat. Pemilik lebih dulu memilih tanggal (hari ini, kemarin, atau tanggal lain), lalu mengisi harga per kilogram untuk tiap tanaman. Harga terakhir ditampilkan sebagai pembanding. Selama pemilik mengetik, label di bawah kotak harga langsung berubah menjadi Untung atau Rugi per kilogram dibandingkan modal per kilo. Riwayat harga hari-hari sebelumnya dapat dibuka di bagian bawah.
+Panen dan penjualan dicatat dalam satu alur. Setelah memilih tanaman, pemilik mengisi berat panen lalu menjawab apakah hasilnya dijual sekarang. Bila dijual, harga per kilogram sudah terisi dengan harga hari ini dan sistem langsung menghitung uang yang diterima. Bukti tersimpan menampilkan uang masuk dan modal per kilo yang terbaru.
 
-### 4.3.5 Halaman Laporan Laba Rugi
+### 4.3.5 Halaman Harga Hari Ini
 
-::gambar assets/11-ui-laporan.png | Gambar 4.11 Tampilan Halaman Laporan Laba Rugi
+::gambar assets/ui-05-isi-harga.png | Gambar 4.12 Tampilan Halaman Harga Hari Ini
 
-Laporan dibuka dengan untung musim ini dan status kelayakan. R/C *ratio* disampaikan dalam kalimat sehari-hari, misalnya "setiap Rp100 modal kembali jadi Rp129". Di bawahnya terdapat tiga angka utama, yaitu uang masuk dari penjualan, modal yang keluar, dan modal per kilo, lalu rincian biaya dan batang yang menunjukkan untuk apa saja modal dipakai. Istilah ilmiah (TR, TC, π, R/C, HPP, dan BEP) tetap tersedia pada bagian yang dapat dibuka untuk keperluan laporan ilmiah. Tombol Unduh PDF dipakai untuk mencetak laporan.
+Halaman ini dibuka dari tombol Harga di Beranda. Setiap tanaman menampilkan harga terakhir, modal per kilo, dan keterangan untung atau rugi setiap kilogram. Pemilik cukup mengisi harga tanaman yang berubah, memilih tanggal, lalu menekan Simpan harga. Riwayat harga sebelumnya ditampilkan di bagian bawah.
 
-### 4.3.6 Halaman Catatan Sebelumnya, Ubah, dan Hapus
+### 4.3.6 Halaman Laporan Untung Rugi
 
-Halaman Catatan Sebelumnya dibuka dari menu Catat melalui pilihan Salah catat?. Catatan dikelompokkan menjadi uang keluar, hasil panen, hasil dijual, dan harga. Setiap catatan memiliki tombol Ubah dan Hapus. Pada HP, kedua tombol diletakkan di bawah teks catatan agar tidak berdesakan.
+::gambar assets/ui-06-laporan.png | Gambar 4.13 Tampilan Halaman Laporan Untung Rugi
 
-::gambar assets/12-ui-catatan-sebelumnya.png | Gambar 4.12 Tampilan Halaman Catatan Sebelumnya
+Laporan dibuka dengan tab tanaman dan pilihan musim. Kartu utama menampilkan untung bersih dan status kelayakan, sedangkan R/C *ratio* disampaikan dalam kalimat sehari-hari, misalnya "setiap Rp100 modal kembali jadi Rp129". Di bawahnya terdapat uang masuk, modal, modal per kilo, hasil panen, dan batang yang menunjukkan untuk apa saja modal dipakai. Bagian Rinciannya memuat perhitungan lengkap, termasuk bagian pajak dan biaya bersama serta panen minimal supaya tidak rugi. Istilah ilmiah (TR, TC, π, R/C, HPP, dan BEP) tersedia pada bagian yang dapat dibuka. Tombol Unduh PDF dan Kirim WA dipakai untuk membagikan laporan.
 
-Tombol Ubah membuka formulir yang sudah berisi data lama, lengkap dengan keterangan isi catatan saat ini. Pemilik cukup memperbaiki bagian yang salah lalu menekan Simpan perubahan.
+### 4.3.7 Halaman Riwayat
 
-::gambar assets/13-ui-ubah-catatan.png | Gambar 4.13 Tampilan Halaman Ubah Catatan
+::gambar assets/ui-07-riwayat.png | Gambar 4.14 Tampilan Halaman Riwayat
 
-Tombol Hapus lebih dulu menampilkan kotak konfirmasi yang menyebutkan catatan yang akan dihapus, agar catatan tidak hilang karena salah tekan. Setelah pemilik memilih Ya, hapus, laporan dihitung ulang.
+Riwayat menampilkan semua catatan yang dikelompokkan per tanggal seperti mutasi rekening. Uang keluar ditulis dengan tanda minus berwarna jingga, sedangkan uang masuk ditulis dengan tanda plus berwarna hijau. Tab tanaman di bagian atas dipakai untuk menyaring catatan.
 
-::gambar assets/14-ui-hapus-catatan.png | Gambar 4.14 Tampilan Konfirmasi Hapus Catatan
+### 4.3.8 Halaman Ubah dan Hapus Catatan
 
-### 4.3.7 Halaman Catat Hasil Dijual
+::gambar assets/ui-08-ubah-hapus.png | Gambar 4.15 Tampilan Halaman Ubah dan Hapus Catatan
 
-Halaman ini dipakai mencatat penjualan ke pengepul. Jumlah kilogram dan harga per kilogram diisi, lalu sistem langsung menampilkan total uang yang diterima.
+Catatan di Riwayat yang diketuk akan membuka formulir Ubah catatan yang sudah berisi data lama, lengkap dengan keterangan isi catatan saat ini. Tombol Hapus catatan lebih dulu menampilkan kotak konfirmasi yang menyebutkan catatan yang akan dihapus, agar catatan tidak hilang karena salah tekan.
 
-::gambar assets/15-ui-catat-dijual.png | Gambar 4.15 Tampilan Halaman Catat Hasil Dijual
+### 4.3.9 Halaman Musim Tanam
 
-Layar lain untuk use case yang tersisa, misalnya Catat Hasil Panen, Kelola Musim Tanam, Kelola Pengguna, Kelola Petak Lahan, dan Cetak Laporan, dibuat dengan gaya yang sama dan tersedia pada prototipe web maupun berkas Figma.
+::gambar assets/ui-09-musim.png | Gambar 4.16 Tampilan Halaman Musim Tanam
+
+Halaman ini dibuka dari menu Akun. Bagian atas menampilkan daftar musim beserta statusnya, sedangkan bagian bawah dipakai untuk membuka musim baru dengan memilih tanaman, petak, dan tanggal mulai.
+
+### 4.3.10 Halaman Admin
+
+::gambar assets/ui-10-pengguna.png | Gambar 4.17 Tampilan Halaman Kelola Pengguna
+
+::gambar assets/ui-11-petak.png | Gambar 4.18 Tampilan Halaman Kelola Petak Lahan
+
+Admin hanya memiliki menu Pengguna, Petak, dan Akun. Halaman Kelola Pengguna dipakai untuk menambah dan menghapus akun Pemilik Kebun, sedangkan halaman Kelola Petak Lahan dipakai untuk mengisi luas petak utama dan petak pisang.

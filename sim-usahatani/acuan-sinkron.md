@@ -63,10 +63,13 @@ Dokumen ini adalah **satu-satunya acuan** nama, menu, alur, dan istilah. Web, *u
 | 6 | Lihat Laporan Untung Rugi | Menu Laporan | Lihat Laporan Untung Rugi |
 | 7 | Bagikan Laporan (PDF atau WhatsApp) | Laporan → Unduh PDF / Kirim ke WhatsApp | Bagikan Laporan |
 | 8 | Ubah Catatan | Riwayat → pilih catatan → Ubah | Ubah Catatan |
-| 9 | Hapus Catatan | Riwayat → pilih catatan → Hapus | Hapus Catatan |
+| 9 | Hapus Catatan | Riwayat → pilih catatan → Hapus catatan | Hapus Catatan |
 | 10 | Kelola Musim Tanam | Akun → Musim tanam | Kelola Musim Tanam |
+| 11 | Lihat Riwayat | Menu Riwayat | Lihat Riwayat |
 
-Relasi: "Lihat Beranda" dan "Lihat Laporan Untung Rugi" «include» "Hitung Untung Rugi Otomatis". "Bagikan Laporan" «extend» "Lihat Laporan Untung Rugi". "Ubah Catatan" dan "Hapus Catatan" «extend» dari Riwayat (daftar catatan).
+Relasi: "Lihat Beranda" dan "Lihat Laporan Untung Rugi" «include» "Hitung Untung Rugi Otomatis". "Bagikan Laporan" «extend» "Lihat Laporan Untung Rugi". "Ubah Catatan" dan "Hapus Catatan" «extend» "Lihat Riwayat".
+
+Urutan elips di diagram (atas ke bawah): Masuk, Catat Uang Keluar, Catat Panen dan Jual, Isi Harga Hari Ini, Kelola Musim Tanam, Lihat Beranda, Lihat Laporan Untung Rugi, Lihat Riwayat.
 
 ### Admin
 
@@ -76,30 +79,34 @@ Relasi: "Lihat Beranda" dan "Lihat Laporan Untung Rugi" «include» "Hitung Untu
 | 2 | Kelola Pengguna | Menu Pengguna | Kelola Pengguna |
 | 3 | Kelola Petak Lahan | Menu Petak | Kelola Petak Lahan |
 
-Jumlah *activity diagram*: 12 (Masuk, Lihat Beranda, Catat Uang Keluar, Catat Panen dan Jual, Isi Harga Hari Ini, Lihat Laporan Untung Rugi, Bagikan Laporan, Ubah Catatan, Hapus Catatan, Kelola Musim Tanam, Kelola Pengguna, Kelola Petak Lahan).
+Jumlah *activity diagram*: 13, berkas `assets/act-01` sampai `act-13` (Masuk, Lihat Beranda, Catat Uang Keluar, Catat Panen dan Jual, Isi Harga Hari Ini, Lihat Laporan Untung Rugi, Bagikan Laporan, Lihat Riwayat, Ubah Catatan, Hapus Catatan, Kelola Musim Tanam, Kelola Pengguna, Kelola Petak Lahan). "Hitung Untung Rugi Otomatis" tidak digambar tersendiri karena sudah tampak di Lihat Beranda dan Lihat Laporan Untung Rugi.
 
 ## 5. Alur langkah (sama di web, activity diagram, dan Figma)
 
 **Catat Uang Keluar:**
 1. Pilih tanaman (Padi / Jagung / Pisang / Semua lahan)
-2. Pilih jenis biaya (tombol bergambar)
-3. Isi jumlah Rp
-4. Periksa ringkasan "Sudah benar?"
+2. Pilih jenis biaya (daftar berikon; Tenaga keluarga otomatis dihitung "tidak bayar uang")
+3. Isi jumlah Rp dan tanggal, lalu Lanjut
+4. Periksa ringkasan "Periksa lagi"
 5. Simpan
-6. Lihat hasil: "Modal [tanaman] musim ini sekarang Rp …"
+6. Lihat bukti "Catatan tersimpan": "Modal [tanaman] musim ini sekarang Rp …"
 
 **Catat Panen dan Jual:**
 1. Pilih tanaman
-2. Isi berapa kg dipanen
-3. Jawab "Dijual sekarang?" (Ya / Belum)
-4. Kalau Ya: harga per kg (otomatis terisi harga hari ini) → total
-5. Periksa ringkasan "Sudah benar?"
+2. Isi berapa kg dipanen dan tanggal
+3. Jawab "Dijual sekarang?" (Ya, dijual / Belum)
+4. Kalau Ya: harga per kg (otomatis terisi harga hari ini) dan nama pembeli → uang diterima
+5. Periksa ringkasan "Periksa lagi"
 6. Simpan
-7. Lihat hasil
+7. Lihat bukti "Catatan tersimpan"
 
-**Isi Harga Hari Ini:** pilih tanaman → isi harga per kg → simpan.
+**Isi Harga Hari Ini:** buka Harga → isi harga per kg untuk tanaman yang harganya berubah (boleh hanya satu) → pilih tanggal → Simpan harga → lihat untung atau rugi per kg dibanding modal per kilo.
 
 **Lihat Laporan Untung Rugi:** pilih tanaman (tab) → pilih musim → lihat untung/rugi → (pilihan) Bagikan.
+
+**Bagikan Laporan:** di halaman Laporan pilih Unduh PDF (tampilan cetak → simpan PDF) atau Kirim WA (ringkasan laporan dibuka di WhatsApp, siap dikirim).
+
+**Lihat Riwayat:** buka Riwayat → (pilihan) pilih tab tanaman → ketuk catatan untuk mengubah atau menghapus.
 
 ## 6. Istilah (web memakai bahasa petani, laporan ilmiah memakai istilah BAB II)
 
@@ -119,9 +126,9 @@ Jumlah *activity diagram*: 12 (Masuk, Lihat Beranda, Catat Uang Keluar, Catat Pa
 
 ## 7. Bagian yang wajib disinkronkan setiap ada perubahan
 
-- [ ] Web (`web/templates`, `web/app.py`)
-- [ ] *Use case diagram* (`diagram/02-use-case-*.drawio`, lalu ekspor ke `assets/`)
-- [ ] *Activity diagram* (`diagram/03-activity-diagram.drawio`, lalu ekspor ke `assets/`)
+- [x] Web (`web/templates`, `web/app.py`)
+- [x] *Use case diagram* (`diagram/02-use-case-*.drawio`, lalu ekspor ke `assets/`)
+- [x] *Activity diagram* (`diagram/03-activity-diagram.drawio`, lalu ekspor ke `assets/`)
 - [ ] Figma (bingkai HP dan desktop)
-- [ ] BAB IV: teks 4.1, 4.2, dan 4.3 serta tangkapan layar
-- [ ] BAB I 1.4 Batasan Masalah, BAB III 3.3 Ruang Lingkup, BAB V Kesimpulan (jumlah dan nama fitur)
+- [x] BAB IV: teks 4.1, 4.2, dan 4.3 serta tangkapan layar
+- [x] BAB I 1.4 Batasan Masalah, BAB III 3.3 Ruang Lingkup, BAB V Kesimpulan (jumlah dan nama fitur)
