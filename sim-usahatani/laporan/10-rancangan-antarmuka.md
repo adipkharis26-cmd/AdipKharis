@@ -36,7 +36,7 @@ Gaya yang dipakai meniru **buku kas dan nota pengepul**: kertas krem, garis tabe
 ## 2. Daftar layar
 
 ### Layar 1 — Login (Gambar 4.7)
-- Atas: nama sistem "Catatan Tani Tegal Miring" (Bitter) + baris kecil "Lahan Tegal Miring, Sidomulyo".
+- Atas: nama sistem "Catat Tuai" (Bitter) + baris kecil "Lahan Tegal Miring, Sidomulyo".
 - Isian: Nama pengguna, Kata sandi (dengan tombol lihat).
 - Tombol hijau penuh lebar: **Masuk**.
 - Pesan gagal di bawah tombol, warna `tanah`: "Nama pengguna atau kata sandi salah."

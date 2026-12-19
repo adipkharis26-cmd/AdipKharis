@@ -1,4 +1,4 @@
-"""Catatan Tani — SIM Keuangan Usaha Tani Padi, Jagung, dan Pisang (web responsif).
+"""Catat Tuai — SIM Keuangan Usaha Tani Padi, Jagung, dan Pisang (web responsif).
 
 Jalankan:  python app.py   lalu buka http://localhost:5000
 Dari HP (satu WiFi): buka http://<IP-laptop>:5000

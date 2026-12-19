@@ -1,4 +1,4 @@
-# Catatan Tani — purwarupa web responsif
+# Catat Tuai — purwarupa web responsif
 
 Implementasi dari rancangan BAB IV (use case, activity diagram, dan desain Figma "Desain Modern v2").
 Satu web yang tampil sebagai **satu kolom + menu bawah di HP** dan **menu samping + beberapa kolom di komputer**.

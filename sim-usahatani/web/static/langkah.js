@@ -1,4 +1,4 @@
-/* Formulir langkah demi langkah untuk Catatan Tani (tanpa pustaka luar).
+/* Formulir langkah demi langkah untuk Catat Tuai (tanpa pustaka luar).
    Tanpa JavaScript, semua langkah tetap tampil berurutan sehingga formulir masih bisa dipakai. */
 (function () {
   document.documentElement.classList.add('js');

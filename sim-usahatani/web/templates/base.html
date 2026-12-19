@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#2E6B3F">
-<title>{% block judul %}Catatan Tani{% endblock %} · Catatan Tani</title>
+<title>{% block judul %}Catat Tuai{% endblock %} · Catat Tuai</title>
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -25,7 +25,7 @@
 {% endif %}
 <div class="app">
   <nav class="samping" aria-label="Menu utama">
-    <div class="merek"><span class="logo">{{ ikon('tunas', '#fff') }}</span>Catatan Tani</div>
+    <div class="merek"><span class="logo">{{ ikon('tunas', '#fff') }}</span>Catat Tuai</div>
     {% for kunci, ep, pendek, panjang, ik in menu %}
       <a class="menu {{ 'aktif' if aktif == kunci }}" href="{{ url_for(ep) }}">{{ ikon(ik) }}{{ panjang }}</a>
     {% endfor %}

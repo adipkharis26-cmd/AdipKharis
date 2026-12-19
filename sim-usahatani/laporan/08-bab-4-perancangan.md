@@ -1,5 +1,7 @@
 # BAB IV PERANCANGAN SISTEM
 
+Sistem yang dirancang dalam penelitian ini diberi nama *Catat Tuai*. Kata *tuai* berarti memetik hasil panen, sehingga nama ini menggambarkan kegunaan sistem, yaitu mencatat biaya dan hasil panen sampai terlihat untung atau ruginya.
+
 ## 4.1 Diagram Use Case
 
 Use case diagram dipakai untuk menunjukkan siapa yang memakai sistem dan apa saja yang bisa mereka lakukan. Ada dua pengguna (aktor), yaitu Admin dan Pemilik Kebun. Tugas keduanya dipisah supaya jelas, sehingga diagramnya juga dibuat sendiri-sendiri. Dengan pembagian ini, menu yang dilihat pemilik menjadi sedikit dan mudah dimengerti.
@@ -95,7 +97,7 @@ Agar mudah dipakai oleh pemilik yang tidak terbiasa dengan aplikasi, menu utama 
 
 ::gambar assets/07-ui-login.png | Gambar 4.7 Tampilan Halaman Login
 
-Halaman login hanya memuat logo, nama sistem, dua isian, dan tombol Masuk agar pengguna langsung tahu apa yang harus dilakukan.
+Halaman login hanya memuat logo, nama sistem (*Catat Tuai*), dua isian, dan tombol Masuk agar pengguna langsung tahu apa yang harus dilakukan.
 
 ### 4.3.2 Halaman Dashboard
 

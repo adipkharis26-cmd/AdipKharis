@@ -24,6 +24,8 @@ Dasar rencana:
 
 ## 2. Rancangan baru
 
+> Nama sistem: **Catat Tuai**. Nama use case, menu, alur, dan istilah mengikuti `acuan-sinkron.md`.
+
 ### A. Beranda (prioritas 1)
 
 Isinya hanya tiga bagian:

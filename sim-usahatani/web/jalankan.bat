@@ -1,5 +1,5 @@
 @echo off
-REM Jalankan Catatan Tani di Windows (klik dua kali file ini)
+REM Jalankan Catat Tuai di Windows (klik dua kali file ini)
 cd /d %~dp0
 if not exist .venv (
   python -m venv .venv
