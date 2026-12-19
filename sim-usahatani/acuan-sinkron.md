@@ -28,7 +28,7 @@ Dokumen ini adalah **satu-satunya acuan** nama, menu, alur, dan istilah. Web, *u
 | Pemilik Kebun | Beranda · Laporan · **(+) Catat** di tengah · Riwayat · Akun | Beranda · Laporan · Riwayat · Akun + tombol **Catat** |
 | Admin | Pengguna · Petak · Akun | Pengguna · Petak · Akun |
 
-- **(+) Catat** membuka dua pilihan: Uang Keluar dan Panen & Jual.
+- **(+) Catat** membuka dua pilihan utama: Uang Keluar dan Panen & Jual. Di bawahnya ada bagian "Lainnya": Harga hari ini, Jual hasil panen sebelumnya (untuk panen yang dicatat "Belum" dijual), dan Salah catat? (menuju Riwayat).
 - **Riwayat** adalah daftar semua catatan, seperti mutasi rekening. Catatan diubah atau dihapus dari halaman ini.
 - Beranda memakai gaya aplikasi bank: satu angka utama "Untung musim ini" (seperti saldo), uang masuk dan uang keluar, tombol aksi (Uang Keluar, Panen & Jual, Harga, Laporan), kartu harga hari ini, dan riwayat terakhir.
 

@@ -1,6 +1,6 @@
 # Catat Tuai — purwarupa web responsif
 
-Implementasi dari rancangan BAB IV (use case, activity diagram, dan desain Figma "Desain Modern v2").
+Implementasi dari rancangan BAB IV (use case, activity diagram, dan desain Figma "Catat Tuai - Rancangan Antarmuka", palet F "Sawah Pagi"). Nama, menu, dan alur mengikuti `../acuan-sinkron.md`.
 Satu web yang tampil sebagai **satu kolom + menu bawah di HP** dan **menu samping + beberapa kolom di komputer**.
 
 ## Menjalankan
@@ -39,17 +39,21 @@ Basis data SQLite dibuat otomatis di `data/tani.db` beserta **data contoh ilustr
 
 | Use case (BAB IV) | Halaman | Aktor |
 |---|---|---|
-| Login | `/login` | Admin, Pemilik Kebun |
-| Kelola Pengguna | `/pengguna` | Admin |
-| Kelola Petak Lahan | `/petak` | Admin |
-| Catat Pengeluaran | `/catat` | Pemilik Kebun |
-| Catat Hasil Panen | `/catat/panen` | Pemilik Kebun |
-| Catat Penjualan ke Pengepul | `/catat/jual` | Pemilik Kebun |
-| Update Harga Harian | `/harga` (menu Catat → Harga hari ini) | Pemilik Kebun |
-| Kelola Musim Tanam | `/musim` | Pemilik Kebun |
-| Lihat Dashboard | `/` | Pemilik Kebun |
-| Lihat Laporan Laba Rugi (+ Cetak) | `/laporan` → tombol Unduh PDF (dialog cetak browser) | Pemilik Kebun |
-| Hitung Biaya dan Untung Otomatis | `hitung.py` (rumus 2.1–2.8) | otomatis oleh sistem |
+| Masuk | `/login` | Admin, Pemilik Kebun |
+| Kelola Pengguna | `/pengguna` (menu Pengguna) | Admin |
+| Kelola Petak Lahan | `/petak` (menu Petak) | Admin |
+| Lihat Beranda | `/` (menu Beranda) | Pemilik Kebun |
+| Catat Uang Keluar | `/catat` ((+) → Uang Keluar) | Pemilik Kebun |
+| Catat Panen dan Jual | `/catat/panen` ((+) → Panen & Jual) | Pemilik Kebun |
+| Isi Harga Hari Ini | `/harga` (tombol Harga di Beranda) | Pemilik Kebun |
+| Lihat Laporan Untung Rugi | `/laporan` (menu Laporan) | Pemilik Kebun |
+| Bagikan Laporan (PDF atau WhatsApp) | `/laporan` → Unduh PDF / Kirim WA | Pemilik Kebun |
+| Lihat Riwayat | `/catatan` (menu Riwayat) | Pemilik Kebun |
+| Ubah Catatan / Hapus Catatan | `/catatan/<jenis>/<id>/ubah` (ketuk catatan di Riwayat) | Pemilik Kebun |
+| Kelola Musim Tanam | `/musim` (Akun → Musim tanam) | Pemilik Kebun |
+| Hitung Untung Rugi Otomatis | `hitung.py` (rumus 2.1–2.8) | otomatis oleh sistem |
+
+Halaman `/catat/jual` tetap ada untuk menjual hasil panen yang sudah dicatat sebelumnya (dari menu (+) → Jual hasil panen sebelumnya).
 
 ## Tes otomatis
 
@@ -57,7 +61,7 @@ Basis data SQLite dibuat otomatis di `data/tani.db` beserta **data contoh ilustr
 python -m pytest -q
 ```
 
-Menguji (34 tes) rumus (2.1)–(2.8) dengan angka contoh (TR Rp8.040.000, TC Rp6.240.000, HPP Rp5.200, R/C 1,29, biaya bersama terbagi habis Rp600.000) serta alur login, hak akses, validasi "data lengkap?", update harga, dan laporan.
+Menguji (38 tes) rumus (2.1)–(2.8) dengan angka contoh (TR Rp8.040.000, TC Rp6.240.000, HPP Rp5.200, R/C 1,29, biaya bersama terbagi habis Rp600.000) serta alur masuk, hak akses, validasi "data lengkap?", panen dan jual sekaligus, tenaga keluarga otomatis, isi harga, riwayat, dan laporan per tanaman beserta tautan WhatsApp.
 
 ## Struktur
 
@@ -67,7 +71,8 @@ web/
 ├── db.py           skema SQLite + data contoh
 ├── hitung.py       rumus analisis usaha tani
 ├── templates/      halaman (Jinja)
-├── static/style.css  desain v2 (warna, Plus Jakarta Sans, responsif)
+├── static/style.css  desain palet F "Sawah Pagi" (Inter, responsif)
+├── static/langkah.js  langkah demi langkah, sembunyikan saldo, konfirmasi hapus
 └── tests/          tes otomatis
 ```
 

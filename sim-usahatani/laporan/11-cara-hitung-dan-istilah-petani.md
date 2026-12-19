@@ -51,7 +51,7 @@ Cara membaca harga pengepul: kalau pengepul menawar Rp6.700 per kg, untungnya Rp
 
 ## 4. Ubah dan hapus catatan
 
-Sekarang sistem hanya bisa **mencatat**. Yang akan ditambahkan:
+> **Status: sudah dibuat.** Catatan diubah atau dihapus dari menu **Riwayat** (ketuk catatan → Ubah catatan / Hapus catatan). Di *use case diagram*, Ubah Catatan dan Hapus Catatan «extend» Lihat Riwayat (lihat `acuan-sinkron.md`). Tabel di bawah adalah usulan awalnya.
 
 | Hal | Aturan usulan |
 |---|---|
@@ -67,6 +67,8 @@ Sekarang sistem hanya bisa **mencatat**. Yang akan ditambahkan:
 
 ## 5. Kamus istilah: web untuk bapak, laporan untuk dosen
 
+> Kamus yang berlaku sekarang ada di `acuan-sinkron.md` bagian 6. Tabel ini dipertahankan sebagai catatan alasan.
+
 Sebagian istilah di laporan memang baku dalam ilmu usaha tani (penerimaan, pendapatan, R/C, biaya tunai, biaya yang diperhitungkan) dan dipakai jurnal yang dikutip. Karena itu **laporan tetap memakainya**, sedangkan **web memakai bahasa petani**.
 
 | Di web (untuk bapak) | Di laporan (untuk dosen) |
@@ -81,11 +83,12 @@ Sebagian istilah di laporan memang baku dalam ilmu usaha tani (penerimaan, penda
 | Panen minimal supaya tidak rugi | Titik impas (BEP) |
 | Untung per kg | Selisih harga dan HPP |
 | Menguntungkan / Masih rugi | Layak / Belum layak |
-| Beranda | Dashboard |
-| Masuk | Login |
+| Beranda | Beranda (use case Lihat Beranda) |
+| Masuk | Masuk |
 | Catatan | Transaksi |
-| Isi harga | Update harga harian |
-| Cetak laporan | Cetak laporan (PDF) |
+| Harga hari ini | Harga jual harian dari pengepul (use case Isi Harga Hari Ini) |
+| Unduh PDF / Kirim WA | Bagikan Laporan |
+| Riwayat | Daftar catatan (use case Lihat Riwayat) |
 
 Istilah yang akan dihapus dari layar web: HPP, R/C, BEP, TC, TR, π, "diperhitungkan", "alokasi", "margin", dan "dashboard". Istilah akademisnya tetap ada di laporan dan di catatan kecil pada halaman laporan.
 

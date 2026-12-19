@@ -81,5 +81,5 @@ Kalau dosen tanya *"kenapa dibagi T, bukan 12?"* → jawab: kalau dibagi 12, bia
 
 - Buka dengan **foto lahan bapak** (kalau ada) — langsung membangun konteks.
 - Saat menjelaskan rumus, pakai **tabel ilustrasi di atas**, bukan membaca rumus.
-- Tunjukkan **prototipe Figma di HP** — klik alur "catat pengeluaran" lalu "lihat laporan".
+- Tunjukkan **prototipe Figma di HP** — klik alur "Catat Uang Keluar" lalu "Lihat Laporan Untung Rugi".
 - Kalau tidak tahu jawabannya: "Itu menjadi saran untuk pengembangan selanjutnya" — lalu catat.
