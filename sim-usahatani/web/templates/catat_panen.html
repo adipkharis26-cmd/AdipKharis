@@ -1,6 +1,14 @@
 {% from "_ikon.html" import ikon %}{% extends "base.html" %}{% set aktif = 'catat' %}
 {% block judul %}Panen &amp; Jual{% endblock %}
 {% block isi %}
+{% if not musim %}
+<div class="sempit" style="display:flex;flex-direction:column;gap:14px">
+  <div class="atas"><a href="{{ url_for('catat_menu') }}" aria-label="Kembali">{{ ikon('kembali') }}</a><span>Panen &amp; Jual</span></div>
+  <div class="kartu"><b>Belum ada musim tanam</b>
+    <p class="kecil">Panen dan penjualan dicatat per musim tanam. Buka musim tanam dulu, lalu kembali ke sini.</p>
+    <a class="tombol penuh" href="{{ url_for('kelola_musim') }}">Buka musim tanam</a></div>
+</div>
+{% else %}
 <form method="post" class="sempit" data-langkah data-mulai="{{ 2 if isi.get('kg') else 0 }}" novalidate>
   <input type="hidden" name="csrf" value="{{ csrf_token() }}">
   {% set judul_atas = 'Panen & Jual' %}{% include "_langkah_atas.html" %}
@@ -48,4 +56,5 @@
     <button type="submit" class="tombol besar penuh">Simpan</button>
   </section>
 </form>
+{% endif %}
 {% endblock %}

@@ -57,7 +57,7 @@ def test_ringkasan_musim_padi(klien):
     assert round(r["rc_total"], 2) == 1.29           # (2.4)
     assert round(r["hpp"]) == 5200                   # (2.5)
     assert round(r["bep_kg"]) == 931                 # (2.6)
-    h = hitung.harga_terakhir(c, "padi")
+    h = hitung.harga_terakhir(c, "padi", 1)
     assert round(h["margin"]) == 1600                # (2.7) 6.800 − 5.200
 
 
@@ -145,52 +145,188 @@ def test_input_rusak_ditolak_tanpa_error(klien, path, data):
         assert klien.get(hal).status_code == 200
 
 
-def test_hapus_pemilik_yang_punya_catatan(klien):
+SKEMA_LAMA = """
+CREATE TABLE pengguna (id INTEGER PRIMARY KEY, username TEXT UNIQUE NOT NULL, nama TEXT NOT NULL,
+  password_hash TEXT NOT NULL, peran TEXT NOT NULL CHECK (peran IN ('pemilik','pencatat')));
+CREATE TABLE petak (id INTEGER PRIMARY KEY, nama TEXT NOT NULL, luas_m2 REAL NOT NULL);
+CREATE TABLE musim (id INTEGER PRIMARY KEY, komoditas TEXT NOT NULL, petak_id INTEGER NOT NULL REFERENCES petak(id),
+  mulai TEXT NOT NULL, selesai TEXT, lama_bulan REAL NOT NULL, target_kg REAL);
+CREATE TABLE biaya (id INTEGER PRIMARY KEY, tanggal TEXT NOT NULL, jenis TEXT NOT NULL, jumlah REAL NOT NULL,
+  sifat TEXT NOT NULL, musim_id INTEGER REFERENCES musim(id), keterangan TEXT, dicatat_oleh INTEGER REFERENCES pengguna(id));
+CREATE TABLE panen (id INTEGER PRIMARY KEY, musim_id INTEGER NOT NULL REFERENCES musim(id), tanggal TEXT NOT NULL,
+  kg REAL NOT NULL, dicatat_oleh INTEGER REFERENCES pengguna(id));
+CREATE TABLE penjualan (id INTEGER PRIMARY KEY, musim_id INTEGER NOT NULL REFERENCES musim(id), tanggal TEXT NOT NULL,
+  kg REAL NOT NULL, harga_per_kg REAL NOT NULL, pengepul TEXT, dicatat_oleh INTEGER REFERENCES pengguna(id));
+CREATE TABLE harga_harian (id INTEGER PRIMARY KEY, tanggal TEXT NOT NULL, komoditas TEXT NOT NULL,
+  harga_per_kg REAL NOT NULL, UNIQUE (tanggal, komoditas));
+"""
+
+
+def _db_lama(path, pemilik_contoh_ada=True):
+    import sqlite3
+    c = sqlite3.connect(path)
+    c.executescript(SKEMA_LAMA)
+    if pemilik_contoh_ada:
+        c.execute("INSERT INTO pengguna VALUES (1,'bapak','Bapak','x','pemilik')")
+    c.execute("INSERT INTO pengguna VALUES (2,'pencatat','Ibu','x','pencatat')")
+    c.execute("INSERT INTO pengguna VALUES (3,'baru','Akun Baru','x','pemilik')")
+    c.execute("INSERT INTO petak VALUES (1,'Petak utama',1800)")
+    c.execute("INSERT INTO musim (id,komoditas,petak_id,mulai,lama_bulan) VALUES (1,'padi',1,'2026-06-01',4)")
+    c.execute("INSERT INTO biaya (tanggal,jenis,jumlah,sifat,musim_id,dicatat_oleh) VALUES ('2026-06-02','Pupuk',5000,'tunai',1,NULL)")
+    c.execute("INSERT INTO biaya (tanggal,jenis,jumlah,sifat,musim_id,dicatat_oleh) VALUES ('2026-06-03','Pajak lahan',700,'tunai',NULL,NULL)")
+    c.execute("INSERT INTO harga_harian (tanggal,komoditas,harga_per_kg) VALUES ('2026-06-02','padi',6000)")
+    c.commit(); c.close()
+
+
+def test_migrasi_database_lama_dengan_peran_pencatat(tmp_path):
+    """Database versi sebelumnya (peran 'pencatat', data belum dipisah per pemilik) tetap bisa dipakai."""
     import db
+    path = str(tmp_path / "lama.db")
+    _db_lama(path)
+    k = db.connect(path)
+    db.init(k, contoh=False)
+    peran = {r["username"]: r["peran"] for r in k.execute("SELECT * FROM pengguna")}
+    assert peran == {"bapak": "pemilik", "pencatat": "pemilik", "baru": "pemilik", "admin": "admin"}
+    assert k.execute("SELECT COUNT(*) FROM biaya").fetchone()[0] == 2
+    # data lama jatuh ke akun contoh (id 1), bukan ke akun lain
+    assert {r[0] for r in k.execute("SELECT pemilik_id FROM biaya")} == {1}
+    assert k.execute("SELECT pemilik_id FROM petak").fetchone()[0] == 1
+    assert k.execute("SELECT pemilik_id FROM harga_harian").fetchone()[0] == 1
+    assert k.execute("PRAGMA foreign_key_check").fetchall() == []
+    db.init(k, contoh=False)  # dijalankan dua kali: aman
+
+
+def test_migrasi_tanpa_akun_contoh_tidak_mengalihkan_data(tmp_path):
+    """Bila akun contoh sudah dihapus, data lamanya tidak boleh muncul di akun lain."""
+    import db
+    path = str(tmp_path / "lama.db")
+    _db_lama(path, pemilik_contoh_ada=False)
+    k = db.connect(path)
+    db.init(k, contoh=False)
+    assert k.execute("SELECT COUNT(*) FROM biaya WHERE pemilik_id IS NOT NULL").fetchone()[0] == 0
+    assert k.execute("SELECT COUNT(*) FROM petak WHERE pemilik_id IS NOT NULL").fetchone()[0] == 0
+    assert k.execute("SELECT COUNT(*) FROM harga_harian WHERE pemilik_id IS NOT NULL").fetchone()[0] == 0
+
+
+def _akun_baru(klien, username="ibu", luas=None):
     masuk(klien, "admin")
-    r = kirim(klien, "/pengguna", {"nama": "Ibu", "username": "ibu", "password": "rahasia1"}, follow_redirects=True)
+    data = {"nama": "Ibu Sari", "username": username, "password": "rahasia1"}
+    if luas:
+        data["luas"] = luas
+    r = kirim(klien, "/pengguna", data, follow_redirects=True)
     assert "Akun Pemilik Kebun baru ditambahkan" in r.get_data(as_text=True)
     klien.get("/keluar")
-    kirim(klien, "/login", {"username": "ibu", "password": "rahasia1"})
-    kirim(klien, "/catat", {"tanggal": "2026-11-28", "jenis": "Pupuk", "jumlah": "1000", "sifat": "tunai", "tujuan": "2"})
+    kirim(klien, "/login", {"username": username, "password": "rahasia1"})
+
+
+def test_akun_baru_mulai_dari_nol(klien):
+    """Bug: akun baru dari Admin ikut melihat riwayat dan angka milik pemilik lain."""
+    _akun_baru(klien)
+    beranda = klien.get("/").get_data(as_text=True)
+    assert "Rp8.040.000" not in beranda and "Pak Darto" not in beranda
+    riwayat = klien.get("/catatan").get_data(as_text=True)
+    assert 'class="m"' not in riwayat
+    harga = klien.get("/harga").get_data(as_text=True)
+    assert "Belum ada harga" in harga and "6.800" not in harga
+    lap = klien.get("/laporan").get_data(as_text=True)
+    assert "8.040.000" not in lap
+    musim = klien.get("/musim").get_data(as_text=True)
+    assert "Belum ada musim" in musim and "belum punya petak" in musim
+    for hal in ("/", "/catat", "/catat/panen", "/catat/jual", "/catat/menu", "/laporan", "/harga", "/catatan", "/musim", "/akun"):
+        assert klien.get(hal).status_code == 200, hal
+
+
+def test_tidak_bisa_membuka_atau_mengubah_catatan_pemilik_lain(klien):
+    _akun_baru(klien)
+    for jenis in ("biaya", "panen", "jual", "harga"):
+        assert klien.get(f"/catatan/{jenis}/1/ubah").status_code == 404, jenis
+        assert kirim(klien, f"/catatan/{jenis}/1/hapus", {}).status_code == 404, jenis
+    # tidak bisa mencatat ke musim atau petak milik pemilik lain
+    r = kirim(klien, "/catat", {"tanggal": "2026-11-28", "jenis": "Pupuk", "jumlah": "1000", "tujuan": "2"}, follow_redirects=True)
+    assert "Data tidak valid" in r.get_data(as_text=True)
+    r = kirim(klien, "/catat/panen", {"tanggal": "2026-11-28", "musim_id": "1", "kg": "10"}, follow_redirects=True)
+    assert "Data tidak valid" in r.get_data(as_text=True)
+    r = kirim(klien, "/musim", {"komoditas": "padi", "petak_id": "1", "mulai": "2026-11-28", "lama_bulan": "4"}, follow_redirects=True)
+    assert "tidak valid" in r.get_data(as_text=True)
+    r = kirim(klien, "/musim", {"aksi": "tutup", "id": "2"}, follow_redirects=True)
+    assert "tidak ditemukan" in r.get_data(as_text=True)
+
+
+def test_akun_baru_dengan_lahan_bisa_mencatat_sendiri(klien):
+    import db, hitung
+    _akun_baru(klien, luas="1.000")
+    c = db.connect()
+    uid = c.execute("SELECT id FROM pengguna WHERE username='ibu'").fetchone()["id"]
+    pid = c.execute("SELECT id FROM petak WHERE pemilik_id=?", (uid,)).fetchone()["id"]
+    r = kirim(klien, "/musim", {"komoditas": "jagung", "petak_id": str(pid), "mulai": "2026-11-01", "lama_bulan": "3"},
+              follow_redirects=True)
+    assert "Musim baru dibuka" in r.get_data(as_text=True)
+    mid = c.execute("SELECT id FROM musim WHERE petak_id=?", (pid,)).fetchone()["id"]
+    kirim(klien, "/catat", {"tanggal": "2026-11-02", "jenis": "Benih", "jumlah": "300.000", "tujuan": str(mid)})
+    kirim(klien, "/catat", {"tanggal": "2026-11-03", "jenis": "Pajak lahan", "jumlah": "100.000", "tujuan": "bersama"})
+    kirim(klien, "/harga", {"tanggal": "2026-11-28", "jagung": "5.000"})
+    data = klien.get("/catatan").get_data(as_text=True)
+    assert data.count('class="m"') == 2
+    r = hitung.ringkasan(c, mid)
+    assert round(r["TC"]) == 400000  # biaya bersama hanya milik Ibu, seluruh lahannya 1 petak
+    # harga Ibu tidak mengubah harga pemilik lain, dan sebaliknya
+    assert hitung.harga_terakhir(c, "jagung", uid)["sekarang"]["harga_per_kg"] == 5000
+    assert hitung.harga_terakhir(c, "jagung", 1)["sekarang"]["harga_per_kg"] == 5100
+    # ringkasan pemilik contoh tidak berubah oleh biaya bersama milik Ibu
+    assert round(hitung.ringkasan(c, 1)["TC"]) == 6240000
+
+
+def test_hapus_pemilik_menghapus_semua_catatannya(klien):
+    import db
+    _akun_baru(klien, luas="500")
+    c = db.connect()
+    uid = c.execute("SELECT id FROM pengguna WHERE username='ibu'").fetchone()["id"]
+    pid = c.execute("SELECT id FROM petak WHERE pemilik_id=?", (uid,)).fetchone()["id"]
+    kirim(klien, "/musim", {"komoditas": "padi", "petak_id": str(pid), "mulai": "2026-11-01", "lama_bulan": "4"})
+    mid = c.execute("SELECT id FROM musim WHERE petak_id=?", (pid,)).fetchone()["id"]
+    kirim(klien, "/catat", {"tanggal": "2026-11-02", "jenis": "Pupuk", "jumlah": "1000", "tujuan": str(mid)})
+    kirim(klien, "/catat/panen", {"tanggal": "2026-11-20", "musim_id": str(mid), "kg": "50", "dijual": "ya", "harga": "6000"})
+    kirim(klien, "/harga", {"tanggal": "2026-11-28", "padi": "6.500"})
+    klien.get("/keluar")
+    masuk(klien, "admin")
+    r = kirim(klien, "/pengguna", {"aksi": "hapus", "id": str(uid)}, follow_redirects=True)
+    assert "semua catatannya dihapus" in r.get_data(as_text=True)
+    for tabel in ("biaya", "harga_harian", "petak"):
+        assert c.execute(f"SELECT COUNT(*) FROM {tabel} WHERE pemilik_id=?", (uid,)).fetchone()[0] == 0
+    assert c.execute("SELECT COUNT(*) FROM musim WHERE id=?", (mid,)).fetchone()[0] == 0
+    assert c.execute("SELECT COUNT(*) FROM panen WHERE musim_id=?", (mid,)).fetchone()[0] == 0
+    # data pemilik contoh tetap utuh
+    assert c.execute("SELECT COUNT(*) FROM biaya WHERE pemilik_id=1").fetchone()[0] == 18
+    # akun baru dengan username sama mulai dari nol lagi
+    klien.get("/keluar")
+    _akun_baru(klien)
+    assert 'class="m"' not in klien.get("/catatan").get_data(as_text=True)
+
+
+def test_admin_menambah_petak_untuk_pemilik(klien):
+    import db
+    _akun_baru(klien)
     klien.get("/keluar")
     masuk(klien, "admin")
     c = db.connect()
     uid = c.execute("SELECT id FROM pengguna WHERE username='ibu'").fetchone()["id"]
-    r = kirim(klien, "/pengguna", {"aksi": "hapus", "id": str(uid)}, follow_redirects=True)
-    assert r.status_code == 200 and "Pengguna dihapus" in r.get_data(as_text=True)
-    assert c.execute("SELECT COUNT(*) FROM biaya WHERE jumlah=1000").fetchone()[0] == 1  # catatan tetap ada
+    r = kirim(klien, "/petak", {"aksi": "tambah", "pemilik_id": str(uid), "nama": "Sawah timur", "luas": "1.200"}, follow_redirects=True)
+    assert "Petak ditambahkan" in r.get_data(as_text=True) and "Sawah timur" in r.get_data(as_text=True)
+    r = kirim(klien, "/petak", {"aksi": "tambah", "pemilik_id": str(uid), "nama": "Kosong", "luas": "0"}, follow_redirects=True)
+    assert "lebih dari 0" in r.get_data(as_text=True)
+    pid = c.execute("SELECT id FROM petak WHERE nama='Sawah timur'").fetchone()["id"]
+    r = kirim(klien, "/petak", {f"luas_{pid}": "0"}, follow_redirects=True)
+    assert "Belum diubah: Sawah timur" in r.get_data(as_text=True)
+    r = kirim(klien, "/petak", {"aksi": "hapus", "id": "1"}, follow_redirects=True)
+    assert "tidak bisa dihapus" in r.get_data(as_text=True)  # petak contoh sudah dipakai musim
 
 
-def test_tidak_boleh_hapus_satu_satunya_pemilik(klien):
-    import db
+def test_validasi_akun_baru(klien):
     masuk(klien, "admin")
-    r = kirim(klien, "/pengguna", {"aksi": "hapus", "id": "1"}, follow_redirects=True)
-    assert "Minimal harus ada satu akun Pemilik Kebun" in r.get_data(as_text=True)
-    assert db.connect().execute("SELECT COUNT(*) FROM pengguna WHERE peran='pemilik'").fetchone()[0] == 1
-
-
-def test_migrasi_database_lama_dengan_peran_pencatat(tmp_path):
-    """Database dari versi sebelumnya (peran 'pencatat') harus tetap bisa dipakai tanpa kehilangan catatan."""
-    import sqlite3
-    import db
-    path = str(tmp_path / "lama.db")
-    c = sqlite3.connect(path)
-    c.executescript(db.SKEMA.replace("CHECK (peran IN ('admin','pemilik'))", "CHECK (peran IN ('pemilik','pencatat'))"))
-    c.execute("INSERT INTO pengguna VALUES (1,'bapak','Bapak','x','pemilik')")
-    c.execute("INSERT INTO pengguna VALUES (2,'pencatat','Ibu','x','pencatat')")
-    c.execute("INSERT INTO petak VALUES (1,'Petak utama',1800)")
-    c.execute("INSERT INTO musim (id,komoditas,petak_id,mulai,lama_bulan) VALUES (1,'padi',1,'2026-06-01',4)")
-    c.execute("INSERT INTO biaya (tanggal,jenis,jumlah,sifat,musim_id,dicatat_oleh) VALUES ('2026-06-02','Pupuk',5000,'tunai',1,2)")
-    c.commit(); c.close()
-    k = db.connect(path)
-    db.init(k, contoh=False)
-    peran = {r["username"]: r["peran"] for r in k.execute("SELECT * FROM pengguna")}
-    assert peran == {"bapak": "pemilik", "pencatat": "pemilik", "admin": "admin"}
-    assert k.execute("SELECT COUNT(*) FROM biaya").fetchone()[0] == 1
-    k.execute("PRAGMA foreign_key_check")
-    assert k.execute("PRAGMA foreign_key_check").fetchall() == []
-    db.init(k, contoh=False)  # dijalankan dua kali: aman
+    for data, pesan in [({"username": "a b"}, "tidak boleh memakai spasi"), ({"password": "123"}, "minimal 6"),
+                        ({"username": "BAPAK"}, "sudah dipakai"), ({"luas": "0"}, "lebih dari 0")]:
+        isi = dict({"nama": "Uji", "username": "uji", "password": "rahasia1"}, **data)
+        assert pesan in kirim(klien, "/pengguna", isi, follow_redirects=True).get_data(as_text=True), pesan
 
 
 def test_tanpa_token_csrf_ditolak(klien):
@@ -252,6 +388,16 @@ def test_ubah_harga_bentrok_tanggal_ditolak(klien):
     hid = _id_terakhir("harga_harian")
     r = kirim(klien, f"/catatan/harga/{hid}/ubah", {"tanggal": "2026-12-01", "komoditas": "padi", "harga": "6.200"})
     assert "sudah ada" in r.get_data(as_text=True)
+
+
+def test_halaman_ubah_dan_hapus_harga_bisa_dibuka(klien):
+    masuk(klien, "bapak")
+    kirim(klien, "/harga", {"tanggal": "2026-12-05", "padi": "6.000"})
+    hid = _id_terakhir("harga_harian")
+    assert klien.get(f"/catatan/harga/{hid}/ubah").status_code == 200
+    assert kirim(klien, f"/catatan/harga/{hid}/hapus", {}).status_code == 302
+    import db
+    assert db.connect().execute("SELECT 1 FROM harga_harian WHERE id=?", (hid,)).fetchone() is None
 
 
 # ---- kemudahan pakai
@@ -328,3 +474,64 @@ def test_laporan_per_tanaman_dan_kirim_wa(klien):
     assert "Rp1.800.000" in t and "https://wa.me/?text=" in t and "Unduh PDF" in t
     assert klien.get("/laporan?k=jagung").status_code == 200
     assert klien.get("/?t=jagung").status_code == 200
+
+
+# ---- perbaikan hal yang ambigu
+def test_angka_desimal_tidak_dibaca_puluhan():
+    import app
+    assert app.num("3.5") == 3.5 and app.num("2,5") == 2.5
+    assert app.num("1.200") == 1200 and app.num("1.200.000") == 1200000
+
+
+def test_lama_musim_tidak_masuk_akal_ditolak(klien):
+    masuk(klien)
+    r = kirim(klien, "/musim", {"komoditas": "padi", "petak_id": "1", "mulai": "2026-12-01", "lama_bulan": "35"}, follow_redirects=True)
+    assert "paling lama 24 bulan" in r.get_data(as_text=True)
+    r = kirim(klien, "/musim", {"komoditas": "padi", "petak_id": "1", "mulai": "2026-12-01", "lama_bulan": "3.5"}, follow_redirects=True)
+    assert "Musim baru dibuka" in r.get_data(as_text=True)
+    import db
+    assert db.connect().execute("SELECT lama_bulan FROM musim ORDER BY id DESC").fetchone()[0] == 3.5
+
+
+def test_jual_tidak_boleh_melebihi_panen(klien):
+    masuk(klien)
+    # musim padi (1): panen 1.200 kg, sudah dijual 1.200 kg
+    r = kirim(klien, "/catat/jual", {"tanggal": "2026-10-01", "musim_id": "1", "kg": "10", "harga": "6000"}, follow_redirects=True)
+    assert "melebihi hasil panen" in r.get_data(as_text=True)
+    import db
+    jid = db.connect().execute("SELECT id FROM penjualan WHERE musim_id=1").fetchone()[0]
+    r = kirim(klien, f"/catatan/jual/{jid}/ubah", {"tanggal": "2026-09-30", "musim_id": "1", "kg": "1300", "harga": "6700"},
+              follow_redirects=True)
+    assert "melebihi hasil panen" in r.get_data(as_text=True)
+
+
+def test_panen_yang_sudah_dijual_tidak_bisa_dikecilkan_atau_dihapus(klien):
+    masuk(klien)
+    import db
+    pid = db.connect().execute("SELECT id FROM panen WHERE musim_id=1").fetchone()[0]
+    r = kirim(klien, f"/catatan/panen/{pid}/ubah", {"tanggal": "2026-09-28", "musim_id": "1", "kg": "100"}, follow_redirects=True)
+    assert "tidak boleh lebih kecil" in r.get_data(as_text=True)
+    r = kirim(klien, f"/catatan/panen/{pid}/hapus", {}, follow_redirects=True)
+    assert "tidak bisa dihapus" in r.get_data(as_text=True)
+    assert db.connect().execute("SELECT 1 FROM panen WHERE id=?", (pid,)).fetchone() is not None
+
+
+def test_ganti_kata_sandi_dan_masuk_tanpa_peduli_huruf_besar(klien):
+    masuk(klien)
+    r = kirim(klien, "/akun", {"lama": "salah", "baru": "rahasia9", "ulang": "rahasia9"}, follow_redirects=True)
+    assert "Kata sandi lama salah" in r.get_data(as_text=True)
+    r = kirim(klien, "/akun", {"lama": "tani123", "baru": "rahasia9", "ulang": "beda"}, follow_redirects=True)
+    assert "tidak sama" in r.get_data(as_text=True)
+    r = kirim(klien, "/akun", {"lama": "tani123", "baru": "rahasia9", "ulang": "rahasia9"}, follow_redirects=True)
+    assert "sudah diganti" in r.get_data(as_text=True)
+    klien.get("/keluar")
+    r = kirim(klien, "/login", {"username": "Bapak ", "password": "rahasia9"}, follow_redirects=True)
+    assert "Beranda" in r.get_data(as_text=True) and "salah" not in r.get_data(as_text=True)
+
+
+def test_halaman_panen_tanpa_musim_memberi_arahan(klien):
+    _akun_baru(klien)
+    for hal in ("/catat/panen", "/catat/jual"):
+        t = klien.get(hal).get_data(as_text=True)
+        assert "Belum ada musim tanam" in t and "Buka musim tanam" in t, hal
+    assert "Tegal Miring" not in klien.get("/").get_data(as_text=True)

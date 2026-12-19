@@ -11,7 +11,7 @@
   <form class="kotak-login" method="post"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
     {{ batang_padi() }}
     <span class="logo">{{ ikon('padi') }}</span>
-    <div><div class="nama">Catat Tuai</div><div class="kecil">Lahan Tegal Miring, Sidomulyo</div></div>
+    <div><div class="nama">Catat Tuai</div><div class="kecil">Catatan keuangan usaha tani padi, jagung, dan pisang</div></div>
     <label class="isian">Nama pengguna<input name="username" autocomplete="username" required autofocus></label>
     <label class="isian">Kata sandi<input name="password" type="password" autocomplete="current-password" required></label>
     {% for kat, isi in get_flashed_messages(with_categories=true) %}<div class="pesan {{ kat }}" role="alert">{{ isi }}</div>{% endfor %}

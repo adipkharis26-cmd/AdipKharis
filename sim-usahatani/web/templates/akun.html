@@ -9,9 +9,18 @@
   <a href="{{ url_for('harga') }}"><span class="bul">{{ ikon('harga') }}</span><span><b>Harga hari ini</b><small>harga dari pengepul per kilo</small></span><span class="chev">{{ ikon('lanjut') }}</span></a>
   {% else %}
   <a href="{{ url_for('kelola_pengguna') }}"><span class="bul">{{ ikon('orang') }}</span><span><b>Kelola pengguna</b><small>tambah atau hapus akun</small></span><span class="chev">{{ ikon('lanjut') }}</span></a>
-  <a href="{{ url_for('kelola_petak') }}"><span class="bul">{{ ikon('lahan') }}</span><span><b>Kelola petak lahan</b><small>luas tiap petak</small></span><span class="chev">{{ ikon('lanjut') }}</span></a>
+  <a href="{{ url_for('kelola_petak') }}"><span class="bul">{{ ikon('lahan') }}</span><span><b>Kelola petak lahan</b><small>tambah petak dan atur luasnya untuk tiap pemilik</small></span><span class="chev">{{ ikon('lanjut') }}</span></a>
   {% endif %}
   <a href="{{ url_for('keluar') }}" style="color:var(--keluar)"><span class="bul" style="background:var(--keluar-muda);color:var(--keluar)">{{ ikon('pintu') }}</span><span><b>Keluar</b></span></a>
 </div>
+<details class="lipat kartu">
+  <summary>Ganti kata sandi</summary>
+  <form method="post" style="display:flex;flex-direction:column;gap:12px;margin-top:10px"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <label class="isian">Kata sandi sekarang<input name="lama" type="password" autocomplete="current-password" required></label>
+    <label class="isian">Kata sandi baru (minimal 6)<input name="baru" type="password" autocomplete="new-password" minlength="6" required></label>
+    <label class="isian">Ulangi kata sandi baru<input name="ulang" type="password" autocomplete="new-password" minlength="6" required></label>
+    <button class="tombol penuh">Simpan kata sandi</button>
+  </form>
+</details>
 </div>
 {% endblock %}

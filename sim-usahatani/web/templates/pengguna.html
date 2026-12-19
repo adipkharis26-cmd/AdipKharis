@@ -4,13 +4,15 @@
 <div class="kepala"><div><div class="kecil"><a href="{{ url_for('akun') }}">‹ Akun</a></div><h1>Kelola Pengguna</h1></div></div>
 <div class="grid utama">
   <section class="kartu"><h2>Daftar pengguna</h2>
-    <div class="daftar">{% for u in daftar %}<div class="baris antara"><div><div>{{ u['nama'] }}</div><div class="kecil">{{ u['username'] }} · {{ 'Pemilik Kebun' if u['peran'] == 'pemilik' else 'Admin' }}</div></div>
-      {% if u['id'] != g.user['id'] %}<form method="post"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="aksi" value="hapus"><input type="hidden" name="id" value="{{ u['id'] }}"><button class="tombol lembut kecil-t" style="height:34px" data-tanya="Hapus pengguna ini?" data-rinci="{{ u['nama'] }} tidak bisa masuk lagi." data-ya="Ya, hapus">Hapus</button></form>{% endif %}</div>{% endfor %}</div>
+    <div class="daftar">{% for u in daftar %}<div class="baris antara"><div><div>{{ u['nama'] }}</div><div class="kecil">{{ u['username'] }} · {{ 'Pemilik Kebun' if u['peran'] == 'pemilik' else 'Admin' }}{% if u['peran'] == 'pemilik' %} · {{ u['jml_petak'] }} petak{% if not u['jml_petak'] %} <a href="{{ url_for('kelola_petak') }}">(tambah petak)</a>{% endif %}{% endif %}</div></div>
+      {% if u['id'] != g.user['id'] %}<form method="post"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="aksi" value="hapus"><input type="hidden" name="id" value="{{ u['id'] }}"><button class="tombol lembut kecil-t" style="height:34px" data-tanya="Hapus pengguna ini?" data-rinci="{{ u['nama'] }} tidak bisa masuk lagi{{ ', dan semua catatan keuangan, musim, petak, serta harga miliknya ikut terhapus permanen' if u['peran'] == 'pemilik' }}." data-ya="Ya, hapus">Hapus</button></form>{% endif %}</div>{% endfor %}</div>
   </section>
   <form class="kartu" method="post"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><h2>Tambah akun Pemilik Kebun</h2>
     <label class="isian">Nama<input name="nama"></label>
-    <label class="isian">Nama pengguna<input name="username" autocomplete="off"></label>
-    <label class="isian">Kata sandi<input name="password" type="password" autocomplete="new-password"></label>
+    <label class="isian">Nama pengguna untuk masuk (tanpa spasi)<input name="username" autocomplete="off"></label>
+    <label class="isian">Kata sandi (minimal 6)<input name="password" type="password" autocomplete="new-password" minlength="6"></label>
+    <label class="isian">Luas lahan dalam m² (boleh dikosongkan)<input name="luas" inputmode="numeric" data-angka placeholder="misalnya 1.800"></label>
+    <div class="kecil">Akun baru mulai dari nol: tidak ada catatan, musim, atau harga dari akun lain. Bila luas diisi, dibuatkan petak "Lahan utama".</div>
     <button class="tombol penuh">Tambah</button>
   </form>
 </div>
