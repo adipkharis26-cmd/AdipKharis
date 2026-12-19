@@ -1,0 +1,50 @@
+{
+  "eksperimen": "E4",
+  "konfig": {
+    "imgsz": 960,
+    "batch": 8,
+    "aug": {},
+    "sintetis": {
+      "train": 800,
+      "valid": 160,
+      "test": 200
+    }
+  },
+  "umum": {
+    "epochs": 100,
+    "patience": 30,
+    "seed": 42,
+    "deterministic": true,
+    "workers": 2,
+    "fliplr": 0.0,
+    "copy_paste": 0.0
+  },
+  "roboflow_versi": 1,
+  "ultralytics": "8.3.63",
+  "torch": "2.14.1+cu130",
+  "gpu": "Tesla T4",
+  "val": {
+    "precision": 0.9111132487128417,
+    "recall": 0.9071933835924039,
+    "mAP50": 0.967588783897923,
+    "mAP50-95": 0.9645583071355649
+  },
+  "test": {
+    "precision": 0.7810162060134437,
+    "recall": 0.8064115035723666,
+    "mAP50": 0.7820673179160023,
+    "mAP50-95": 0.7739926378397117
+  },
+  "val_asli": {
+    "precision": 0.9292353817469915,
+    "recall": 0.9938318142127684,
+    "mAP50": 0.9905555555555555,
+    "mAP50-95": 0.9733921948072893
+  },
+  "test_sintetis": {
+    "precision": 0.6978876319703963,
+    "recall": 0.7822372038412573,
+    "mAP50": 0.7712950316361066,
+    "mAP50-95": 0.7711891865396666
+  }
+}
