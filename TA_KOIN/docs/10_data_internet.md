@@ -28,3 +28,9 @@ dan jangan menyebutnya data milik sendiri.
 ## Aturan
 - Skala koin mengikuti diameter asli, sehingga petunjuk ukuran Rp200 vs Rp500 (sisi Garuda) tetap ada.
 - Jarak kamera di foto Anda bervariasi (koin Rp500 = 0,13 sampai 0,43 lebar bingkai), dan skrip meniru rentang itu.
+
+## Mode jarak kamera tetap (sisi Garuda, E5)
+Untuk sisi Garuda, ukuran koin adalah pembeda. Pakai `--lebar-relatif rp100=0.116 rp200=0.126 rp500=0.136` (median
+kotak foto "jauh" milik sendiri), `--potongan <folder PNG pilihan>` untuk koin yang sudah disaring manual, dan
+`--bobot rp100=1 rp200=3 rp500=2`. Hasil 120 citra ada di `dataset/internet_garuda/garuda_secukupnya.zip`,
+dipakai oleh `notebooks/Latih_YOLOv13_Koin_Colab_E5.ipynb` (sel 6c). Keputusan dan batasannya: `00_catatan_keputusan.md`.
