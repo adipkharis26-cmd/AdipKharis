@@ -1,6 +1,6 @@
 # Tahap 2 — Referensi Jurnal 2021–2026 (APA 7)
 
-> **Status pemakaian (update):** laporan kini memakai **15 jurnal inti**: Hermawan (2022), Pertiwi & Wulandari (2022), Septiadi (2021), Nurcahya (2022), Siswanto (2023), Rayhan (2024), Rahmah (2024), Johan (2022), Syahputra (2022), Purnamayani (2022), Syapitri (2025), Prayoga (2026), Fadil (2025), Pardani (2026), Hakim & Primajaya (2025), Hasugian (2026), Sarfiah (2023), Setiaji & Sastra (2021), Tazkiyah & Arifin (2022).
+> **Status pemakaian (update):** laporan kini memakai **15 jurnal inti**: Hermawan (2022), Pertiwi & Wulandari (2022), Septiadi (2021), Nurcahya (2022), Siswanto (2023), Rayhan (2024), Rahmah (2024), Johan (2022), Syahputra (2022), Purnamayani (2022), Syapitri (2025), Prayoga (2026), Fadil (2025), Pardani (2026), Hakim & Primajaya (2025), Khairunnisa & Voutama (2024), Hasugian (2026), Sarfiah (2023), Setiaji & Sastra (2021), Tazkiyah & Arifin (2022).
 > Jurnal lain di daftar ini adalah **cadangan** — tidak masuk Daftar Pustaka karena tidak dikutip. Daftar Pustaka di docx dibuat otomatis hanya dari jurnal yang dikutip.
 
 > Catatan: kopi sudah dihapus dari objek penelitian. Jurnal dengan studi kasus kopi (Ingesti & Saragih, 2025; Nirmala & Hardjanto, 2022; Dolorosa dkk., 2024) tetap dipakai hanya untuk **konsep umum** (rumus usaha tani, R/C tunai vs total, pentingnya pencatatan), bukan untuk data kopi.
@@ -27,6 +27,7 @@ Sebelum mengutip sebuah klaim spesifik (angka, kesimpulan), **buka DOI-nya dan b
 | R9 | Nurcahya dkk. (2022) | Pendapatan jagung lahan kering (tegal) | BAB II |
 | R10 | Wardhani dkk. (2023) | Usahatani pisang | BAB II |
 | R11 | ~~Nirmala & Hardjanto (2022)~~ | Tidak dipakai lagi (studi kasus kopi, PDF tidak bisa diunduh), diganti Fadil dkk. (2025) | — |
+| R34 | Khairunnisa & Voutama (2024) | UML: use case diagram dan activity diagram pada sistem berbasis web | BAB II 2.1.6 paragraf 1 |
 | R33 | Hakim & Primajaya (2025) | Metode prototyping pada sistem monitoring ubinan (pertanian) berbasis web | BAB II 2.1.5 paragraf 1 |
 | R32 | Pardani dkk. (2026) | Pengertian HPP dan HPP sebagai batas harga jual minimum (jagung) | BAB II 2.1.4 paragraf 1 |
 | R12 | Rahmah dkk. (2024) | HPP padi (Purbalingga, Jawa Tengah) | BAB II teori HPP |
@@ -76,6 +77,8 @@ Hermawan, M. K., Kusum, A. P., & Febrinita, F. (2022). Perancangan sistem pengel
 Hidayat, S. W., & Warnaen, A. (2026). Digitalisasi sektor pertanian pada penggunaan aplikasi pencatatan keuangan petani muda: Systematic literature review. *Journal of Transformational Human Resource Management, 2*(1), 17–25. https://doi.org/10.64118/jthrm.v2i1.151
 
 Johan, D., Maarif, M. S., & Zulbainarni, N. (2022). Persepsi petani terhadap digitalisasi pertanian untuk mendukung kemandirian petani. *Jurnal Aplikasi Bisnis dan Manajemen, 8*(1), 203–216. https://doi.org/10.17358/jabm.8.1.203
+
+Khairunnisa, G., & Voutama, A. (2024). Penerapan UML dalam perancangan sistem informasi peminjaman inventaris berbasis web di BEM Fasilkom Unsika. *JATI (Jurnal Mahasiswa Teknik Informatika), 8*(3), 2748–2755. https://doi.org/10.36040/jati.v8i3.9538
 
 Nurcahya, A., Noor, T. I., & Novianty, A. (2022). Analisis pendapatan usahatani jagung pada lahan kering. *Jurnal Ilmiah Mahasiswa Agroinfo Galuh, 9*(1), 246–256. https://jurnal.unigal.ac.id/agroinfogaluh/article/view/6669
 
