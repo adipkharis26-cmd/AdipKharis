@@ -284,3 +284,19 @@ Kalimat "Penelitian ini menggunakan dua diagram berikut:" beserta daftarnya adal
 | 3 | 25 | Kesimpulan | Pembangunan prototipe menggunakan teknik Responsive Web Design dan Mobile First Design untuk memastikan prototipe dapat diakses dengan nyaman oleh pengguna perangkat seluler. |
 
 Catatan: definisi Responsive Web Design di jurnal ini (hlm. 17–18) tidak dipakai karena diakhiri sitasi (Shandi, 2017). Kalimat lama 2.1.7 (definisi tanpa sumber dan Sarfiah dkk., 2023) dihapus. Kalimat "Bagi pengguna di lahan, pendekatan ini ..." adalah tulisan penulis sendiri.
+
+## 2.1.8 Paragraf 1 — Figma
+
+**Jurnal:** Kurniawan, A. I., Ardi, A. R., Deni, D., Susilowati, S. C., & Voutama, A. (2025). Perancangan UI/UX website pemesanan tiket bus iBus menggunakan Figma dengan metode design thinking. *JOINS (Journal of Information System), 10*(1), 14–22. https://doi.org/10.33633/joins.v10i1.12572
+
+- **Status:** terdaftar di Crossref (5 penulis dan judul cocok). Terbitan Universitas Dian Nuswantoro.
+- **PDF bertanda:** `jurnal/Kurniawan_2025_stabilo.pdf`
+- **Cek sitasi:** blok paragraf 2.4 Tahap Prototype tidak memuat sitasi.
+
+| No | Halaman | Bagian jurnal | Kalimat asli (salin persis) |
+|---|---|---|---|
+| 1 | 17 | 2.4 Tahap Prototype | Proses prototyping dilakukan menggunakan aplikasi Figma untuk membuat desain antarmuka dalam bentuk high-fidelity prototype. |
+| 2 | 17 | sama | Prototipe ini memuat halaman-halaman utama yang telah disusun pada tahap sebelumnya dan dirancang agar menyerupai tampilan akhir dari sistem yang akan dibangun. |
+| 3 | 17 | sama | Tujuan dari tahap ini adalah untuk menguji kelayakan desain secara visual dan interaktif, sebelum dilakukan pengujian kepada pengguna secara langsung. |
+
+Catatan: paragraf lama 2.1.8 (definisi Figma tanpa sumber dan Tazkiyah & Arifin, 2022) dihapus. Saat parafrase, *prototyping* dan *high-fidelity prototype* ditulis miring.

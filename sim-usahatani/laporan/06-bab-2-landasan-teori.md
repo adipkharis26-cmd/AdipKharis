@@ -80,7 +80,7 @@ Bagi pengguna di lahan, pendekatan ini menghilangkan kebutuhan memasang aplikasi
 
 ### 2.1.8 Figma
 
-Figma adalah aplikasi berbasis web untuk merancang antarmuka dan membuat prototipe tampilan. Tazkiyah dan Arifin (2022) memanfaatkan Figma untuk menyusun prototipe tampilan website, dengan alasan bahwa kenyamanan pengguna sangat ditentukan oleh rancangan antarmuka; tampilan yang membingungkan membuat pengguna enggan kembali memakai sistem.
+Proses prototyping dilakukan menggunakan aplikasi Figma untuk membuat desain antarmuka dalam bentuk high-fidelity prototype. Prototipe ini memuat halaman-halaman utama yang telah disusun pada tahap sebelumnya dan dirancang agar menyerupai tampilan akhir dari sistem yang akan dibangun. Tujuan dari tahap ini adalah untuk menguji kelayakan desain secara visual dan interaktif, sebelum dilakukan pengujian kepada pengguna secara langsung (Kurniawan dkk., 2025).
 
 ### 2.1.9 Penelitian Terdahulu
 
