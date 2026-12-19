@@ -43,8 +43,8 @@ ATURAN PENTING:
 
 ## Bagian yang dikerjakan sendiri: pasang model
 
-1. Buka drive.google.com, lalu buka folder **TA_KOIN_Dataset > 04_model_7020 > E4 > train > weights**.
-   (Bukan `04_model`. Itu model lama.)
+1. Buka drive.google.com, lalu buka folder **TA_KOIN_Dataset > 04_model_4kelas > E4 > train > weights**.
+   (Bukan `04_model` atau `04_model_7020`. Itu model lama.)
 2. Klik kanan **best.pt** > **Download**. Ukurannya sekitar 20 MB.
 3. Salin `best.pt` dari folder Downloads ke:
    `C:\S5 UNISS\App UAS YO Koin\models\`

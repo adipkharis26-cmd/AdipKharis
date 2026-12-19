@@ -1,2 +1,2 @@
 Taruh file model best.pt (model final E4) di folder ini.
-Sumber: Google Drive TA_KOIN_Dataset/04_model_7020/E4/train/weights/best.pt
+Sumber: Google Drive TA_KOIN_Dataset/04_model_4kelas/E4/train/weights/best.pt

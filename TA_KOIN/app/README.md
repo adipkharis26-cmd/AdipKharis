@@ -1,7 +1,8 @@
 # Penghitung Total Uang Logam Rupiah (real-time, YOLOv13)
 
-Membaca kamera, mengenali tiap koin, lalu menampilkan **total rupiah**. Sisi Garuda (tanpa nominal) **tidak dijumlahkan**:
-aplikasi menampilkan "BALIK koin". Koin dengan keyakinan rendah ditampilkan abu-abu ("ragu") dan tidak dijumlahkan.
+Membaca kamera, video, atau foto, mengenali tiap koin, lalu menampilkan **total rupiah**. Model 4 kelas (rp100, rp200, rp500,
+rp1000): sisi Garuda ikut dibaca nominalnya, jadi koin tidak perlu dibalik. Koin dengan keyakinan rendah ditampilkan abu-abu
+("ragu") dan tidak dijumlahkan.
 
 ## A. Pasang di laptop baru (sekali saja)
 
@@ -25,7 +26,7 @@ Harus menampilkan versi `8.3.63` dan jalur di dalam folder `yolov13`.
 
 ## B. Taruh model
 
-Unduh `best.pt` model final E4 dari Google Drive (`TA_KOIN_Dataset/04_model_7020/E4/train/weights/best.pt`),
+Unduh `best.pt` model final E4 dari Google Drive (`TA_KOIN_Dataset/04_model_4kelas/E4/train/weights/best.pt`),
 lalu simpan ke `app/models/best.pt`. Jangan bawa data foto. Cukup file ini.
 
 ## C. Jalankan

@@ -11,7 +11,8 @@ names:
   1: rp1000
   2: rp200
   3: rp500
-  4: sisi_garuda   # sisi Garuda Rp100/200/500 yang tidak bisa dibedakan nominalnya; tidak dihitung, aplikasi minta koin dibalik
+# Revisi: kelas sisi_garuda dihapus. Sisi Garuda Rp100/Rp200/Rp500 melati dilabeli dengan nominalnya sendiri
+# (diubah otomatis dari nama file di notebook latih). Label lama di Roboflow tetap 5 kelas.
 
 # Nilai rupiah per kelas (dipakai aplikasi untuk menghitung total)
 nilai:
@@ -19,4 +20,3 @@ nilai:
   rp1000: 1000
   rp200: 200
   rp500: 500
-  sisi_garuda: 0   # tidak dijumlahkan

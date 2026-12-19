@@ -26,13 +26,12 @@ import numpy as np
 
 DIR_APP = Path(__file__).resolve().parent
 
-# Nilai rupiah per kelas. sisi_garuda sengaja tidak dijumlahkan: sisi itu tidak memuat nominal,
-# sehingga aplikasi meminta koin dibalik (lihat dataset/data.yaml).
+# Nilai rupiah per kelas. Model 4 kelas: sisi Garuda ikut dikenali sebagai nominalnya,
+# sehingga semua koin langsung dijumlahkan tanpa perlu dibalik.
 NILAI = {"rp100": 100, "rp200": 200, "rp500": 500, "rp1000": 1000}
-KELAS_BALIK = "sisi_garuda"
 WARNA = {  # BGR
     "rp100": (60, 180, 75), "rp200": (255, 144, 30), "rp500": (0, 165, 255), "rp1000": (200, 60, 200),
-    KELAS_BALIK: (0, 215, 255), "ragu": (150, 150, 150),
+    "ragu": (150, 150, 150),
 }
 BATAS_KOIN = 3  # batasan masalah: 1 sampai 3 koin dalam satu bingkai
 
@@ -98,7 +97,7 @@ class Penghitung:
         self.imgsz, self.iou, self.device = imgsz, iou, device
         self.conf_hitung, self.conf_min = conf_hitung, min(conf_min, conf_hitung)
         self.names = self.model.names
-        tak_dikenal = [n for n in self.names.values() if n not in NILAI and n != KELAS_BALIK]
+        tak_dikenal = [n for n in self.names.values() if n not in NILAI]
         if tak_dikenal:
             print(f"PERINGATAN: kelas model {tak_dikenal} tidak ada di tabel nilai; tidak akan dihitung.")
         self.ms_inferensi = deque(maxlen=60)
@@ -119,8 +118,6 @@ class Penghitung:
             x1, y1, x2, y2 = (int(v) for v in b.xyxy[0].tolist())
             if c < self.conf_hitung:
                 status = "ragu"            # terlihat tapi keyakinan rendah: tidak dijumlahkan
-            elif nama == KELAS_BALIK:
-                status = "balik"           # sisi Garuda: tidak dijumlahkan, minta dibalik
             elif nama in NILAI:
                 status = "hitung"
             else:
@@ -134,7 +131,6 @@ def ringkas(deteksi) -> dict:
     return dict(
         jumlah=dict(jumlah),
         total=sum(NILAI[k] * n for k, n in jumlah.items()),
-        balik=sum(d["status"] == "balik" for d in deteksi),
         ragu=sum(d["status"] == "ragu" for d in deteksi),
     )
 
@@ -176,7 +172,6 @@ class Penghalus:
         jumlah = {k: v for k, v in jumlah.items() if v > 0}
         return dict(
             jumlah=jumlah, total=sum(NILAI[k] * v for k, v in jumlah.items()),
-            balik=int(np.median([x["balik"] for x in self.riwayat])),
             ragu=int(np.median([x["ragu"] for x in self.riwayat])),
         )
 
@@ -191,9 +186,7 @@ def gambar_hasil(frame, deteksi, r: dict, fps: float | None, ms: float | None):
         x1, y1, x2, y2 = d["box"]
         warna = WARNA["ragu"] if d["status"] == "ragu" else WARNA.get(d["nama"], (255, 255, 255))
         cv2.rectangle(out, (x1, y1), (x2, y2), warna, tebal)
-        if d["status"] == "balik":
-            teks = f"BALIK KOIN {d['conf']:.2f}"
-        elif d["status"] == "ragu":
+        if d["status"] == "ragu":
             teks = f"ragu {d['nama']} {d['conf']:.2f}"
         else:
             teks = f"{rupiah(NILAI[d['nama']])} {d['conf']:.2f}"
@@ -204,11 +197,9 @@ def gambar_hasil(frame, deteksi, r: dict, fps: float | None, ms: float | None):
     # panel ringkasan di sisi kanan (tidak menutupi koin)
     baris = [f"TOTAL  {rupiah(r['total'])}"]
     baris += [f"{rupiah(NILAI[k])} x {n}" for k, n in sorted(r["jumlah"].items(), key=lambda x: NILAI[x[0]])]
-    if r["balik"]:
-        baris.append(f"{r['balik']} koin: BALIK dulu")
     if r["ragu"]:
         baris.append(f"{r['ragu']} koin: tidak yakin")
-    n_koin = sum(r["jumlah"].values()) + r["balik"] + r["ragu"]
+    n_koin = sum(r["jumlah"].values()) + r["ragu"]
     if n_koin > BATAS_KOIN:
         baris.append(f"> {BATAS_KOIN} koin: di luar cakupan")
     if fps is not None:
@@ -272,7 +263,7 @@ def uji_folder(pc, folder, f_kunci, folder_hasil):
             dinilai += 1; tepat += benar == r["total"]
         baris.append({"nama_file": p.name, "total_aplikasi": r["total"], "total_benar": "" if benar is None else benar,
                       "tepat": cocok, "rincian": " ".join(f"{k}={v}" for k, v in r["jumlah"].items()),
-                      "balik": r["balik"], "ragu": r["ragu"]})
+                      "ragu": r["ragu"]})
         print(f"{p.name:40s} aplikasi {rupiah(r['total']):>9s}" + (f"  benar {rupiah(benar):>9s}  {cocok}" if benar is not None else ""))
     if not baris:
         sys.exit("Tidak ada foto yang bisa dibaca.")
@@ -328,7 +319,7 @@ def main():
         r = ringkas(det)
         keluar = folder_hasil / f"hasil_{Path(a.gambar).stem}.jpg"
         cv2.imwrite(str(keluar), gambar_hasil(frame, det, r, None, None))
-        print(f"Total {rupiah(r['total'])}  rincian {r['jumlah']}  balik {r['balik']}  ragu {r['ragu']}")
+        print(f"Total {rupiah(r['total'])}  rincian {r['jumlah']}  ragu {r['ragu']}")
         print("Disimpan:", keluar)
         return
 
@@ -360,7 +351,7 @@ def main():
     if a.log:
         f_log = open(a.log, "w", newline="", encoding="utf-8")
         log = csv.writer(f_log)
-        log.writerow(["waktu", "total_rupiah", "rincian", "balik", "ragu", "fps"])
+        log.writerow(["waktu", "total_rupiah", "rincian", "ragu", "fps"])
     beku, nomor_terakhir, n, t_awal, t_log = False, -1, 0, time.perf_counter(), 0.0
     tampil, t_pertama, t_akhir = None, 0.0, 0.0
     cap_waktu = deque(maxlen=30)   # waktu selesai tiap frame: FPS = frame baru yang benar-benar diproses per detik
@@ -396,7 +387,7 @@ def main():
                 n += 1
                 if log and time.perf_counter() - t_log >= 1.0:
                     t_log = time.perf_counter()
-                    log.writerow([datetime.now().isoformat(timespec="seconds"), r["total"], r["jumlah"], r["balik"], r["ragu"], f"{fps:.1f}"])
+                    log.writerow([datetime.now().isoformat(timespec="seconds"), r["total"], r["jumlah"], r["ragu"], f"{fps:.1f}"])
                 if a.maks_frame and n >= a.maks_frame:
                     break
             if not a.tanpa_jendela:
