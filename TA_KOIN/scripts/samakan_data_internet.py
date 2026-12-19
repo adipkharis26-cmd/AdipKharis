@@ -220,6 +220,10 @@ def main():
     ap.add_argument("--kelas-skala", default="rp500",
                     help="kelas milik Anda yang diameter aslinya diketahui; dipakai menghitung rentang jarak kamera")
     ap.add_argument("--koin-per-gambar", default="1,3")
+    ap.add_argument("--set-lengkap", action="store_true",
+                    help="setiap gambar berisi SATU koin dari tiap kelas (misal Rp100+Rp200+Rp500 sekaligus), "
+                         "urutan acak; gambar dibuang bila ada koin yang gagal ditempel")
+    ap.add_argument("--awalan", default="NET", help="awalan nama berkas keluaran (agar tidak bentrok)")
     ap.add_argument("--seed", type=int, default=42)
     a = ap.parse_args()
     random.seed(a.seed)
@@ -312,10 +316,11 @@ def main():
     for i in range(a.jumlah):
         bg = latar_dari_kertas(kertas, a.lebar, a.tinggi)
         ppm_img = np.exp(random.uniform(np.log(p10), np.log(p90))) if not lr else None   # satu jarak kamera per gambar
-        n = random.randint(lo, hi)
+        urut = random.sample(kelas_aktif, len(kelas_aktif)) if a.set_lengkap else None
+        n = len(urut) if urut else random.randint(lo, hi)
         baris, ada = [], []
-        for _ in range(n):
-            k = random.choice(kelas_list)
+        for _j in range(n):
+            k = urut[_j] if urut else random.choice(kelas_list)
             crop, al = random.choice(pool[k])
             if lr:
                 d = int(lr[k] * a.lebar * random.uniform(1 - a.jitter, 1 + a.jitter))
@@ -340,10 +345,10 @@ def main():
             x0, y0, x1, y1 = bb
             baris.append(f"{KELAS[k]} {(x0 + x1) / 2 / a.lebar:.6f} {(y0 + y1) / 2 / a.tinggi:.6f} "
                          f"{(x1 - x0) / a.lebar:.6f} {(y1 - y0) / a.tinggi:.6f}")
-        if not baris:
+        if not baris or (urut and len(baris) < n):
             continue
         bg = efek_kamera(bg)
-        nm = f"NET_{i:04d}"
+        nm = f"{a.awalan}_{i:04d}"
         cv2.imwrite(str(out / "images" / "train" / f"{nm}.jpg"), bg)
         (out / "labels" / "train" / f"{nm}.txt").write_text("\n".join(baris) + "\n")
     print("Selesai:", out)
