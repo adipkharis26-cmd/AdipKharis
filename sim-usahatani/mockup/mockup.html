@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<style>
+:root{--daun:#2E6B3F;--daun-muda:#E4F0E6;--tanah:#B4442E;--tanah-muda:#FBE7E2;--latar:#F4F1EA;--teks:#1F2A22;--redup:#6B746D;--garis:#DCD6C8;--kuning:#FFF3C4}
+*{box-sizing:border-box}
+body{margin:0;background:#E9E5DC;font-family:Inter,'DejaVu Sans',sans-serif;color:var(--teks)}
+.judul-hal{font:800 30px Inter;margin:28px 32px 4px}
+.sub-hal{margin:0 32px 18px;color:var(--redup);font-size:17px}
+.baris-hp{display:flex;gap:28px;padding:0 32px 36px;align-items:flex-start}
+.blok{display:flex;flex-direction:column;gap:10px;align-items:center}
+.cap{font:700 16px Inter;color:#3b443d;text-align:center;max-width:360px}
+.cap small{display:block;font-weight:500;color:var(--redup);margin-top:2px}
+.hp{width:360px;height:760px;background:var(--latar);border-radius:36px;border:10px solid #1d1f1e;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.atas{padding:18px 20px 8px}
+.merek{display:flex;align-items:center;gap:8px;font:800 20px Inter;color:var(--daun)}
+.merek i{font-style:normal;width:30px;height:30px;border-radius:9px;background:var(--daun);color:#fff;display:grid;place-items:center;font-size:17px}
+.kecil{font-size:14px;color:var(--redup)}
+.isi{flex:1;padding:6px 18px 90px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+h1{font:800 25px/1.2 Inter;margin:4px 0}
+.kartu{background:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 1px 0 var(--garis)}
+.tani{display:flex;gap:12px;align-items:center}
+.tani .em{font-size:34px;width:54px;height:54px;border-radius:16px;background:var(--daun-muda);display:grid;place-items:center}
+.tani b{font-size:18px}
+.untung{color:var(--daun);font-weight:800;font-size:20px}
+.netral{color:#4a524c;font-weight:800;font-size:18px}
+.mini{font-size:13px;color:var(--redup);margin-top:2px}
+.ingat{background:var(--kuning);border-radius:16px;padding:12px 14px;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ingat b{color:#7a5b00}
+.tombol{display:flex;align-items:center;justify-content:center;gap:8px;height:62px;border-radius:18px;background:var(--daun);color:#fff;font:800 22px Inter}
+.tombol.lembut{background:var(--daun-muda);color:var(--daun);height:56px;font-size:19px}
+.tombol.wa{background:#1FA855}
+.bawah{position:absolute;left:0;right:0;bottom:0;height:74px;background:#fff;border-top:1px solid var(--garis);display:flex}
+.bawah a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:600 13px Inter;color:var(--redup)}
+.bawah a span{font-size:22px}
+.bawah a.aktif{color:var(--daun)}
+.bawah a.aktif span{background:var(--daun-muda);border-radius:14px;padding:0 14px}
+.besar-pilih{display:flex;gap:14px;align-items:center;padding:20px 18px;border-radius:22px;font-size:22px;font-weight:800}
+.besar-pilih .em{font-size:40px}
+.besar-pilih small{display:block;font:500 15px Inter;color:var(--redup);margin-top:3px}
+.keluar{background:var(--tanah-muda);color:var(--tanah)}
+.masuk{background:var(--daun-muda);color:var(--daun)}
+.salah{border:2px dashed var(--garis);border-radius:18px;padding:12px 16px;font-size:15px}
+.langkah{display:flex;gap:6px;align-items:center}
+.langkah i{flex:1;height:7px;border-radius:9px;background:var(--garis)}
+.langkah i.on{background:var(--daun)}
+.kembali{font:700 15px Inter;color:var(--daun)}
+.pilih{display:flex;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:14px 16px;font-size:20px;font-weight:700;border:3px solid transparent}
+.pilih .em{font-size:32px}
+.pilih small{display:block;font:500 14px Inter;color:var(--redup)}
+.pilih.dipilih{border-color:var(--daun);background:var(--daun-muda)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ubin{background:#fff;border-radius:18px;padding:14px 10px;text-align:center;font-size:16px;font-weight:700;border:3px solid transparent}
+.ubin .em{display:block;font-size:34px;margin-bottom:4px}
+.ubin.dipilih{border-color:var(--daun);background:var(--daun-muda)}
+.layar-angka{background:#fff;border-radius:20px;padding:16px;font:800 38px Inter;display:flex;gap:8px;align-items:baseline;border:3px solid var(--daun)}
+.layar-angka b{font-size:22px;color:var(--redup)}
+.terbilang{font-size:16px;color:var(--daun);font-weight:600;margin:-4px 2px 0}
+.cepat{display:flex;flex-wrap:wrap;gap:8px}
+.cepat span{background:#fff;border:2px solid var(--garis);border-radius:14px;padding:9px 12px;font:700 15px Inter}
+.berhasil{align-items:center;text-align:center;justify-content:center;gap:14px}
+.centang{width:92px;height:92px;border-radius:50%;background:var(--daun);color:#fff;display:grid;place-items:center;font-size:52px;font-weight:800;margin:0 auto}
+.hasil-kotak{background:#fff;border-radius:20px;padding:16px;font-size:18px;line-height:1.5;text-align:left}
+.hasil-kotak b{color:var(--daun)}
+.pujian{background:var(--daun-muda);color:var(--daun);border-radius:14px;padding:10px 12px;font-weight:700;font-size:15px}
+.yatidak{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.yatidak div{background:#fff;border-radius:18px;padding:18px 8px;text-align:center;font:800 20px Inter;border:3px solid transparent}
+.yatidak div.dipilih{border-color:var(--daun);background:var(--daun-muda);color:var(--daun)}
+.isi-otomatis{font-size:13px;background:var(--kuning);color:#7a5b00;border-radius:10px;padding:4px 8px;font-weight:700;align-self:flex-start}
+.tab{display:flex;background:#fff;border-radius:16px;padding:5px;gap:4px}
+.tab span{flex:1;text-align:center;padding:10px 0;border-radius:12px;font:700 16px Inter;color:var(--redup)}
+.tab span.on{background:var(--daun);color:#fff}
+.chip{align-self:flex-start;background:#fff;border:2px solid var(--garis);border-radius:999px;padding:6px 12px;font:600 14px Inter}
+.rinci{width:100%;border-collapse:collapse;font-size:15px}
+.rinci td{padding:7px 0;border-bottom:1px solid #eee}
+.rinci td:last-child{text-align:right;font-weight:700}
+.rinci tr.j td{font-weight:800;border-bottom:none}
+.layak{align-self:flex-start;background:var(--daun-muda);color:var(--daun);border-radius:999px;padding:5px 12px;font:700 14px Inter}
+</style></head><body>
+
+<div id="g1">
+<div class="judul-hal">Contoh tampilan Catat Tuai — bagian 1</div>
+<div class="sub-hal">Beranda, menu Catat, dan alur Catat Uang Keluar (angka hanya contoh)</div>
+<div class="baris-hp">
+
+<div class="blok"><div class="hp">
+  <div class="atas"><div class="merek"><i>🌱</i>Catat Tuai</div><div class="kecil">Jumat, 18 Desember 2026 · Lahan Tegal Miring</div></div>
+  <div class="isi">
+    <div class="ingat"><span>Harga pengepul hari ini <b>belum diisi</b></span><b>Isi ›</b></div>
+    <div class="kartu tani"><span class="em">🌾</span><div><b>Padi</b><div class="untung">Untung Rp3.500.000</div><div class="mini">Modal per kilo Rp2.500 · harga hari ini Rp6.000</div></div></div>
+    <div class="kartu tani"><span class="em">🌽</span><div><b>Jagung</b><div class="netral">Modal keluar Rp1.200.000</div><div class="mini">Belum dijual · hari ke-45 dari ±100</div></div></div>
+    <div class="kartu tani"><span class="em">🍌</span><div><b>Pisang</b><div class="untung">Untung Rp500.000</div><div class="mini">Modal per kilo Rp1.600 · harga hari ini Rp3.500</div></div></div>
+    <div class="tombol" style="margin-top:4px">＋ Catat</div>
+  </div>
+  <div class="bawah"><a class="aktif"><span>🏠</span>Beranda</a><a><span>✏️</span>Catat</a><a><span>📊</span>Laporan</a><a><span>👤</span>Akun</a></div>
+</div><div class="cap">1. Beranda<small>Satu kartu per tanaman + satu tombol besar</small></div></div>
+
+<div class="blok"><div class="hp">
+  <div class="atas"><div class="merek"><i>🌱</i>Catat Tuai</div></div>
+  <div class="isi">
+    <h1>Mau catat apa?</h1>
+    <div class="besar-pilih keluar"><span class="em">💸</span><div>Uang Keluar<small>beli pupuk, benih, obat, bayar buruh, pajak</small></div></div>
+    <div class="besar-pilih masuk"><span class="em">🧺</span><div>Panen dan Jual<small>hasil panen dan uang dari pengepul</small></div></div>
+    <div style="flex:1"></div>
+    <div class="salah">🔁 <b>Salah catat?</b><br><span class="kecil">Lihat, ubah, atau hapus catatan sebelumnya</span></div>
+  </div>
+  <div class="bawah"><a><span>🏠</span>Beranda</a><a class="aktif"><span>✏️</span>Catat</a><a><span>📊</span>Laporan</a><a><span>👤</span>Akun</a></div>
+</div><div class="cap">2. Menu Catat<small>Hanya 2 pilihan besar</small></div></div>
+
+<div class="blok"><div class="hp">
+  <div class="atas"><div class="kembali">‹ Kembali</div></div>
+  <div class="isi">
+    <div class="langkah"><i class="on"></i><i></i><i></i><i></i></div><div class="kecil">Langkah 1 dari 4 · Uang Keluar</div>
+    <h1>Untuk tanaman apa?</h1>
+    <div class="pilih dipilih"><span class="em">🌾</span><div>Padi<small>musim sekarang, hari ke-62</small></div></div>
+    <div class="pilih"><span class="em">🌽</span><div>Jagung<small>musim sekarang, hari ke-45</small></div></div>
+    <div class="pilih"><span class="em">🍌</span><div>Pisang<small>kebun pisang</small></div></div>
+    <div class="pilih"><span class="em">🗺️</span><div>Semua lahan<small>pajak, alat yang dipakai bersama</small></div></div>
+  </div>
+  <div class="bawah"><a><span>🏠</span>Beranda</a><a class="aktif"><span>✏️</span>Catat</a><a><span>📊</span>Laporan</a><a><span>👤</span>Akun</a></div>
+</div><div class="cap">3. Uang Keluar — pilih tanaman<small>Semua catatan dimulai dari tanaman</small></div></div>
+
+<div class="blok"><div class="hp">
+  <div class="atas"><div class="kembali">‹ Kembali</div></div>
+  <div class="isi">
+    <div class="langkah"><i class="on"></i><i class="on"></i><i></i><i></i></div><div class="kecil">Langkah 2 dari 4 · Padi</div>
+    <h1>Untuk apa uangnya?</h1>
+    <div class="grid2">
+      <div class="ubin dipilih"><span class="em">🧪</span>Pupuk</div><div class="ubin"><span class="em">🌱</span>Benih</div>
+      <div class="ubin"><span class="em">🧴</span>Obat hama</div><div class="ubin"><span class="em">👷</span>Upah buruh</div>
+      <div class="ubin"><span class="em">👨‍👩‍👧</span>Tenaga keluarga</div><div class="ubin"><span class="em">🚜</span>Sewa alat</div>
+      <div class="ubin"><span class="em">🧾</span>Pajak lahan</div><div class="ubin"><span class="em">➕</span>Lainnya</div>
+    </div>
+  </div>
+  <div class="bawah"><a><span>🏠</span>Beranda</a><a class="aktif"><span>✏️</span>Catat</a><a><span>📊</span>Laporan</a><a><span>👤</span>Akun</a></div>
+</div><div class="cap">4. Uang Keluar — pilih jenis<small>Tinggal ketuk gambar, tanpa mengetik</small></div></div>
+</div></div>
+
+<div id="g2">
+<div class="judul-hal">Contoh tampilan Catat Tuai — bagian 2</div>
+<div class="sub-hal">Isi jumlah, hasil setelah simpan, Panen dan Jual, dan Laporan (angka hanya contoh)</div>
+<div class="baris-hp">
+
+<div class="blok"><div class="hp">
+  <div class="atas"><div class="kembali">‹ Kembali</div></div>
+  <div class="isi">
+    <div class="langkah"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><div class="kecil">Langkah 3 dari 4 · Padi · Pupuk</div>
+    <h1>Berapa rupiah?</h1>
+    <div class="layar-angka"><b>Rp</b>150.000</div>
+    <div class="terbilang">seratus lima puluh ribu rupiah</div>
+    <div class="cepat"><span>+10 rb</span><span>+50 rb</span><span>+100 rb</span><span>+500 rb</span><span>+1 juta</span><span>Hapus</span></div>
+    <div style="flex:1"></div>
+    <div class="tombol">Lanjut</div>
+  </div>
+  <div class="bawah"><a><span>🏠</span>Beranda</a><a class="aktif"><span>✏️</span>Catat</a><a><span>📊</span>Laporan</a><a><span>👤</span>Akun</a></div>
+</div><div class="cap">5. Uang Keluar — isi jumlah<small>Angka besar + ditulis dengan kata</small></div></div>
+
+<div class="blok"><div class="hp">
+  <div class="isi berhasil" style="padding-top:40px">
+    <div class="centang">✓</div>
+    <h1>Tersimpan</h1>
+    <div class="hasil-kotak">Pupuk untuk <b>padi</b> Rp150.000.<br>Modal padi musim ini sekarang <b>Rp2.500.000</b>.<br>Modal per kilo kira-kira <b>Rp2.500</b>.</div>
+    <div class="pujian">👍 Bagus, catatan hari ini sudah lengkap.</div>
+    <div class="tombol" style="width:100%">Catat lagi</div>
+    <div class="tombol lembut" style="width:100%">Selesai</div>
+  </div>
+  <div class="bawah"><a><span>🏠</span>Beranda</a><a class="aktif"><span>✏️</span>Catat</a><a><span>📊</span>Laporan</a><a><span>👤</span>Akun</a></div>
+</div><div class="cap">6. Setelah simpan<small>Langsung terlihat modal terbaru</small></div></div>
+
+<div class="blok"><div class="hp">
+  <div class="atas"><div class="kembali">‹ Kembali</div></div>
+  <div class="isi">
+    <div class="langkah"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><div class="kecil">Panen dan Jual · Padi · 1.000 kg</div>
+    <h1>Dijual sekarang?</h1>
+    <div class="yatidak"><div class="dipilih">Ya, dijual</div><div>Belum</div></div>
+    <h1 style="font-size:21px;margin-top:6px">Harga per kilo</h1>
+    <div class="layar-angka"><b>Rp</b>6.000</div>
+    <span class="isi-otomatis">Terisi otomatis dari harga hari ini</span>
+    <div class="hasil-kotak" style="font-size:17px">Total uang diterima:<br><b style="font-size:24px">Rp6.000.000</b><br><span class="kecil">enam juta rupiah</span></div>
+    <div class="tombol">Lanjut</div>
+  </div>
+  <div class="bawah"><a><span>🏠</span>Beranda</a><a class="aktif"><span>✏️</span>Catat</a><a><span>📊</span>Laporan</a><a><span>👤</span>Akun</a></div>
+</div><div class="cap">7. Panen dan Jual<small>Panen dan penjualan dalam satu alur</small></div></div>
+
+<div class="blok"><div class="hp">
+  <div class="atas"><div class="merek"><i>🌱</i>Catat Tuai</div></div>
+  <div class="isi" style="gap:10px">
+    <h1 style="font-size:23px">Laporan Untung Rugi</h1>
+    <div class="tab"><span class="on">🌾 Padi</span><span>🌽 Jagung</span><span>🍌 Pisang</span></div>
+    <span class="chip">Musim Agu – Des 2026 ▾</span>
+    <div class="kartu"><div class="kecil">Hasil musim ini</div><div class="untung" style="font-size:28px">Untung Rp3.500.000</div>
+      <span class="layak">Layak dilanjutkan</span><div style="font-size:15px;margin-top:6px">Setiap <b>Rp100</b> modal kembali jadi <b>Rp240</b>.</div></div>
+    <div class="kartu" style="padding:8px 14px"><table class="rinci">
+      <tr><td>Uang masuk (1.000 kg × Rp6.000)</td><td>Rp6.000.000</td></tr>
+      <tr><td>Modal</td><td>−Rp2.500.000</td></tr>
+      <tr><td>Modal per kilo</td><td>Rp2.500</td></tr>
+      <tr class="j"><td>Untung bersih</td><td style="color:var(--daun)">Rp3.500.000</td></tr></table></div>
+    <div class="grid2"><div class="tombol lembut" style="font-size:16px">📄 Unduh PDF</div><div class="tombol wa" style="height:56px;font-size:16px">💬 WhatsApp</div></div>
+  </div>
+  <div class="bawah"><a><span>🏠</span>Beranda</a><a><span>✏️</span>Catat</a><a class="aktif"><span>📊</span>Laporan</a><a><span>👤</span>Akun</a></div>
+</div><div class="cap">8. Laporan<small>Tab per tanaman + kirim ke WhatsApp</small></div></div>
+</div></div>
+</body></html>
