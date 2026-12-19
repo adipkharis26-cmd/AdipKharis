@@ -21,12 +21,33 @@ Dokumen ini adalah **satu-satunya acuan** nama, menu, alur, dan istilah. Web, *u
 | Pemilik Kebun | Mencatat, melihat hasil, dan membagikan laporan |
 | Admin | Menyiapkan akun dan luas petak lahan, tanpa akses ke catatan keuangan |
 
-## 3. Menu web (menu bawah di HP, menu samping di komputer)
+## 3. Menu web
 
-| Aktor | Menu |
-|---|---|
-| Pemilik Kebun | Beranda · Catat · Laporan · Akun |
-| Admin | Pengguna · Petak · Akun |
+| Aktor | HP (menu bawah) | Komputer (menu samping) |
+|---|---|---|
+| Pemilik Kebun | Beranda · Laporan · **(+) Catat** di tengah · Riwayat · Akun | Beranda · Laporan · Riwayat · Akun + tombol **Catat** |
+| Admin | Pengguna · Petak · Akun | Pengguna · Petak · Akun |
+
+- **(+) Catat** membuka dua pilihan: Uang Keluar dan Panen & Jual.
+- **Riwayat** adalah daftar semua catatan, seperti mutasi rekening. Catatan diubah atau dihapus dari halaman ini.
+- Beranda memakai gaya aplikasi bank: satu angka utama "Untung musim ini" (seperti saldo), uang masuk dan uang keluar, tombol aksi (Uang Keluar, Panen & Jual, Harga, Laporan), kartu harga hari ini, dan riwayat terakhir.
+
+## 3a. Warna dan gaya (pilihan F, Sawah Pagi)
+
+| Nama | Kode warna | Dipakai untuk |
+|---|---|---|
+| Hijau sawah (utama) | #127A43 | Tombol utama, menu aktif, tombol (+) |
+| Mint terang | #E3F5E8 | Kartu saldo, kotak informasi |
+| Latar | #F7FAF7 | Latar halaman |
+| Garis | #E3EDE5 | Garis tepi kartu |
+| Tanah hangat | #FBF0E4 / #7C3F12 | Kartu harga hari ini, inisial pengguna |
+| Uang masuk | #127A43 | Angka "+Rp" |
+| Uang keluar | #C2410C | Angka "−Rp" |
+| Teks | #111827 / #6B7280 | Teks utama / teks keterangan |
+
+- Huruf: Inter. Ikon: garis tipis (tanpa emoji). Ikon tanaman khusus: padi, jagung, pisang.
+- Hiasan: garis halus batang padi di pojok kartu saldo.
+- Contoh tampilan: `mockup/CatatTuai_F_1_HP_beranda_catat.png`, `mockup/CatatTuai_F_2_HP_panen_laporan.png`, `mockup/CatatTuai_F_3_Komputer.png`.
 
 ## 4. Daftar use case (nama di diagram = tombol/judul di web)
 
@@ -36,16 +57,16 @@ Dokumen ini adalah **satu-satunya acuan** nama, menu, alur, dan istilah. Web, *u
 |---|---|---|---|
 | 1 | Masuk | Halaman Masuk | Masuk |
 | 2 | Lihat Beranda | Menu Beranda | Lihat Beranda |
-| 3 | Catat Uang Keluar | Catat → Uang Keluar | Catat Uang Keluar |
-| 4 | Catat Panen dan Jual | Catat → Panen dan Jual | Catat Panen dan Jual |
-| 5 | Isi Harga Hari Ini | Beranda → Isi harga | Isi Harga Hari Ini |
+| 3 | Catat Uang Keluar | (+) → Uang Keluar, atau tombol Uang Keluar di Beranda | Catat Uang Keluar |
+| 4 | Catat Panen dan Jual | (+) → Panen & Jual, atau tombol di Beranda | Catat Panen dan Jual |
+| 5 | Isi Harga Hari Ini | Tombol Harga di Beranda | Isi Harga Hari Ini |
 | 6 | Lihat Laporan Untung Rugi | Menu Laporan | Lihat Laporan Untung Rugi |
 | 7 | Bagikan Laporan (PDF atau WhatsApp) | Laporan → Unduh PDF / Kirim ke WhatsApp | Bagikan Laporan |
-| 8 | Ubah Catatan | Catat → Salah catat? → Ubah | Ubah Catatan |
-| 9 | Hapus Catatan | Catat → Salah catat? → Hapus | Hapus Catatan |
+| 8 | Ubah Catatan | Riwayat → pilih catatan → Ubah | Ubah Catatan |
+| 9 | Hapus Catatan | Riwayat → pilih catatan → Hapus | Hapus Catatan |
 | 10 | Kelola Musim Tanam | Akun → Musim tanam | Kelola Musim Tanam |
 
-Relasi: "Lihat Beranda" dan "Lihat Laporan Untung Rugi" «include» "Hitung Untung Rugi Otomatis". "Bagikan Laporan" «extend» "Lihat Laporan Untung Rugi". "Ubah Catatan" dan "Hapus Catatan" «extend» dari daftar catatan.
+Relasi: "Lihat Beranda" dan "Lihat Laporan Untung Rugi" «include» "Hitung Untung Rugi Otomatis". "Bagikan Laporan" «extend» "Lihat Laporan Untung Rugi". "Ubah Catatan" dan "Hapus Catatan" «extend» dari Riwayat (daftar catatan).
 
 ### Admin
 

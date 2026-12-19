@@ -13,7 +13,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .cap{font:600 14px Inter;color:#374151;text-align:center}
 .hp{width:340px;height:720px;background:var(--latar);border-radius:34px;border:8px solid #111;overflow:hidden;position:relative;display:flex;flex-direction:column}
 .status{height:26px}
-.isi{flex:1;padding:4px 18px 84px;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.isi>*{flex-shrink:0}.isi{flex:1;padding:4px 18px 84px;display:flex;flex-direction:column;gap:16px;overflow:hidden}
 .salam{display:flex;justify-content:space-between;align-items:center}
 .salam .k{font-size:13px;color:var(--redup)}
 .salam .n{font:700 18px Inter}
@@ -102,7 +102,41 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .tabel .mut{color:var(--redup);font-size:12px}
 .hal{display:inline-block}
 .ringk .btn{border-radius:14px}
-</style></head><body>
+.seg.tani span{display:flex;align-items:center;justify-content:center;gap:4px}
+.seg.tani svg{width:15px;height:15px}
+.saldo{position:relative;overflow:hidden}
+.saldo .hias{position:absolute;right:-6px;bottom:-14px;width:120px;height:140px;opacity:.18}
+.m .t span{display:flex;align-items:center;gap:4px}
+svg.mini{width:13px;height:13px}
+.harga-chip{display:flex;align-items:center;gap:8px;border-radius:14px;padding:10px 12px;font-size:13px}
+.harga-chip svg{width:18px;height:18px}
+.harga-chip b{margin-left:auto;font-size:14px}
+.harga-chip em{font-style:normal;font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px}
+.isi{gap:14px}.isi>*{flex-shrink:0}
+
+.tF{--latar:#F7FAF7;--hijau:#127A43;--garis:#E3EDE5;--masuk:#127A43;--keluar:#C2410C}
+.tF .saldo{background:#E3F5E8;color:#0E3B22}
+.tF .saldo .lbl,.tF .saldo .dua div{opacity:1;color:#3F6B50}
+.tF .saldo .dua b{color:#0E3B22}
+.tF .saldo .dua{border-top:1px solid #C6E5CF}
+.tF .saldo .hias{color:#127A43;opacity:.28}
+.tF .seg{background:#EAF1EB}.tF .seg span.on{background:#127A43;color:#fff;box-shadow:none}
+.tF .aksi .bul{background:#fff;border:1px solid #E3EDE5;color:#127A43}
+.tF .av{background:#F6E7D8;color:#8A4B16}
+.tF .harga-chip{background:#FBF0E4;color:#7C3F12}.tF .harga-chip em{background:#F5D9BD;color:#7C3F12}
+.tF .judul-sek a{color:#127A43}
+.tF .nav div.on{color:#127A43}.tF .nav .plus{background:#127A43;box-shadow:0 6px 16px rgba(18,122,67,.3)}
+
+.tF .kartu,.tF .kv,.tF .daftar,.tF .nominal,.tF .ringk > div:not(.btn),.tF .mutasi{border-color:#E3EDE5}
+.tF .btn{background:#127A43}.tF .btn.sek{background:#fff;color:#127A43;border-color:#E3EDE5}
+.tF .daftar .r.on{background:#EAF6EE}.tF .daftar .r.on .ik{background:#127A43}
+.tF .nominal .a{border-bottom-color:#127A43}
+.tF .side .mn.on{background:#EAF6EE;color:#127A43}.tF .brand .lg{background:#127A43}
+.tF .desk{background:#F7FAF7}
+.tF .batang i{background:#127A43}
+.tF .ok{background:#E3F5E8;color:#127A43}.tF .info{background:#E3F5E8}.tF .info b{color:#127A43}
+.tF .saldo .lbl span:last-child{color:#127A43}
+</style></head><body class="tF">
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="out" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
 <symbol id="in" viewBox="0 0 24 24"><path d="M17 7L7 17M15 17H7V9"/></symbol>
@@ -123,17 +157,23 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 <symbol id="receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></symbol>
 <symbol id="share" viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v13"/></symbol>
 <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="padi" viewBox="0 0 24 24"><path d="M12 21V9"/><path d="M12 9c0-3 1.5-5 3.5-6 .3 2.6-1 4.8-3.5 6z"/><path d="M12 13c-2.2-.3-4-2-4.4-4.4 2.3.1 4 1.8 4.4 4.4z"/><path d="M12 16.5c2.2-.3 4-2 4.4-4.4-2.3.1-4 1.8-4.4 4.4z"/></symbol>
+<symbol id="jagung" viewBox="0 0 24 24"><ellipse cx="12" cy="10.5" rx="4" ry="7.5"/><path d="M8.3 8h7.4M8 11h8M8.3 14h7.4M12 3v15"/><path d="M8.5 15.5C7 17.5 7 20 8 21.5M15.5 15.5c1.5 2 1.5 4.5.5 6"/></symbol>
+<symbol id="pisang" viewBox="0 0 24 24"><path d="M5 6c-.5 6 3 12 10 13.5 2 .4 3.5 0 4-1-6-1-10-5-11.5-12.5"/><path d="M5 6l-.8-2.2 2.3.4z"/></symbol>
+<symbol id="semua" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></symbol>
+<pattern id="sawah" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M0 100 C30 92 60 92 120 100 M0 112 C40 104 80 104 120 112" stroke="currentColor" fill="none" stroke-width="1.2"/></pattern>
+<symbol id="batang" viewBox="0 0 120 140"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M30 140V60M30 60c0-14 7-24 16-28 1 12-5 22-16 28zM30 80c-10-1-18-9-20-20 11 1 19 9 20 20zM30 98c10-1 18-9 20-20-11 1-19 9-20 20z"/><path d="M70 140V40M70 40c0-14 7-24 16-28 1 12-5 22-16 28zM70 62c-10-1-18-9-20-20 11 1 19 9 20 20zM70 82c10-1 18-9 20-20-11 1-19 9-20 20zM70 102c-10-1-18-9-20-20 11 1 19 9 20 20z"/><path d="M104 140V72M104 72c0-12 6-20 13-24 1 10-4 19-13 24zM104 92c-9-1-15-8-17-17 9 1 16 8 17 17z"/></g></symbol>
 </defs></svg>
 
 <div class="hal" id="g1">
-<h2>Catat Tuai — contoh tampilan HP (gaya aplikasi bank)</h2>
+<h2>Catat Tuai — contoh tampilan HP — warna Sawah Pagi</h2>
 <p class="s">Satu angka utama seperti saldo, riwayat seperti mutasi rekening. Angka hanya contoh.</p>
 <div class="baris">
 
 <div class="blok"><div class="hp"><div class="status"></div><div class="isi">
   <div class="salam"><div><div class="k">Selamat pagi</div><div class="n">Pak Darto</div></div><div class="av">PD</div></div>
-  <div class="seg"><span class="on">Semua</span><span>Padi</span><span>Jagung</span><span>Pisang</span></div>
-  <div class="saldo"><div class="lbl"><span>Untung musim ini</span><svg class="i" style="width:18px;height:18px"><use href="#eye"/></svg></div>
+  <div class="seg tani"><span class="on"><svg class="i"><use href="#semua"/></svg>Semua</span><span><svg class="i"><use href="#padi"/></svg>Padi</span><span><svg class="i"><use href="#jagung"/></svg>Jagung</span><span><svg class="i"><use href="#pisang"/></svg>Pisang</span></div>
+  <div class="saldo"><svg class="hias" viewBox="0 0 120 140"><use href="#batang"/></svg><div class="lbl"><span>Untung musim ini</span><svg class="i" style="width:18px;height:18px"><use href="#eye"/></svg></div>
     <div class="angka">Rp2.800.000</div>
     <div class="dua"><div>Uang masuk<b>Rp6.900.000</b></div><div>Uang keluar<b>Rp4.100.000</b></div></div></div>
   <div class="aksi">
@@ -142,13 +182,13 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
     <div><span class="bul"><svg class="i"><use href="#tag"/></svg></span>Harga</div>
     <div><span class="bul"><svg class="i"><use href="#doc"/></svg></span>Laporan</div>
   </div>
-  <div class="judul-sek">Riwayat <a>Lihat semua</a></div>
+  <div class="harga-chip"><svg class="i"><use href="#padi"/></svg><span>Harga padi hari ini</span><b>Rp6.000/kg</b><em>naik Rp200</em></div><div class="judul-sek">Riwayat <a>Lihat semua</a></div>
   <div class="mutasi">
     <div class="tgl">Hari ini</div>
-    <div class="m"><span class="ik out"><svg class="i"><use href="#out"/></svg></span><div class="t"><b>Pupuk</b><span>Padi</span></div><span class="rp out">−Rp150.000</span></div>
+    <div class="m"><span class="ik out"><svg class="i"><use href="#out"/></svg></span><div class="t"><b>Pupuk</b><span><svg class="i mini"><use href="#padi"/></svg>Padi</span></div><span class="rp out">−Rp150.000</span></div>
     <div class="tgl">Rabu, 16 Des</div>
-    <div class="m"><span class="ik in"><svg class="i"><use href="#in"/></svg></span><div class="t"><b>Jual padi 1.000 kg</b><span>Padi · Pak Karto</span></div><span class="rp in">+Rp6.000.000</span></div>
-    <div class="m"><span class="ik out"><svg class="i"><use href="#out"/></svg></span><div class="t"><b>Upah buruh</b><span>Jagung</span></div><span class="rp out">−Rp200.000</span></div>
+    <div class="m"><span class="ik in"><svg class="i"><use href="#in"/></svg></span><div class="t"><b>Jual padi 1.000 kg</b><span><svg class="i mini"><use href="#padi"/></svg>Padi · Pak Karto</span></div><span class="rp in">+Rp6.000.000</span></div>
+    <div class="m"><span class="ik out"><svg class="i"><use href="#out"/></svg></span><div class="t"><b>Upah buruh</b><span><svg class="i mini"><use href="#jagung"/></svg>Jagung</span></div><span class="rp out">−Rp200.000</span></div>
   </div>
 </div>
 <div class="nav"><div class="on"><svg class="i"><use href="#home"/></svg>Beranda</div><div><svg class="i"><use href="#chart"/></svg>Laporan</div><div><span class="plus"><svg class="i"><use href="#plus"/></svg></span></div><div><svg class="i"><use href="#doc"/></svg>Riwayat</div><div><svg class="i"><use href="#user"/></svg>Akun</div></div>
@@ -157,7 +197,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 <div class="blok"><div class="hp"><div class="status"></div><div class="isi">
   <div class="atas"><svg class="i"><use href="#back"/></svg>Uang Keluar</div>
   <div class="lbl-kecil">Untuk tanaman</div>
-  <div class="seg"><span class="on">Padi</span><span>Jagung</span><span>Pisang</span><span>Semua lahan</span></div>
+  <div class="seg tani"><span class="on"><svg class="i"><use href="#padi"/></svg>Padi</span><span><svg class="i"><use href="#jagung"/></svg>Jagung</span><span><svg class="i"><use href="#pisang"/></svg>Pisang</span><span><svg class="i"><use href="#semua"/></svg>Semua lahan</span></div>
   <div class="lbl-kecil">Untuk apa</div>
   <div class="daftar">
     <div class="r on"><span class="ik"><svg class="i"><use href="#sack"/></svg></span>Pupuk<svg class="i chev"><use href="#check"/></svg></div>
@@ -207,7 +247,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 <div class="blok"><div class="hp"><div class="status"></div><div class="isi">
   <div class="atas"><svg class="i"><use href="#back"/></svg>Panen &amp; Jual</div>
   <div class="lbl-kecil">Tanaman</div>
-  <div class="seg"><span class="on">Padi</span><span>Jagung</span><span>Pisang</span></div>
+  <div class="seg tani"><span class="on"><svg class="i"><use href="#padi"/></svg>Padi</span><span><svg class="i"><use href="#jagung"/></svg>Jagung</span><span><svg class="i"><use href="#pisang"/></svg>Pisang</span></div>
   <div class="lbl-kecil">Hasil panen</div>
   <div class="nominal"><div class="a">1.000<span style="margin:0 0 0 6px">kg</span></div><div class="tb">seribu kilogram</div></div>
   <div class="lbl-kecil">Dijual sekarang?</div>
@@ -222,9 +262,9 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 
 <div class="blok"><div class="hp"><div class="status"></div><div class="isi">
   <div class="atas">Laporan</div>
-  <div class="seg"><span class="on">Padi</span><span>Jagung</span><span>Pisang</span></div>
+  <div class="seg tani"><span class="on"><svg class="i"><use href="#padi"/></svg>Padi</span><span><svg class="i"><use href="#jagung"/></svg>Jagung</span><span><svg class="i"><use href="#pisang"/></svg>Pisang</span></div>
   <div style="font-size:13px;color:var(--redup)">Musim Agu – Des 2026</div>
-  <div class="saldo"><div class="lbl"><span>Untung bersih</span><span>Layak dilanjutkan</span></div><div class="angka" style="margin-bottom:4px">Rp3.500.000</div>
+  <div class="saldo"><svg class="hias" viewBox="0 0 120 140"><use href="#batang"/></svg><div class="lbl"><span>Untung bersih</span><span>Layak dilanjutkan</span></div><div class="angka" style="margin-bottom:4px">Rp3.500.000</div>
     <div style="font-size:13px;opacity:.85">Setiap Rp100 modal kembali jadi Rp240</div></div>
   <div class="ringk"><div><span>Uang masuk</span><b>Rp6.000.000</b></div><div><span>Modal</span><b>Rp2.500.000</b></div><div><span>Modal per kilo</span><b>Rp2.500</b></div><div><span>Harga hari ini</span><b>Rp6.000</b></div></div>
   <div class="kartu" style="padding:12px 14px"><div style="font:600 14px Inter;margin-bottom:6px">Modal dipakai untuk</div>
@@ -252,10 +292,10 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
   </div>
   <div class="main">
     <div class="mhead"><div><div style="font-size:13px;color:var(--redup)">Jumat, 18 Desember 2026</div><h3>Selamat pagi, Pak Darto</h3></div>
-      <div class="seg" style="width:340px"><span class="on">Semua</span><span>Padi</span><span>Jagung</span><span>Pisang</span></div></div>
+      <div class="seg tani" style="width:340px"><span class="on"><svg class="i"><use href="#semua"/></svg>Semua</span><span><svg class="i"><use href="#padi"/></svg>Padi</span><span><svg class="i"><use href="#jagung"/></svg>Jagung</span><span><svg class="i"><use href="#pisang"/></svg>Pisang</span></div></div>
     <div class="grid">
       <div class="col">
-        <div class="saldo"><div class="lbl"><span>Untung musim ini</span><svg class="i" style="width:18px;height:18px"><use href="#eye"/></svg></div>
+        <div class="saldo"><svg class="hias" viewBox="0 0 120 140"><use href="#batang"/></svg><div class="lbl"><span>Untung musim ini</span><svg class="i" style="width:18px;height:18px"><use href="#eye"/></svg></div>
           <div class="angka" style="font-size:38px">Rp2.800.000</div>
           <div class="dua"><div>Uang masuk<b>Rp6.900.000</b></div><div>Uang keluar<b>Rp4.100.000</b></div><div>Harga padi hari ini<b>Rp6.000 / kg</b></div></div></div>
         <div class="aksi" style="background:#fff;border:1px solid var(--garis);border-radius:16px;padding:14px">
@@ -275,13 +315,13 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
         <div class="judul-sek">Riwayat <a>Lihat semua</a></div>
         <div class="mutasi">
           <div class="tgl">Hari ini</div>
-          <div class="m"><span class="ik out"><svg class="i"><use href="#out"/></svg></span><div class="t"><b>Pupuk</b><span>Padi</span></div><span class="rp out">−Rp150.000</span></div>
+          <div class="m"><span class="ik out"><svg class="i"><use href="#out"/></svg></span><div class="t"><b>Pupuk</b><span><svg class="i mini"><use href="#padi"/></svg>Padi</span></div><span class="rp out">−Rp150.000</span></div>
           <div class="tgl">Rabu, 16 Des</div>
-          <div class="m"><span class="ik in"><svg class="i"><use href="#in"/></svg></span><div class="t"><b>Jual padi 1.000 kg</b><span>Padi · Pak Karto</span></div><span class="rp in">+Rp6.000.000</span></div>
-          <div class="m"><span class="ik out"><svg class="i"><use href="#out"/></svg></span><div class="t"><b>Upah buruh</b><span>Jagung</span></div><span class="rp out">−Rp200.000</span></div>
+          <div class="m"><span class="ik in"><svg class="i"><use href="#in"/></svg></span><div class="t"><b>Jual padi 1.000 kg</b><span><svg class="i mini"><use href="#padi"/></svg>Padi · Pak Karto</span></div><span class="rp in">+Rp6.000.000</span></div>
+          <div class="m"><span class="ik out"><svg class="i"><use href="#out"/></svg></span><div class="t"><b>Upah buruh</b><span><svg class="i mini"><use href="#jagung"/></svg>Jagung</span></div><span class="rp out">−Rp200.000</span></div>
           <div class="tgl">Senin, 14 Des</div>
-          <div class="m"><span class="ik in"><svg class="i"><use href="#in"/></svg></span><div class="t"><b>Jual pisang 250 kg</b><span>Pisang</span></div><span class="rp in">+Rp900.000</span></div>
-          <div class="m"><span class="ik out"><svg class="i"><use href="#out"/></svg></span><div class="t"><b>Benih</b><span>Jagung</span></div><span class="rp out">−Rp350.000</span></div>
+          <div class="m"><span class="ik in"><svg class="i"><use href="#in"/></svg></span><div class="t"><b>Jual pisang 250 kg</b><span><svg class="i mini"><use href="#pisang"/></svg>Pisang</span></div><span class="rp in">+Rp900.000</span></div>
+          <div class="m"><span class="ik out"><svg class="i"><use href="#out"/></svg></span><div class="t"><b>Benih</b><span><svg class="i mini"><use href="#jagung"/></svg>Jagung</span></div><span class="rp out">−Rp350.000</span></div>
         </div>
       </div>
     </div>
