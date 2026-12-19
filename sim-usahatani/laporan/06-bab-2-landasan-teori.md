@@ -94,10 +94,11 @@ Perbandingan penelitian terdahulu dengan penelitian ini disajikan pada Tabel 2.1
 
 ::tabel Tabel 2.1 Penelitian Terdahulu
 
-| No | Peneliti | Objek | Metode | Hasil | Perbedaan dengan penelitian ini |
+| No | Peneliti | Objek | Metode | Hasil (dari Kesimpulan jurnal) | Perbedaan dengan penelitian ini |
 |---|---|---|---|---|---|
-| 1 | Hermawan dkk. (2022) | Keuangan hasil panen, Desa Sidodadi, Blitar | R&D, waterfall | Aplikasi web keuangan pertanian; uji black box 90,9% | Belum memisahkan biaya per komoditas dan musim tanam |
-| 2 | Pertiwi & Wulandari (2022) | Petani kentang, Pangalengan | Survei, regresi logit | Pencatatan berbasis teknologi berkaitan dengan pendapatan dan pelatihan | Penelitian sosial, tidak merancang sistem |
-| 3 | Siswanto dkk. (2023) | UMKM (aplikasi KasirTa) | Prototype | Laporan laba rugi berbasis web | Objek usaha dagang, bukan usaha tani |
-| 4 | Hasugian dkk. (2026) | Gapoktan Lembang Agri | Prototyping, UML | SIM dari pendaftaran anggota hingga penjualan | Fokus kelembagaan, belum menganalisis HPP dan R/C |
-| 5 | **Penelitian ini** | Lahan Tegal Miring, Batang | Prototyping, UML, Figma | Rancangan SIM keuangan usaha tani padi, jagung, dan pisang | Pola tanam bergiliran, pembagian biaya bersama, HPP dibandingkan harga harian |
+| 1 | Hermawan dkk. (2022) | Keuangan hasil panen pertanian, Desa Sidodadi, Kabupaten Blitar | Research and Development (RnD) model waterfall | Hasil Pengujian kelayakan ini didukung berdasarkan hasil pengujian blackbox testing sebesar 90,909% ... aplikasi keuangan pertanian memasuki kategori “Layak”. | Belum memisahkan biaya per komoditas dan per musim tanam, belum menghitung HPP dan R/C |
+| 2 | Faturrokhman & Ridho (2023) | Web diseminasi Sensus Pertanian 2023 (BPS) | Design Thinking, Responsive Web Design, Mobile First Design | Kedua, telah dirancang dan dibangun sebuah Prototipe Web Diseminasi ST2023 dengan tampilan antarmuka yang lebih modern dan responsif, tanpa membangun back-end dan database. | Menyajikan data statistik pertanian, tidak mencatat transaksi keuangan |
+| 3 | Hakim & Primajaya (2025) | Kegiatan ubinan, BPS Kabupaten Bekasi | Prototyping | Penelitian ini berhasil merancang dan membangun sistem monitoring kegiatan ubinan berbasis web yang mampu memfasilitasi tiga level pengguna (PCL, PML, dan Supervisor) dengan hak akses berbeda, menyediakan fitur pengelolaan data ubinan, revisi data, indikator visual tenggat waktu, serta antarmuka responsif yang memudahkan penggunaan di lapangan. | Memantau kegiatan survei, bukan keuangan usaha tani |
+| 4 | Ariferdinand dkk. (2026) | UMKM kuliner Dapur Mama Wiwit | Agile Scrum, Flask, SQLite | Implementasi berbasis Flask dan SQLite mendukung penyediaan fitur inti seperti manajemen menu, pemesanan online, dan dashboard admin yang terstruktur. | Usaha kuliner, tidak menghitung HPP dan kelayakan usaha |
+| 5 | Pardani dkk. (2026) | Usahatani jagung, Desa Payungagung, Kabupaten Ciamis | Analisis biaya, pendapatan, R/C, HPP, dan BEP | Harga Pokok Produksi (HPP) jagung pipil di lokasi penelitian adalah sebesar Rp 2.711,17 per kg. Nilai R/C ratio 2,08 menunjukkan usaha ini menguntungkan. | Analisis dihitung manual, tidak dirancang menjadi sistem informasi |
+| 6 | **Penelitian ini** | Lahan Tegal Miring, Desa Sidomulyo, Kabupaten Batang | Prototyping, UML, Figma, Flask, SQLite | Rancangan SIM keuangan usaha tani padi, jagung, dan pisang | Biaya dipisah per komoditas dan musim tanam, biaya bersama dibagi menurut luas petak dan lama tanam, HPP dibandingkan harga harian |

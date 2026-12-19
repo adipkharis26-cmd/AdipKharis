@@ -331,3 +331,17 @@ Catatan: "bahasan pemrograman" adalah salah ketik asli (seharusnya "bahasa pemro
 | 3 | 150 | 3.17 Arsitektur Sistem | Backend Flask berkomunikasi dengan SQLite melalui query SQL untuk menambah, mengubah, mengambil, atau menghapus data. |
 
 Catatan: jurnal SQLite dari Universitas Negeri Makassar dan Universitas Lambung Mangkurat tidak bisa diunduh (Cloudflare). Saat parafrase, *portable*, *prototype*, *backend*, dan *query* ditulis miring; kalimat ini juga menjawab pertanyaan "mengapa SQLite, bukan MySQL" (tidak perlu server terpisah).
+
+## 2.1.10 Tabel 2.1 Penelitian Terdahulu
+
+Kolom "Hasil" disalin persis dari bagian Kesimpulan tiap jurnal (sudah distabilo di PDF masing-masing). Kolom "Perbedaan" adalah analisis penulis sendiri.
+
+| No | Jurnal | Halaman Kesimpulan | PDF bertanda |
+|---|---|---|---|
+| 1 | Hermawan dkk. (2022) | 780 (metode dan hasil, sama dengan BAB I paragraf 4) | `jurnal/Hermawan_2022_stabilo.pdf` |
+| 2 | Faturrokhman & Ridho (2023) | 25 | `jurnal/Faturrokhman_2023_stabilo.pdf` |
+| 3 | Hakim & Primajaya (2025) | 10094 | `jurnal/Hakim_2025_stabilo.pdf` |
+| 4 | Ariferdinand dkk. (2026) | 153 | `jurnal/Ariferdinand_2026_stabilo.pdf` |
+| 5 | Pardani dkk. (2026) | 2555 | `jurnal/Pardani_2026_stabilo.pdf` |
+
+Catatan: baris lama Pertiwi & Wulandari (2022), Siswanto dkk. (2023), dan Hasugian dkk. (2026) dihapus karena PDF-nya tidak bisa diunduh sehingga isinya tidak bisa disalin dari paper asli (aturan dosen). Ketiganya juga dihapus dari Daftar Pustaka. Pada baris 1, tanda "..." menandai bagian kalimat yang dilewati.

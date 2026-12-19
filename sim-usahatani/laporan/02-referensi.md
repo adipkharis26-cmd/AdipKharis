@@ -14,7 +14,7 @@ Sebelum mengutip sebuah klaim spesifik (angka, kesimpulan), **buka DOI-nya dan b
 | Kode | Referensi singkat | Topik | Dipakai di |
 |---|---|---|---|
 | R1 | Hermawan dkk. (2022) **(PDF)** | Sistem keuangan hasil panen berbasis web (waterfall) | BAB I latar belakang, BAB II penelitian terdahulu |
-| R2 | Pertiwi & Wulandari (2022) **(PDF)** | Pencatatan keuangan berbasis teknologi pada petani | BAB I, BAB II |
+| R2 | ~~Pertiwi & Wulandari (2022)~~ | Tidak dipakai lagi (PDF diblokir Cloudflare, tidak bisa dicek) | — |
 | R3 | ~~Ingesti & Saragih (2025)~~ | Tidak dipakai lagi (studi kasus kopi), diganti Syapitri, Prayoga, Fadil | — |
 | R29 | Syapitri dkk. (2025) | Biaya tetap dan biaya variabel (jagung) | BAB II 2.1.3 |
 | R30 | Prayoga dkk. (2026) | Pendapatan dan kelayakan R/C (padi) | BAB II 2.1.3 |
@@ -40,9 +40,9 @@ Sebelum mengutip sebuah klaim spesifik (angka, kesimpulan), **buka DOI-nya dan b
 | R28 | Purnamayani dkk. (2022) | Asuransi usahatani padi, definisi usahatani | BAB II 2.1.2 pengertian usaha tani |
 | R14 | Syahputra dkk. (2022) | Peran SIM dalam pengambilan keputusan | BAB I paragraf 2, BAB II 2.1.1 pengertian SIM |
 | R15 | Fadila dkk. (2025) | SIM untuk keputusan strategis usaha kecil | BAB II teori SIM |
-| R16 | Hasugian dkk. (2026) | SIM pertanian Gapoktan Lembang Agri (UML) | BAB II penelitian terdahulu |
+| R16 | ~~Hasugian dkk. (2026)~~ | Tidak dipakai lagi (sertifikat situs bermasalah, PDF tidak bisa dicek) | — |
 | R17 | Srigiardita dkk. (2026) | Website pencatatan panen & keuangan padi (UX) | BAB II penelitian terdahulu |
-| R18 | Siswanto dkk. (2023) | Laporan laba rugi berbasis web | BAB II |
+| R18 | ~~Siswanto dkk. (2023)~~ | Tidak dipakai lagi (server menolak unduhan, PDF tidak bisa dicek) | — |
 | R19 | Sarfiah dkk. (2023) | Aplikasi laporan keuangan web (prototype) | BAB II, BAB III |
 | R20 | Nurhadi & Ridwan (2022) | Metode prototype | BAB III |
 | R21 | Sari dkk. (2023) | Metode prototype berbasis web | BAB III |
@@ -79,8 +79,6 @@ Hakim, A. Z. T., & Primajaya, A. (2025). Rancang bangun sistem monitoring kegiat
 
 Harun, S., Amaliah, T. H., & Taruh, V. (2024). Analisis penentuan harga pokok produksi dan harga pokok penjualan pada usahatani jagung di Desa Owalanga Kecamatan Bongomeme. *El-Mal: Jurnal Kajian Ekonomi & Bisnis Islam, 5*(4), 3402–3411. https://doi.org/10.47467/elmal.v5i4.2090
 
-Hasugian, L. P., Nugraha, E., Sari, D. P., Ramadan, M. R., & Kachundu, V. (2026). Sistem informasi manajemen pertanian: Studi kasus Lembang Agri Gapoktan. *Jurnal Manajemen Informatika (JAMIKA), 16*(1), 53–66. https://doi.org/10.34010/jamika.v16i1.21245
-
 Hermawan, M. K., Kusum, A. P., & Febrinita, F. (2022). Perancangan sistem pengelolaan keuangan hasil panen pertanian di Desa Sidodadi Kabupaten Blitar. *JATI (Jurnal Mahasiswa Teknik Informatika), 6*(2), 773–781. https://doi.org/10.36040/jati.v6i2.5716
 
 Hidayat, S. W., & Warnaen, A. (2026). Digitalisasi sektor pertanian pada penggunaan aplikasi pencatatan keuangan petani muda: Systematic literature review. *Journal of Transformational Human Resource Management, 2*(1), 17–25. https://doi.org/10.64118/jthrm.v2i1.151
@@ -101,8 +99,6 @@ Nurhadi, N., & Ridwan, M. (2022). Sistem informasi inventaris berbasis web mengg
 
 Pardani, C., Sujaya, D. H., Khairina, A., & Falah, R. M. (2026). Penetapan harga pokok produksi usahatani jagung sebagai upaya untuk meningkatkan pendapatan petani di Desa Payungagung Kecamatan Panumbangan Kabupaten Ciamis. *Mimbar Agribisnis: Jurnal Pemikiran Masyarakat Ilmiah Berwawasan Agribisnis, 12*(2), 2550–2556. https://doi.org/10.25157/ma.v12i2.24214
 
-Pertiwi, Y. Z., & Wulandari, E. (2022). Faktor-faktor yang berkaitan dengan aktivitas pencatatan dan analisis keuangan berbasis teknologi pada usahatani kentang di Kecamatan Pangalengan Kabupaten Bandung. *Jurnal Agrikultura, 33*(1), 89–96. https://doi.org/10.24198/agrikultura.v33i1.38042
-
 Prayoga, A., Sujono, Fauziah, N. O., & Nalinda, R. (2026). Implementasi usahatani padi sehat mendukung ketahanan pangan di Kabupaten Sleman, Yogyakarta. *Jurnal Ketahanan Nasional, 32*(1), 22–37. https://doi.org/10.22146/jkn.116969
 
 Purnamayani, N. P. A., Susrusa, K. B., & Parining, N. (2022). Asuransi usahatani padi (AUTP) di Subak Gede Penarungan. *Jurnal Agribisnis dan Agrowisata, 11*(2), 552–564. https://doi.org/10.24843/JAA.2022.v11.i02.p07
@@ -120,8 +116,6 @@ Sari, I. P., Sulaiman, O. K., Al-Khowarizmi, A.-K., & Azhari, M. (2023). Peranca
 Septiadi, D., Rosmilawati, Tanaya, I. G. L. P., Hidayati, A., & Usman, A. (2021). Penyuluhan manajemen pencatatan usahatani sebagai upaya peningkatan kompetensi petani di Desa Otak Rarangan Kabupaten Lombok Timur. *Jurnal Siar Ilmuwan Tani, 2*(2), 93–100. https://doi.org/10.29303/jsit.v2i2.52
 
 Setiaji, S., & Sastra, R. (2021). Implementasi diagram UML (Unified Modelling Language) pada perancangan sistem informasi penggajian. *Jurnal Teknik Komputer, 7*(1), 106–111. https://doi.org/10.31294/jtk.v7i1.9773
-
-Siswanto, R., Ramadhan, A., Ansar, A., & Qamariah, A. (2023). Implementasi laporan laba rugi UMKM berbasis website pada aplikasi KasirTa. *Indonesian Journal on Software Engineering (IJSE), 9*(2), 107–118. https://doi.org/10.31294/ijse.v9i2.18029
 
 Srigiardita, C. S. B., Kharisma, A. P., & Al Huda, F. (2026). Analisis pengalaman pengguna aplikasi website pencatatan hasil panen dan keuangan usahatani padi menggunakan metode design thinking dan participatory design. *Jurnal Pengembangan Teknologi Informasi dan Ilmu Komputer, 10*(3). *(DOI belum tercantum — cek di j-ptiik.ub.ac.id)*
 
