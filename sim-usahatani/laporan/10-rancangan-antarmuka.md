@@ -2,6 +2,15 @@
 
 > Acuan nama, menu, alur, dan warna: `acuan-sinkron.md`. Gaya F "Sawah Pagi": hijau sawah `#127A43`, mint `#E3F5E8`, latar `#F7FAF7`, garis `#E3EDE5`, tanah `#FBF0E4`/`#7C3F12`, uang keluar `#C2410C`, teks `#111827`/`#6B7280`, font **Inter**, ikon garis tanpa emoji.
 
+## Berkas Figma
+
+Berkas **Catat Tuai - Rancangan Antarmuka** (https://www.figma.com/design/inLHvZLBJVNwNIOUQQ9ECU), halaman "Catat Tuai":
+
+- Warna F disimpan sebagai *variable* (koleksi "Catat Tuai / Warna F"), jadi semua bingkai memakai warna yang sama.
+- Komponen: 30 ikon garis (`ikon/...`), Tombol Utama, Baris Mutasi, Nav Bawah.
+- Bingkai HP (13 layar): Beranda, Uang Keluar 1–4 (Pilih, Jumlah, Periksa, Tersimpan), Panen & Jual 2, Masuk, Harga Hari Ini, Laporan, Riwayat, Ubah Catatan + Konfirmasi Hapus, Admin - Kelola Pengguna.
+- Bingkai komputer: Beranda dan Laporan (menu samping).
+
 ## Ukuran bingkai
 
 - HP: 360 × 780 piksel, menu bawah: Beranda · Laporan · **(+) Catat** · Riwayat · Akun.

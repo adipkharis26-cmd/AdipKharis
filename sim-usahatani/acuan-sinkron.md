@@ -129,6 +129,6 @@ Jumlah *activity diagram*: 13, berkas `assets/act-01` sampai `act-13` (Masuk, Li
 - [x] Web (`web/templates`, `web/app.py`)
 - [x] *Use case diagram* (`diagram/02-use-case-*.drawio`, lalu ekspor ke `assets/`)
 - [x] *Activity diagram* (`diagram/03-activity-diagram.drawio`, lalu ekspor ke `assets/`)
-- [ ] Figma (bingkai HP dan desktop)
+- [x] Figma (bingkai HP dan desktop): berkas "Catat Tuai - Rancangan Antarmuka", halaman "Catat Tuai"
 - [x] BAB IV: teks 4.1, 4.2, dan 4.3 serta tangkapan layar
 - [x] BAB I 1.4 Batasan Masalah, BAB III 3.3 Ruang Lingkup, BAB V Kesimpulan (jumlah dan nama fitur)
