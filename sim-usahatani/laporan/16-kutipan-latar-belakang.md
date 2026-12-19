@@ -345,3 +345,28 @@ Urutan kolom: No, Judul Penelitian, Nama Peneliti (Tahun), Metode, Hasil, Perbed
 | 5 | Pardani dkk. (2026) | 2550 | 2551, Metode Penelitian | 2555, Kesimpulan | `jurnal/Pardani_2026_stabilo.pdf` |
 
 Catatan: judul ditulis dengan kata-kata persis seperti di paper; hanya huruf kapital disesuaikan (di paper ditulis huruf besar semua). Pada baris 1 kolom Hasil, tanda "..." menandai bagian kalimat yang dilewati. Baris lama Pertiwi & Wulandari (2022), Siswanto dkk. (2023), dan Hasugian dkk. (2026) dihapus karena PDF-nya tidak bisa diunduh sehingga tidak bisa disalin dari paper asli.
+
+---
+
+# BAB III METODOLOGI PENELITIAN
+
+Jurnal hanya dipakai di 3.1 Metode Pengembangan Sistem. Subbab 3.2 (pengumpulan data) dan 3.3 (perencanaan) berisi kegiatan dan rencana penulis sendiri.
+
+## 3.1 Paragraf 2 — Tahapan prototyping
+
+**Jurnal:** Artini, N. L. Y., Wijaya, I. N. Y. A., & Paramitha, A. A. I. I. (2023). Perancangan sistem informasi pengelolaan praktek kerja lapangan dengan metode prototype (Studi kasus: Fakultas Pariwisata Universitas Udayana). *Jurnal Elektronik Ilmu Komputer Udayana, 12*(1), 223–232. https://doi.org/10.24843/JLK.2023.v12.i01.p26
+
+- **Status:** terdaftar di Crossref (3 penulis dan judul cocok). Terbitan Universitas Udayana; penulis dari Universitas Primakara.
+- **Halaman:** di PDF tertulis 223–232, sedangkan Crossref mencatat 222–232. Daftar Pustaka mengikuti PDF.
+- **PDF bertanda:** `jurnal/Artini_2023_stabilo.pdf`
+- **Cek sitasi:** paragraf yang dipakai (sesudah Gambar 1 Model Prototipe) tidak memuat sitasi. Paragraf sebelumnya diakhiri [5] dan tidak dipakai.
+
+| No | Halaman | Bagian jurnal | Kalimat asli (salin persis) |
+|---|---|---|---|
+| 1 | 224 | 2.2 Metode Pengembangan Sistem | Tahapan dimulai dari pengumpulan data dengan mendengarkan kebutuhan pengguna. |
+| 2 | 224 | sama | Kemudian dibuatlah program prototipe untuk memberikan gambaran sistem perangkat lunak. |
+| 3 | 224 | sama | Selanjutnya adalah tahap pengujian prototipe dimana pengembang akan mendemonstrasikan hasil prototipe yang dibuat kepada pengguna sehingga dapat dievaluasi apakah hasil tersebut telah sesuai dengan kebutuhan. |
+| 4 | 224 | sama | Jika belum akan diperbaiki kembali dengan melakukan perubahan pada kebutuhan perangkat lunak. |
+| 5 | 224 | sama | Iterasi pembuatan prototipe akan terjadi sampai hasilnya sesuai dengan keinginan pengguna. |
+
+Catatan: paragraf 1 ("Penelitian ini menggunakan metode prototyping karena ...") dan paragraf 3 ("Tahapan tersebut disesuaikan ...") adalah tulisan penulis sendiri. Sitasi Sarfiah dkk. (2023) dan Hasugian dkk. (2026) dihapus dari BAB III dan Daftar Pustaka.

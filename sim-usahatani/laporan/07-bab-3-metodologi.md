@@ -2,7 +2,11 @@
 
 ## 3.1 Metode Pengembangan Sistem
 
-Penelitian ini menggunakan metode prototyping karena rancangan dapat diperlihatkan kepada pemilik lahan sejak awal, lalu diperbaiki berdasarkan masukannya. Tahapan yang digunakan mengacu pada Sarfiah dkk. (2023) dan Hasugian dkk. (2026), yang disesuaikan dengan kebutuhan penelitian seperti pada Gambar 3.1.
+Penelitian ini menggunakan metode prototyping karena rancangan dapat diperlihatkan kepada pemilik lahan sejak awal, lalu diperbaiki berdasarkan masukannya.
+
+Tahapan dimulai dari pengumpulan data dengan mendengarkan kebutuhan pengguna. Kemudian dibuatlah program prototipe untuk memberikan gambaran sistem perangkat lunak. Selanjutnya adalah tahap pengujian prototipe dimana pengembang akan mendemonstrasikan hasil prototipe yang dibuat kepada pengguna sehingga dapat dievaluasi apakah hasil tersebut telah sesuai dengan kebutuhan. Jika belum akan diperbaiki kembali dengan melakukan perubahan pada kebutuhan perangkat lunak. Iterasi pembuatan prototipe akan terjadi sampai hasilnya sesuai dengan keinginan pengguna (Artini dkk., 2023).
+
+Tahapan tersebut disesuaikan dengan kebutuhan penelitian ini seperti pada Gambar 3.1.
 
 ::gambar assets/01-tahapan-prototyping.png | Gambar 3.1 Tahapan Metode Prototyping
 
