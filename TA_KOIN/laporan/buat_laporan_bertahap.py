@@ -35,6 +35,14 @@ LATAR_P1 = ("Menghitung jumlah objek secara manual pada dunia industri dan riset
             "semakin signifikan bagi mereka yang memiliki keterbatasan penglihatan, karena kurangnya kemampuan "
             "penglihatan membuat identifikasi nilai uang menjadi lebih sulit (Wibawa & Saputri, 2026).")
 
+# Paragraf 1.1 kedua (jurnal: Ananda dkk., 2025, hlm. 50, bagian Hasil dan Pembahasan, pengujian gambar dan video).
+# Dua kalimat sama persis dengan yang di-stabilo pada jurnal/Ananda2025_stabilo.pdf (kalimat tentang kamera
+# real-time sengaja tidak diambil). Penulis ditulis "Ananda" mengikuti kepala halaman PDF ("Ananda, dkk").
+LATAR_P2 = ("Pada pengujian menggunakan gambar statis, model mampu mendeteksi posisi uang dan menampilkan label "
+            "nominal secara konsisten pada berbagai kondisi pencahayaan dan jarak yang wajar. Hasil ini menunjukkan "
+            "bahwa integrasi YOLOv8 dan Streamlit memberikan pengalaman penggunaan yang praktis, dengan kombinasi "
+            "deteksi visual dan audio yang mendukung aksesibilitas serta penggunaan sehari-hari (Ananda dkk., 2025).")
+
 
 def main():
     doc = Document()
@@ -48,6 +56,7 @@ def main():
     bl.bab(doc, "I", "PENDAHULUAN", baru=False)
     bl.sub(doc, "1.1 Latar Belakang")
     bl.isi(doc, LATAR_P1)
+    bl.isi(doc, LATAR_P2)
 
     OUT.parent.mkdir(exist_ok=True)
     doc.save(OUT)
