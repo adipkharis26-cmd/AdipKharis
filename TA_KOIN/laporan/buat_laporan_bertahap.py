@@ -23,12 +23,17 @@ bl.JUDUL = ("PENGEMBANGAN APLIKASI PENGENALAN NOMINAL DAN PENGHITUNG TOTAL UANG 
 OUT = Path(__file__).resolve().parent / "draf" / "Laporan_TA_Koin_bertahap.docx"
 
 # Paragraf 1.1 (jurnal: Utomo, 2022, hlm. 189, bagian 1 Pendahuluan, paragraf pertama).
-# Tiga kalimat di bawah sama persis dengan yang di-stabilo pada jurnal/Utomo2022_stabilo.pdf.
+# Tiga kalimat pertama = stabilo jurnal/Utomo2022_stabilo.pdf; dua kalimat berikutnya (Wibawa & Saputri, 2026,
+# hlm. 6585, 1 Pendahuluan, paragraf pertama) = stabilo jurnal/Wibawa2026_stabilo.pdf. Paragraf 1 memakai 2 jurnal.
 LATAR_P1 = ("Menghitung jumlah objek secara manual pada dunia industri dan riset biologi sel misalnya, sangat "
             "memerlukan waktu yang banyak jika dikerjakan secara manual. Pekerjaan ini juga mudah salah oleh karena "
             "sifat keletihan pada manusia. Akibat dari kesalahan menghitung jumlah objek ini dapat menimbulkan "
             "kesalahan seperti jumlah produksi yang tidak konsisten dalam pembukuan, hasil analisa yang tidak "
-            "akurat, dan kerugian lainnya (Utomo, 2022).")
+            "akurat, dan kerugian lainnya (Utomo, 2022). "
+            "Dalam pelaksanaannya, kemampuan mengenali nilai uang secara cepat dan tepat sangat krusial, terutama "
+            "dalam situasi di mana transaksi dilakukan secara langsung dan dalam waktu singkat. Masalah ini menjadi "
+            "semakin signifikan bagi mereka yang memiliki keterbatasan penglihatan, karena kurangnya kemampuan "
+            "penglihatan membuat identifikasi nilai uang menjadi lebih sulit (Wibawa & Saputri, 2026).")
 
 
 def main():
