@@ -62,6 +62,18 @@ RUMUSAN = ("Berdasarkan latar belakang tersebut, rumusan masalah dalam penelitia
            "_/recall_/, dan _/mean average precision_/ (mAP).")
 
 
+# 1.3 Batasan Masalah: satu paragraf; isi mengikuti catatan keputusan proyek (docs/00_catatan_keputusan.md) dan butir lama buat_laporan.py.
+BATASAN = ("Penelitian ini dibatasi pada 19 koin rupiah milik peneliti, yaitu Rp100, Rp200, Rp500, dan Rp1000. "
+           "Model yang digunakan adalah YOLOv13-S dengan lima kelas, yaitu rp100, rp1000, rp200, rp500, dan "
+           "sisi_garuda. Data dibuat sendiri dari rekaman video kamera ponsel dengan satu koin di atas kertas HVS "
+           "putih dan kamera menghadap tegak lurus ke bawah pada jarak sekitar 15 cm. Nominal dikenali dari tampilan "
+           "visual koin, bukan dari ukurannya. Sisi Garuda pada koin Rp100, Rp200, dan Rp500 desain lama tidak memuat "
+           "angka nominal, sehingga dikenali sebagai kelas sisi_garuda, tidak dijumlahkan, dan pengguna diminta "
+           "membalik koin. Total yang dihitung adalah jumlah nilai koin yang terdeteksi pada satu bingkai dengan "
+           "jumlah koin 1 sampai 3. Uang kertas, koin asing, koin dengan desain di luar data penelitian, koin "
+           "bertumpuk, dan deteksi koin palsu tidak termasuk dalam penelitian ini.")
+
+
 def main():
     doc = Document()
     bl.atur_style(doc)
@@ -79,6 +91,8 @@ def main():
     bl.isi(doc, LATAR_P4)
     bl.sub(doc, "1.2 Rumusan Masalah")
     bl.isi(doc, RUMUSAN)
+    bl.sub(doc, "1.3 Batasan Masalah")
+    bl.isi(doc, BATASAN)
 
     OUT.parent.mkdir(exist_ok=True)
     doc.save(OUT)
