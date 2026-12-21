@@ -43,12 +43,6 @@ LATAR_P3 = ("Pada pengujian menggunakan gambar statis, model mampu mendeteksi po
             "bahwa integrasi YOLOv8 dan Streamlit memberikan pengalaman penggunaan yang praktis, dengan kombinasi "
             "deteksi visual dan audio yang mendukung aksesibilitas serta penggunaan sehari-hari (Ananda dkk., 2025).")
 
-# Paragraf 1.1 kedua (pentingnya AI; jurnal: Sukmawardani dkk., 2024, hlm. 5655, bagian 4.2 hasil pelatihan).
-# Dua kalimat sama persis dengan yang di-stabilo pada jurnal/Sukmawardani2024_stabilo.pdf.
-LATAR_P2 = ("Kemampuan model dalam menangkap fitur penting objek dan menghasilkan prediksi akurat menunjukkan "
-            "keberhasilan pelatihan. Hasil impresif ini membuka peluang implementasi model dalam berbagai aplikasi "
-            "AI (Sukmawardani dkk., 2024).")
-
 
 def main():
     doc = Document()
@@ -62,7 +56,6 @@ def main():
     bl.bab(doc, "I", "PENDAHULUAN", baru=False)
     bl.sub(doc, "1.1 Latar Belakang")
     bl.isi(doc, LATAR_P1)
-    bl.isi(doc, LATAR_P2)
 
     OUT.parent.mkdir(exist_ok=True)
     doc.save(OUT)
