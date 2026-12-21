@@ -103,6 +103,18 @@ TERDAHULU = [
      "terbagi menjadi tujuh folder, yaitu folder setiap mata uang.",
      "Model YOLOv8 yang telah diajukan mampu mengidentifikasi uang kertas dengan Tingkat presisi, nilai F-1 dan "
      "_/recall_/ yang tinggi. Kinerja model ini mencapai Tingkat keakuratan yang tinggi pada pengujian gambar."],
+    # Baris 3: Wibawa & Saputri (2026); Metode = PDF hlm. 5-6 (3.4 dan 4.1), Hasil = PDF hlm. 7-8 (4.3 dan 4.4).
+    # Bukti: jurnal/Wibawa2026_tabel_stabilo.pdf. Catatan: penelitian ini klasifikasi (bukan deteksi objek), data uji internal.
+    ["3", "Analisis Performa Arsitektur _/Vision Transformer_/ dalam Deteksi Nominal Mata Uang Rupiah",
+     "Wibawa & Saputri (2026)",
+     "Dalam penelitian ini, model _/Vision Transformer_/ diterapkan menggunakan pendekatan _/transfer learning_/ untuk "
+     "membuat proses pelatihan lebih efisien dan memungkinkan model beradaptasi dengan lebih baik terhadap dataset "
+     "penelitian. Dataset ini terdiri dari 1.400 gambar yang dikelompokkan ke dalam 7 kelas nominal, yakni Rp1.000, "
+     "Rp2.000, Rp5.000, Rp10.000, Rp20.000, Rp50.000, dan Rp100.000. Model dilatih selama 10 _/epoch_/.",
+     "Angka _/accuracy_/, _/precision_/, _/recall_/, dan F1-_/score_/ masing-masing mencapai 1,0000. Hasil ini "
+     "menunjukkan bahwa pada data pengujian internal, model mampu mengklasifikasikan semua citra ke dalam kategori "
+     "yang tepat. Temuan ini krusial karena menunjukkan bahwa meskipun performa model sangat baik dalam evaluasi "
+     "internal, model tetap memiliki keterbatasan ketika menghadapi citra dengan kondisi visual yang kurang ideal."],
 ]
 
 
