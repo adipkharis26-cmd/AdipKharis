@@ -95,6 +95,14 @@ TERDAHULU = [
      "nominal uang kertas secara otomatis dan _/real-time_/ dengan kinerja yang baik berdasarkan metrik "
      "_/precision_/, _/recall_/, F1-_/score_/, dan _/mean Average Precision_/ (mAP), sehingga layak dipertimbangkan "
      "sebagai prototipe alat bantu pengenalan uang bagi penyandang disabilitas netra."],
+    # Baris 2: Sihombing dkk. (2024); Metode = PDF hlm. 2 (3 Metode Penelitian), Hasil = PDF hlm. 5 (5 Kesimpulan dan Saran).
+    # Bukti: jurnal/Sihombing2024_tabel_stabilo.pdf (ejaan "Tingkat" mengikuti sumber).
+    ["2", "Implementasi YOLO V8 untuk Mendeteksi Mata Uang Rupiah Emisi Tahun 2022 Ber-output Audio",
+     "Sihombing dkk. (2024)",
+     "Model YOLOv8 yang dipilih terdiri dari 214 lapisan konvolusional. Pada dataset terdapat 350 gambar yang "
+     "terbagi menjadi tujuh folder, yaitu folder setiap mata uang.",
+     "Model YOLOv8 yang telah diajukan mampu mengidentifikasi uang kertas dengan Tingkat presisi, nilai F-1 dan "
+     "_/recall_/ yang tinggi. Kinerja model ini mencapai Tingkat keakuratan yang tinggi pada pengujian gambar."],
 ]
 
 
