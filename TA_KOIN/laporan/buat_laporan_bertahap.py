@@ -26,32 +26,32 @@ OUT = Path(__file__).resolve().parent / "draf" / "Laporan_TA_Koin_bertahap.docx"
 # Tiga kalimat pertama = stabilo jurnal/Utomo2022_stabilo.pdf; dua kalimat berikutnya (Wibawa & Saputri, 2026,
 # hlm. 6585, 1 Pendahuluan, paragraf pertama) = stabilo jurnal/Wibawa2026_stabilo.pdf. Paragraf 1 memakai 2 jurnal.
 # Paragraf 1.1 pertama: PARAFRASE atas perintah peneliti. Sumber kalimat asli (stabilo): jurnal/Utomo2022_stabilo.pdf [1] dan
-# jurnal/Wibawa2026_stabilo.pdf [2]. Sitasi IEEE di akhir kalimat.
+# jurnal/Wibawa2026_stabilo.pdf [2]. Sitasi APA di akhir kalimat.
 LATAR_P1 = ("Penghitungan jumlah objek secara manual, misalnya di dunia industri dan penelitian biologi sel, "
             "memerlukan waktu yang lama. Pekerjaan ini juga rentan salah karena manusia dapat mengalami kelelahan. "
             "Kesalahan hitung tersebut dapat menyebabkan jumlah produksi dalam pembukuan tidak konsisten, hasil "
-            "analisis tidak akurat, dan kerugian lainnya [1]. "
+            "analisis tidak akurat, dan kerugian lainnya (Utomo, 2022). "
             "Kemampuan mengenali nilai uang dengan cepat dan tepat sangat penting, terutama pada transaksi yang "
             "dilakukan langsung dalam waktu singkat. Kesulitan ini lebih terasa bagi penyandang keterbatasan "
-            "penglihatan, karena penglihatan yang kurang membuat nilai uang lebih sulit dikenali [2].")
+            "penglihatan, karena penglihatan yang kurang membuat nilai uang lebih sulit dikenali (Wibawa & Saputri, 2026).")
 
 # Paragraf 1.1 kedua-keempat: PARAFRASE atas perintah peneliti. Kalimat asli persis ada pada berkas stabilo:
 # P2 jurnal/Ananda2025_stabilo.pdf [3] (hlm. 50, Hasil dan Pembahasan); P3 jurnal/Kinanti2024_stabilo.pdf [4]
 # (hlm. 412, Metode Penelitian); P4 jurnal/Sihombing2024_stabilo.pdf [5] (hlm. 5904, Kesimpulan dan Saran).
-# Sitasi IEEE di akhir paragraf. Singkatan: kepanjangan dahulu, lalu singkatan (YOLO didefinisikan pada P2).
+# Sitasi APA di akhir paragraf. Singkatan: kepanjangan dahulu, lalu singkatan (YOLO didefinisikan pada P2).
 LATAR_P2 = ("Pengujian pada gambar statis dalam penelitian terdahulu menunjukkan bahwa model dapat mendeteksi posisi "
             "uang dan menampilkan label nominalnya secara konsisten pada berbagai kondisi pencahayaan dan jarak yang "
             "wajar. Hasil ini menandakan bahwa gabungan _/You Only Look Once_/ (YOLO) versi 8 (YOLOv8) dan "
             "Streamlit memberikan pengalaman penggunaan yang praktis, karena perpaduan deteksi visual dan audio "
-            "mendukung aksesibilitas serta penggunaan sehari-hari [3].")
+            "mendukung aksesibilitas serta penggunaan sehari-hari (Ananda dkk., 2025).")
 
 LATAR_P3 = ("Citra pada penelitian terdahulu diambil dengan kamera peneliti menggunakan pengaturan yang sama sehingga "
             "tidak memerlukan tahap _/preprocessing_/. Kondisi ini sekaligus menunjukkan kelebihan _/deep learning_/ "
             "(DL) dan YOLO, yaitu ekstraksi fitur yang biasanya dilakukan pada tahap _/preprocessing_/ sudah "
-            "dikerjakan otomatis oleh model [4].")
+            "dikerjakan otomatis oleh model (Kinanti dkk., 2024).")
 
 LATAR_P4 = ("Model YOLOv8 yang diusulkan pada penelitian terdahulu mampu mengenali uang kertas dengan presisi, nilai "
-            "F1, dan _/recall_/ yang tinggi. Tingkat keakuratan model ini juga tinggi pada pengujian gambar [5].")
+            "F1, dan _/recall_/ yang tinggi. Tingkat keakuratan model ini juga tinggi pada pengujian gambar (Sihombing dkk., 2024).")
 
 
 def main():
