@@ -158,6 +158,15 @@ CV_P1 = ("_/Computer vision_/ adalah cabang dari kecerdasan buatan yang memungki
          "berdasarkan gambar yang diberikan (Wibawa & Saputri, 2026).")
 
 
+# 2.3 Machine Learning dan Deep Learning, paragraf 1: KUTIPAN PERSIS dari Wibawa & Saputri (2026), PDF hlm. 2-3, bagian 2.2
+# (kalimat 1-3 paragraf kedua; kalimat ke-4 menyebut Catyaningga [9] sehingga tidak diambil). Kalimat terpotong antar halaman.
+# Bukti: jurnal/Wibawa2026_dl_stabilo.pdf.
+DL_P1 = ("Salah satu metode yang sering diterapkan dalam _/computer vision_/ adalah _/deep learning_/. _/Deep learning_/ "
+         "adalah bagian dari pembelajaran mesin yang memanfaatkan jaringan saraf tiruan berlapis untuk mengidentifikasi "
+         "pola dari data dalam volume besar. Melalui metode ini, sistem dapat secara otomatis mengenali fitur-fitur "
+         "penting tanpa harus sepenuhnya ditentukan secara manual oleh para peneliti (Wibawa & Saputri, 2026).")
+
+
 def main():
     doc = Document()
     bl.atur_style(doc)
@@ -183,7 +192,9 @@ def main():
     bl.sub(doc, "2.1 Penelitian Terdahulu")
     bl.caption(doc, "Tabel", "2.1", "Penelitian terdahulu")
     bl.tabel(doc, [TERDAHULU_KOLOM] + TERDAHULU, [1.0, 3.4, 2.4, 3.6, 3.6], ukuran=10, tengah_dari=None)
-    # 2.2 Artificial Intelligence dan 2.3 Machine Learning dan Deep Learning menyusul (sumber belum ada / belum diputuskan).
+    # 2.2 Artificial Intelligence dilewati dulu (sumber belum ada; menunggu PDF jurnal dari peneliti).
+    bl.sub(doc, "2.3 Machine Learning dan Deep Learning")
+    bl.isi(doc, DL_P1)
     bl.sub(doc, "2.4 Computer Vision")
     bl.isi(doc, CV_P1)
 
