@@ -35,28 +35,23 @@ LATAR_P1 = ("Penghitungan jumlah objek secara manual, misalnya di dunia industri
             "dilakukan langsung dalam waktu singkat. Kesulitan ini lebih terasa bagi penyandang keterbatasan "
             "penglihatan, karena penglihatan yang kurang membuat nilai uang lebih sulit dikenali [2].")
 
-# Paragraf 1.1 kedua (dipilih "seadanya yang mendekati" atas permintaan peneliti; jurnal: Ananda dkk., 2025, hlm. 50, bagian Hasil dan Pembahasan, pengujian gambar dan video).
-# Dua kalimat sama persis dengan yang di-stabilo pada jurnal/Ananda2025_stabilo.pdf (kalimat tentang kamera
-# real-time sengaja tidak diambil). Penulis ditulis "Ananda" mengikuti kepala halaman PDF ("Ananda, dkk").
-LATAR_P2 = ("Pada pengujian menggunakan gambar statis, model mampu mendeteksi posisi uang dan menampilkan label "
-            "nominal secara konsisten pada berbagai kondisi pencahayaan dan jarak yang wajar. Hasil ini menunjukkan "
-            "bahwa integrasi YOLOv8 dan Streamlit memberikan pengalaman penggunaan yang praktis, dengan kombinasi "
-            "deteksi visual dan audio yang mendukung aksesibilitas serta penggunaan sehari-hari (Ananda dkk., 2025).")
+# Paragraf 1.1 kedua-keempat: PARAFRASE atas perintah peneliti. Kalimat asli persis ada pada berkas stabilo:
+# P2 jurnal/Ananda2025_stabilo.pdf [3] (hlm. 50, Hasil dan Pembahasan); P3 jurnal/Kinanti2024_stabilo.pdf [4]
+# (hlm. 412, Metode Penelitian); P4 jurnal/Sihombing2024_stabilo.pdf [5] (hlm. 5904, Kesimpulan dan Saran).
+# Sitasi IEEE di akhir paragraf. Singkatan: kepanjangan dahulu, lalu singkatan (YOLO didefinisikan pada P2).
+LATAR_P2 = ("Pengujian pada gambar statis dalam penelitian terdahulu menunjukkan bahwa model dapat mendeteksi posisi "
+            "uang dan menampilkan label nominalnya secara konsisten pada berbagai kondisi pencahayaan dan jarak yang "
+            "wajar. Hasil ini menandakan bahwa gabungan _/You Only Look Once_/ (YOLO) versi 8 (YOLOv8) dan "
+            "Streamlit memberikan pengalaman penggunaan yang praktis, karena perpaduan deteksi visual dan audio "
+            "mendukung aksesibilitas serta penggunaan sehari-hari [3].")
 
-# Paragraf 1.1 ketiga (alasan YOLO; jurnal: Kinanti dkk., 2024, hlm. 412, bagian Metode Penelitian, paragraf tanpa sitasi).
-# Dua kalimat sama persis dengan yang di-stabilo pada jurnal/Kinanti2024_stabilo.pdf. Penulis pertama mengikuti halaman
-# judul PDF (Alicia Kinanti); metadata situs menaruh Mas Aly Afandi lebih dulu, perlu dipastikan untuk daftar pustaka.
-LATAR_P3 = ("Citra yang diambil dengan kamera peneliti menggunakan pengaturan yang sama sehingga tidak perlu "
-            "dilakukan _/preprocessing_/. Hal ini juga menjadi salah satu kelebihan DL dan YOLO karena ekstraksi "
-            "fitur yang umumnya dilakukan pada tahap _/preprocessing_/ tidak diperlukan lagi karena dilakukan "
-            "otomatis oleh model (Kinanti dkk., 2024).")
+LATAR_P3 = ("Citra pada penelitian terdahulu diambil dengan kamera peneliti menggunakan pengaturan yang sama sehingga "
+            "tidak memerlukan tahap _/preprocessing_/. Kondisi ini sekaligus menunjukkan kelebihan _/deep learning_/ "
+            "(DL) dan YOLO, yaitu ekstraksi fitur yang biasanya dilakukan pada tahap _/preprocessing_/ sudah "
+            "dikerjakan otomatis oleh model [4].")
 
-
-# Paragraf 1.1 keempat (manfaat sistem; jurnal: Sihombing dkk., 2024, hlm. 5904, bagian 5 Kesimpulan dan Saran).
-# Dua kalimat sama persis dengan yang di-stabilo pada jurnal/Sihombing2024_stabilo.pdf (ejaan "Tingkat" mengikuti sumber).
-LATAR_P4 = ("Model YOLOv8 yang telah diajukan mampu mengidentifikasi uang kertas dengan Tingkat presisi, nilai F-1 "
-            "dan _/recall_/ yang tinggi. Kinerja model ini mencapai Tingkat keakuratan yang tinggi pada pengujian "
-            "gambar (Sihombing dkk., 2024).")
+LATAR_P4 = ("Model YOLOv8 yang diusulkan pada penelitian terdahulu mampu mengenali uang kertas dengan presisi, nilai "
+            "F1, dan _/recall_/ yang tinggi. Tingkat keakuratan model ini juga tinggi pada pengujian gambar [5].")
 
 
 def main():
