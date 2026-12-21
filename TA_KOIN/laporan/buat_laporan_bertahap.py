@@ -25,15 +25,15 @@ OUT = Path(__file__).resolve().parent / "draf" / "Laporan_TA_Koin_bertahap.docx"
 # Paragraf 1.1 (jurnal: Utomo, 2022, hlm. 189, bagian 1 Pendahuluan, paragraf pertama).
 # Tiga kalimat pertama = stabilo jurnal/Utomo2022_stabilo.pdf; dua kalimat berikutnya (Wibawa & Saputri, 2026,
 # hlm. 6585, 1 Pendahuluan, paragraf pertama) = stabilo jurnal/Wibawa2026_stabilo.pdf. Paragraf 1 memakai 2 jurnal.
-LATAR_P1 = ("Menghitung jumlah objek secara manual pada dunia industri dan riset biologi sel misalnya, sangat "
-            "memerlukan waktu yang banyak jika dikerjakan secara manual. Pekerjaan ini juga mudah salah oleh karena "
-            "sifat keletihan pada manusia. Akibat dari kesalahan menghitung jumlah objek ini dapat menimbulkan "
-            "kesalahan seperti jumlah produksi yang tidak konsisten dalam pembukuan, hasil analisa yang tidak "
-            "akurat, dan kerugian lainnya [1]. "
-            "Dalam pelaksanaannya, kemampuan mengenali nilai uang secara cepat dan tepat sangat krusial, terutama "
-            "dalam situasi di mana transaksi dilakukan secara langsung dan dalam waktu singkat. Masalah ini menjadi "
-            "semakin signifikan bagi mereka yang memiliki keterbatasan penglihatan, karena kurangnya kemampuan "
-            "penglihatan membuat identifikasi nilai uang menjadi lebih sulit [2].")
+# Paragraf 1.1 pertama: PARAFRASE atas perintah peneliti. Sumber kalimat asli (stabilo): jurnal/Utomo2022_stabilo.pdf [1] dan
+# jurnal/Wibawa2026_stabilo.pdf [2]. Sitasi IEEE di akhir kalimat.
+LATAR_P1 = ("Penghitungan jumlah objek secara manual, misalnya di dunia industri dan penelitian biologi sel, "
+            "memerlukan waktu yang lama. Pekerjaan ini juga rentan salah karena manusia dapat mengalami kelelahan. "
+            "Kesalahan hitung tersebut dapat menyebabkan jumlah produksi dalam pembukuan tidak konsisten, hasil "
+            "analisis tidak akurat, dan kerugian lainnya [1]. "
+            "Kemampuan mengenali nilai uang dengan cepat dan tepat sangat penting, terutama pada transaksi yang "
+            "dilakukan langsung dalam waktu singkat. Kesulitan ini lebih terasa bagi penyandang keterbatasan "
+            "penglihatan, karena penglihatan yang kurang membuat nilai uang lebih sulit dikenali [2].")
 
 # Paragraf 1.1 kedua (dipilih "seadanya yang mendekati" atas permintaan peneliti; jurnal: Ananda dkk., 2025, hlm. 50, bagian Hasil dan Pembahasan, pengujian gambar dan video).
 # Dua kalimat sama persis dengan yang di-stabilo pada jurnal/Ananda2025_stabilo.pdf (kalimat tentang kamera
