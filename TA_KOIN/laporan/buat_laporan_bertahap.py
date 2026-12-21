@@ -29,11 +29,11 @@ LATAR_P1 = ("Menghitung jumlah objek secara manual pada dunia industri dan riset
             "memerlukan waktu yang banyak jika dikerjakan secara manual. Pekerjaan ini juga mudah salah oleh karena "
             "sifat keletihan pada manusia. Akibat dari kesalahan menghitung jumlah objek ini dapat menimbulkan "
             "kesalahan seperti jumlah produksi yang tidak konsisten dalam pembukuan, hasil analisa yang tidak "
-            "akurat, dan kerugian lainnya (Utomo, 2022). "
+            "akurat, dan kerugian lainnya [1]. "
             "Dalam pelaksanaannya, kemampuan mengenali nilai uang secara cepat dan tepat sangat krusial, terutama "
             "dalam situasi di mana transaksi dilakukan secara langsung dan dalam waktu singkat. Masalah ini menjadi "
             "semakin signifikan bagi mereka yang memiliki keterbatasan penglihatan, karena kurangnya kemampuan "
-            "penglihatan membuat identifikasi nilai uang menjadi lebih sulit (Wibawa & Saputri, 2026).")
+            "penglihatan membuat identifikasi nilai uang menjadi lebih sulit [2].")
 
 # Paragraf 1.1 kedua (dipilih "seadanya yang mendekati" atas permintaan peneliti; jurnal: Ananda dkk., 2025, hlm. 50, bagian Hasil dan Pembahasan, pengujian gambar dan video).
 # Dua kalimat sama persis dengan yang di-stabilo pada jurnal/Ananda2025_stabilo.pdf (kalimat tentang kamera
