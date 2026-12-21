@@ -150,6 +150,14 @@ TERDAHULU = [
 ]
 
 
+# 2.4 Computer Vision: KUTIPAN PERSIS (tanpa parafrase) dari Wibawa & Saputri (2026), PDF hlm. 2, bagian 2.2 (paragraf pertama,
+# dua kalimat pertama; kalimat ke-4 bersitasi penulis lain sehingga tidak diambil). Bukti: jurnal/Wibawa2026_cv_stabilo.pdf.
+CV_P1 = ("_/Computer vision_/ adalah cabang dari kecerdasan buatan yang memungkinkan perangkat komputer untuk "
+         "menangkap, mengolah, dan memahami informasi yang berasal dari gambar atau video. Di dalam disiplin ini, "
+         "komputer dilatih untuk dapat mengidentifikasi pola visual, membedakan antar objek, serta membuat keputusan "
+         "berdasarkan gambar yang diberikan (Wibawa & Saputri, 2026).")
+
+
 def main():
     doc = Document()
     bl.atur_style(doc)
@@ -175,6 +183,9 @@ def main():
     bl.sub(doc, "2.1 Penelitian Terdahulu")
     bl.caption(doc, "Tabel", "2.1", "Penelitian terdahulu")
     bl.tabel(doc, [TERDAHULU_KOLOM] + TERDAHULU, [1.0, 3.4, 2.4, 3.6, 3.6], ukuran=10, tengah_dari=None)
+    # 2.2 Artificial Intelligence dan 2.3 Machine Learning dan Deep Learning menyusul (sumber belum ada / belum diputuskan).
+    bl.sub(doc, "2.4 Computer Vision")
+    bl.isi(doc, CV_P1)
 
     OUT.parent.mkdir(exist_ok=True)
     doc.save(OUT)
