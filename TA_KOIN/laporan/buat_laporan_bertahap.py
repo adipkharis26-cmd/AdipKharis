@@ -136,6 +136,17 @@ TERDAHULU = [
      "dibangun berdasarkan konsep _/deep learning_/ dan pemanfaatan YOLOv4 mampu untuk mendeteksi alfabet BISINDO "
      "dengan baik dan akurat sehingga dapat digunakan untuk membantu kelompok kaum tuna wicara dalam berkomunikasi "
      "dengan kaum dengar."],
+    # Baris 6: Utami dkk. (2024), Techno.Com 23(2), 350-361, doi 10.62411/tc.v23i2.10317; Metode = PDF hlm. 2 dan 4, Hasil = PDF hlm. 10.
+    # Bukti: jurnal/Utami2024_tabel_stabilo.pdf.
+    ["6", "Pengenalan Objek Menggunakan YOLO pada Alat Bantu Tunanetra Berbasis Raspberry Pi",
+     "Utami dkk. (2024)",
+     "Penelitian ini dikembangkan menggunakan algoritma YOLOv4 dan YOLOv4-Tiny yang sudah dilatih hingga menjadi "
+     "sebuah model yang diletakkan ke dalam Raspberry Pi 4b. Pada saat pelatihan, total dataset yang digunakan "
+     "adalah 1682 dataset yang terdiri dari 841 dataset gambar dan 841 dataset berisi titik koordinat objek yang "
+     "ada pada gambar.",
+     "Pengenalan objek menggunakan algoritma YOLO melalui _/webcam_/ dapat dilakukan dengan baik. Hasil akurasi "
+     "menggunakan mAP yang didapatkan setelah pelatihan pada model YOLOv4 yaitu sebesar 99,74%, sedangkan pada model "
+     "YOLOv4-Tiny didapatkan nilai mAP sebesar 67,78%."],
 ]
 
 
