@@ -152,6 +152,15 @@ TERDAHULU = [
 
 
 
+# 2.3 Machine Learning dan Deep Learning, paragraf 1: KUTIPAN PERSIS dari Indraswari dkk. (2022), Techno.Com 21(2), 378-389,
+# doi 10.33633/tc.v21i2.6162; PDF hlm. 6 (jurnal hlm. 383), bagian 2.3 Transfer Learning, paragraf pertama (seluruh paragraf tanpa
+# sitasi penulis lain). Bukti: jurnal/Indraswari2022_stabilo.pdf.
+DL_P1 = ("Secara umum, metode _/deep learning_/ memiliki kelemahan yaitu membutuhkan _/dataset_/ berukuran besar agar "
+         "dapat memberikan performa yang baik. Hal ini karena apabila menggunakan _/dataset_/ berukuran kecil, metode "
+         "_/deep learning_/ kesulitan untuk mendapatkan informasi yang cukup mengenai variasi data dan tidak dapat "
+         "mempelajari fitur yang membedakan kelas-kelas pada data (Indraswari dkk., 2022).")
+
+
 def main():
     doc = Document()
     bl.atur_style(doc)
@@ -177,7 +186,9 @@ def main():
     bl.sub(doc, "2.1 Penelitian Terdahulu")
     bl.caption(doc, "Tabel", "2.1", "Penelitian terdahulu")
     bl.tabel(doc, [TERDAHULU_KOLOM] + TERDAHULU, [1.0, 3.4, 2.4, 3.6, 3.6], ukuran=10, tengah_dari=None)
-    # 2.2-2.4 menunggu sumber yang paragrafnya tidak berakhir dengan sitasi penulis lain (paragraf Wibawa 2.2 berakhir [9] dan [10],[11], dicabut).
+    # 2.2 dan 2.4 menunggu sumber yang paragrafnya tidak berakhir dengan sitasi penulis lain (paragraf Wibawa 2.2 dicabut).
+    bl.sub(doc, "2.3 Machine Learning dan Deep Learning")
+    bl.isi(doc, DL_P1)
 
     OUT.parent.mkdir(exist_ok=True)
     doc.save(OUT)
