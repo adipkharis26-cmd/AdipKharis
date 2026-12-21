@@ -49,6 +49,12 @@ LATAR_P3 = ("Pengenalan objek menggunakan algoritma YOLO melalui _/webcam_/ dapa
             "_/Webcam_/ akan menangkap objek kemudian melakukan proses pengenalan dan mengklasifikasikan objek "
             "sesuai kelas objek (Utami dkk., 2024).")
 
+# Paragraf 1.1 keempat (manfaat sistem; jurnal: Sihombing dkk., 2024, hlm. 5904, bagian 5 Kesimpulan dan Saran).
+# Dua kalimat sama persis dengan yang di-stabilo pada jurnal/Sihombing2024_stabilo.pdf (ejaan "Tingkat" mengikuti sumber).
+LATAR_P4 = ("Model YOLOv8 yang telah diajukan mampu mengidentifikasi uang kertas dengan Tingkat presisi, nilai F-1 "
+            "dan _/recall_/ yang tinggi. Kinerja model ini mencapai Tingkat keakuratan yang tinggi pada pengujian "
+            "gambar (Sihombing dkk., 2024).")
+
 
 def main():
     doc = Document()
@@ -64,6 +70,7 @@ def main():
     bl.isi(doc, LATAR_P1)
     bl.isi(doc, LATAR_P2)
     bl.isi(doc, LATAR_P3)
+    bl.isi(doc, LATAR_P4)
 
     OUT.parent.mkdir(exist_ok=True)
     doc.save(OUT)
