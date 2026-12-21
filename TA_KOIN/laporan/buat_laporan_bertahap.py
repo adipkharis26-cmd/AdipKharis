@@ -43,11 +43,14 @@ LATAR_P2 = ("Pada pengujian menggunakan gambar statis, model mampu mendeteksi po
             "bahwa integrasi YOLOv8 dan Streamlit memberikan pengalaman penggunaan yang praktis, dengan kombinasi "
             "deteksi visual dan audio yang mendukung aksesibilitas serta penggunaan sehari-hari (Ananda dkk., 2025).")
 
-# Paragraf 1.1 ketiga (alasan YOLO; jurnal: Utami dkk., 2024, hlm. 359, bagian 4 Kesimpulan dan Saran).
-# Dua kalimat sama persis dengan yang di-stabilo pada jurnal/Utami2024_stabilo.pdf.
-LATAR_P3 = ("Pengenalan objek menggunakan algoritma YOLO melalui _/webcam_/ dapat dilakukan dengan baik. "
-            "_/Webcam_/ akan menangkap objek kemudian melakukan proses pengenalan dan mengklasifikasikan objek "
-            "sesuai kelas objek (Utami dkk., 2024).")
+# Paragraf 1.1 ketiga (alasan YOLO; jurnal: Kinanti dkk., 2024, hlm. 412, bagian Metode Penelitian, paragraf tanpa sitasi).
+# Dua kalimat sama persis dengan yang di-stabilo pada jurnal/Kinanti2024_stabilo.pdf. Penulis pertama mengikuti halaman
+# judul PDF (Alicia Kinanti); metadata situs menaruh Mas Aly Afandi lebih dulu, perlu dipastikan untuk daftar pustaka.
+LATAR_P3 = ("Citra yang diambil dengan kamera peneliti menggunakan pengaturan yang sama sehingga tidak perlu "
+            "dilakukan _/preprocessing_/. Hal ini juga menjadi salah satu kelebihan DL dan YOLO karena ekstraksi "
+            "fitur yang umumnya dilakukan pada tahap _/preprocessing_/ tidak diperlukan lagi karena dilakukan "
+            "otomatis oleh model (Kinanti dkk., 2024).")
+
 
 # Paragraf 1.1 keempat (manfaat sistem; jurnal: Sihombing dkk., 2024, hlm. 5904, bagian 5 Kesimpulan dan Saran).
 # Dua kalimat sama persis dengan yang di-stabilo pada jurnal/Sihombing2024_stabilo.pdf (ejaan "Tingkat" mengikuti sumber).
