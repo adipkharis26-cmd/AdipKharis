@@ -54,6 +54,14 @@ LATAR_P4 = ("Model YOLOv8 yang diusulkan pada penelitian terdahulu mampu mengena
             "F1, dan _/recall_/ yang tinggi. Tingkat keakuratan model ini juga tinggi pada pengujian gambar (Sihombing dkk., 2024).")
 
 
+# 1.2 Rumusan Masalah: satu paragraf (bukan daftar nomor), diambil dari judul dan latar belakang; tanpa sitasi.
+RUMUSAN = ("Berdasarkan latar belakang tersebut, rumusan masalah dalam penelitian ini adalah bagaimana mengembangkan "
+           "aplikasi yang dapat mengenali nominal uang logam rupiah pada gambar dan video menggunakan YOLO versi 13 "
+           "(YOLOv13), bagaimana aplikasi tersebut menghitung total nilai uang logam yang terdeteksi, dan seberapa "
+           "baik kinerja model YOLOv13 dalam mengenali nominal uang logam berdasarkan metrik evaluasi _/precision_/, "
+           "_/recall_/, dan _/mean average precision_/ (mAP).")
+
+
 def main():
     doc = Document()
     bl.atur_style(doc)
@@ -69,6 +77,8 @@ def main():
     bl.isi(doc, LATAR_P2)
     bl.isi(doc, LATAR_P3)
     bl.isi(doc, LATAR_P4)
+    bl.sub(doc, "1.2 Rumusan Masalah")
+    bl.isi(doc, RUMUSAN)
 
     OUT.parent.mkdir(exist_ok=True)
     doc.save(OUT)
