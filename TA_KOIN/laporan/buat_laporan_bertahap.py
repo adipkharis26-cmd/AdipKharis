@@ -39,11 +39,14 @@ LATAR_P1 = ("Penghitungan jumlah objek secara manual, misalnya di dunia industri
 # P2 jurnal/Ananda2025_stabilo.pdf [3] (hlm. 50, Hasil dan Pembahasan); P3 jurnal/Kinanti2024_stabilo.pdf [4]
 # (hlm. 412, Metode Penelitian); P4 jurnal/Sihombing2024_stabilo.pdf [5] (hlm. 5904, Kesimpulan dan Saran).
 # Sitasi APA di akhir paragraf. Singkatan: kepanjangan dahulu, lalu singkatan (YOLO didefinisikan pada P2).
-LATAR_P2 = ("Pengujian pada gambar statis dalam penelitian terdahulu menunjukkan bahwa model dapat mendeteksi posisi "
-            "uang dan menampilkan label nominalnya secara konsisten pada berbagai kondisi pencahayaan dan jarak yang "
-            "wajar. Hasil ini menandakan bahwa gabungan _/You Only Look Once_/ (YOLO) versi 8 (YOLOv8) dan "
-            "Streamlit memberikan pengalaman penggunaan yang praktis, karena perpaduan deteksi visual dan audio "
-            "mendukung aksesibilitas serta penggunaan sehari-hari (Ananda dkk., 2025).")
+# Paragraf 1.1 kedua (pentingnya AI): KUTIPAN PERSIS dari Putri & Ardiansyah (2023), Jurnal Sains dan Informatika 9(2), 137-146,
+# doi 10.34128/jsi.v9i2.649, PDF hlm. 2 (hlm. jurnal 138), 1 Pendahuluan, dua kalimat pertama. Aturan dilonggarkan peneliti:
+# sitasi penulis lain di dalam kalimat (angka [1]-[7]) dibuang dari teks, sumber yang dibaca langsung = Putri & Ardiansyah.
+# Ejaan "Kecerdasaan" mengikuti sumber. Bukti: jurnal/Putri2023_stabilo.pdf. Pengganti Ananda dkk. (2025) yang tidak tentang AI.
+LATAR_P2 = ("Kecerdasaan buatan/_/Artificial Intelligence_/ (AI) merupakan sistem _/Machine-Based_/ yang mampu membuat "
+            "sebuah rekomendasi, prediksi, diagnosa yang sama seperti manusia. Beberapa tahun belakangan, dampak dari "
+            "kemajuan yang terjadi pada AI telah memasuki banyak bidang seperti Bisnis, Agrikultur, Kesehatan, "
+            "Manufaktur, Pendidikan, dan lainnya (Putri & Ardiansyah, 2023).")
 
 LATAR_P3 = ("Citra pada penelitian terdahulu diambil dengan kamera peneliti menggunakan pengaturan yang sama sehingga "
             "tidak memerlukan tahap _/preprocessing_/. Kondisi ini sekaligus menunjukkan kelebihan _/deep learning_/ "
