@@ -110,6 +110,7 @@ class Penghitung:
         self.pakai_skala = skala_mod is not None      # koreksi ukuran bila penanda skala terlihat di foto
         self.marka_mm = skala_mod.MARKA_MM if skala_mod else 40.0
         self.ref = None                               # diameter asli per kelas (mm); None = bawaan skala.py
+        self.model_garuda = None                      # model 4 kelas untuk menebak nominal sisi Garuda
 
     def proses(self, frame):
         t0 = time.perf_counter()
@@ -131,12 +132,35 @@ class Penghitung:
             else:
                 status = "ragu"
             deteksi.append(dict(nama=nama, conf=c, box=(x1, y1, x2, y2), status=status))
+        if self.model_garuda and any(d["nama"] == "sisi_garuda" for d in deteksi):
+            self._baca_garuda(frame, deteksi)
         if self.pakai_skala and deteksi:
             skala_mod.koreksi(deteksi, frame, self.ref, self.marka_mm)       # gabung peluang model dengan ukuran koin
             for d in deteksi:
                 if d["nama"] in NILAI:
                     d["status"] = "hitung" if d["conf"] >= self.conf_hitung else "ragu"
         return deteksi
+
+    def _baca_garuda(self, frame, deteksi):
+        """Kotak 'sisi_garuda' dari model utama diberi nominal dari model kedua (kotak yang paling berimpit)."""
+        r = self.model_garuda.predict(frame, imgsz=self.imgsz, conf=self.conf_min, iou=self.iou,
+                                      device=self.device, verbose=False, agnostic_nms=True)[0]
+        kandidat = [(self.model_garuda.names[int(b.cls)], float(b.conf), b.xyxy[0].tolist()) for b in r.boxes]
+        for d in deteksi:
+            if d["nama"] != "sisi_garuda":
+                continue
+            cocok = [(c, n) for n, c, box in kandidat if n in NILAI and _iou(d["box"], box) >= 0.5]
+            if cocok:
+                c, n = max(cocok)
+                d.update(nama=n, conf=c, status="hitung" if c >= self.conf_hitung else "ragu")
+
+
+def _iou(a, b) -> float:
+    lebar = max(0.0, min(a[2], b[2]) - max(a[0], b[0]))
+    tinggi = max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
+    irisan = lebar * tinggi
+    gabung = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - irisan
+    return irisan / gabung if gabung > 0 else 0.0
 
 
 def ringkas(deteksi) -> dict:
@@ -301,6 +325,7 @@ def main():
     ap.add_argument("--folder", help="jalankan pada semua foto di satu folder (uji untuk laporan)")
     ap.add_argument("--kunci", help="CSV kunci jawaban untuk --folder: kolom nama_file,total_benar")
     ap.add_argument("--model", help="jalur file .pt (bawaan: app/models/best.pt)")
+    ap.add_argument("--model-garuda", help="model 4 kelas untuk menebak nominal koin yang terbaca sisi_garuda oleh --model")
     ap.add_argument("--imgsz", type=int, default=None, help="ukuran input; bawaan = ukuran saat model dilatih (sesuai model yang dipakai)")
     ap.add_argument("--conf", type=float, default=0.50, help="keyakinan minimum agar koin DIJUMLAHKAN (bawaan 0,50)")
     ap.add_argument("--conf-min", type=float, default=0.25, help="keyakinan minimum agar koin DITAMPILKAN sebagai 'ragu'")
@@ -320,6 +345,10 @@ def main():
 
     pc = Penghitung(cari_model(a.model), a.imgsz, a.conf, a.conf_min, a.iou, a.device)
     print("Model dimuat. Kelas:", pc.names, "| imgsz", pc.imgsz)
+    if a.model_garuda:
+        from ultralytics import YOLO
+        pc.model_garuda = YOLO(a.model_garuda)
+        print("Sisi Garuda dibaca dengan model kedua:", a.model_garuda)
     pc.pakai_skala = pc.pakai_skala and not a.tanpa_skala
     pc.marka_mm = a.marka_mm
     if a.diameter:
