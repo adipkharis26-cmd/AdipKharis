@@ -43,6 +43,12 @@ LATAR_P2 = ("Pada pengujian menggunakan gambar statis, model mampu mendeteksi po
             "bahwa integrasi YOLOv8 dan Streamlit memberikan pengalaman penggunaan yang praktis, dengan kombinasi "
             "deteksi visual dan audio yang mendukung aksesibilitas serta penggunaan sehari-hari (Ananda dkk., 2025).")
 
+# Paragraf 1.1 ketiga (alasan YOLO; jurnal: Utami dkk., 2024, hlm. 359, bagian 4 Kesimpulan dan Saran).
+# Dua kalimat sama persis dengan yang di-stabilo pada jurnal/Utami2024_stabilo.pdf.
+LATAR_P3 = ("Pengenalan objek menggunakan algoritma YOLO melalui _/webcam_/ dapat dilakukan dengan baik. "
+            "_/Webcam_/ akan menangkap objek kemudian melakukan proses pengenalan dan mengklasifikasikan objek "
+            "sesuai kelas objek (Utami dkk., 2024).")
+
 
 def main():
     doc = Document()
@@ -57,6 +63,7 @@ def main():
     bl.sub(doc, "1.1 Latar Belakang")
     bl.isi(doc, LATAR_P1)
     bl.isi(doc, LATAR_P2)
+    bl.isi(doc, LATAR_P3)
 
     OUT.parent.mkdir(exist_ok=True)
     doc.save(OUT)
