@@ -115,6 +115,15 @@ TERDAHULU = [
      "menunjukkan bahwa pada data pengujian internal, model mampu mengklasifikasikan semua citra ke dalam kategori "
      "yang tepat. Temuan ini krusial karena menunjukkan bahwa meskipun performa model sangat baik dalam evaluasi "
      "internal, model tetap memiliki keterbatasan ketika menghadapi citra dengan kondisi visual yang kurang ideal."],
+    # Baris 4: Utomo (2022); Metode = PDF hlm. 4, Hasil = PDF hlm. 8-9. Bukti: jurnal/Utomo2022_tabel_stabilo.pdf.
+    # Catatan: koin NTD (bukan rupiah), tanpa deep learning (intensitas cahaya baris).
+    ["4", "Penghitung Jumlah Tumpukan dan Penentu Tipe Koin Berdasarkan Intensitas Cahaya Baris",
+     "Utomo (2022)",
+     "Data citra yang dikumpulkan sebanyak 70 file dan isi setiap file adalah citra pemotongan tumpukan koin dari 1 "
+     "hingga 20 koin jenis 1 NTD, 5 NTD, dan 10 NTD. Ada juga 1 hingga 10 koin dalam jenis 50 NTD. Data percobaan "
+     "dibuat dengan mengambil gambar melalui kamera 3 MP.",
+     "Nilai dari tumpukan koin dapat dideteksi dengan akurasi 98,9%. Hasil yang terbaik dicapai dengan menggunakan "
+     "Prob(DISTANCE)*Prob(G-B) yang menghasilkan akurasi sebesar 88,6%."],
 ]
 
 
