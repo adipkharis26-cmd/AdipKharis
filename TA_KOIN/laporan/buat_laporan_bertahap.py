@@ -124,6 +124,18 @@ TERDAHULU = [
      "dibuat dengan mengambil gambar melalui kamera 3 MP.",
      "Nilai dari tumpukan koin dapat dideteksi dengan akurasi 98,9%. Hasil yang terbaik dicapai dengan menggunakan "
      "Prob(DISTANCE)*Prob(G-B) yang menghasilkan akurasi sebesar 88,6%."],
+    # Baris 5: Kinanti dkk. (2024); Metode = PDF hlm. 2 dan 7, Hasil = PDF hlm. 8 (Kesimpulan). Bukti: jurnal/Kinanti2024_tabel_stabilo.pdf.
+    # Penulis pertama mengikuti halaman judul PDF (Alicia Kinanti); metadata situs menaruh Mas Aly Afandi lebih dulu, perlu dipastikan.
+    ["5", "Deteksi Objek Bahasa Isyarat Alfabet BISINDO Menggunakan _/Deep Learning_/ dan Arsitektur YOLO",
+     "Kinanti dkk. (2024)",
+     "Pada penelitian ini dataset diperoleh dari Kaggle dan foto pribadi yang diambil dengan menggunakan kamera "
+     "Android. Pada penelitian ini, proses pengujian dilakukan sebanyak 78 kali, dimana masing-masing alfabet akan "
+     "diuji 3 kali untuk tiap hurufnya.",
+     "Berdasarkan data hasil dari penelitian yang dilakukan, didapatkan kesimpulan bahwa arsitektur YOLOv4 dapat "
+     "digunakan untuk mengidentifikasi gambar alfabet huruf BISINDO dengan baik. Pada penelitian ini model yang "
+     "dibangun berdasarkan konsep _/deep learning_/ dan pemanfaatan YOLOv4 mampu untuk mendeteksi alfabet BISINDO "
+     "dengan baik dan akurat sehingga dapat digunakan untuk membantu kelompok kaum tuna wicara dalam berkomunikasi "
+     "dengan kaum dengar."],
 ]
 
 
