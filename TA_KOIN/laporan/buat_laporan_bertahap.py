@@ -79,6 +79,25 @@ BATASAN = [
 ]
 
 
+# BAB II 2.1 Penelitian Terdahulu: sel tabel disalin PERSIS dari paper (bukan parafrase); istilah asing diberi markup miring.
+# Baris 1: Ananda dkk. (2025), Metode = hlm. 4 (3 Metode Penelitian), Hasil = hlm. 6 (Kesimpulan). Bukti: jurnal/Ananda2025.pdf.
+TERDAHULU_KOLOM = ["No", "Judul", "Peneliti", "Metode", "Hasil"]
+TERDAHULU = [
+    ["1", "Sistem Deteksi Nominal Uang Rupiah untuk Tunanetra Berbasis YOLOv8 dan Streamlit",
+     "Ananda dkk. (2025)",
+     "Model YOLOv8 yang digunakan berasal dari implementasi resmi Ultralytics (repositori GitHub/package ultralytics), "
+     "dengan berkas konfigurasi (.yaml) yang disesuaikan untuk tujuh kelas nominal Rupiah dari Rp1.000 hingga "
+     "Rp100.000 dan total 129 lapisan konvolusional. Pada tahap pelatihan, citra diubah ke ukuran 640×640 piksel, "
+     "jumlah _/epoch_/ ditetapkan 100, dan _/batch size_/ 16 disesuaikan dengan kapasitas perangkat.",
+     "Penelitian ini menyimpulkan bahwa sistem pendeteksi nominal uang Rupiah berbasis YOLOv8 yang dikembangkan, "
+     "dengan alur kerja mulai dari pengumpulan dan pelabelan dataset Rupiah emisi 2022 di Roboflow hingga "
+     "implementasi antarmuka web menggunakan Streamlit dengan output suara, mampu mendeteksi dan mengklasifikasikan "
+     "nominal uang kertas secara otomatis dan _/real-time_/ dengan kinerja yang baik berdasarkan metrik "
+     "_/precision_/, _/recall_/, F1-_/score_/, dan _/mean Average Precision_/ (mAP), sehingga layak dipertimbangkan "
+     "sebagai prototipe alat bantu pengenalan uang bagi penyandang disabilitas netra."],
+]
+
+
 def main():
     doc = Document()
     bl.atur_style(doc)
@@ -99,6 +118,11 @@ def main():
     bl.sub(doc, "1.3 Batasan Masalah")
     bl.isi(doc, BATASAN_PEMBUKA)
     bl.daftar(doc, BATASAN)
+
+    bl.bab(doc, "II", "TINJAUAN PUSTAKA")
+    bl.sub(doc, "2.1 Penelitian Terdahulu")
+    bl.caption(doc, "Tabel", "2.1", "Penelitian terdahulu")
+    bl.tabel(doc, [TERDAHULU_KOLOM] + TERDAHULU, [1.0, 3.4, 2.4, 3.6, 3.6], ukuran=10, tengah_dari=None)
 
     OUT.parent.mkdir(exist_ok=True)
     doc.save(OUT)
