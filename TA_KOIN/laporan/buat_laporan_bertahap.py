@@ -161,6 +161,15 @@ DL_P1 = ("Secara umum, metode _/deep learning_/ memiliki kelemahan yaitu membutu
          "mempelajari fitur yang membedakan kelas-kelas pada data (Indraswari dkk., 2022).")
 
 
+# 2.2 Artificial Intelligence, paragraf 1: KUTIPAN PERSIS dari Wajdi & Hajiri (2024), Tik Ilmeu 8(2), 217-228, doi 10.29240/tik.v8i2.10901,
+# PDF hlm. 3 (hlm. jurnal 219). Aturan dilonggarkan oleh peneliti: boleh kalimat yang bersitasi penulis lain asal sitasi sekunder
+# ditulis jujur (Putri & Ardiansyah, 2023, dalam Wajdi & Hajiri, 2024). Bukti: jurnal/Wajdi2024_stabilo.pdf.
+AI_P1 = ("AI adalah cabang ilmu komputer yang berkaitan dengan penciptaan mesin dan sistem yang dapat menyelesaikan "
+         "tugas-tugas yang membutuhkan kecerdasan manusia. Hal ini mencakup kemampuan untuk belajar dari kesalahan, "
+         "mengenali keteraturan, memahami bahasa alami, memproses informasi, dan membuat Keputusan (Putri & Ardiansyah, "
+         "2023, dalam Wajdi & Hajiri, 2024).")
+
+
 def main():
     doc = Document()
     bl.atur_style(doc)
@@ -186,7 +195,9 @@ def main():
     bl.sub(doc, "2.1 Penelitian Terdahulu")
     bl.caption(doc, "Tabel", "2.1", "Penelitian terdahulu")
     bl.tabel(doc, [TERDAHULU_KOLOM] + TERDAHULU, [1.0, 3.4, 2.4, 3.6, 3.6], ukuran=10, tengah_dari=None)
-    # 2.2 dan 2.4 menunggu sumber yang paragrafnya tidak berakhir dengan sitasi penulis lain (paragraf Wibawa 2.2 dicabut).
+    # 2.4 menunggu sumber (paragraf Wibawa 2.2 dicabut karena disandarkan ke [9], [10], [11]).
+    bl.sub(doc, "2.2 Artificial Intelligence")
+    bl.isi(doc, AI_P1)
     bl.sub(doc, "2.3 Machine Learning dan Deep Learning")
     bl.isi(doc, DL_P1)
 
