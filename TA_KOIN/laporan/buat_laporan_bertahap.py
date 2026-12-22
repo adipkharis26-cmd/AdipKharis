@@ -233,6 +233,45 @@ DL_P1 = ("Secara umum, metode _/deep learning_/ memiliki kelemahan yaitu membutu
 # 2.2 Artificial Intelligence: DITARIK sementara. Kalimat 'AI adalah cabang ilmu komputer...' (Wajdi & Hajiri, 2024) disandarkan ke Putri & Ardiansyah (2023), tetapi TIDAK ditemukan di paper Putri (jurnal/Putri2023.pdf). Menunggu keputusan peneliti.
 
 
+# 2.6 Dataset dan Anotasi: KUTIPAN PERSIS, Saputro dkk. (2026), Techno.Com 25(3), 1042-1152, doi 10.62411/tc.v25i3.16979,
+# PDF hlm. 5-6 (3.2 Hasil Anotasi dan Pre-processing Dataset), kalimat 1 dan 3; paragraf sumber tanpa sitasi penulis lain.
+# Bukti: jurnal/Saputro2026_stabilo.pdf.
+DATA_P1 = ("Tahap anotasi dan _/pre-processing_/ dilakukan untuk menghasilkan _/dataset_/ yang siap digunakan pada proses "
+           "pelatihan model YOLO. Hasil anotasi disimpan dalam format YOLO (.txt) yang memuat informasi _/class ID_/, "
+           "koordinat titik tengah objek (_/x-center_/ dan _/y- center_/), serta ukuran _/bounding box_/ (_/width_/ dan "
+           "_/height_/) dalam bentuk koordinat yang telah dinormalisasi (Saputro dkk., 2026).")
+
+# 2.7 Tools dan Framework: KUTIPAN PERSIS, Sopian dkk. (2024), Jurnal Teknologi Informatika dan Komputer MH. Thamrin 10(2),
+# 720-733, doi 10.37012/jtik.v10i2.2395, PDF hlm. 5; paragraf sumber tanpa sitasi (sitasi Zulkhaidi 2019 ada di paragraf
+# SEBELUMNYA, terpisah). Aplikasi TA memakai OpenCV (app/app_koin.py: import cv2). Bukti: jurnal/Sopian2024_stabilo.pdf.
+TOOLS_P1 = ("OpenCV adalah pustaka _/open-source_/ yang sangat populer untuk _/computer vision_/. Pustaka ini menyediakan "
+            "berbagai fungsi untuk pemrosesan gambar, deteksi objek, dan analisis video, yang membuatnya ideal untuk "
+            "aplikasi deteksi _/real-time_/ (Sopian dkk., 2024).")
+
+# 2.8 Metode Evaluasi Model. Tiap paragraf = 1 jurnal, KUTIPAN PERSIS, paragraf sumber tanpa sitasi penulis lain.
+# P1: Dharmasaputra & Hartato (2025), JAIC 9(5), 2310-2319, doi 10.30871/jaic.v9i5.10873, PDF hlm. 5 (hlm. 2314), kalimat 2-4.
+#     Judul di PDF berbahasa Inggris; judul Crossref "Pengujian YOLOv8 dan Centroid Tracking ..."; isi berbahasa Indonesia.
+# P2: Aprilyanto & Rahmadewi (2025), JATI 9(3), 5430-5437, doi 10.36040/jati.v9i3.13605, PDF hlm. 5, 3.6 d. F1 Score,
+#     kalimat 2-4 (kalimat 1 merujuk "Persamaan 4" sehingga tidak dipakai; butir Precision/Recall bersitasi [17], tidak dipakai).
+# P3: Bhaskoro dkk. (2024), JTRM 6(1), 13-28, doi 10.48182/jtrm.v6i1.114, PDF hlm. 11 (3.2.3). Judul PDF "Sistem Pemeriksaan
+#     Jumlah Fisik Botol Kaca Berbasis Citra pada Proses Pengepakan Manufaktur Industri" (Crossref memuat judul lain).
+EVAL_P1 = ("Evaluasi dilakukan menggunakan beberapa metrik utama, yaitu _/Precision_/ (P), _/Recall_/ (R), _/F1-Score_/, "
+           "mAP@0.5, dan mAP@0.5–0.95. _/Precision_/ menggambarkan tingkat ketepatan model dalam melakukan prediksi positif "
+           "yang benar, atau seberapa banyak dari semua deteksi kendaraan yang benar-benar akurat, sedangkan _/Recall_/ "
+           "mengukur seberapa besar proporsi kendaraan yang berhasil terdeteksi dari keseluruhan objek yang seharusnya "
+           "terdeteksi dalam data. Sedangkan _/F1-Score_/, yang menggabungkan _/Precision_/ dan _/Recall_/, menilai "
+           "keseimbangan antara ketepatan dan kemampuan deteksi (Dharmasaputra & Hartato, 2025).")
+EVAL_P2 = ("_/F1 Score_/ mencapai nilai optimal apabila model memiliki _/precision_/ dan _/recall_/ yang tinggi. Nilai terbaik "
+           "_/F1 Score_/ adalah 1.0, sedangkan nilai terendahnya adalah 0.0. _/F1 Score_/ sering digunakan pada _/dataset_/ "
+           "yang menghadapi masalah ketidakseimbangan, yaitu ketika jumlah _/False Negative_/ (FN) dan _/False Positive_/ "
+           "(FP) tidak sebanding (Aprilyanto & Rahmadewi, 2025).")
+EVAL_P3 = ("FPS adalah jumlah banyaknya _/frame_/ yang dimuat dalam satu detik. Proses deteksi objek pada video "
+           "memperhatikan banyaknya FPS dikarenakan video merupakan kumpulan _/frame_/ yang disatukan, sehingga apabila "
+           "FPS dari video tinggi maka hasil pemutaran video akan berjalan lancar dan tidak mengganggu proses perhitungan "
+           "objek karena posisi dari titik x pada _/bounding box_/ per _/frame_/ sangat mempengaruhi hasil perhitungan pada "
+           "sistem alat ini (Bhaskoro dkk., 2024).")
+
+
 def main():
     doc = Document()
     bl.atur_style(doc)
@@ -279,6 +318,19 @@ def main():
         r.font.highlight_color = _C.YELLOW
     bl.sub(doc, "2.3 Machine Learning dan Deep Learning")
     bl.isi(doc, DL_P1)
+    bl.sub(doc, "2.4 Computer Vision")  # KOSONG: belum ada sumber bersih
+    bl.sub(doc, "2.5 Algoritma YOLO")    # KOSONG: belum ada sumber bersih untuk semua butir
+    for b in ("2.5.1 Pengertian YOLO", "2.5.2 Arsitektur YOLO", "2.5.3 Cara Kerja YOLO",
+              "2.5.4 Versi YOLO yang Digunakan", "2.5.5 Kelebihan dan Kekurangan YOLO"):
+        bl.sub(doc, b)
+    bl.sub(doc, "2.6 Dataset dan Anotasi")
+    bl.isi(doc, DATA_P1)
+    bl.sub(doc, "2.7 Tools dan Framework yang Digunakan")
+    bl.isi(doc, TOOLS_P1)
+    bl.sub(doc, "2.8 Metode Evaluasi Model")
+    bl.isi(doc, EVAL_P1)
+    bl.isi(doc, EVAL_P2)
+    bl.isi(doc, EVAL_P3)
 
     OUT.parent.mkdir(exist_ok=True)
     doc.save(OUT)
