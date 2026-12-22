@@ -279,6 +279,26 @@ KEB_P1 = ("Penelitian ini memakai dua perangkat keras. Pelatihan model dilakukan
           "Aplikasi dikembangkan dan diuji di laptop berprosesor Intel Core i5 generasi ke-10 dengan GPU NVIDIA MX330 dan "
           "memori 8 GB. Video untuk data penelitian direkam dengan ponsel Redmi Note 14.")
 
+# 3.3 P1: tulisan sendiri; 19 koin (Rp100 5, Rp200 2, Rp500 6, Rp1000 6) dan 38 video (dataset/pembagian_70_20_10.csv, 2 video per koin);
+# definisi sisi: docs/09_istilah_sisi.md. Durasi video sengaja tidak ditulis (angka lama dinyatakan tidak benar oleh peneliti).
+DATA3_P1 = ("Dataset dikumpulkan sendiri dari 19 koin rupiah milik peneliti, yaitu 5 koin Rp100, 2 koin Rp200, 6 koin Rp500, "
+            "dan 6 koin Rp1000. Setiap koin direkam dalam dua video, satu untuk sisi nominal (sisi yang memuat angka nominal) "
+            "dan satu untuk sisi Garuda (sisi bergambar lambang Garuda dan bertuliskan BANK INDONESIA). Dengan demikian "
+            "terkumpul 38 video.")
+
+# Penanda tempat gambar dokumentasi (latar kuning di docx = gambar BELUM ada, tunggu dari peneliti / dibuat kemudian).
+GAMBAR3 = {
+    "3.1": ["Gambar 3.1. Diagram alur tahapan penelitian (dibuat dari tahapan yang sudah disetujui)"],
+    "3.3": ["Gambar 3.2. Foto susunan perekaman: ponsel, kertas HVS putih, lampu, dan koin",
+            "Gambar 3.3. Contoh koin sisi nominal dan sisi Garuda pada dataset",
+            "Gambar 3.4. Contoh frame hasil ekstraksi video"],
+    "3.6": ["Gambar 3.5. Contoh anotasi kotak pembatas pada koin di Roboflow"],
+    "3.8": ["Gambar 3.6. Tangkapan layar proses pelatihan model di Google Colab"],
+    "3.9": ["Gambar 3.7. Diagram alur aplikasi (kamera/gambar/video, deteksi, penjumlahan nominal)"],
+    "3.10": ["Gambar 3.8. Foto susunan pengujian aplikasi dengan kamera"],
+}
+TABEL3 = {"3.4": "Tabel 3.1. Pembagian dataset per koin (data pembagian final dari peneliti, belum dimasukkan)"}
+
 BAB3 = ["3.1 Tahapan Penelitian", "3.2 Analisis Kebutuhan Sistem", "3.3 Pengumpulan Dataset", "3.4 Pembagian Dataset",
         "3.5 Preprocessing Data", "3.6 Anotasi Dataset", "3.7 Implementasi Algoritma YOLO", "3.8 Proses Training Model",
         "3.9 Pengembangan Aplikasi", "3.10 Skenario Pengujian", "3.11 Metode Evaluasi"]
@@ -347,8 +367,15 @@ def main():
     bl.bab(doc, "III", "METODOLOGI PENELITIAN")
     for jd in BAB3:
         bl.sub(doc, jd)
-        if jd.startswith("3.2"):
+        no = jd.split()[0]
+        if no == "3.2":
             bl.isi(doc, KEB_P1)
+        if no == "3.3":
+            bl.isi(doc, DATA3_P1)
+        for g in GAMBAR3.get(no, []):
+            bl.isi(doc, "[[" + g + "]]")
+        if no in TABEL3:
+            bl.isi(doc, "[[" + TABEL3[no] + "]]")
 
     OUT.parent.mkdir(exist_ok=True)
     doc.save(OUT)
