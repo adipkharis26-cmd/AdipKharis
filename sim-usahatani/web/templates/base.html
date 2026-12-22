@@ -28,7 +28,7 @@
       <a class="menu {{ 'aktif' if aktif == 'petak' }}" href="{{ url_for('kelola_petak') }}">{{ ikon('lahan') }}Petak lahan</a>
       <a class="menu {{ 'aktif' if aktif == 'akun' }}" href="{{ url_for('akun') }}">{{ ikon('akun') }}Akun</a>
     {% endif %}
-    <div class="bawah-samping kecil">Lahan Tegal Miring, Sidomulyo</div>
+    <div class="bawah-samping kecil">{{ g.user["nama"] if g.user else "Catatan keuangan usaha tani" }}</div>
   </nav>
   <main class="isi">
     {% block pesan %}{% for kat, isi in get_flashed_messages(with_categories=true) %}<div class="pesan {{ kat }}" role="status">{{ isi }}</div>{% endfor %}{% endblock %}

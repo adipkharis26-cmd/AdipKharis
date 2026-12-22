@@ -49,6 +49,7 @@
 
     <section class="kartu hanya-lebar">
       <h2>Untung per tanaman</h2>
+      {% if not ring %}<div class="kosong">Belum ada musim tanam.</div>{% endif %}
       <table class="rincian">
         {% for k in ['padi','jagung','pisang'] %}{% if ring[k] %}{% set r = ring[k] %}
         <tr><td>{{ k|capitalize }}<div class="kecil">{{ 'Belum dijual' if not r.TR else ('Musim ' ~ (r.musim.mulai|tgl) ~ (' – ' ~ (r.musim.selesai|tgl) if r.musim.selesai else ', berjalan')) }}</div></td>

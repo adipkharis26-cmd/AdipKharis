@@ -224,4 +224,21 @@
       d.querySelector('.batal').focus();
     });
   });
+  // cegah tersimpan dua kali: setelah formulir benar-benar terkirim, tombolnya dikunci
+  document.addEventListener('submit', function (e) {
+    if (e.defaultPrevented) return;
+    var f = e.target;
+    if (f.dataset.terkirim) { e.preventDefault(); return; }
+    f.dataset.terkirim = '1';
+    setTimeout(function () {
+      f.querySelectorAll('button[type=submit], button:not([type])').forEach(function (b) { b.disabled = true; b.setAttribute('aria-busy', 'true'); });
+    }, 0);
+  });
+  // kembali ke halaman lewat tombol Back: buka kunci lagi
+  window.addEventListener('pageshow', function () {
+    document.querySelectorAll('form[data-terkirim]').forEach(function (f) {
+      delete f.dataset.terkirim;
+      f.querySelectorAll('button[disabled][aria-busy]').forEach(function (b) { b.disabled = false; b.removeAttribute('aria-busy'); });
+    });
+  });
 })();
