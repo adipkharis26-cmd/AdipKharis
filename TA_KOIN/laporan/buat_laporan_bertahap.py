@@ -272,6 +272,18 @@ EVAL_P3 = ("FPS adalah jumlah banyaknya _/frame_/ yang dimuat dalam satu detik. 
            "sistem alat ini (Bhaskoro dkk., 2024).")
 
 
+# BAB III METODOLOGI PENELITIAN: tulisan sendiri (tanpa sitasi), angka hanya dari data proyek (docs/ dan jawaban peneliti).
+# 3.2 P1 perangkat keras: Colab T4 (docs/00_catatan_keputusan.md), laptop Intel Core i5 gen 10 + MX330 + 8 GB (peneliti, 2026-12-22),
+# Redmi Note 14 untuk merekam (peneliti).
+KEB_P1 = ("Penelitian ini memakai dua perangkat keras. Pelatihan model dilakukan di _/Google Colab_/ dengan GPU NVIDIA T4. "
+          "Aplikasi dikembangkan dan diuji di laptop berprosesor Intel Core i5 generasi ke-10 dengan GPU NVIDIA MX330 dan "
+          "memori 8 GB. Video untuk data penelitian direkam dengan ponsel Redmi Note 14.")
+
+BAB3 = ["3.1 Tahapan Penelitian", "3.2 Analisis Kebutuhan Sistem", "3.3 Pengumpulan Dataset", "3.4 Pembagian Dataset",
+        "3.5 Preprocessing Data", "3.6 Anotasi Dataset", "3.7 Implementasi Algoritma YOLO", "3.8 Proses Training Model",
+        "3.9 Pengembangan Aplikasi", "3.10 Skenario Pengujian", "3.11 Metode Evaluasi"]
+
+
 def main():
     doc = Document()
     bl.atur_style(doc)
@@ -331,6 +343,12 @@ def main():
     bl.isi(doc, EVAL_P1)
     bl.isi(doc, EVAL_P2)
     bl.isi(doc, EVAL_P3)
+
+    bl.bab(doc, "III", "METODOLOGI PENELITIAN")
+    for jd in BAB3:
+        bl.sub(doc, jd)
+        if jd.startswith("3.2"):
+            bl.isi(doc, KEB_P1)
 
     OUT.parent.mkdir(exist_ok=True)
     doc.save(OUT)
