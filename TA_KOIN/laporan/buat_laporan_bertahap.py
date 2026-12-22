@@ -306,7 +306,7 @@ TABEL3 = {"3.4": "Tabel 3.1. Pembagian dataset per koin (data pembagian final da
 DATA3_P2 = ("Setiap video merekam satu koin yang diletakkan di atas kertas HVS putih. Kamera ponsel dipasang tetap dan diarahkan "
             "tegak lurus ke bawah dari jarak sekitar 15 cm, dengan lampu putih di atas koin. Koin dipindahkan setiap 5 detik ke "
             "posisi yang berbeda, yaitu tengah, atas, kanan, bawah, kiri, lalu kembali ke tengah, kemudian diputar 360 derajat. "
-            "Koin tidak bertumpuk dan tidak tertutup jari.")
+            "Koin tidak bertumpuk dan tidak tertutup jari. Kedua sisi koin direkam dengan cara yang sama.")
 DATA3_P3 = ("Foto diambil dari video dengan program Python yang memakai pustaka _/OpenCV_/. Program menyimpan gambar diam "
             "(_/frame_/) dari setiap video dan melewati _/frame_/ yang buram, yang dinilai dari ketajaman Laplacian. Dari 38 video "
             "diperoleh 302 foto, dan setiap foto memuat satu koin.")
