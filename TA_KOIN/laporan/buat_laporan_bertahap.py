@@ -311,6 +311,14 @@ DATA3_P3 = ("Foto diambil dari video dengan program Python yang memakai pustaka 
             "(_/frame_/) dari setiap video dan melewati _/frame_/ yang buram, yang dinilai dari ketajaman Laplacian. Dari 38 video "
             "diperoleh 302 foto, dan setiap foto memuat satu koin.")
 
+# 3.4: pembagian per koin 12/3/4 dan 190/48/64 foto (Roboflow v1, catatan keputusan; folder test di Drive terverifikasi 64 foto dari R100-04, R200-02, R500-04, R1000-05)
+SPLIT3_P1 = ("Dataset dibagi menjadi data latih (_/train_/), data validasi (_/valid_/), dan data uji (_/test_/) dengan target "
+             "70%, 20%, dan 10%. Pembagian dilakukan per koin, bukan per foto, sehingga foto dari satu koin yang sama tidak masuk "
+             "ke dua bagian yang berbeda. Cara ini mencegah model diuji dengan koin yang sudah dikenalnya saat dilatih.")
+SPLIT3_P2 = ("Karena koin yang tersedia hanya 19, persentase target tidak dapat dicapai tepat. Hasil pembagian adalah 12 koin "
+             "latih, 3 koin validasi, dan 4 koin uji, atau 190, 48, dan 64 foto (62,9%, 15,9%, dan 21,2%). Koin Rp200 hanya "
+             "berjumlah dua, sehingga satu koin menjadi data latih, satu koin menjadi data uji, dan Rp200 tidak memiliki data validasi.")
+
 BAB3 = ["3.1 Tahapan Penelitian", "3.2 Analisis Kebutuhan Sistem", "3.3 Pengumpulan Dataset", "3.4 Pembagian Dataset",
         "3.5 Preprocessing Data", "3.6 Anotasi Dataset", "3.7 Implementasi Algoritma YOLO", "3.8 Proses Training Model",
         "3.9 Pengembangan Aplikasi", "3.10 Skenario Pengujian", "3.11 Metode Evaluasi"]
@@ -386,6 +394,9 @@ def main():
             bl.isi(doc, DATA3_P1)
             bl.isi(doc, DATA3_P2)
             bl.isi(doc, DATA3_P3)
+        if no == "3.4":
+            bl.isi(doc, SPLIT3_P1)
+            bl.isi(doc, SPLIT3_P2)
         for g in GAMBAR3.get(no, []):
             bl.isi(doc, "[[" + g + "]]")
         if no in TABEL3:
