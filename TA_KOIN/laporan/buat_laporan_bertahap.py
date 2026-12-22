@@ -43,10 +43,8 @@ LATAR_P1 = ("Penghitungan jumlah objek secara manual, misalnya di dunia industri
 # doi 10.34128/jsi.v9i2.649, PDF hlm. 2 (hlm. jurnal 138), 1 Pendahuluan, dua kalimat pertama. Aturan dilonggarkan peneliti:
 # sitasi penulis lain di dalam kalimat (angka [1]-[7]) dibuang dari teks, sumber yang dibaca langsung = Putri & Ardiansyah.
 # Ejaan "Kecerdasaan" mengikuti sumber. Bukti: jurnal/Putri2023_stabilo.pdf. Pengganti Ananda dkk. (2025) yang tidak tentang AI.
-LATAR_P2 = ("Kecerdasaan buatan/_/Artificial Intelligence_/ (AI) merupakan sistem _/Machine-Based_/ yang mampu membuat "
-            "sebuah rekomendasi, prediksi, diagnosa yang sama seperti manusia. Beberapa tahun belakangan, dampak dari "
-            "kemajuan yang terjadi pada AI telah memasuki banyak bidang seperti Bisnis, Agrikultur, Kesehatan, "
-            "Manufaktur, Pendidikan, dan lainnya (Putri & Ardiansyah, 2023).")
+LATAR_P2 = ("Perkembangan teknologi kecerdasan buatan (AI) telah menjadi salah satu terobosan terbesar dalam beberapa dekade terakhir, "
+            "membawa dampak revolusioner di berbagai sektor (Wajdi & Hajiri, 2024).")
 
 LATAR_P3 = ("Citra pada penelitian terdahulu diambil dengan kamera peneliti menggunakan pengaturan yang sama sehingga "
             "tidak memerlukan tahap _/preprocessing_/. Kondisi ini sekaligus menunjukkan kelebihan _/deep learning_/ "
@@ -244,7 +242,8 @@ def main():
     bl.bab(doc, "I", "PENDAHULUAN", baru=False)
     bl.sub(doc, "1.1 Latar Belakang")
     bl.isi(doc, LATAR_P1)
-    # 1.1 P2 (pentingnya AI) DICABUT: kalimat Putri & Ardiansyah (2023) milik penulis lain (Chen dkk.; Manongga dkk. 2022 = ditarik). Menunggu sumber baru.
+    bl.isi(doc, LATAR_P2)
+    # (riwayat) 1.1 P2 lama DICABUT: kalimat Putri & Ardiansyah (2023) milik penulis lain (Chen dkk.; Manongga dkk. 2022 = ditarik). Menunggu sumber baru.
     bl.isi(doc, LATAR_P3)
     bl.isi(doc, LATAR_P4)
     bl.sub(doc, "1.2 Rumusan Masalah")
