@@ -242,7 +242,7 @@ def main():
     bl.bab(doc, "I", "PENDAHULUAN", baru=False)
     bl.sub(doc, "1.1 Latar Belakang")
     bl.isi(doc, LATAR_P1)
-    bl.isi(doc, LATAR_P2)
+    # 1.1 P2 KOSONG: Putri (sumber asli ditarik) dan Wajdi (paragraf penuh sitasi Siddhi dkk.) ditolak. Menunggu sumber bersih.
     # (riwayat) 1.1 P2 lama DICABUT: kalimat Putri & Ardiansyah (2023) milik penulis lain (Chen dkk.; Manongga dkk. 2022 = ditarik). Menunggu sumber baru.
     bl.isi(doc, LATAR_P3)
     bl.isi(doc, LATAR_P4)
