@@ -81,6 +81,71 @@ BATASAN = [
     "tidak termasuk dalam penelitian ini.",
 ]
 
+# 1.4 Tujuan, 1.5 Manfaat, 1.6 Sistematika: tulisan sendiri (tanpa sitasi), disinkronkan dengan judul dan 1.2 Rumusan Masalah.
+# Daftar memakai penomoran otomatis Word (bukan ketikan angka). 1.3 dan 1.4 masih SEMENTARA sampai aplikasi final.
+TUJUAN_PEMBUKA = "Tujuan dari penelitian ini adalah sebagai berikut:"
+TUJUAN = [
+    "Mengembangkan aplikasi yang dapat mengenali nominal uang logam rupiah pada gambar dan video menggunakan YOLOv13.",
+    "Menghitung total nilai uang logam rupiah yang terdeteksi oleh aplikasi.",
+    "Mengetahui kinerja model YOLOv13 dalam mengenali nominal uang logam rupiah berdasarkan _/precision_/, "
+    "_/recall_/, dan _/mean average precision_/ (mAP).",
+]
+
+MANFAAT_PEMBUKA = "Manfaat dari penelitian ini adalah sebagai berikut:"
+MANFAAT = [
+    "Bagi pengguna, aplikasi membantu mengenali nominal dan menghitung total nilai uang logam dengan lebih cepat "
+    "daripada penghitungan manual.",
+    "Bagi bidang akademik, penelitian ini menjadi contoh penerapan YOLOv13 pada pengenalan uang logam rupiah "
+    "beserta hasil evaluasinya.",
+    "Bagi peneliti, penelitian ini menjadi sarana menerapkan pengetahuan _/computer vision_/ dan _/deep learning_/ "
+    "mulai dari pengumpulan data sampai pengembangan aplikasi.",
+]
+
+SISTEMATIKA_PEMBUKA = "Laporan ini disusun dalam lima bab dengan sistematika sebagai berikut:"
+SISTEMATIKA = [
+    ("BAB I PENDAHULUAN", "Berisi latar belakang, rumusan masalah, batasan masalah, tujuan, manfaat, dan sistematika "
+                          "penulisan."),
+    ("BAB II TINJAUAN PUSTAKA", "Berisi penelitian terdahulu dan teori yang mendasari penelitian."),
+    ("BAB III METODOLOGI PENELITIAN", "Berisi tahapan penelitian, pengumpulan dan pengolahan dataset, pelatihan "
+                                      "model YOLOv13, pengembangan aplikasi, dan metode pengujian."),
+    ("BAB IV HASIL DAN PEMBAHASAN", "Berisi hasil pelatihan, hasil pengujian model dan aplikasi pada gambar dan "
+                                    "video, serta pembahasannya."),
+    ("BAB V PENUTUP", "Berisi kesimpulan dan saran."),
+]
+
+
+def daftar_otomatis(doc, butir, judul_tebal=False):
+    """Daftar bernomor dengan penomoran otomatis Word; tiap daftar dimulai lagi dari 1."""
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+    from docx.shared import Cm
+    st = doc.styles["List Number"]
+    num_id = st.element.pPr.numPr.numId.val
+    numbering = doc.part.numbering_part.element
+    abs_id = next(n for n in numbering.findall(qn("w:num")) if n.get(qn("w:numId")) == str(num_id)) \
+        .find(qn("w:abstractNumId")).get(qn("w:val"))
+    baru = max(int(n.get(qn("w:numId"))) for n in numbering.findall(qn("w:num"))) + 1
+    num = OxmlElement("w:num"); num.set(qn("w:numId"), str(baru))
+    a = OxmlElement("w:abstractNumId"); a.set(qn("w:val"), abs_id); num.append(a)
+    ov = OxmlElement("w:lvlOverride"); ov.set(qn("w:ilvl"), "0")
+    so = OxmlElement("w:startOverride"); so.set(qn("w:val"), "1"); ov.append(so); num.append(ov)
+    numbering.append(num)
+    for b in butir:
+        p = doc.add_paragraph(style="List Number")
+        pPr = p._p.get_or_add_pPr()
+        np_ = OxmlElement("w:numPr")
+        il = OxmlElement("w:ilvl"); il.set(qn("w:val"), "0"); np_.append(il)
+        ni = OxmlElement("w:numId"); ni.set(qn("w:val"), str(baru)); np_.append(ni)
+        pPr.append(np_)
+        p.paragraph_format.left_indent = Cm(0.75)
+        p.paragraph_format.first_line_indent = Cm(-0.75)
+        p.alignment = bl.J if hasattr(bl, "J") else p.alignment
+        if isinstance(b, tuple):
+            bl.set_font(p.add_run(b[0] + ": "), bold=True)
+            bl.tulis(p, b[1])
+        else:
+            bl.tulis(p, b)
+
 
 # BAB II 2.1 Penelitian Terdahulu: sel tabel disalin PERSIS dari paper (bukan parafrase); istilah asing diberi markup miring.
 # Baris 1: Ananda dkk. (2025), Metode = hlm. 4 (3 Metode Penelitian), Hasil = hlm. 6 (Kesimpulan). Bukti: jurnal/Ananda2025.pdf.
@@ -186,7 +251,16 @@ def main():
     bl.isi(doc, RUMUSAN)
     bl.sub(doc, "1.3 Batasan Masalah")
     bl.isi(doc, BATASAN_PEMBUKA)
-    bl.daftar(doc, BATASAN)
+    daftar_otomatis(doc, BATASAN)
+    bl.sub(doc, "1.4 Tujuan Penelitian")
+    bl.isi(doc, TUJUAN_PEMBUKA)
+    daftar_otomatis(doc, TUJUAN)
+    bl.sub(doc, "1.5 Manfaat Penelitian")
+    bl.isi(doc, MANFAAT_PEMBUKA)
+    daftar_otomatis(doc, MANFAAT)
+    bl.sub(doc, "1.6 Sistematika Penulisan")
+    bl.isi(doc, SISTEMATIKA_PEMBUKA)
+    daftar_otomatis(doc, SISTEMATIKA)
 
     bl.bab(doc, "II", "TINJAUAN PUSTAKA")
     bl.sub(doc, "2.1 Penelitian Terdahulu")
