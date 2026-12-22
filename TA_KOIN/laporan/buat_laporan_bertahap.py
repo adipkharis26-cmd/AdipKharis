@@ -283,7 +283,8 @@ KEB_P1 = ("Penelitian ini memakai dua perangkat keras. Pelatihan model dilakukan
 # definisi sisi: docs/09_istilah_sisi.md. Durasi video sengaja tidak ditulis (angka lama dinyatakan tidak benar oleh peneliti).
 DATA3_P1 = ("Dataset dikumpulkan sendiri dari 19 koin rupiah milik peneliti, yaitu 5 koin Rp100, 2 koin Rp200, 6 koin Rp500, "
             "dan 6 koin Rp1000. Setiap koin direkam dalam dua video, satu untuk sisi nominal (sisi yang memuat angka nominal) "
-            "dan satu untuk sisi Garuda (sisi bergambar lambang Garuda dan bertuliskan BANK INDONESIA). Dengan demikian "
+            "dan satu untuk sisi sebaliknya. Sisi sebaliknya berupa sisi Garuda (lambang Garuda dan tulisan BANK INDONESIA) "
+            "pada koin Rp100, Rp200, dan Rp500 emisi 2003, atau gambar tokoh dan angklung pada koin lainnya. Dengan demikian "
             "terkumpul 38 video.")
 
 # Penanda tempat gambar dokumentasi (latar kuning di docx = gambar BELUM ada, tunggu dari peneliti / dibuat kemudian).
