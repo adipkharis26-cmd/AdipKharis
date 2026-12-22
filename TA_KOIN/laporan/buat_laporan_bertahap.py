@@ -300,6 +300,17 @@ GAMBAR3 = {
 }
 TABEL3 = {"3.4": "Tabel 3.1. Pembagian dataset per koin (data pembagian final dari peneliti, belum dimasukkan)"}
 
+# 3.3 P2 dan P3: kondisi rekam dari peneliti (2026-12-22): HVS putih, 15 cm, kamera tetap, lampu putih di atas, koin dipindah
+# tiap 5 detik (tengah, atas, kanan, bawah, kiri, tengah) lalu diputar 360 derajat. P3: scripts/video_ke_foto.py (OpenCV, frame buram
+# dilewati lewat Laplacian); 302 foto, 1 koin per foto (docs/00_catatan_keputusan.md, cek Roboflow).
+DATA3_P2 = ("Setiap video merekam satu koin yang diletakkan di atas kertas HVS putih. Kamera ponsel dipasang tetap dan diarahkan "
+            "tegak lurus ke bawah dari jarak sekitar 15 cm, dengan lampu putih di atas koin. Koin dipindahkan setiap 5 detik ke "
+            "posisi yang berbeda, yaitu tengah, atas, kanan, bawah, kiri, lalu kembali ke tengah, kemudian diputar 360 derajat. "
+            "Koin tidak bertumpuk dan tidak tertutup jari.")
+DATA3_P3 = ("Foto diambil dari video dengan program Python yang memakai pustaka _/OpenCV_/. Program menyimpan gambar diam "
+            "(_/frame_/) dari setiap video dan melewati _/frame_/ yang buram, yang dinilai dari ketajaman Laplacian. Dari 38 video "
+            "diperoleh 302 foto, dan setiap foto memuat satu koin.")
+
 BAB3 = ["3.1 Tahapan Penelitian", "3.2 Analisis Kebutuhan Sistem", "3.3 Pengumpulan Dataset", "3.4 Pembagian Dataset",
         "3.5 Preprocessing Data", "3.6 Anotasi Dataset", "3.7 Implementasi Algoritma YOLO", "3.8 Proses Training Model",
         "3.9 Pengembangan Aplikasi", "3.10 Skenario Pengujian", "3.11 Metode Evaluasi"]
@@ -373,6 +384,8 @@ def main():
             bl.isi(doc, KEB_P1)
         if no == "3.3":
             bl.isi(doc, DATA3_P1)
+            bl.isi(doc, DATA3_P2)
+            bl.isi(doc, DATA3_P3)
         for g in GAMBAR3.get(no, []):
             bl.isi(doc, "[[" + g + "]]")
         if no in TABEL3:
