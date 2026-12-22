@@ -43,10 +43,11 @@ LATAR_P1 = ("Penghitungan jumlah objek secara manual, misalnya di dunia industri
 # doi 10.34128/jsi.v9i2.649, PDF hlm. 2 (hlm. jurnal 138), 1 Pendahuluan, dua kalimat pertama. Aturan dilonggarkan peneliti:
 # sitasi penulis lain di dalam kalimat (angka [1]-[7]) dibuang dari teks, sumber yang dibaca langsung = Putri & Ardiansyah.
 # Ejaan "Kecerdasaan" mengikuti sumber. Bukti: jurnal/Putri2023_stabilo.pdf. Pengganti Ananda dkk. (2025) yang tidak tentang AI.
-LATAR_P2 = ("Kecerdasaan buatan/_/Artificial Intelligence_/ (AI) merupakan sistem _/Machine-Based_/ yang mampu membuat sebuah "
-            "rekomendasi, prediksi, diagnosa yang sama seperti manusia. Beberapa tahun belakangan, dampak dari kemajuan "
-            "yang terjadi pada AI telah memasuki banyak bidang seperti Bisnis, Agrikultur, Kesehatan, Manufaktur, "
-            "Pendidikan, dan lainnya (Putri & Ardiansyah, 2023).")
+LATAR_P2 = ("Beberapa tahun belakangan, dampak dari kemajuan yang terjadi pada AI telah memasuki banyak "
+            "bidang seperti Bisnis, Agrikultur, Kesehatan, Manufaktur, Pendidikan, dan lainnya (Putri & Ardiansyah, 2023).")
+# 2.2 Artificial Intelligence (SEMENTARA, kuning): kalimat definisi Putri & Ardiansyah (2023), kalimat 1 Pendahuluan, persis.
+AI_P1 = ("Kecerdasaan buatan/_/Artificial Intelligence_/ (AI) merupakan sistem _/Machine-Based_/ yang mampu membuat sebuah "
+         "rekomendasi, prediksi, diagnosa yang sama seperti manusia (Putri & Ardiansyah, 2023).")
 
 LATAR_P3 = ("Citra pada penelitian terdahulu diambil dengan kamera peneliti menggunakan pengaturan yang sama sehingga "
             "tidak memerlukan tahap _/preprocessing_/. Kondisi ini sekaligus menunjukkan kelebihan _/deep learning_/ "
@@ -272,6 +273,10 @@ def main():
     bl.caption(doc, "Tabel", "2.1", "Penelitian terdahulu")
     bl.tabel(doc, [TERDAHULU_KOLOM] + TERDAHULU, [1.0, 3.4, 2.4, 3.6, 3.6], ukuran=10, tengah_dari=None)
     # 2.4 menunggu sumber (paragraf Wibawa 2.2 dicabut karena disandarkan ke [9], [10], [11]).
+    bl.sub(doc, "2.2 Artificial Intelligence")
+    from docx.enum.text import WD_COLOR_INDEX as _C
+    for r in bl.isi(doc, AI_P1).runs:  # SEMENTARA: kuning (sumber asli Putri ditarik)
+        r.font.highlight_color = _C.YELLOW
     bl.sub(doc, "2.3 Machine Learning dan Deep Learning")
     bl.isi(doc, DL_P1)
 
