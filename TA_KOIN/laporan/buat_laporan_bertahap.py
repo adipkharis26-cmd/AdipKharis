@@ -244,7 +244,7 @@ def main():
     bl.bab(doc, "I", "PENDAHULUAN", baru=False)
     bl.sub(doc, "1.1 Latar Belakang")
     bl.isi(doc, LATAR_P1)
-    bl.isi(doc, LATAR_P2)
+    # 1.1 P2 (pentingnya AI) DICABUT: kalimat Putri & Ardiansyah (2023) milik penulis lain (Chen dkk.; Manongga dkk. 2022 = ditarik). Menunggu sumber baru.
     bl.isi(doc, LATAR_P3)
     bl.isi(doc, LATAR_P4)
     bl.sub(doc, "1.2 Rumusan Masalah")
