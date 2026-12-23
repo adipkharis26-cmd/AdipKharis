@@ -138,7 +138,7 @@ def daftar_otomatis(doc, butir, judul_tebal=False):
         il = OxmlElement("w:ilvl"); il.set(qn("w:val"), "0"); np_.append(il)
         ni = OxmlElement("w:numId"); ni.set(qn("w:val"), str(baru)); np_.append(ni)
         pPr.append(np_)
-        p.paragraph_format.left_indent = Cm(0.75)
+        p.paragraph_format.left_indent = Cm(2.0)
         p.paragraph_format.first_line_indent = Cm(-0.75)
         p.alignment = bl.J if hasattr(bl, "J") else p.alignment
         if isinstance(b, tuple):
