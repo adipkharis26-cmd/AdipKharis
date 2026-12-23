@@ -43,8 +43,8 @@ LATAR_P1 = ("Penghitungan jumlah objek secara manual, misalnya di dunia industri
 # doi 10.34128/jsi.v9i2.649, PDF hlm. 2 (hlm. jurnal 138), 1 Pendahuluan, dua kalimat pertama. Aturan dilonggarkan peneliti:
 # sitasi penulis lain di dalam kalimat (angka [1]-[7]) dibuang dari teks, sumber yang dibaca langsung = Putri & Ardiansyah.
 # Ejaan "Kecerdasaan" mengikuti sumber. Bukti: jurnal/Putri2023_stabilo.pdf. Pengganti Ananda dkk. (2025) yang tidak tentang AI.
-LATAR_P2 = ("Beberapa tahun belakangan, dampak dari kemajuan yang terjadi pada AI telah memasuki banyak "
-            "bidang seperti Bisnis, Agrikultur, Kesehatan, Manufaktur, Pendidikan, dan lainnya (Putri & Ardiansyah, 2023).")
+LATAR_P2 = ("Beberapa tahun belakangan, kemajuan kecerdasan buatan atau _/artificial intelligence_/ (AI) telah berdampak "
+            "pada banyak bidang seperti bisnis, pertanian, kesehatan, manufaktur, pendidikan, dan lainnya (Putri & Ardiansyah, 2023).")
 # 2.2 Artificial Intelligence (SEMENTARA, kuning): kalimat definisi Putri & Ardiansyah (2023), kalimat 1 Pendahuluan, persis.
 AI_P1 = ("Kecerdasaan buatan/_/Artificial Intelligence_/ (AI) merupakan sistem _/Machine-Based_/ yang mampu membuat sebuah "
          "rekomendasi, prediksi, diagnosa yang sama seperti manusia (Putri & Ardiansyah, 2023).")
