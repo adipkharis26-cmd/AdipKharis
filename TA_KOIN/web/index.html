@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pembaca Koin</title>
+<style>
+  :root { --bg:#111; --bar:#1e1e1e; --teks:#fff; --kuning:#ffc107; --biru:#4fc3f7; --hijau:#5cc95c; --merah:#ff5252; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--teks); font-family:system-ui,Segoe UI,Roboto,sans-serif; }
+  #app { display:flex; flex-direction:column; height:100%; max-width:560px; margin:0 auto; }
+  header { padding:14px; text-align:center; font-weight:700; font-size:1.1rem; background:var(--bar); }
+  #panggung { position:relative; flex:1; min-height:0; background:#000; overflow:hidden; }
+  video, canvas { position:absolute; inset:0; width:100%; height:100%; }
+  video { object-fit:contain; }
+  #bawah { background:var(--bar); padding:14px 16px calc(14px + env(safe-area-inset-bottom)); text-align:center; min-height:150px; }
+  #pesan { font-size:1.15rem; font-weight:700; }
+  #sub { color:#bbb; margin-top:4px; font-size:.9rem; min-height:1.2em; }
+  #total { font-size:2rem; font-weight:800; color:#ffe14d; }
+  #rinci { color:#9fe39f; font-size:.9rem; margin-top:2px; }
+  .tombol { margin-top:10px; background:#1c8ed0; color:#fff; border:0; border-radius:20px; padding:10px 26px; font-size:1rem; font-weight:700; cursor:pointer; }
+  .tombol.abu { background:#444; }
+  #bar { height:6px; background:#333; border-radius:3px; margin:10px auto 0; width:60%; overflow:hidden; }
+  #isi { height:100%; width:0; background:var(--kuning); }
+  .sembunyi { display:none !important; }
+  #galat { color:var(--merah); padding:20px; text-align:center; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>Pembaca Koin</header>
+  <div id="panggung">
+    <video id="v" playsinline muted autoplay></video>
+    <canvas id="c"></canvas>
+  </div>
+  <div id="bawah">
+    <div id="pesan">Menyalakan kamera...</div>
+    <div id="sub"></div>
+    <div id="bar" class="sembunyi"><div id="isi"></div></div>
+    <div id="hasil" class="sembunyi">
+      <div id="total"></div>
+      <div id="rinci"></div>
+    </div>
+    <button id="baca" class="tombol abu">Baca sekarang</button>
+    <button id="lagi" class="tombol sembunyi">Baca lagi</button>
+  </div>
+</div>
+<script>
+const v = document.getElementById('v'), c = document.getElementById('c'), g = c.getContext('2d');
+const $ = id => document.getElementById(id);
+const BATAS = 3, TAHAN_MS = 1100, UJI_W = 64, UJI_H = 48;
+let tahap = 'arahkan';           // arahkan | tahan | baca | hasil
+let hasil = null, tMulaiDiam = 0, tMulaiGerak = 0, sebelum = null, warna = '#ffffff';
+const kecil = document.createElement('canvas'); kecil.width = UJI_W; kecil.height = UJI_H;
+const kg = kecil.getContext('2d', { willReadFrequently: true });
+
+async function mulai() {
+  try {
+    const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
+    v.srcObject = s; await v.play();
+  } catch (e) {
+    $('bawah').innerHTML = '<div id="galat">Kamera tidak bisa dibuka.<br>Izinkan kamera di browser, dan buka lewat <b>http://localhost</b> (atau HTTPS).<br><small>' + e.message + '</small></div>';
+    return;
+  }
+  setTahap('arahkan'); requestAnimationFrame(loop);
+}
+
+function setTahap(t) {
+  tahap = t;
+  const info = {
+    arahkan: ['Taruh koin di lingkaran', 'di atas kertas putih, maksimal ' + BATAS + ' koin', '#ffffff'],
+    tahan:   ['Tahan sebentar...', 'jangan digeser', '#ffc107'],
+    baca:    ['Membaca koin...', 'mohon tunggu', '#4fc3f7'],
+  }[t];
+  $('bar').classList.toggle('sembunyi', t !== 'tahan');
+  $('hasil').classList.toggle('sembunyi', t !== 'hasil');
+  $('lagi').classList.toggle('sembunyi', t !== 'hasil');
+  $('baca').classList.toggle('sembunyi', t === 'hasil' || t === 'baca');
+  if (info) { $('pesan').textContent = info[0]; $('sub').textContent = info[1]; warna = info[2]; $('pesan').classList.remove('sembunyi'); }
+  else $('pesan').textContent = '';
+}
+
+// ----- ukur gerakan dan keberadaan benda di lingkaran -----
+function ukur() {
+  if (v.videoWidth === 0) return null;
+  kg.drawImage(v, 0, 0, UJI_W, UJI_H);
+  const d = kg.getImageData(0, 0, UJI_W, UJI_H).data, gr = new Float32Array(UJI_W * UJI_H);
+  for (let i = 0; i < gr.length; i++) gr[i] = 0.299 * d[i*4] + 0.587 * d[i*4+1] + 0.114 * d[i*4+2];
+  let gerak = 0;
+  if (sebelum) { for (let i = 0; i < gr.length; i++) gerak += Math.abs(gr[i] - sebelum[i]); gerak /= gr.length; }
+  sebelum = gr;
+  // kepadatan tepi di dalam lingkaran: koin menambah banyak tepi, kertas kosong hampir tidak
+  let tepi = 0, n = 0; const cx = UJI_W / 2, cy = UJI_H / 2, r = UJI_H * 0.42;
+  for (let y = 1; y < UJI_H - 1; y++) for (let x = 1; x < UJI_W - 1; x++) {
+    if ((x - cx) ** 2 + (y - cy) ** 2 > r * r) continue;
+    tepi += Math.abs(gr[y*UJI_W + x + 1] - gr[y*UJI_W + x - 1]) + Math.abs(gr[(y+1)*UJI_W + x] - gr[(y-1)*UJI_W + x]); n++;
+  }
+  return { gerak, tepi: tepi / n };
+}
+
+function loop(t) {
+  const u = ukur();
+  if (u) {
+    const diam = u.gerak < 2.0, ada = u.tepi > 7;
+    if (tahap === 'arahkan') {
+      if (ada && diam) { setTahap('tahan'); tMulaiDiam = t; }
+    } else if (tahap === 'tahan') {
+      if (!(ada && diam)) { if (!ada || u.gerak > 4) setTahap('arahkan'); }
+      else { const p = Math.min(1, (t - tMulaiDiam) / TAHAN_MS); $('isi').style.width = (p * 100) + '%'; if (p >= 1) ambil(); }
+    } else if (tahap === 'hasil') {
+      if (u.gerak > 6) { if (!tMulaiGerak) tMulaiGerak = t; if (t - tMulaiGerak > 500) ulang(); } else tMulaiGerak = 0;
+    }
+  }
+  gambar(); requestAnimationFrame(loop);
+}
+
+// ----- ambil gambar dan kirim ke server -----
+async function ambil() {
+  if (tahap === 'baca') return;
+  setTahap('baca');
+  const w = v.videoWidth, h = v.videoHeight, k = document.createElement('canvas'); k.width = w; k.height = h;
+  k.getContext('2d').drawImage(v, 0, 0, w, h);
+  const blob = await new Promise(r => k.toBlob(r, 'image/jpeg', 0.92));
+  try {
+    const r = await fetch('/baca', { method: 'POST', body: blob });
+    const j = await r.json();
+    if (j.galat) throw new Error(j.galat);
+    tampil(j);
+  } catch (e) {
+    $('pesan').textContent = 'Gagal membaca'; $('sub').textContent = e.message; warna = '#ff5252';
+    $('baca').classList.remove('sembunyi'); tahap = 'arahkan'; sebelum = null;
+  }
+}
+
+function tampil(j) {
+  hasil = j; tahap = 'hasil';
+  const dihitung = j.koin.filter(k => k.status === 'hitung').length;
+  $('total').textContent = 'TOTAL ' + j.total_teks;
+  let rinci = dihitung + ' koin terbaca';
+  if (j.ragu) rinci += ', ' + j.ragu + ' tidak yakin';
+  if (j.skala_terbaca) rinci += ' | skala: penanda terbaca';
+  $('rinci').textContent = rinci;
+  $('pesan').textContent = ''; $('sub').textContent = '';
+  if (j.melebihi_batas) { $('sub').textContent = 'Lebih dari ' + j.batas + ' koin: di luar cakupan.'; }
+  else if (j.ragu) { $('sub').textContent = 'Ada koin yang tidak yakin. Geser koin lalu baca lagi.'; }
+  warna = j.melebihi_batas || j.ragu ? '#ffc107' : '#5cc95c';
+  $('bar').classList.add('sembunyi'); $('hasil').classList.remove('sembunyi'); $('lagi').classList.remove('sembunyi'); $('baca').classList.add('sembunyi');
+}
+
+function ulang() { hasil = null; sebelum = null; tMulaiGerak = 0; setTahap('arahkan'); }
+
+// ----- gambar bingkai dan hasil di atas video -----
+function gambar() {
+  const W = c.clientWidth, H = c.clientHeight;
+  if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+  g.clearRect(0, 0, W, H);
+  const vw = v.videoWidth || 16, vh = v.videoHeight || 9, s = Math.min(W / vw, H / vh);
+  const dw = vw * s, dh = vh * s, ox = (W - dw) / 2, oy = (H - dh) / 2;
+  const cx = W / 2, cy = H / 2, r = Math.min(dw, dh) * 0.38;
+  g.lineWidth = 5; g.strokeStyle = warna; g.lineCap = 'round';
+  if (tahap === 'arahkan') g.setLineDash([16, 14]); else g.setLineDash([]);
+  g.beginPath(); g.arc(cx, cy, r, 0, 7); g.stroke(); g.setLineDash([]);
+  if (tahap === 'baca') { g.beginPath(); g.arc(cx, cy, r + 14, (performance.now() / 300) % 6.28, (performance.now() / 300) % 6.28 + 2); g.stroke(); }
+  if (tahap === 'hasil' && hasil) {
+    for (const k of hasil.koin) {
+      const [x1, y1, x2, y2] = k.box, X = ox + x1 * dw / hasil.lebar, Y = oy + y1 * dh / hasil.tinggi;
+      const Wd = (x2 - x1) * dw / hasil.lebar, Hd = (y2 - y1) * dh / hasil.tinggi;
+      const col = k.status === 'hitung' ? '#ffa000' : '#9e9e9e';
+      g.lineWidth = 3; g.strokeStyle = col; g.strokeRect(X, Y, Wd, Hd);
+      const lab = (k.status === 'hitung' ? k.nominal : 'ragu ' + k.nama) + ' ' + k.conf.toFixed(2) + (k.d_mm ? ' ' + k.d_mm + 'mm' : '');
+      g.font = '600 14px system-ui'; const tw = g.measureText(lab).width;
+      g.fillStyle = col; g.fillRect(X, Math.max(0, Y - 22), tw + 10, 22);
+      g.fillStyle = '#000'; g.fillText(lab, X + 5, Math.max(16, Y - 6));
+    }
+  }
+}
+
+$('baca').onclick = () => ambil();
+$('lagi').onclick = () => ulang();
+mulai();
+</script>
+</body>
+</html>

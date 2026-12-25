@@ -55,3 +55,8 @@ Desktop.ini
 
 # lembar penanda skala (dicetak untuk aplikasi)
 !TA_KOIN/app/marka_skala.png
+
+# model hasil latih (besar, disimpan di Google Drive) dan repo YOLOv13 pihak lain
+*.pt
+yolov13/
+*.tfevents.*

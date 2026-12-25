@@ -1,0 +1,40 @@
+{
+  "eksperimen": "E5",
+  "konfig": {
+    "imgsz": 960,
+    "batch": 8,
+    "aug": {
+      "scale": 0.05
+    },
+    "versi": 2,
+    "garuda_simulasi": {
+      "jumlah": 170
+    },
+    "buang_dekat": 0.18
+  },
+  "umum": {
+    "epochs": 100,
+    "patience": 30,
+    "seed": 42,
+    "deterministic": true,
+    "workers": 2,
+    "fliplr": 0.0,
+    "copy_paste": 0.0
+  },
+  "roboflow_versi": 2,
+  "ultralytics": "8.3.63",
+  "torch": "2.14.1+cu130",
+  "gpu": "Tesla T4",
+  "val": {
+    "precision": 0.9526250391740785,
+    "recall": 0.938467786015455,
+    "mAP50": 0.9938235294117647,
+    "mAP50-95": 0.9886566535947714
+  },
+  "test": {
+    "precision": 0.7589927665381231,
+    "recall": 0.717531527430281,
+    "mAP50": 0.8385622761225704,
+    "mAP50-95": 0.8362848619811561
+  }
+}
