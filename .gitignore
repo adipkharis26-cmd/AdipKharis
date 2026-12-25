@@ -56,7 +56,9 @@ Desktop.ini
 # lembar penanda skala (dicetak untuk aplikasi)
 !TA_KOIN/app/marka_skala.png
 
-# model hasil latih (besar, disimpan di Google Drive) dan repo YOLOv13 pihak lain
-*.pt
+# model: yang dipakai ikut di-push (lihat MODEL.md); salinan dan titik simpan latihan tidak
+models/
+E5/train/weights/last.pt
+# repo YOLOv13 pihak lain: clone sendiri (lihat MODEL.md)
 yolov13/
 *.tfevents.*
