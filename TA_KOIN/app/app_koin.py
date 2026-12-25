@@ -264,8 +264,7 @@ def gambar_hasil(frame, deteksi, r: dict, fps: float | None, ms: float | None):
 def cari_model(arg: str | None) -> str:
     if arg:
         return arg
-    for nama in ("best.pt",):
-        p = DIR_APP / "models" / nama
+    for p in (DIR_APP / "models" / "best.pt", DIR_APP.parents[1] / "model_7020" / "E4.pt"):
         if p.exists():
             return str(p)
     sys.exit("Model tidak ditemukan. Salin best.pt hasil latih ke folder app/models/ atau pakai --model <jalur>.")
@@ -343,7 +342,11 @@ def main():
     if not 0 < a.conf_min <= a.conf <= 1:
         sys.exit("Nilai --conf-min harus lebih kecil atau sama dengan --conf, dan keduanya antara 0 dan 1.")
 
-    pc = Penghitung(cari_model(a.model), a.imgsz, a.conf, a.conf_min, a.iou, a.device)
+    jalur_model = cari_model(a.model)
+    if not a.model_garuda and "model_7020" in jalur_model:      # bawaan repo: model 5 kelas + model Garuda 4 kelas
+        e1 = DIR_APP.parents[1] / "E1" / "best.pt"
+        a.model_garuda = str(e1) if e1.exists() else None
+    pc = Penghitung(jalur_model, a.imgsz, a.conf, a.conf_min, a.iou, a.device)
     print("Model dimuat. Kelas:", pc.names, "| imgsz", pc.imgsz)
     if a.model_garuda:
         from ultralytics import YOLO
