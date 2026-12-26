@@ -132,3 +132,10 @@ Jumlah *activity diagram*: 13, berkas `assets/act-01` sampai `act-13` (Masuk, Li
 - [x] Figma (bingkai HP dan desktop): berkas "Catat Tuai - Rancangan Antarmuka", halaman "Catat Tuai"
 - [x] BAB IV: teks 4.1, 4.2, dan 4.3 serta tangkapan layar
 - [x] BAB I 1.4 Batasan Masalah, BAB III 3.3 Ruang Lingkup, BAB V Kesimpulan (jumlah dan nama fitur)
+
+## Jadwal penelitian (BAB III 3.3, permintaan dosen: AON)
+
+63 hari (sembilan minggu), anggaran Rp500.000. Sumber angka: `tools/make_aon.py` (JADWAL, DURASI_JADWAL);
+tabel: `laporan/07-bab-3-metodologi.md` (Tabel 3.1, 3.2); gambar: `diagram/05-aon-jadwal-penelitian` (Gambar 3.2).
+Jalur kritis A-B-D-E-F-G-H-I; kegiatan C (BAB I-III) longgar 35 hari.
+`diagram/04-aon-network*` adalah latihan kuliah, tidak masuk laporan.

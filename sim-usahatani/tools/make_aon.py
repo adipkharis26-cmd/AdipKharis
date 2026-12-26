@@ -1,5 +1,7 @@
 """Membuat diagram jaringan AON (Activity on Node) dalam format .drawio.
 
+05-aon-jadwal-penelitian = jadwal penelitian (dipakai di laporan); 04-* = latihan kuliah.
+
 Pemakaian: python tools/make_aon.py
 Hasil   : diagram/04-aon-network.drawio              (ada slack: C, D, E)
           diagram/04-aon-network-tanpa-slack.drawio  (semua kegiatan kritis)
@@ -34,14 +36,34 @@ W, H = 168, 96
 KOL = (W * 5 // 14, W * 4 // 14, W * 5 // 14)  # lebar kolom kiri, tengah, kanan (kasar)
 
 
-def hitung(durasi):
-    urut = list(KEGIATAN)  # sudah berurutan topologis
+# Jadwal penelitian di BAB III 3.3 (Gambar 3.2, Tabel 3.2). Satuan durasi: hari.
+JADWAL = {
+    "A": ("Judul, batasan, studi jurnal", [], 0, 180),
+    "B": ("Observasi dan wawancara", ["A"], 230, 180),
+    "C": ("Menyusun BAB I - III", ["A"], 345, 0),
+    "D": ("Use case dan activity diagram", ["B"], 460, 180),
+    "E": ("Desain tampilan di Figma", ["D"], 690, 180),
+    "F": ("Membuat purwarupa web", ["E"], 0, 360),
+    "G": ("Uji coba pemilik dan perbaikan", ["F"], 230, 360),
+    "H": ("Pengujian fungsi sistem", ["G"], 460, 360),
+    "I": ("BAB IV - V dan finalisasi", ["C", "H"], 690, 360),
+}
+DURASI_JADWAL = dict(A=7, B=7, C=14, D=7, E=7, F=14, G=7, H=7, I=7)
+RUTE_JADWAL = {
+    ("A", "C"): ("exitX=0.5;exitY=0;entryX=0;entryY=0.5;", [(84, 48)]),
+    ("C", "I"): ("exitX=1;exitY=0.5;entryX=1;entryY=0.5;", [(890, 48), (890, 408)]),
+    ("E", "F"): ("exitX=0.5;exitY=1;entryX=0.5;entryY=0;", [(774, 318), (84, 318)]),
+}
+
+
+def hitung(durasi, kegiatan):
+    urut = list(kegiatan)  # sudah berurutan topologis
     es, ef = {}, {}
     for k in urut:
-        es[k] = max([ef[p] for p in KEGIATAN[k][1]], default=0)
+        es[k] = max([ef[p] for p in kegiatan[k][1]], default=0)
         ef[k] = es[k] + durasi[k]
     akhir = max(ef.values())
-    penerus = {k: [j for j in urut if k in KEGIATAN[j][1]] for k in urut}
+    penerus = {k: [j for j in urut if k in kegiatan[j][1]] for k in urut}
     lf, ls = {}, {}
     for k in reversed(urut):
         lf[k] = min([ls[j] for j in penerus[k]], default=akhir)
@@ -50,9 +72,10 @@ def hitung(durasi):
     return es, ef, ls, lf, sl, akhir
 
 
-def buat(durasi, judul, anak_judul, nama_berkas):
-    es, ef, ls, lf, sl, akhir = hitung(durasi)
-    kritis = {k for k in KEGIATAN if sl[k] == 0}
+def buat(durasi, judul, anak_judul, nama_berkas, kegiatan=None, jalur=None, legenda=(1080, 420), xjudul=300):
+    kegiatan, jalur = kegiatan or KEGIATAN, jalur or {}
+    es, ef, ls, lf, sl, akhir = hitung(durasi, kegiatan)
+    kritis = {k for k in kegiatan if sl[k] == 0}
     sel, n = [], [1]
 
     def nid():
@@ -74,11 +97,12 @@ def buat(durasi, judul, anak_judul, nama_berkas):
             f'vertex="1" parent="{parent}"><mxGeometry x="{x}" y="{y}" width="{w}" height="{h}" as="geometry"/></mxCell>')
         return i
 
-    teks(300, -60, 640, 30, judul, "fontSize=20;fontStyle=1;")
-    teks(300, -28, 640, 24, anak_judul, "fontSize=14;fontColor=#C0392B;")
+    if judul:
+        teks(xjudul, -60, 640, 30, judul, "fontSize=20;fontStyle=1;")
+        teks(xjudul, -28, 640, 24, anak_judul, "fontSize=14;fontColor=#C0392B;")
 
     ids = {}
-    for k, (desk, _, x, y) in KEGIATAN.items():
+    for k, (desk, _, x, y) in kegiatan.items():
         krit = k in kritis
         fill, stroke, sw = ("#FDECEA", "#C0392B", 3) if krit else ("#EEF3F8", "#333333", 1.5)
         st = f"fillColor={fill};strokeColor={stroke};strokeWidth={sw};"
@@ -101,18 +125,20 @@ def buat(durasi, judul, anak_judul, nama_berkas):
         kotak(bw, 2 * bh, bw, bh, durasi[k], garis + "fontSize=14;", cid)
         kotak(2 * bw, 2 * bh, W - 2 * bw, bh, lf[k], garis + "fontSize=14;", cid)
 
-    for k, (_, pend, _, _) in KEGIATAN.items():
+    for k, (_, pend, _, _) in kegiatan.items():
         for p in pend:
             krit = p in kritis and k in kritis and ls[k] == ef[p] and sl[p] == 0
             warna, tebal = ("#C0392B", 3) if krit else ("#555555", 1.5)
+            arah, titik = jalur.get((p, k), ("exitX=1;exitY=0.5;entryX=0;entryY=0.5;", []))
+            pts = "".join(f'<mxPoint x="{px}" y="{py}"/>' for px, py in titik)
+            pts = f'<Array as="points">{pts}</Array>' if pts else ""
             sel.append(
-                f'<mxCell id="{nid()}" value="" style="endArrow=block;endFill=1;html=1;strokeColor={warna};'
-                f'strokeWidth={tebal};exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" '
-                f'edge="1" parent="1" source="{ids[p]}" target="{ids[k]}">'
-                f'<mxGeometry relative="1" as="geometry"/></mxCell>')
+                f'<mxCell id="{nid()}" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor={warna};'
+                f'strokeWidth={tebal};{arah}" edge="1" parent="1" source="{ids[p]}" target="{ids[k]}">'
+                f'<mxGeometry relative="1" as="geometry">{pts}</mxGeometry></mxCell>')
 
     # legenda kotak
-    lx, ly = 1080, 420
+    lx, ly = legenda
     teks(lx - 10, ly - 30, 190, 24, "Keterangan kotak", "fontSize=12;fontStyle=1;")
     bw, bh = 56, 28
     for r, baris in enumerate([("ES", "ID", "EF"), ("SL", "Deskripsi", ""), ("LS", "d", "LF")]):
@@ -141,3 +167,5 @@ if __name__ == "__main__":
          "Jalur kritis A - B - F - G - H = 27 hari", "04-aon-network.drawio")
     buat(TANPA_SLACK, "AON Network (tidak ada slack)",
          "Semua kegiatan kritis (SL = 0), lama proyek = 27 hari", "04-aon-network-tanpa-slack.drawio")
+    buat(DURASI_JADWAL, "", "", "05-aon-jadwal-penelitian.drawio",
+         kegiatan=JADWAL, jalur=RUTE_JADWAL, legenda=(360, 500))

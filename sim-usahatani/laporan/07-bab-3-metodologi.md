@@ -42,24 +42,46 @@ Pekerjaan yang tidak dicakup adalah pembayaran daring, aplikasi khusus Android a
 
 ### b. Estimasi Biaya
 
-Pengembangan memakai perangkat lunak gratis, yaitu Python, Flask, SQLite, draw.io, dan Figma versi gratis, serta laptop dan ponsel milik pribadi, sehingga tidak ada biaya perangkat. Biaya yang timbul diperkirakan Rp500.000 **[cek: sesuaikan dengan pengeluaran sebenarnya]** dengan rincian sebagai berikut:
+Pengembangan memakai perangkat lunak gratis, yaitu Python, Flask, SQLite, draw.io, dan Figma versi gratis, serta laptop dan ponsel milik pribadi, sehingga tidak ada biaya perangkat. Biaya yang timbul diperkirakan Rp500.000 **[cek: sesuaikan dengan pengeluaran sebenarnya]** dengan rincian seperti pada Tabel 3.1.
 
-1. Transportasi ke lahan untuk observasi, wawancara, dan uji coba sebesar Rp150.000.
-2. Kuota internet selama penelitian sebesar Rp150.000.
-3. Cetak dan penjilidan laporan sebesar Rp100.000.
-4. Dana cadangan untuk kebutuhan tak terduga sebesar Rp100.000.
+::tabel Tabel 3.1 Estimasi Biaya
+
+| No | Kebutuhan | Biaya (Rp) |
+|---|---|---|
+| 1 | Transportasi ke lahan untuk observasi, wawancara, dan uji coba | 150.000 |
+| 2 | Kuota internet selama penelitian | 150.000 |
+| 3 | Cetak dan penjilidan laporan | 100.000 |
+| 4 | Dana cadangan untuk kebutuhan tak terduga | 100.000 |
+| | Jumlah | 500.000 |
 
 ### c. Penjadwalan
 
-Penelitian direncanakan berlangsung delapan minggu mengikuti tahapan *prototyping* **[cek: sesuaikan dengan kalender perkuliahan]** dengan urutan sebagai berikut:
+Penelitian direncanakan berlangsung 63 hari atau sembilan minggu **[cek: sesuaikan dengan kalender perkuliahan]**. Urutan, lama, dan biaya setiap kegiatan disajikan pada Tabel 3.2.
 
-1. Minggu ke-1: menentukan judul dan batasan masalah serta mempelajari jurnal.
-2. Minggu ke-2: melakukan observasi dan wawancara dengan pemilik lahan.
-3. Minggu ke-3: membuat *use case diagram* dan *activity diagram*.
-4. Minggu ke-4: merancang tampilan di Figma.
-5. Minggu ke-5 dan ke-6: membuat purwarupa web, mengujikannya kepada pemilik lahan, lalu memperbaikinya.
-6. Minggu ke-7: menguji fungsi sistem.
-7. Minggu ke-8: menyusun BAB V dan merampungkan laporan.
+::tabel Tabel 3.2 Jadwal dan Biaya Kegiatan
+
+| Kode | Kegiatan | Kegiatan Sebelumnya | Lama (hari) | Hari ke- | Biaya (Rp) |
+|---|---|---|---|---|---|
+| A | Menentukan judul dan batasan masalah serta mempelajari jurnal | - | 7 | 1–7 | 30.000 |
+| B | Observasi dan wawancara dengan pemilik lahan | A | 7 | 8–14 | 75.000 |
+| C | Menyusun BAB I sampai BAB III | A | 14 | 8–21 | 15.000 |
+| D | Membuat *use case diagram* dan *activity diagram* | B | 7 | 15–21 | 15.000 |
+| E | Merancang tampilan di Figma | D | 7 | 22–28 | 20.000 |
+| F | Membuat purwarupa web | E | 14 | 29–42 | 40.000 |
+| G | Uji coba oleh pemilik lahan dan perbaikan | F | 7 | 43–49 | 85.000 |
+| H | Menguji fungsi sistem | G | 7 | 50–56 | 10.000 |
+| I | Menyusun BAB IV dan BAB V serta merampungkan laporan | C, H | 7 | 57–63 | 110.000 |
+| | Dana cadangan | | | | 100.000 |
+| | Jumlah | | | | 500.000 |
+
+Hubungan antarkegiatan pada Tabel 3.2 digambarkan dalam jaringan *Activity on Node* (AON) seperti pada Gambar 3.2.
+
+::gambar diagram/05-aon-jadwal-penelitian.png | Gambar 3.2 Jaringan Activity on Node Jadwal Penelitian
+
+Setiap kotak pada Gambar 3.2 memuat waktu mulai dan selesai paling awal (*Earliest Start* dan *Earliest Finish*), waktu mulai dan selesai paling lambat (*Latest Start* dan *Latest Finish*), lama kegiatan, serta waktu longgar (*slack*). Berdasarkan gambar tersebut, dapat dijelaskan hal berikut:
+
+1. Jalur kritis adalah A, B, D, E, F, G, H, dan I dengan lama 63 hari. Keterlambatan pada salah satu kegiatan ini membuat penelitian ikut terlambat.
+2. Kegiatan C memiliki waktu longgar 35 hari karena penulisan BAB I sampai BAB III dapat berjalan bersamaan dengan kegiatan lain.
 
 ### d. Manajemen Risiko
 

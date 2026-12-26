@@ -384,7 +384,15 @@ def render_bab(doc, blocks, toc_entries, numbered=True):
                         if i == 0:
                             r.bold = True
             ncol = len(rows[0])
-            if ncol == 6:
+            if rows[0][0] == "Kode" or rows[0][-1] == "Biaya (Rp)":  # tabel jadwal/biaya tidak terbelah halaman
+                for row in t.rows[:-1]:
+                    for c in row.cells:
+                        c.paragraphs[0].paragraph_format.keep_with_next = True
+            if rows[0][0] == "Kode":
+                widths = [Cm(1.3), Cm(4.5), Cm(2.4), Cm(1.6), Cm(1.8), Cm(2.0)]
+            elif ncol == 3 and rows[0][-1] == "Biaya (Rp)":
+                widths = [Cm(1.0), Cm(9.6), Cm(3.0)]
+            elif ncol == 6:
                 widths = [Cm(1.0), Cm(2.4), Cm(2.6), Cm(2.2), Cm(2.8), Cm(3.0)]
             elif ncol == 4 and rows[0][-1] == "Gambar":
                 widths = [Cm(1.0), Cm(3.8), Cm(8.6), Cm(1.8)]
