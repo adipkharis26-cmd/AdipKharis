@@ -128,6 +128,8 @@ class Penghitung:
             nama = self.names[int(b.cls)]
             c = float(b.conf)
             x1, y1, x2, y2 = (int(v) for v in b.xyxy[0].tolist())
+            if c < self.conf_hitung and max(x2 - x1, y2 - y1) > 1.6 * max(1, min(x2 - x1, y2 - y1)):
+                continue                   # kotak lemah dan memanjang: bukan koin (koin itu bulat)
             if c < self.conf_hitung:
                 status = "ragu"            # terlihat tapi keyakinan rendah: tidak dijumlahkan
             elif nama in NILAI:
@@ -136,7 +138,8 @@ class Penghitung:
                 status = "ragu"
             deteksi.append(dict(nama=nama, conf=c, box=(x1, y1, x2, y2), status=status,
                                 garuda=nama == "sisi_garuda", conf_deteksi=c))
-        if self.model_garuda and any(d["nama"] == "sisi_garuda" for d in deteksi):
+        cek = ("sisi_garuda", "rp1000") if self.kalibrasi else ("sisi_garuda",)
+        if self.model_garuda and any(d["nama"] in cek for d in deteksi):
             self._baca_garuda(frame, deteksi)
         if self.pakai_skala and deteksi:
             skala_mod.koreksi(deteksi, frame, self.ref, self.marka_mm)       # gabung peluang model dengan ukuran koin
@@ -153,6 +156,12 @@ class Penghitung:
                                       device=self.device, verbose=False, agnostic_nms=True)[0]
         kandidat = [(self.model_garuda.names[int(b.cls)], float(b.conf), b.xyxy[0].tolist()) for b in r.boxes]
         for d in deteksi:
+            if d["nama"] == "rp1000" and self.kalibrasi:
+                # model kedua tidak sependapat bahwa ini Rp1000: perlakukan sebagai sisi Garuda, ukuran yang memutuskan
+                lain = [(c, n) for n, c, box in kandidat if _iou(d["box"], box) >= 0.5]
+                if lain and max(lain)[1] != "rp1000":
+                    d.update(nama="sisi_garuda", garuda=True, status="ragu")
+                continue
             if d["nama"] != "sisi_garuda":
                 continue
             cocok = [(c, n) for n, c, box in kandidat if n in NILAI and _iou(d["box"], box) >= 0.5]

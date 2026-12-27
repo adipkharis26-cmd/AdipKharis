@@ -107,4 +107,5 @@ Dipakai bila kamera diam pada jarak tetap (15 cm). Kalibrasi berlaku untuk satu 
 - Aplikasi desktop: `python app_koin.py --imgsz 1280 --kalibrasi tengah.jpg atas.jpg bawah.jpg kiri.jpg kanan.jpg` (pakai `--imgsz 1280` juga saat membaca)
 - Hasil tersimpan di `kalibrasi.json`. Untuk mematikan: hapus berkas itu (atau `--tanpa-diameter`).
 
-Batasan: Rp100 sisi Garuda yang terbaca model sebagai Rp1000 tidak bisa dikoreksi dari ukuran (selisihnya sekitar 3%).
+Bila terkalibrasi, kotak "rp1000" yang tidak dibenarkan model kedua diperlakukan sebagai sisi Garuda (ukuran yang memutuskan).
+Batasan: baru diuji pada 12 koin sisi Garuda (3 keping, satu sesi). Koin emisi lain (misal Rp500 kuning) di luar cakupan.
