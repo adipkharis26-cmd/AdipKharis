@@ -98,3 +98,13 @@ Dengan kamera, FPS tidak bisa melebihi kecepatan kamera itu sendiri (sering 15 s
 ## Batas yang disadari
 - 1 sampai 3 koin dalam satu bingkai, tidak bertumpuk (batasan masalah). Lebih dari 3 koin, panel menampilkan peringatan.
 - Koin di luar data (asing, desain lama) bisa saja ditebak sebagai salah satu kelas. Perlindungannya hanya ambang `--conf`.
+
+## Kalibrasi diameter (sisi Garuda Rp100/200/500)
+
+Dipakai bila kamera diam pada jarak tetap (15 cm). Kalibrasi berlaku untuk satu kamera dan satu posisi; bila kamera bergeser, ulangi.
+
+- Web: tekan **Kalibrasi**, lalu foto satu koin Rp500 di lima posisi (tengah, atas, bawah, kiri, kanan).
+- Aplikasi desktop: `python app_koin.py --imgsz 1280 --kalibrasi tengah.jpg atas.jpg bawah.jpg kiri.jpg kanan.jpg` (pakai `--imgsz 1280` juga saat membaca)
+- Hasil tersimpan di `kalibrasi.json`. Untuk mematikan: hapus berkas itu (atau `--tanpa-diameter`).
+
+Batasan: Rp100 sisi Garuda yang terbaca model sebagai Rp1000 tidak bisa dikoreksi dari ukuran (selisihnya sekitar 3%).

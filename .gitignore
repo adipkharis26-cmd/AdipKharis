@@ -62,3 +62,6 @@ E5/train/weights/last.pt
 # repo YOLOv13 pihak lain: clone sendiri (lihat MODEL.md)
 yolov13/
 *.tfevents.*
+
+# kalibrasi diameter: khusus tiap kamera
+TA_KOIN/app/kalibrasi.json

@@ -29,6 +29,8 @@ try:                                   # penanda skala (opsional): lihat skala.p
 except ImportError:
     skala_mod = None
 
+import diameter as diameter_mod       # nominal sisi Garuda dari diameter (jarak kamera tetap)
+
 DIR_APP = Path(__file__).resolve().parent
 
 # Nilai rupiah per kelas. Model 4 kelas: sisi Garuda ikut dikenali sebagai nominalnya,
@@ -111,6 +113,7 @@ class Penghitung:
         self.marka_mm = skala_mod.MARKA_MM if skala_mod else 40.0
         self.ref = None                               # diameter asli per kelas (mm); None = bawaan skala.py
         self.model_garuda = None                      # model 4 kelas untuk menebak nominal sisi Garuda
+        self.kalibrasi = None                         # hasil kalibrasi diameter (lihat diameter.py)
 
     def proses(self, frame):
         t0 = time.perf_counter()
@@ -131,7 +134,8 @@ class Penghitung:
                 status = "hitung"
             else:
                 status = "ragu"
-            deteksi.append(dict(nama=nama, conf=c, box=(x1, y1, x2, y2), status=status))
+            deteksi.append(dict(nama=nama, conf=c, box=(x1, y1, x2, y2), status=status,
+                                garuda=nama == "sisi_garuda", conf_deteksi=c))
         if self.model_garuda and any(d["nama"] == "sisi_garuda" for d in deteksi):
             self._baca_garuda(frame, deteksi)
         if self.pakai_skala and deteksi:
@@ -139,6 +143,8 @@ class Penghitung:
             for d in deteksi:
                 if d["nama"] in NILAI:
                     d["status"] = "hitung" if d["conf"] >= self.conf_hitung else "ragu"
+        if self.kalibrasi:                            # diameter yang memutuskan nominal sisi Garuda
+            diameter_mod.terapkan(self.kalibrasi, frame, deteksi, self.conf_hitung)
         return deteksi
 
     def _baca_garuda(self, frame, deteksi):
@@ -336,6 +342,9 @@ def main():
     ap.add_argument("--log", help="simpan total per detik ke file CSV")
     ap.add_argument("--tanpa-skala", action="store_true", help="matikan koreksi ukuran dari penanda skala")
     ap.add_argument("--marka-mm", type=float, default=40.0, help="sisi kotak hitam penanda skala hasil cetak, mm (bawaan 40)")
+    ap.add_argument("--kalibrasi", nargs=5, metavar=("TENGAH", "ATAS", "BAWAH", "KIRI", "KANAN"),
+                    help="buat kalibrasi diameter dari 5 foto satu koin Rp500, lalu keluar")
+    ap.add_argument("--tanpa-diameter", action="store_true", help="abaikan kalibrasi diameter")
     ap.add_argument("--diameter", default="", help="diameter asli koin dalam mm, misal rp100=23,rp200=25,rp500=27 (UKUR SENDIRI)")
     a = ap.parse_args()
 
@@ -352,6 +361,27 @@ def main():
         from ultralytics import YOLO
         pc.model_garuda = YOLO(a.model_garuda)
         print("Sisi Garuda dibaca dengan model kedua:", a.model_garuda)
+    if a.kalibrasi:
+        sampel = []
+        for f in a.kalibrasi:
+            frame = cv2.imread(f)
+            if frame is None:
+                sys.exit(f"Foto tidak bisa dibaca: {f}")
+            det = [d for d in pc.proses(frame) if d["conf"] >= pc.conf_hitung]     # abaikan kotak lemah
+            s = diameter_mod.sampel(frame, det[0]["box"]) if len(det) == 1 else None
+            if s is None:
+                sys.exit(f"{f}: harus berisi tepat satu koin yang tepinya jelas (terdeteksi {len(det)})")
+            sampel.append(s)
+        try:
+            kal = diameter_mod.hitung(sampel)
+        except ValueError as e:
+            sys.exit(f"Kalibrasi gagal: {e}")
+        diameter_mod.simpan(kal)
+        print(f"Kalibrasi tersimpan di {diameter_mod.FILE_KALIBRASI} (sisa {kal['sisa_persen']}%)")
+        return
+    if not a.tanpa_diameter:
+        pc.kalibrasi = diameter_mod.muat()
+    print("Ukur diameter sisi Garuda:", "AKTIF" if pc.kalibrasi else "belum dikalibrasi")
     pc.pakai_skala = pc.pakai_skala and not a.tanpa_skala
     pc.marka_mm = a.marka_mm
     if a.diameter:

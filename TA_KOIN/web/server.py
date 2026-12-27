@@ -23,10 +23,12 @@ DIR_WEB = Path(__file__).resolve().parent
 ROOT = DIR_WEB.parents[1]
 sys.path.insert(0, str(DIR_WEB.parent / "app"))
 import app_koin as ak                      # noqa: E402
+import diameter as dm                      # noqa: E402
 
 MAKS_BYTE = 15 * 1024 * 1024
 KUNCI = threading.Lock()                   # satu inferensi pada satu waktu
 pc = None
+sampel_kal = {}                            # nomor posisi -> ukuran koin kalibrasi
 
 
 def muat_model(a):
@@ -45,10 +47,43 @@ def muat_model(a):
     return p
 
 
-def baca(data: bytes) -> dict:
+def _gambar(data: bytes):
     frame = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)
     if frame is None:
         raise ValueError("gambar tidak bisa dibaca")
+    return frame
+
+
+def kalibrasi(data: bytes, langkah: int) -> dict:
+    """Terima satu foto Rp500 untuk posisi ke-`langkah`. Setelah posisi kelima, kalibrasi disimpan."""
+    if not 0 <= langkah < len(dm.URUTAN):
+        raise ValueError("langkah kalibrasi tidak valid")
+    frame = _gambar(data)
+    if langkah == 0:
+        sampel_kal.clear()
+    with KUNCI:
+        lama, pc.kalibrasi = pc.kalibrasi, None
+        try:
+            det = [d for d in pc.proses(frame) if d["conf"] >= pc.conf_hitung]     # abaikan kotak lemah
+        finally:
+            pc.kalibrasi = lama
+    if len(det) != 1:
+        raise ValueError(f"harus ada tepat 1 koin Rp500 (terlihat {len(det)})")
+    s = dm.sampel(frame, det[0]["box"])
+    if s is None:
+        raise ValueError("tepi koin tidak jelas: perbaiki cahaya lalu ambil lagi")
+    sampel_kal[langkah] = s
+    if len(sampel_kal) < len(dm.URUTAN):
+        return dict(selesai=False)
+    kal = dm.hitung([sampel_kal[i] for i in range(len(dm.URUTAN))])
+    dm.simpan(kal)
+    pc.kalibrasi = kal
+    sampel_kal.clear()
+    return dict(selesai=True, sisa_persen=kal["sisa_persen"])
+
+
+def baca(data: bytes) -> dict:
+    frame = _gambar(data)
     h, w = frame.shape[:2]
     t0 = time.perf_counter()
     with KUNCI:
@@ -80,18 +115,24 @@ class Handler(BaseHTTPRequestHandler):
         if self.path in ("/", "/index.html"):
             self._kirim(200, "text/html; charset=utf-8", (DIR_WEB / "index.html").read_bytes())
         elif self.path == "/status":
-            self._kirim(200, "application/json", json.dumps(dict(ok=True, kelas=list(pc.names.values()), imgsz=pc.imgsz)).encode())
+            self._kirim(200, "application/json", json.dumps(dict(ok=True, kelas=list(pc.names.values()), imgsz=pc.imgsz, kalibrasi=bool(pc.kalibrasi))).encode())
         else:
             self._kirim(404, "text/plain; charset=utf-8", b"tidak ditemukan")
 
     def do_POST(self):
-        if self.path != "/baca":
+        jalur, _, tanya = self.path.partition("?")
+        if jalur not in ("/baca", "/kalibrasi"):
             return self._kirim(404, "text/plain; charset=utf-8", b"tidak ditemukan")
         try:
             n = int(self.headers.get("Content-Length", 0))
             if not 0 < n <= MAKS_BYTE:
                 return self._kirim(413, "application/json", json.dumps(dict(galat="ukuran gambar tidak valid")).encode())
-            self._kirim(200, "application/json", json.dumps(baca(self.rfile.read(n))).encode())
+            data = self.rfile.read(n)
+            if jalur == "/kalibrasi":
+                hasil = kalibrasi(data, int(tanya.partition("=")[2]))
+            else:
+                hasil = baca(data)
+            self._kirim(200, "application/json", json.dumps(hasil).encode())
         except Exception as e:                                         # noqa: BLE001
             self._kirim(400, "application/json", json.dumps(dict(galat=str(e))).encode())
 
@@ -111,6 +152,8 @@ def main():
     a = ap.parse_args()
     pc = muat_model(a)
     pc.pakai_skala = pc.pakai_skala and ak.skala_mod is not None
+    pc.kalibrasi = dm.muat()
+    print("Ukur diameter sisi Garuda:", "AKTIF" if pc.kalibrasi else "belum dikalibrasi (tombol Kalibrasi di web)")
     pc.proses(np.zeros((480, 640, 3), np.uint8))                       # pemanasan
     srv = ThreadingHTTPServer((a.host, a.port), Handler)
     print(f"Siap: http://localhost:{a.port}   (Ctrl+C untuk berhenti)")

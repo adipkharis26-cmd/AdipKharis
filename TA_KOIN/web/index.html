@@ -23,6 +23,7 @@
   #bar { height:6px; background:#333; border-radius:3px; margin:10px auto 0; width:60%; overflow:hidden; }
   #isi { height:100%; width:0; background:var(--kuning); }
   .sembunyi { display:none !important; }
+  #statusKal { color:#bbb; font-size:.8rem; margin-top:8px; }
   #galat { color:var(--merah); padding:20px; text-align:center; }
 </style>
 </head>
@@ -43,13 +44,19 @@
     </div>
     <button id="baca" class="tombol abu">Baca sekarang</button>
     <button id="lagi" class="tombol sembunyi">Baca lagi</button>
+    <button id="kal" class="tombol abu">Kalibrasi</button>
+    <button id="ambilKal" class="tombol sembunyi">Ambil foto</button>
+    <button id="batalKal" class="tombol abu sembunyi">Batal</button>
+    <div id="statusKal"></div>
   </div>
 </div>
 <script>
 const v = document.getElementById('v'), c = document.getElementById('c'), g = c.getContext('2d');
 const $ = id => document.getElementById(id);
 const BATAS = 3, TAHAN_MS = 1100, UJI_W = 64, UJI_H = 48;
-let tahap = 'arahkan';           // arahkan | tahan | baca | hasil
+let tahap = 'arahkan';           // arahkan | tahan | baca | hasil | kal
+const POSISI = [['TENGAH', .5, .5], ['ATAS', .5, .2], ['BAWAH', .5, .8], ['KIRI', .2, .5], ['KANAN', .8, .5]];
+let langkah = 0, sibuk = false;
 let hasil = null, tMulaiDiam = 0, tMulaiGerak = 0, sebelum = null, warna = '#ffffff';
 const kecil = document.createElement('canvas'); kecil.width = UJI_W; kecil.height = UJI_H;
 const kg = kecil.getContext('2d', { willReadFrequently: true });
@@ -62,7 +69,7 @@ async function mulai() {
     $('bawah').innerHTML = '<div id="galat">Kamera tidak bisa dibuka.<br>Izinkan kamera di browser, dan buka lewat <b>http://localhost</b> (atau HTTPS).<br><small>' + e.message + '</small></div>';
     return;
   }
-  setTahap('arahkan'); requestAnimationFrame(loop);
+  setTahap('arahkan'); requestAnimationFrame(loop); cekStatus();
 }
 
 function setTahap(t) {
@@ -76,6 +83,7 @@ function setTahap(t) {
   $('hasil').classList.toggle('sembunyi', t !== 'hasil');
   $('lagi').classList.toggle('sembunyi', t !== 'hasil');
   $('baca').classList.toggle('sembunyi', t === 'hasil' || t === 'baca');
+  $('kal').classList.toggle('sembunyi', t === 'baca');
   if (info) { $('pesan').textContent = info[0]; $('sub').textContent = info[1]; warna = info[2]; $('pesan').classList.remove('sembunyi'); }
   else $('pesan').textContent = '';
 }
@@ -149,6 +157,39 @@ function tampil(j) {
 
 function ulang() { hasil = null; sebelum = null; tMulaiGerak = 0; setTahap('arahkan'); }
 
+// ----- kalibrasi diameter: satu koin Rp500 di lima posisi -----
+async function cekStatus() {
+  const j = await (await fetch('/status')).json();
+  $('statusKal').textContent = j.kalibrasi ? 'Ukur diameter: aktif' : 'Ukur diameter: belum dikalibrasi';
+}
+function modeKal(on) {
+  tahap = on ? 'kal' : 'arahkan'; sebelum = null; hasil = null;
+  for (const id of ['ambilKal', 'batalKal']) $(id).classList.toggle('sembunyi', !on);
+  for (const id of ['kal', 'baca']) $(id).classList.toggle('sembunyi', on);
+  for (const id of ['hasil', 'lagi', 'bar']) $(id).classList.add('sembunyi');
+  if (on) { langkah = 0; tulisKal(); } else setTahap('arahkan');
+}
+function tulisKal(galat) {
+  $('pesan').textContent = 'Kalibrasi ' + (langkah + 1) + '/5: taruh Rp500 di ' + POSISI[langkah][0];
+  $('sub').textContent = galat || 'hanya 1 koin, kamera jangan digeser';
+  warna = galat ? '#ff5252' : '#4fc3f7';
+}
+async function ambilKal() {
+  if (sibuk || v.videoWidth === 0) return;
+  sibuk = true;
+  const k = document.createElement('canvas'); k.width = v.videoWidth; k.height = v.videoHeight;
+  k.getContext('2d').drawImage(v, 0, 0);
+  const blob = await new Promise(r => k.toBlob(r, 'image/jpeg', 0.95));
+  try {
+    const j = await (await fetch('/kalibrasi?langkah=' + langkah, { method: 'POST', body: blob })).json();
+    if (tahap !== 'kal') return;
+    if (j.galat) tulisKal(j.galat);
+    else if (j.selesai) { modeKal(false); $('statusKal').textContent = 'Kalibrasi selesai (selisih ' + j.sisa_persen + '%). Ukur diameter: aktif'; }
+    else { langkah++; tulisKal(); }
+  } catch (e) { tulisKal(e.message); }
+  finally { sibuk = false; }
+}
+
 // ----- gambar bingkai dan hasil di atas video -----
 function gambar() {
   const W = c.clientWidth, H = c.clientHeight;
@@ -156,7 +197,8 @@ function gambar() {
   g.clearRect(0, 0, W, H);
   const vw = v.videoWidth || 16, vh = v.videoHeight || 9, s = Math.min(W / vw, H / vh);
   const dw = vw * s, dh = vh * s, ox = (W - dw) / 2, oy = (H - dh) / 2;
-  const cx = W / 2, cy = H / 2, r = Math.min(dw, dh) * 0.38;
+  const kal = tahap === 'kal', cx = kal ? ox + dw * POSISI[langkah][1] : W / 2, cy = kal ? oy + dh * POSISI[langkah][2] : H / 2;
+  const r = Math.min(dw, dh) * (kal ? 0.12 : 0.38);
   g.lineWidth = 5; g.strokeStyle = warna; g.lineCap = 'round';
   if (tahap === 'arahkan') g.setLineDash([16, 14]); else g.setLineDash([]);
   g.beginPath(); g.arc(cx, cy, r, 0, 7); g.stroke(); g.setLineDash([]);
@@ -177,6 +219,9 @@ function gambar() {
 
 $('baca').onclick = () => ambil();
 $('lagi').onclick = () => ulang();
+$('kal').onclick = () => modeKal(true);
+$('batalKal').onclick = () => modeKal(false);
+$('ambilKal').onclick = () => ambilKal();
 mulai();
 </script>
 </body>
