@@ -70,7 +70,7 @@ Dengan model 5 kelas (E6): koin sisi Garuda ditandai `sisi_garuda`, lalu nominal
 Matikan dengan `--tanpa-skala`. Ketelitian: selisih ukuran hanya sekitar 8%, jadi koin harus terlihat utuh (tidak terpotong tepi) dan kamera tegak lurus.
 
 ## C3. Koin patokan (web): jarak bebas, tanpa cetak
-1. Di web, pilih **Koin patokan** (Rp500, Rp200, atau Rp100).
+1. Di web, pada **Cara membaca sisi Garuda**, pilih koin patokan Rp500, Rp200, atau Rp100.
 2. Foto koin patokan dengan **sisi angka** menghadap atas, bersama koin yang dibaca, tegak lurus dari atas.
 3. Nominal sisi Garuda ditentukan dari perbandingan diameter dengan patokan. Patokan ikut dijumlahkan dan
    ikut dihitung dalam batas 3 koin.
@@ -89,7 +89,7 @@ tetap tidak sempurna. Jarak terbaik masih sekitar 15 cm.
 1. Pasang HP di dudukan (misalnya 15 cm), tanpa zoom.
 2. Foto satu Rp500 lima kali: tengah, atas, bawah, kiri, kanan (geser koinnya, HP tetap).
 3. Di web tekan **Kalibrasi dari 5 foto**, pilih kelima foto sekaligus.
-4. Foto koin yang mau dibaca dengan dudukan yang sama. Kotak "kamera dan jarak yang sama" harus tercentang.
+4. Foto koin yang mau dibaca dengan dudukan yang sama. Pilihan "Cara membaca sisi Garuda" = jarak tetap.
 
 ## D. HP sebagai kamera
 

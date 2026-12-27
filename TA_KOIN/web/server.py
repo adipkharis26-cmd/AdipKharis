@@ -112,7 +112,9 @@ def baca(data: bytes, pakai_diameter: bool = True, patokan: str | None = None) -
         nama = d["nama"]
         koin.append(dict(
             nama=nama, nominal=ak.rupiah(ak.NILAI[nama]) if nama in ak.NILAI else "BALIK koin",
-            conf=round(d["conf"], 3), box=list(d["box"]), status=d["status"], d_mm=d.get("d_mm")))
+            conf=round(d["conf"], 3), box=list(d["box"]), status=d["status"], d_mm=d.get("d_mm"),
+            # sisi Garuda yang nominalnya tidak dipastikan lewat ukuran (kalibrasi, patokan, penanda)
+            tebakan=bool(d.get("garuda") and d["status"] == "hitung" and "selisih_persen" not in d and not d.get("d_mm"))))
     n = sum(r["jumlah"].values()) + r["ragu"]
     return dict(total=r["total"], total_teks=ak.rupiah(r["total"]), jumlah=r["jumlah"], ragu=r["ragu"],
                 koin=koin, lebar=w, tinggi=h, ms=round(ms), skala_terbaca=any("d_mm" in k and k["d_mm"] for k in koin),
