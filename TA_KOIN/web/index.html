@@ -12,7 +12,9 @@
   header { padding:14px; text-align:center; font-weight:700; font-size:1.1rem; background:var(--bar); }
   #panggung { position:relative; flex:1; min-height:0; background:#000; overflow:hidden; }
   video, canvas { position:absolute; inset:0; width:100%; height:100%; }
-  video { object-fit:contain; }
+  video, #foto { object-fit:contain; }
+  #foto { position:absolute; inset:0; width:100%; height:100%; }
+  .opsi { display:block; color:#bbb; font-size:.8rem; margin-top:8px; }
   #bawah { background:var(--bar); padding:14px 16px calc(14px + env(safe-area-inset-bottom)); text-align:center; min-height:150px; }
   #pesan { font-size:1.15rem; font-weight:700; }
   #sub { color:#bbb; margin-top:4px; font-size:.9rem; min-height:1.2em; }
@@ -32,6 +34,7 @@
   <header>Pembaca Koin</header>
   <div id="panggung">
     <video id="v" playsinline muted autoplay></video>
+    <img id="foto" class="sembunyi" alt="">
     <canvas id="c"></canvas>
   </div>
   <div id="bawah">
@@ -47,6 +50,12 @@
     <button id="kal" class="tombol abu">Kalibrasi</button>
     <button id="ambilKal" class="tombol sembunyi">Ambil foto</button>
     <button id="batalKal" class="tombol abu sembunyi">Batal</button>
+    <button id="bukaGambar" class="tombol abu">Buka gambar</button>
+    <button id="bukaVideo" class="tombol abu">Buka video</button>
+    <button id="kamera" class="tombol sembunyi">Kembali ke kamera</button>
+    <input id="fGambar" type="file" accept="image/*" class="sembunyi">
+    <input id="fVideo" type="file" accept="video/*" class="sembunyi">
+    <label class="opsi"><input type="checkbox" id="kameraSama"> Berkas direkam dengan kamera dan jarak yang sama seperti kalibrasi</label>
     <div id="statusKal"></div>
   </div>
 </div>
@@ -57,6 +66,7 @@ const BATAS = 3, TAHAN_MS = 1100, UJI_W = 64, UJI_H = 48;
 let tahap = 'arahkan';           // arahkan | tahan | baca | hasil | kal
 const POSISI = [['TENGAH', .5, .5], ['ATAS', .5, .2], ['BAWAH', .5, .8], ['KIRI', .2, .5], ['KANAN', .8, .5]];
 let langkah = 0, sibuk = false;
+let aliran = null, sesi = 0;     // aliran kamera; nomor sesi untuk menghentikan pembacaan berkas lama
 let hasil = null, tMulaiDiam = 0, tMulaiGerak = 0, sebelum = null, warna = '#ffffff';
 const kecil = document.createElement('canvas'); kecil.width = UJI_W; kecil.height = UJI_H;
 const kg = kecil.getContext('2d', { willReadFrequently: true });
@@ -64,10 +74,11 @@ const kg = kecil.getContext('2d', { willReadFrequently: true });
 async function mulai() {
   try {
     const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
-    v.srcObject = s; await v.play();
+    aliran = s; v.srcObject = s; await v.play();
   } catch (e) {
-    $('bawah').innerHTML = '<div id="galat">Kamera tidak bisa dibuka.<br>Izinkan kamera di browser, dan buka lewat <b>http://localhost</b> (atau HTTPS).<br><small>' + e.message + '</small></div>';
-    return;
+    $('pesan').textContent = 'Kamera tidak bisa dibuka';
+    $('sub').textContent = 'Izinkan kamera dan buka lewat http://localhost. Gambar dan video tetap bisa dibuka. (' + e.message + ')';
+    requestAnimationFrame(loop); return;
   }
   setTahap('arahkan'); requestAnimationFrame(loop); cekStatus();
 }
@@ -107,7 +118,7 @@ function ukur() {
 }
 
 function loop(t) {
-  const u = ukur();
+  const u = tahap === 'berkas' ? null : ukur();
   if (u) {
     const diam = u.gerak < 2.0, ada = u.tepi > 7;
     if (tahap === 'arahkan') {
@@ -133,8 +144,9 @@ async function ambil() {
     const r = await fetch('/baca', { method: 'POST', body: blob });
     const j = await r.json();
     if (j.galat) throw new Error(j.galat);
-    tampil(j);
+    if (tahap === 'baca') tampil(j);
   } catch (e) {
+    if (tahap !== 'baca') return;
     $('pesan').textContent = 'Gagal membaca'; $('sub').textContent = e.message; warna = '#ff5252';
     $('baca').classList.remove('sembunyi'); tahap = 'arahkan'; sebelum = null;
   }
@@ -190,20 +202,72 @@ async function ambilKal() {
   finally { sibuk = false; }
 }
 
+// ----- baca berkas gambar atau video -----
+function modeBerkas(on) {
+  sesi++; tahap = on ? 'berkas' : 'arahkan'; sebelum = null; hasil = null; warna = '#4fc3f7';
+  $('kamera').classList.toggle('sembunyi', !on);
+  for (const id of ['kal', 'baca']) $(id).classList.toggle('sembunyi', on);
+  for (const id of ['hasil', 'lagi', 'bar', 'foto', 'ambilKal', 'batalKal']) $(id).classList.add('sembunyi');
+  v.pause(); v.srcObject = null; v.removeAttribute('src'); v.load(); v.classList.remove('sembunyi');
+  if (!on) { if (aliran) { v.srcObject = aliran; v.play(); } setTahap('arahkan'); }
+}
+async function kirim(blob) {
+  const j = await (await fetch('/baca?diameter=' + ($('kameraSama').checked ? 1 : 0), { method: 'POST', body: blob })).json();
+  if (j.galat) throw new Error(j.galat);
+  return j;
+}
+function tulisHasil(j, ket) {
+  hasil = j;
+  $('total').textContent = 'TOTAL ' + j.total_teks;
+  $('rinci').textContent = j.koin.filter(k => k.status === 'hitung').length + ' koin terbaca' + (j.ragu ? ', ' + j.ragu + ' tidak yakin' : '');
+  $('pesan').textContent = ''; $('sub').textContent = j.melebihi_batas ? 'Lebih dari ' + j.batas + ' koin: di luar cakupan.' : ket;
+  $('hasil').classList.remove('sembunyi');
+}
+function gagal(e) { $('pesan').textContent = 'Gagal membaca'; $('sub').textContent = e.message; }
+async function bacaGambar(f) {
+  modeBerkas(true); const s = sesi;
+  v.classList.add('sembunyi'); $('foto').src = URL.createObjectURL(f); $('foto').classList.remove('sembunyi');
+  $('pesan').textContent = 'Membaca gambar...'; $('sub').textContent = f.name;
+  try { const j = await kirim(f); if (s === sesi) tulisHasil(j, f.name); } catch (e) { if (s === sesi) gagal(e); }
+}
+// Video dibaca per 1 detik: gambar ditahan selama dibaca, supaya kotak selalu pas dengan bingkainya.
+async function bacaVideo(f) {
+  modeBerkas(true); const s = sesi;
+  $('pesan').textContent = 'Membaca video...'; $('sub').textContent = f.name;
+  const tunggu = nama => new Promise((ok, no) => { v.addEventListener(nama, ok, { once: true }); v.addEventListener('error', () => no(new Error('video tidak bisa diputar, pakai MP4 (H.264)')), { once: true }); });
+  try {
+    const siap = tunggu('loadeddata'); v.src = URL.createObjectURL(f); await siap;
+    const k = document.createElement('canvas'); k.width = v.videoWidth; k.height = v.videoHeight;
+    for (let t = 0; t < v.duration && s === sesi; t += 1) {
+      const pindah = tunggu('seeked'); v.currentTime = t + 0.001; await pindah;
+      k.getContext('2d').drawImage(v, 0, 0);
+      const blob = await new Promise(r => k.toBlob(r, 'image/jpeg', 0.92));
+      if (s !== sesi) return;
+      const j = await kirim(blob);
+      if (s !== sesi) return;
+      tulisHasil(j, 'detik ' + Math.floor(t) + ' dari ' + Math.floor(v.duration));
+      await new Promise(r => setTimeout(r, 700));
+    }
+    if (s === sesi) $('sub').textContent = 'Video selesai dibaca.';
+  } catch (e) { if (s === sesi) gagal(e); }
+}
+
 // ----- gambar bingkai dan hasil di atas video -----
 function gambar() {
   const W = c.clientWidth, H = c.clientHeight;
   if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
   g.clearRect(0, 0, W, H);
-  const vw = v.videoWidth || 16, vh = v.videoHeight || 9, s = Math.min(W / vw, H / vh);
+  const berkas = tahap === 'berkas';
+  const vw = (berkas && hasil ? hasil.lebar : v.videoWidth) || 16, vh = (berkas && hasil ? hasil.tinggi : v.videoHeight) || 9, s = Math.min(W / vw, H / vh);
   const dw = vw * s, dh = vh * s, ox = (W - dw) / 2, oy = (H - dh) / 2;
   const kal = tahap === 'kal', cx = kal ? ox + dw * POSISI[langkah][1] : W / 2, cy = kal ? oy + dh * POSISI[langkah][2] : H / 2;
   const r = Math.min(dw, dh) * (kal ? 0.12 : 0.38);
   g.lineWidth = 5; g.strokeStyle = warna; g.lineCap = 'round';
   if (tahap === 'arahkan') g.setLineDash([16, 14]); else g.setLineDash([]);
-  g.beginPath(); g.arc(cx, cy, r, 0, 7); g.stroke(); g.setLineDash([]);
+  if (!berkas) { g.beginPath(); g.arc(cx, cy, r, 0, 7); g.stroke(); }
+  g.setLineDash([]);
   if (tahap === 'baca') { g.beginPath(); g.arc(cx, cy, r + 14, (performance.now() / 300) % 6.28, (performance.now() / 300) % 6.28 + 2); g.stroke(); }
-  if (tahap === 'hasil' && hasil) {
+  if ((tahap === 'hasil' || berkas) && hasil) {
     for (const k of hasil.koin) {
       const [x1, y1, x2, y2] = k.box, X = ox + x1 * dw / hasil.lebar, Y = oy + y1 * dh / hasil.tinggi;
       const Wd = (x2 - x1) * dw / hasil.lebar, Hd = (y2 - y1) * dh / hasil.tinggi;
@@ -222,6 +286,11 @@ $('lagi').onclick = () => ulang();
 $('kal').onclick = () => modeKal(true);
 $('batalKal').onclick = () => modeKal(false);
 $('ambilKal').onclick = () => ambilKal();
+$('bukaGambar').onclick = () => $('fGambar').click();
+$('bukaVideo').onclick = () => $('fVideo').click();
+$('kamera').onclick = () => modeBerkas(false);
+for (const [id, fn] of [['fGambar', bacaGambar], ['fVideo', bacaVideo]])
+  $(id).onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) fn(f); };
 mulai();
 </script>
 </body>

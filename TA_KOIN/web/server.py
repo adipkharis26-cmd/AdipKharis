@@ -82,12 +82,18 @@ def kalibrasi(data: bytes, langkah: int) -> dict:
     return dict(selesai=True, sisa_persen=kal["sisa_persen"])
 
 
-def baca(data: bytes) -> dict:
+def baca(data: bytes, pakai_diameter: bool = True) -> dict:
     frame = _gambar(data)
     h, w = frame.shape[:2]
     t0 = time.perf_counter()
     with KUNCI:
-        det = pc.proses(frame)
+        lama = pc.kalibrasi
+        if not pakai_diameter:            # berkas dari kamera lain: kalibrasi diameter tidak berlaku
+            pc.kalibrasi = None
+        try:
+            det = pc.proses(frame)
+        finally:
+            pc.kalibrasi = lama
     ms = (time.perf_counter() - t0) * 1000
     r = ak.ringkas(det)
     koin = []
@@ -131,7 +137,7 @@ class Handler(BaseHTTPRequestHandler):
             if jalur == "/kalibrasi":
                 hasil = kalibrasi(data, int(tanya.partition("=")[2]))
             else:
-                hasil = baca(data)
+                hasil = baca(data, tanya != "diameter=0")
             self._kirim(200, "application/json", json.dumps(hasil).encode())
         except Exception as e:                                         # noqa: BLE001
             self._kirim(400, "application/json", json.dumps(dict(galat=str(e))).encode())
