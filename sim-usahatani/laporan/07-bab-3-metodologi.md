@@ -4,7 +4,7 @@
 
 Penelitian ini menggunakan metode prototyping karena rancangan dapat diperlihatkan kepada pemilik lahan sejak awal, lalu diperbaiki berdasarkan masukannya.
 
-Tahapan dimulai dari pengumpulan data dengan mendengarkan kebutuhan pengguna. Kemudian dibuatlah program prototipe untuk memberikan gambaran sistem perangkat lunak. Selanjutnya adalah tahap pengujian prototipe dimana pengembang akan mendemonstrasikan hasil prototipe yang dibuat kepada pengguna sehingga dapat dievaluasi apakah hasil tersebut telah sesuai dengan kebutuhan. Jika belum akan diperbaiki kembali dengan melakukan perubahan pada kebutuhan perangkat lunak. Iterasi pembuatan prototipe akan terjadi sampai hasilnya sesuai dengan keinginan pengguna (Artini dkk., 2023).
+Metode *prototyping* diawali dengan mengumpulkan data dan mendengarkan kebutuhan pengguna. Setelah itu, pengembang membuat prototipe untuk memberikan gambaran sistem. Prototipe tersebut diperlihatkan kepada pengguna untuk dinilai apakah sudah sesuai kebutuhan. Jika belum sesuai, kebutuhan diubah dan prototipe diperbaiki. Pengulangan ini berlangsung sampai hasilnya sesuai dengan keinginan pengguna (Artini dkk., 2023).
 
 Tahapan tersebut disesuaikan dengan kebutuhan penelitian ini seperti pada Gambar 3.1.
 
@@ -24,7 +24,9 @@ Pengumpulan data dilakukan di Lahan Tegal Miring, Desa Sidomulyo, Kabupaten Bata
 
 1. Observasi, yaitu mengamati langsung kondisi lahan, pembagian petak padi, jagung, dan pisang, kegiatan tanam dan panen, serta bukti transaksi seperti nota pembelian pupuk dan benih.
 2. Wawancara, yaitu tanya jawab dengan pemilik lahan berdasarkan daftar pertanyaan tentang pola tanam, rincian biaya, tenaga kerja, penjualan ke pengepul, cara mencatat selama ini, dan kebutuhan terhadap sistem. Daftar pertanyaan dilampirkan pada bagian Lampiran.
-3. Studi pustaka, yaitu mempelajari jurnal ilmiah terbitan 2021–2026 tentang sistem informasi manajemen, analisis usaha tani, metode *prototyping*, *Unified Modeling Language* (UML), dan perancangan tampilan. Keaslian setiap jurnal diperiksa melalui nomor *Digital Object Identifier* (DOI) di Crossref.
+3. Studi pustaka, yaitu mempelajari jurnal ilmiah terbitan 2021–2026 tentang sistem informasi manajemen, analisis usaha tani, metode *prototyping*, *Unified Modeling Language* (UML), dan perancangan tampilan. Keaslian setiap jurnal diperiksa melalui nomor *Digital Object Identifier* (DOI) atau laman resmi jurnalnya.
+
+Dokumentasi kegiatan pengumpulan data dan uji coba disajikan pada Lampiran 4.
 
 ## 3.3 Perencanaan Pengembangan Sistem
 

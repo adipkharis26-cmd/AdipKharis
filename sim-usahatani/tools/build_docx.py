@@ -93,6 +93,54 @@ def setup_headings(doc):
     for i, name in enumerate(("Heading 1", "Heading 2", "Heading 3")):
         pPr = doc.styles[name].element.get_or_add_pPr()
         pPr.insert(0, parse_xml(f'<w:numPr {nsdecls("w")}><w:ilvl w:val="{i}"/><w:numId w:val="{NUM_ID}"/></w:numPr>'))
+    setup_lists(doc)
+    st = doc.styles["Caption"]
+    st.font.name = FONT
+    st.font.size = Pt(12)
+    st.font.bold = True
+    st.font.italic = False
+    st.font.color.rgb = RGBColor(0, 0, 0)
+    st.paragraph_format.line_spacing = 1.5
+
+
+LIST_ABS = "91"  # daftar bernomor 1. 2. 3. (penomoran otomatis Word)
+
+
+def setup_lists(doc):
+    numbering = doc.part.numbering_part.element
+    numbering.insert(0, parse_xml(
+        f'<w:abstractNum {nsdecls("w")} w:abstractNumId="{LIST_ABS}"><w:multiLevelType w:val="singleLevel"/>'
+        '<w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="decimal"/><w:lvlText w:val="%1."/>'
+        '<w:lvlJc w:val="left"/><w:pPr><w:ind w:left="425" w:hanging="425"/></w:pPr></w:lvl></w:abstractNum>'))
+
+
+def new_list(doc, start):
+    """Setiap daftar baru mendapat nomor urutnya sendiri, mulai dari `start`."""
+    numbering = doc.part.numbering_part.element
+    nid = 1 + max([int(n.get(qn("w:numId"))) for n in numbering.findall(qn("w:num"))] + [100])
+    numbering.append(parse_xml(
+        f'<w:num {nsdecls("w")} w:numId="{nid}"><w:abstractNumId w:val="{LIST_ABS}"/>'
+        f'<w:lvlOverride w:ilvl="0"><w:startOverride w:val="{start}"/></w:lvlOverride></w:num>'))
+    return nid
+
+
+def caption(doc, text, align=WD_ALIGN_PARAGRAPH.CENTER, **kw):
+    """Judul gambar/tabel memakai style Caption + field SEQ, sehingga Daftar Gambar dan
+    Daftar Tabel bisa dibuat otomatis lewat References > Insert Table of Figures."""
+    p = para(doc, "", align, **kw)
+    p.style = doc.styles["Caption"]
+    p.alignment = align
+    m = re.match(r"^(Gambar|Tabel) ((?:L?\d+)\.)(\d+) (.*)$", text.strip())
+    assert m, text
+    label, prefix, num, judul = m.groups()
+    p.add_run(f"{label} {prefix}")
+    f = OxmlElement("w:fldSimple")
+    f.set(qn("w:instr"), f" SEQ {label} \\* ARABIC " + ("\\r 1 " if num == "1" else ""))
+    r = p.add_run(num)
+    f.append(r._r)
+    p._p.append(f)
+    p.add_run(" " + judul)
+    return p
 
 
 def heading(doc, text, level, numbered=True):
@@ -278,6 +326,7 @@ def parse_bab(path):
 
 
 def render_bab(doc, blocks, toc_entries, numbered=True):
+    num_id = None
     for kind, lvl, text in blocks:
         if kind == "h" and not numbered:
             p = para(doc, "", WD_ALIGN_PARAGRAPH.LEFT, keep_next=True)
@@ -311,7 +360,7 @@ def render_bab(doc, blocks, toc_entries, numbered=True):
         elif kind == "gambar":
             path, _, cap = text.partition("|")
             # paragraf pengantar sebelum gambar ikut pindah halaman bersama gambarnya
-            if doc.paragraphs:
+            if doc.paragraphs and doc.paragraphs[-1].style.name != "Caption":
                 doc.paragraphs[-1].paragraph_format.keep_with_next = True
             p = para(doc, "", WD_ALIGN_PARAGRAPH.CENTER, keep_next=True)
             p.paragraph_format.space_before = Pt(6)
@@ -329,7 +378,10 @@ def render_bab(doc, blocks, toc_entries, numbered=True):
                 # Kotak tempat gambar: dibuat sendiri di draw.io lalu diekspor ke assets/
                 png = path.split(",")[0].strip()
                 base = os.path.basename(png)
-                if "-ui-" in base:
+                foto = base.startswith("foto-")
+                if foto:
+                    src_line = "Tempel foto dokumentasi di sini"
+                elif "-ui-" in base:
                     src_line = "Buat di Figma: frame " + base.split("-ui-")[1].replace(".png", "") + " (lihat laporan/10-rancangan-antarmuka.md)"
                 else:
                     src_line = "Buat/edit di draw.io: diagram/" + base.replace(".png", ".drawio")
@@ -352,22 +404,20 @@ def render_bab(doc, blocks, toc_entries, numbered=True):
                 cp = cell.paragraphs[0]
                 cp.alignment = WD_ALIGN_PARAGRAPH.CENTER
                 cp.paragraph_format.line_spacing = 1.2
+                cp.paragraph_format.keep_with_next = True  # kotak tidak terpisah dari judulnya
                 for i, (txt, bold) in enumerate([("TEMPAT GAMBAR", True), (cap.strip(), False),
                                                  (src_line, False),
-                                                 (f"Ekspor PNG ke: {png}", False)]):
+                                                 (f"Simpan sebagai: {png}" if foto else f"Ekspor PNG ke: {png}", False)]):
                     if i:
                         cp.add_run().add_break()
                     r = cp.add_run(txt)
                     r.bold = bold
                     r.font.size = Pt(10 if i > 1 else 11)
                     r.font.highlight_color = WD_COLOR_INDEX.YELLOW
-            p = para(doc, "", WD_ALIGN_PARAGRAPH.CENTER, space_after=6)
-            p.add_run(cap.strip()).bold = True
+            caption(doc, cap, space_after=6)
         elif kind == "tabel":
-            p = para(doc, "", WD_ALIGN_PARAGRAPH.CENTER, keep_next=True)
+            p = caption(doc, text, keep_next=True)
             p.paragraph_format.space_before = Pt(6)
-            r = p.add_run(text)
-            r.bold = True
         elif kind == "table":
             rows = text
             t = doc.add_table(rows=len(rows), cols=len(rows[0]))
@@ -393,7 +443,7 @@ def render_bab(doc, blocks, toc_entries, numbered=True):
             elif ncol == 3 and rows[0][-1] == "Biaya (Rp)":
                 widths = [Cm(1.0), Cm(9.6), Cm(3.0)]
             elif ncol == 6:
-                widths = [Cm(1.0), Cm(2.4), Cm(2.6), Cm(2.2), Cm(2.8), Cm(3.0)]
+                widths = [Cm(1.0), Cm(2.8), Cm(2.5), Cm(2.2), Cm(3.1), Cm(2.4)]
             elif ncol == 4 and rows[0][-1] == "Gambar":
                 widths = [Cm(1.0), Cm(3.8), Cm(8.6), Cm(1.8)]
             elif ncol == 4:
@@ -417,14 +467,21 @@ def render_bab(doc, blocks, toc_entries, numbered=True):
                 for row in t.rows:
                     for c, w in zip(row.cells, widths):
                         c.width = w
+            for i, row in enumerate(t.rows):  # baris tidak terbelah, judul kolom diulang
+                trPr = row._tr.get_or_add_trPr()
+                trPr.append(OxmlElement("w:cantSplit"))
+                if i == 0:
+                    trPr.append(OxmlElement("w:tblHeader"))
             doc.add_paragraph()
         elif kind == "li":
             # kalimat pengantar (berakhir titik dua) tidak boleh terpisah halaman dari butir pertama
             if lvl == 1 and doc.paragraphs and doc.paragraphs[-1].text.rstrip().endswith(":"):
                 doc.paragraphs[-1].paragraph_format.keep_with_next = True
-            p = para(doc, "", left_indent=Cm(0.75), hanging=Cm(0.75))
-            p.paragraph_format.tab_stops.add_tab_stop(Cm(0.75))
-            p.add_run(f"{lvl}.\t")
+            if lvl == 1 or num_id is None:
+                num_id = new_list(doc, lvl)
+            p = para(doc, "")
+            p._p.get_or_add_pPr().insert(0, parse_xml(
+                f'<w:numPr {nsdecls("w")}><w:ilvl w:val="0"/><w:numId w:val="{num_id}"/></w:numPr>'))
             add_runs(p, text)
         else:
             para(doc, text, first_indent=Cm(1.25))
@@ -509,9 +566,10 @@ def build(pages=None):
 
     # Lampiran 2: activity diagram lainnya; Lampiran 3: daftar istilah
     for judul_l, berkas in [("Lampiran 2. Activity Diagram Use Case Lainnya", "13-lampiran-activity.md"),
-                            ("Lampiran 3. Daftar Istilah", "14-lampiran-istilah.md")]:
-        page_break(doc)
-        p = para(doc, "", WD_ALIGN_PARAGRAPH.LEFT, space_after=6)
+                            ("Lampiran 3. Daftar Istilah", "14-lampiran-istilah.md"),
+                            ("Lampiran 4. Dokumentasi Kegiatan", "17-lampiran-dokumentasi.md")]:
+        p = para(doc, "", WD_ALIGN_PARAGRAPH.LEFT, space_after=6, keep_next=True)
+        p.paragraph_format.page_break_before = True
         p.add_run(judul_l).bold = True
         render_bab(doc, parse_bab(os.path.join(LAPORAN, berkas)), [], numbered=False)
 
@@ -519,7 +577,10 @@ def build(pages=None):
     tmp = Document()
     set_base_styles(tmp)
     setup_headings(tmp)
-    heading_center(tmp, "DAFTAR ISI")  # isi dikosongkan dulu atas permintaan penulis
+    for i, judul_d in enumerate(("DAFTAR ISI", "DAFTAR GAMBAR", "DAFTAR TABEL")):
+        if i:
+            page_break(tmp)
+        heading_center(tmp, judul_d)  # isi dibuat otomatis di Word setelah laporan final
     anchor = doc.paragraphs[toc_placeholder_index - 1]._p  # paragraf terakhir sampul
     sectbreak_par = anchor  # daftar isi masuk setelah pemisah bagian sampul
     for el in reversed(list(tmp.element.body)):
