@@ -127,6 +127,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path in ("/", "/index.html"):
             self._kirim(200, "text/html; charset=utf-8", (DIR_WEB / "index.html").read_bytes())
+        elif self.path == "/pandu.js":
+            self._kirim(200, "text/javascript; charset=utf-8", (DIR_WEB / "pandu.js").read_bytes())
         elif self.path == "/status":
             self._kirim(200, "application/json", json.dumps(dict(ok=True, kelas=list(pc.names.values()), imgsz=pc.imgsz, kalibrasi=bool(pc.kalibrasi))).encode())
         else:
