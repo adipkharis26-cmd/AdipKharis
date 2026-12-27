@@ -25,4 +25,4 @@
 
 Semua perintah dijalankan dari folder `TA_KOIN/`.
 Training (Colab), aplikasi live, dan evaluasi disusun setelah anotasi selesai, dengan
-memakai ulang pipeline di `../TA_YOLO26/` yang disesuaikan ke 5 kelas koin dan ke YOLOv13 (instalasi dari repo iMoonLab/yolov13, belum diuji di Colab).
+memakai ulang pipeline TA_YOLO26 (sudah dihapus, ada di riwayat git) yang disesuaikan ke 5 kelas koin dan ke YOLOv13 (instalasi dari repo iMoonLab/yolov13, belum diuji di Colab).
