@@ -177,8 +177,9 @@ class Penghitung:
             nama = self.names[int(b.cls)]
             c = float(b.conf)
             x1, y1, x2, y2 = (int(v) for v in b.xyxy[0].tolist())
-            if c < self.conf_hitung and max(x2 - x1, y2 - y1) > 1.6 * max(1, min(x2 - x1, y2 - y1)):
-                continue                   # kotak lemah dan memanjang: bukan koin (koin itu bulat)
+            panjang = max(x2 - x1, y2 - y1) / max(1, min(x2 - x1, y2 - y1))
+            if panjang > 2.0 or (c < self.conf_hitung and panjang > 1.6):
+                continue                   # kotak memanjang: bukan koin (koin itu bulat)
             if c < self.conf_hitung:
                 status = "ragu"            # terlihat tapi keyakinan rendah: tidak dijumlahkan
             elif nama in NILAI:

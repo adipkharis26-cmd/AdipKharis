@@ -50,9 +50,11 @@
     <button id="kal" class="tombol abu">Kalibrasi</button>
     <button id="ambilKal" class="tombol sembunyi">Ambil foto</button>
     <button id="batalKal" class="tombol abu sembunyi">Batal</button>
+    <button id="kalFoto" class="tombol abu">Kalibrasi dari 5 foto</button>
     <button id="bukaGambar" class="tombol abu">Buka gambar</button>
     <button id="bukaVideo" class="tombol abu">Buka video</button>
     <button id="kamera" class="tombol sembunyi">Kembali ke kamera</button>
+    <input id="fKal" type="file" accept="image/*" multiple class="sembunyi">
     <input id="fGambar" type="file" accept="image/*" class="sembunyi">
     <input id="fVideo" type="file" accept="video/*" class="sembunyi">
     <label class="opsi">Koin patokan (sisi angka, ikut difoto):
@@ -203,6 +205,7 @@ function ulang() { hasil = null; sebelum = null; tMulaiGerak = 0; setTahap('arah
 // ----- kalibrasi diameter: satu koin Rp500 di lima posisi -----
 async function cekStatus() {
   const j = await (await fetch('/status')).json();
+  $('kameraSama').checked = j.kalibrasi;
   $('statusKal').textContent = j.kalibrasi ? 'Ukur diameter: aktif' : 'Ukur diameter: belum dikalibrasi';
 }
 function modeKal(on) {
@@ -234,6 +237,24 @@ async function ambilKal() {
   finally { sibuk = false; }
 }
 
+// Kalibrasi dari foto (untuk HP): lima foto Rp500 pada jarak yang sama, di tengah, atas, bawah, kiri, kanan.
+async function kalibrasiFoto(berkas) {
+  modeBerkas(true); const s = sesi;
+  if (berkas.length !== 5) { $('pesan').textContent = 'Pilih tepat 5 foto sekaligus'; $('sub').textContent = 'terpilih ' + berkas.length; return; }
+  try {
+    for (let i = 0; i < 5; i++) {
+      $('pesan').textContent = 'Kalibrasi: membaca foto ' + (i + 1) + '/5'; $('sub').textContent = berkas[i].name;
+      const j = await (await fetch('/kalibrasi?langkah=' + i, { method: 'POST', body: berkas[i] })).json();
+      if (s !== sesi) return;
+      if (j.galat) throw new Error(berkas[i].name + ': ' + j.galat);
+      if (j.selesai) {
+        $('pesan').textContent = 'Kalibrasi selesai'; $('sub').textContent = 'selisih ' + j.sisa_persen + '%. Sekarang foto koin pada jarak yang sama.';
+        $('kameraSama').checked = true; $('statusKal').textContent = 'Ukur diameter: aktif';
+      }
+    }
+  } catch (e) { if (s === sesi) { $('pesan').textContent = 'Kalibrasi gagal'; $('sub').textContent = e.message; } }
+}
+
 // ----- baca berkas gambar atau video -----
 function modeBerkas(on) {
   sesi++; tahap = on ? 'berkas' : 'arahkan'; sebelum = null; hasil = null; warna = '#4fc3f7';
@@ -254,7 +275,7 @@ function tulisHasil(j, ket) {
   hasil = t.pas ? j : { ...j, koin: j.koin.map(k => ({ ...k, tolak: true })) };
   $('total').textContent = t.pas ? 'TOTAL ' + j.total_teks : 'DITOLAK';
   $('rinci').textContent = t.pas ? j.koin.filter(k => k.status === 'hitung').length + ' koin terbaca' + (j.ragu ? ', ' + j.ragu + ' tidak yakin' : '') : 'posisi koin harus pas di dalam lingkaran';
-  $('pesan').textContent = t.pesan; $('sub').textContent = j.patokan_gagal && t.pas ? pesanPatokan() : j.kalibrasi_beda ? 'Ukuran berkas beda dari kalibrasi: hilangkan centang.' : ket;
+  $('pesan').textContent = t.pesan; $('sub').textContent = j.patokan_gagal && t.pas ? pesanPatokan() : j.kalibrasi_beda ? 'Orientasi foto beda dari kalibrasi: foto dengan posisi HP yang sama (tegak atau miring).' : ket;
   $('hasil').classList.remove('sembunyi');
 }
 // templat yang sama untuk berkas: posisi diambil dari kotak hasil server
@@ -337,6 +358,8 @@ $('lagi').onclick = () => ulang();
 $('kal').onclick = () => modeKal(true);
 $('batalKal').onclick = () => modeKal(false);
 $('ambilKal').onclick = () => ambilKal();
+$('kalFoto').onclick = () => $('fKal').click();
+$('fKal').onchange = e => { const f = [...e.target.files]; e.target.value = ''; if (f.length) kalibrasiFoto(f); };
 $('bukaGambar').onclick = () => $('fGambar').click();
 $('bukaVideo').onclick = () => $('fVideo').click();
 $('kamera').onclick = () => modeBerkas(false);

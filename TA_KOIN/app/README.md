@@ -85,6 +85,12 @@ latih. Pembacaan jadi lebih lambat (beberapa kali lipat di CPU) pada jarak yang 
 Uji simulasi (11 foto diubah ukurannya, bukan difoto ulang): benar lebih banyak di jarak jauh dan dekat, tetapi
 tetap tidak sempurna. Jarak terbaik masih sekitar 15 cm.
 
+## C5. Kalibrasi dari foto (web di HP)
+1. Pasang HP di dudukan (misalnya 15 cm), tanpa zoom.
+2. Foto satu Rp500 lima kali: tengah, atas, bawah, kiri, kanan (geser koinnya, HP tetap).
+3. Di web tekan **Kalibrasi dari 5 foto**, pilih kelima foto sekaligus.
+4. Foto koin yang mau dibaca dengan dudukan yang sama. Kotak "kamera dan jarak yang sama" harus tercentang.
+
 ## D. HP sebagai kamera
 
 Laptop dan HP harus **satu Wi-Fi**. Wi-Fi kampus kadang memblokir antarperangkat. Cadangannya: hotspot dari HP lain.
