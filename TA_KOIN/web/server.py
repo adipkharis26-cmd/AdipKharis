@@ -40,6 +40,7 @@ def muat_model(a):
     if utama and "model_7020" not in utama and not a.model_garuda:
         garuda = None                      # model utama sudah 4 kelas: tidak perlu model kedua
     p = ak.Penghitung(utama, a.imgsz, a.conf, a.conf_min, a.iou, a.device)
+    p.samakan_jarak = True                 # web: jarak kamera bebas
     if garuda:
         from ultralytics import YOLO
         p.model_garuda = YOLO(garuda)

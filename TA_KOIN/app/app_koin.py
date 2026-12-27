@@ -16,6 +16,7 @@ import argparse
 import csv
 import sys
 import threading
+import statistics
 import time
 from collections import Counter, deque
 from datetime import datetime
@@ -35,6 +36,7 @@ DIR_APP = Path(__file__).resolve().parent
 
 # Nilai rupiah per kelas. Model 4 kelas: sisi Garuda ikut dikenali sebagai nominalnya,
 # sehingga semua koin langsung dijumlahkan tanpa perlu dibalik.
+FRAKSI_LATIH = 0.11        # diameter koin / sisi panjang foto pada data latih (diukur dari foto uji)
 NILAI = {"rp100": 100, "rp200": 200, "rp500": 500, "rp1000": 1000}
 WARNA = {  # BGR
     "rp100": (60, 180, 75), "rp200": (255, 144, 30), "rp500": (0, 165, 255), "rp1000": (200, 60, 200),
@@ -116,10 +118,55 @@ class Penghitung:
         self.kalibrasi = None                         # hasil kalibrasi diameter (lihat diameter.py)
         self.patokan = None                           # "rp100"/"rp200"/"rp500": ukur dari koin patokan di foto yang sama
         self.patokan_gagal = False                    # ada sisi Garuda tetapi koin patokan tidak terbaca
+        self.samakan_jarak = False                    # baca koin yang terlalu jauh/dekat (lihat _samakan_jarak)
+
+    def _kotak_kasar(self, frame, imgsz):
+        """Deteksi awal untuk mencari letak dan ukuran koin: daftar (conf, box) yang bentuknya mendekati bulat."""
+        r = self.model.predict(frame, imgsz=imgsz, conf=self.conf_min, iou=self.iou,
+                               device=self.device, verbose=False, agnostic_nms=True)[0]
+        hasil = []
+        for b in r.boxes:
+            x1, y1, x2, y2 = b.xyxy[0].tolist()
+            if max(x2 - x1, y2 - y1) <= 1.35 * max(1, min(x2 - x1, y2 - y1)):
+                hasil.append((float(b.conf), (x1, y1, x2, y2)))
+        return hasil
+
+    def _samakan_jarak(self, frame):
+        """Model dilatih pada satu jarak: diameter koin sekitar FRAKSI_LATIH dari sisi panjang foto. Bila koin di foto
+        jauh lebih kecil atau besar, potong/beri tepi di sekitar koin supaya ukurannya kembali seperti data latih.
+
+        Kembalikan (gambar untuk dibaca, x0, y0); koordinat di frame asli = koordinat di gambar itu + (x0, y0).
+        """
+        H, W = frame.shape[:2]
+
+        def sisi(b):
+            return max(b[2] - b[0], b[3] - b[1])
+
+        kotak = self._kotak_kasar(frame, self.imgsz)
+        yakin = [sisi(b) for c, b in kotak if c >= self.conf_hitung]
+        if yakin and 0.09 <= statistics.median(yakin) / max(W, H) <= 0.135:
+            return frame, 0, 0                              # jarak sudah seperti data latih
+        for ukuran in (448, 2240):                          # 448 untuk koin dekat, 2240 untuk koin jauh
+            kotak += self._kotak_kasar(frame, ukuran)
+        if not kotak:
+            return frame, 0, 0
+        conf_acuan, acuan = max(kotak)
+        d = sisi(acuan)
+        pakai = [b for c, b in kotak if c >= max(self.conf_min, 0.5 * conf_acuan) and 0.7 * d <= sisi(b) <= 1.4 * d]
+        x1, y1 = min(b[0] for b in pakai), min(b[1] for b in pakai)
+        x2, y2 = max(b[2] for b in pakai), max(b[3] for b in pakai)
+        L = int(max(d / FRAKSI_LATIH, (x2 - x1) * 1.25, (y2 - y1) * 1.25))
+        x0, y0 = int((x1 + x2) / 2 - L / 2), int((y1 + y2) / 2 - L / 2)
+        tepi = np.concatenate([frame[0], frame[-1], frame[:, 0], frame[:, -1]])
+        kanvas = np.full((L, L, 3), np.median(tepi, axis=0).astype(np.uint8), np.uint8)
+        ax, ay, bx, by = max(0, x0), max(0, y0), min(W, x0 + L), min(H, y0 + L)
+        kanvas[ay - y0:by - y0, ax - x0:bx - x0] = frame[ay:by, ax:bx]
+        return kanvas, x0, y0
 
     def proses(self, frame):
         t0 = time.perf_counter()
-        r = self.model.predict(frame, imgsz=self.imgsz, conf=self.conf_min, iou=self.iou,
+        gambar, x0, y0 = self._samakan_jarak(frame) if self.samakan_jarak else (frame, 0, 0)
+        r = self.model.predict(gambar, imgsz=self.imgsz, conf=self.conf_min, iou=self.iou,
                                device=self.device, verbose=False,
                                agnostic_nms=True)[0]   # satu kotak = satu koin, jadi kotak kelas berbeda yang bertumpuk digabung
         if self.panas:
@@ -142,7 +189,12 @@ class Penghitung:
                                 garuda=nama == "sisi_garuda", conf_deteksi=c))
         cek = ("sisi_garuda", "rp1000") if self.kalibrasi or self.patokan else ("sisi_garuda",)
         if self.model_garuda and any(d["nama"] in cek for d in deteksi):
-            self._baca_garuda(frame, deteksi)
+            self._baca_garuda(gambar, deteksi)
+        if gambar is not frame:                             # kembalikan kotak ke koordinat foto asli
+            H, W = frame.shape[:2]
+            for d in deteksi:
+                x1, y1, x2, y2 = d["box"]
+                d["box"] = (max(0, x1 + x0), max(0, y1 + y0), min(W, x2 + x0), min(H, y2 + y0))
         if self.pakai_skala and deteksi:
             skala_mod.koreksi(deteksi, frame, self.ref, self.marka_mm)       # gabung peluang model dengan ukuran koin
             for d in deteksi:
@@ -150,6 +202,10 @@ class Penghitung:
                     d["status"] = "hitung" if d["conf"] >= self.conf_hitung else "ragu"
         kal, self.patokan_gagal = self.kalibrasi, False
         if self.patokan:                              # koin patokan menggantikan kalibrasi jarak tetap
+            # Patokan salah baca: bila hanya SATU koin sisi angka di foto, itu pasti patokan yang disebut pengguna.
+            angka = [d for d in deteksi if not d.get("garuda")]
+            if len(angka) == 1 and len(deteksi) > 1 and angka[0]["nama"] not in (self.patokan, "rp1000"):
+                angka[0].update(nama=self.patokan, status="hitung" if angka[0]["conf_deteksi"] >= self.conf_hitung else "ragu")
             kal = diameter_mod.dari_patokan(frame, deteksi, self.patokan)
             if kal is None:                           # tanpa patokan nominal sisi Garuda tidak boleh ditebak
                 for d in deteksi:

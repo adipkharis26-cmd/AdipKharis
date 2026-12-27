@@ -78,6 +78,13 @@ Matikan dengan `--tanpa-skala`. Ketelitian: selisih ukuran hanya sekitar 8%, jad
 Keterbatasan: semua koin harus satu bidang, kamera miring merusak perbandingan, dan bila patokan salah dibaca
 model maka hasil koin lain ikut salah. Selisih Rp100, Rp200, dan Rp500 hanya sekitar 8%.
 
+## C4. Jarak bebas (web)
+Model dilatih pada satu jarak (diameter koin sekitar 11% dari sisi panjang foto). Di web, bila koin di foto jauh lebih
+kecil atau besar dari itu, aplikasi mencari koinnya dulu lalu memotong atau memberi tepi supaya ukurannya seperti data
+latih. Pembacaan jadi lebih lambat (beberapa kali lipat di CPU) pada jarak yang tidak sama dengan data latih.
+Uji simulasi (11 foto diubah ukurannya, bukan difoto ulang): benar lebih banyak di jarak jauh dan dekat, tetapi
+tetap tidak sempurna. Jarak terbaik masih sekitar 15 cm.
+
 ## D. HP sebagai kamera
 
 Laptop dan HP harus **satu Wi-Fi**. Wi-Fi kampus kadang memblokir antarperangkat. Cadangannya: hotspot dari HP lain.

@@ -21,17 +21,19 @@ function cariKoin(rgba, W, H) {
     }
     const lb = x1 - x0 + 1, tg = y1 - y0 + 1, sisi = Math.max(lb, tg);
     if (x0 <= 1 || y0 <= 1 || x1 >= W - 2 || y1 >= H - 2) continue;                    // menyentuh tepi bingkai
-    if (sisi < 0.13 * pendek || sisi > 0.5 * pendek) continue;                         // terlalu kecil atau besar
+    if (sisi < 0.07 * pendek || sisi > 0.75 * pendek) continue;                         // terlalu kecil atau besar
     if (sisi > 1.45 * Math.min(lb, tg) || n < 0.35 * lb * tg) continue;                // bukan bentuk bulat berisi
     hasil.push({ x: (x0 + x1) / 2, y: (y0 + y1) / 2, r: sisi / 2 });
   }
-  return hasil;
+  const besar = Math.max(0, ...hasil.map(k => k.r));
+  return hasil.filter(k => k.r >= 0.48 * besar);   // bintik jauh lebih kecil dari koin lain: bukan koin
 }
 // Petunjuk geser: semua koin harus berada di dalam lingkaran (cx, cy, R). Kembalikan null bila sudah pas.
 function arahGeser(koin, cx, cy, R) {
   let jauh = null, lebih = 0;
   for (const k of koin) { const l = Math.hypot(k.x - cx, k.y - cy) + k.r - R; if (l > lebih) { lebih = l; jauh = k; } }
   if (!jauh) return null;
+  if (koin.some(k => k.r > 0.8 * R)) return 'DEKAT';         // koin memenuhi lingkaran: bukan soal geser
   const dx = jauh.x - cx, dy = jauh.y - cy;
   return Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'KANAN' : 'KIRI') : (dy < 0 ? 'BAWAH' : 'ATAS');
 }

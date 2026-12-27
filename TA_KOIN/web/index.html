@@ -130,6 +130,7 @@ function petunjuk(u) {
   if (!n) return { pas: false, teks: tahap === 'kal' ? 'Taruh Rp500 di ' + POSISI[langkah][0] : 'Taruh koin di lingkaran', arah: null };
   if (n > maks) return { pas: false, teks: 'Maksimal ' + maks + ' koin', arah: null };
   const arah = arahGeser(u.koin, t.x, t.y, t.r);
+  if (arah === 'DEKAT') return { pas: false, teks: 'Terlalu dekat: jauhkan kamera', arah: null };
   if (arah) return { pas: false, teks: 'Geser koin ke ' + arah + ' ' + PANAH[arah], arah };
   return { pas: true, teks: 'Posisi pas', arah: null };
 }
@@ -263,6 +264,7 @@ function cekTemplat(j) {
   const lawan = { KANAN: 'KIRI', KIRI: 'KANAN', ATAS: 'BAWAH', BAWAH: 'ATAS' };
   if (!j.koin.length) return { pesan: 'Koin tidak terlihat: foto ulang', warna: '#ffc107' };
   if (j.koin.length > BATAS) return { pesan: 'Lebih dari ' + BATAS + ' koin: foto ulang', warna: '#ffc107' };
+  if (arah === 'DEKAT') return { pesan: 'Terlalu dekat: jauhkan kamera lalu foto ulang', warna: '#ffc107' };
   if (arah) return { pesan: 'Koin terlalu ke ' + lawan[arah] + ': foto ulang, geser ke ' + arah + ' ' + PANAH[arah], warna: '#ffc107' };
   return { pas: true, pesan: 'Posisi pas', warna: '#5cc95c' };
 }
