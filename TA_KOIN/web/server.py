@@ -73,9 +73,15 @@ def kalibrasi(data: bytes, langkah: int) -> dict:
     if s is None:
         raise ValueError("tepi koin tidak jelas: perbaiki cahaya lalu ambil lagi")
     sampel_kal[langkah] = s
-    if len(sampel_kal) < len(dm.URUTAN):
+    if langkah < len(dm.URUTAN) - 1:
         return dict(selesai=False)
-    kal = dm.hitung([sampel_kal[i] for i in range(len(dm.URUTAN))])
+    try:                                   # gagal di akhir: mulai lagi dari posisi pertama
+        if len(sampel_kal) < len(dm.URUTAN):
+            raise ValueError("data kalibrasi tidak lengkap (server sempat dimulai ulang)")
+        kal = dm.hitung([sampel_kal[i] for i in range(len(dm.URUTAN))])
+    except ValueError as e:
+        sampel_kal.clear()
+        return dict(galat=str(e), ulang=True)
     dm.simpan(kal)
     pc.kalibrasi = kal
     sampel_kal.clear()
@@ -86,6 +92,7 @@ def baca(data: bytes, pakai_diameter: bool = True) -> dict:
     frame = _gambar(data)
     h, w = frame.shape[:2]
     t0 = time.perf_counter()
+    kal_beda = bool(pakai_diameter and pc.kalibrasi and abs((w / h) / pc.kalibrasi["aspek"] - 1) > 0.01)
     with KUNCI:
         lama = pc.kalibrasi
         if not pakai_diameter:            # berkas dari kamera lain: kalibrasi diameter tidak berlaku
@@ -105,7 +112,7 @@ def baca(data: bytes, pakai_diameter: bool = True) -> dict:
     n = sum(r["jumlah"].values()) + r["ragu"]
     return dict(total=r["total"], total_teks=ak.rupiah(r["total"]), jumlah=r["jumlah"], ragu=r["ragu"],
                 koin=koin, lebar=w, tinggi=h, ms=round(ms), skala_terbaca=any("d_mm" in k and k["d_mm"] for k in koin),
-                melebihi_batas=n > ak.BATAS_KOIN, batas=ak.BATAS_KOIN)
+                melebihi_batas=n > ak.BATAS_KOIN, batas=ak.BATAS_KOIN, kalibrasi_beda=kal_beda)
 
 
 class Handler(BaseHTTPRequestHandler):

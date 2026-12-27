@@ -110,9 +110,12 @@ def simpan(kal, path=FILE_KALIBRASI):
 
 def muat(path=FILE_KALIBRASI):
     try:
-        return json.loads(Path(path).read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return None
+        kal = json.loads(Path(path).read_text(encoding="utf-8"))
+        if all(math.isfinite(float(kal[k])) for k in ("d500", "kx", "ky", "aspek")) and kal["d500"] > 0 and kal["aspek"] > 0:
+            return kal
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    return None                                   # tidak ada atau rusak: anggap belum dikalibrasi
 
 
 def koreksi_posisi(kal, d_rel, x, y):

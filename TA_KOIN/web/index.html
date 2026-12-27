@@ -74,13 +74,16 @@ const kg = kecil.getContext('2d', { willReadFrequently: true });
 async function mulai() {
   try {
     const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
-    aliran = s; v.srcObject = s; await v.play();
+    aliran = s;
+    if (tahap === 'berkas') return;
+    v.srcObject = s; await v.play();
   } catch (e) {
     $('pesan').textContent = 'Kamera tidak bisa dibuka';
     $('sub').textContent = 'Izinkan kamera dan buka lewat http://localhost. Gambar dan video tetap bisa dibuka. (' + e.message + ')';
-    requestAnimationFrame(loop); return;
+    requestAnimationFrame(loop); cekStatus(); return;
   }
-  setTahap('arahkan'); requestAnimationFrame(loop); cekStatus();
+  if (tahap !== 'berkas') setTahap('arahkan');
+  requestAnimationFrame(loop); cekStatus();
 }
 
 function setTahap(t) {
@@ -136,6 +139,8 @@ function loop(t) {
 // ----- ambil gambar dan kirim ke server -----
 async function ambil() {
   if (tahap === 'baca') return;
+  if (!v.videoWidth) { $('sub').textContent = 'Kamera belum siap.'; return; }
+  const s = ++sesi;
   setTahap('baca');
   const w = v.videoWidth, h = v.videoHeight, k = document.createElement('canvas'); k.width = w; k.height = h;
   k.getContext('2d').drawImage(v, 0, 0, w, h);
@@ -144,9 +149,9 @@ async function ambil() {
     const r = await fetch('/baca', { method: 'POST', body: blob });
     const j = await r.json();
     if (j.galat) throw new Error(j.galat);
-    if (tahap === 'baca') tampil(j);
+    if (s === sesi) tampil(j);
   } catch (e) {
-    if (tahap !== 'baca') return;
+    if (s !== sesi) return;
     $('pesan').textContent = 'Gagal membaca'; $('sub').textContent = e.message; warna = '#ff5252';
     $('baca').classList.remove('sembunyi'); tahap = 'arahkan'; sebelum = null;
   }
@@ -161,7 +166,8 @@ function tampil(j) {
   if (j.skala_terbaca) rinci += ' | skala: penanda terbaca';
   $('rinci').textContent = rinci;
   $('pesan').textContent = ''; $('sub').textContent = '';
-  if (j.melebihi_batas) { $('sub').textContent = 'Lebih dari ' + j.batas + ' koin: di luar cakupan.'; }
+  if (j.kalibrasi_beda) { $('sub').textContent = 'Orientasi kamera berbeda dari kalibrasi. Kalibrasi ulang.'; }
+  else if (j.melebihi_batas) { $('sub').textContent = 'Lebih dari ' + j.batas + ' koin: di luar cakupan.'; }
   else if (j.ragu) { $('sub').textContent = 'Ada koin yang tidak yakin. Geser koin lalu baca lagi.'; }
   warna = j.melebihi_batas || j.ragu ? '#ffc107' : '#5cc95c';
   $('bar').classList.add('sembunyi'); $('hasil').classList.remove('sembunyi'); $('lagi').classList.remove('sembunyi'); $('baca').classList.add('sembunyi');
@@ -175,7 +181,7 @@ async function cekStatus() {
   $('statusKal').textContent = j.kalibrasi ? 'Ukur diameter: aktif' : 'Ukur diameter: belum dikalibrasi';
 }
 function modeKal(on) {
-  tahap = on ? 'kal' : 'arahkan'; sebelum = null; hasil = null;
+  sesi++; tahap = on ? 'kal' : 'arahkan'; sebelum = null; hasil = null;
   for (const id of ['ambilKal', 'batalKal']) $(id).classList.toggle('sembunyi', !on);
   for (const id of ['kal', 'baca']) $(id).classList.toggle('sembunyi', on);
   for (const id of ['hasil', 'lagi', 'bar']) $(id).classList.add('sembunyi');
@@ -195,7 +201,7 @@ async function ambilKal() {
   try {
     const j = await (await fetch('/kalibrasi?langkah=' + langkah, { method: 'POST', body: blob })).json();
     if (tahap !== 'kal') return;
-    if (j.galat) tulisKal(j.galat);
+    if (j.galat) { if (j.ulang) langkah = 0; tulisKal(j.galat); }
     else if (j.selesai) { modeKal(false); $('statusKal').textContent = 'Kalibrasi selesai (selisih ' + j.sisa_persen + '%). Ukur diameter: aktif'; }
     else { langkah++; tulisKal(); }
   } catch (e) { tulisKal(e.message); }
@@ -220,7 +226,7 @@ function tulisHasil(j, ket) {
   hasil = j;
   $('total').textContent = 'TOTAL ' + j.total_teks;
   $('rinci').textContent = j.koin.filter(k => k.status === 'hitung').length + ' koin terbaca' + (j.ragu ? ', ' + j.ragu + ' tidak yakin' : '');
-  $('pesan').textContent = ''; $('sub').textContent = j.melebihi_batas ? 'Lebih dari ' + j.batas + ' koin: di luar cakupan.' : ket;
+  $('pesan').textContent = ''; $('sub').textContent = j.kalibrasi_beda ? 'Ukuran berkas beda dari kalibrasi: hilangkan centang.' : j.melebihi_batas ? 'Lebih dari ' + j.batas + ' koin: di luar cakupan.' : ket;
   $('hasil').classList.remove('sembunyi');
 }
 function gagal(e) { $('pesan').textContent = 'Gagal membaca'; $('sub').textContent = e.message; }
@@ -237,6 +243,7 @@ async function bacaVideo(f) {
   const tunggu = nama => new Promise((ok, no) => { v.addEventListener(nama, ok, { once: true }); v.addEventListener('error', () => no(new Error('video tidak bisa diputar, pakai MP4 (H.264)')), { once: true }); });
   try {
     const siap = tunggu('loadeddata'); v.src = URL.createObjectURL(f); await siap;
+    if (!isFinite(v.duration)) throw new Error('lama video tidak terbaca, pakai MP4 (H.264)');
     const k = document.createElement('canvas'); k.width = v.videoWidth; k.height = v.videoHeight;
     for (let t = 0; t < v.duration && s === sesi; t += 1) {
       const pindah = tunggu('seeked'); v.currentTime = t + 0.001; await pindah;

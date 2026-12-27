@@ -364,6 +364,8 @@ def main():
     if not a.model_garuda and "model_7020" in jalur_model:      # bawaan repo: model 5 kelas + model Garuda 4 kelas
         e1 = DIR_APP.parents[1] / "E1" / "best.pt"
         a.model_garuda = str(e1) if e1.exists() else None
+    if not a.imgsz and "model_7020" in jalur_model:
+        a.imgsz = 1280                    # sama dengan web; pada 640 banyak sisi Garuda salah baca
     pc = Penghitung(jalur_model, a.imgsz, a.conf, a.conf_min, a.iou, a.device)
     print("Model dimuat. Kelas:", pc.names, "| imgsz", pc.imgsz)
     if a.model_garuda:
