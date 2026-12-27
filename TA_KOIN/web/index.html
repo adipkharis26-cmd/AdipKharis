@@ -247,8 +247,18 @@ function tulisHasil(j, ket) {
   hasil = j;
   $('total').textContent = 'TOTAL ' + j.total_teks;
   $('rinci').textContent = j.koin.filter(k => k.status === 'hitung').length + ' koin terbaca' + (j.ragu ? ', ' + j.ragu + ' tidak yakin' : '');
-  $('pesan').textContent = ''; $('sub').textContent = j.kalibrasi_beda ? 'Ukuran berkas beda dari kalibrasi: hilangkan centang.' : j.melebihi_batas ? 'Lebih dari ' + j.batas + ' koin: di luar cakupan.' : ket;
+  const t = cekTemplat(j); warna = t.warna;
+  $('pesan').textContent = t.pesan; $('sub').textContent = j.kalibrasi_beda ? 'Ukuran berkas beda dari kalibrasi: hilangkan centang.' : j.melebihi_batas ? 'Lebih dari ' + j.batas + ' koin: di luar cakupan.' : ket;
   $('hasil').classList.remove('sembunyi');
+}
+// templat yang sama untuk berkas: posisi diambil dari kotak hasil server
+function cekTemplat(j) {
+  const koin = j.koin.map(k => ({ x: (k.box[0] + k.box[2]) / 2, y: (k.box[1] + k.box[3]) / 2, r: Math.max(k.box[2] - k.box[0], k.box[3] - k.box[1]) / 2 }));
+  const arah = arahGeser(koin, j.lebar / 2, j.tinggi / 2, Math.min(j.lebar, j.tinggi) * 0.45);
+  const lawan = { KANAN: 'KIRI', KIRI: 'KANAN', ATAS: 'BAWAH', BAWAH: 'ATAS' };
+  if (!j.koin.length) return { pesan: 'Koin tidak terlihat: foto ulang', warna: '#ffc107' };
+  if (arah) return { pesan: 'Koin terlalu ke ' + lawan[arah] + ': foto ulang, geser ke ' + arah + ' ' + PANAH[arah], warna: '#ffc107' };
+  return { pesan: 'Posisi pas', warna: '#5cc95c' };
 }
 function gagal(e) { $('pesan').textContent = 'Gagal membaca'; $('sub').textContent = e.message; }
 async function bacaGambar(f) {
@@ -292,7 +302,7 @@ function gambar() {
   const r = Math.min(dw, dh) * (kal ? 0.17 : 0.45);
   g.lineWidth = 5; g.strokeStyle = warna; g.lineCap = 'round';
   if (tahap === 'arahkan') g.setLineDash([16, 14]); else g.setLineDash([]);
-  if (!berkas) { g.beginPath(); g.arc(cx, cy, r, 0, 7); g.stroke(); }
+  if (!berkas || hasil) { g.beginPath(); g.arc(cx, cy, r, 0, 7); g.stroke(); }
   g.setLineDash([]);
   if (arahSekarang && !berkas) {               // panah besar menunjukkan arah geser
     g.fillStyle = '#ffc107'; g.font = '700 72px system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle';
