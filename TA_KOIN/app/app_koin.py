@@ -114,6 +114,8 @@ class Penghitung:
         self.ref = None                               # diameter asli per kelas (mm); None = bawaan skala.py
         self.model_garuda = None                      # model 4 kelas untuk menebak nominal sisi Garuda
         self.kalibrasi = None                         # hasil kalibrasi diameter (lihat diameter.py)
+        self.patokan = None                           # "rp100"/"rp200"/"rp500": ukur dari koin patokan di foto yang sama
+        self.patokan_gagal = False                    # ada sisi Garuda tetapi koin patokan tidak terbaca
 
     def proses(self, frame):
         t0 = time.perf_counter()
@@ -138,7 +140,7 @@ class Penghitung:
                 status = "ragu"
             deteksi.append(dict(nama=nama, conf=c, box=(x1, y1, x2, y2), status=status,
                                 garuda=nama == "sisi_garuda", conf_deteksi=c))
-        cek = ("sisi_garuda", "rp1000") if self.kalibrasi else ("sisi_garuda",)
+        cek = ("sisi_garuda", "rp1000") if self.kalibrasi or self.patokan else ("sisi_garuda",)
         if self.model_garuda and any(d["nama"] in cek for d in deteksi):
             self._baca_garuda(frame, deteksi)
         if self.pakai_skala and deteksi:
@@ -146,8 +148,16 @@ class Penghitung:
             for d in deteksi:
                 if d["nama"] in NILAI:
                     d["status"] = "hitung" if d["conf"] >= self.conf_hitung else "ragu"
-        if self.kalibrasi:                            # diameter yang memutuskan nominal sisi Garuda
-            diameter_mod.terapkan(self.kalibrasi, frame, deteksi, self.conf_hitung)
+        kal, self.patokan_gagal = self.kalibrasi, False
+        if self.patokan:                              # koin patokan menggantikan kalibrasi jarak tetap
+            kal = diameter_mod.dari_patokan(frame, deteksi, self.patokan)
+            if kal is None:                           # tanpa patokan nominal sisi Garuda tidak boleh ditebak
+                for d in deteksi:
+                    if d.get("garuda"):
+                        d.update(nama="sisi_garuda", conf=d["conf_deteksi"], status="ragu")
+                        self.patokan_gagal = True
+        if kal:                                       # diameter yang memutuskan nominal sisi Garuda
+            diameter_mod.terapkan(kal, frame, deteksi, self.conf_hitung)
         return deteksi
 
     def _baca_garuda(self, frame, deteksi):
@@ -156,7 +166,7 @@ class Penghitung:
                                       device=self.device, verbose=False, agnostic_nms=True)[0]
         kandidat = [(self.model_garuda.names[int(b.cls)], float(b.conf), b.xyxy[0].tolist()) for b in r.boxes]
         for d in deteksi:
-            if d["nama"] == "rp1000" and self.kalibrasi:
+            if d["nama"] == "rp1000" and (self.kalibrasi or self.patokan):
                 # model kedua tidak sependapat bahwa ini Rp1000: perlakukan sebagai sisi Garuda, ukuran yang memutuskan
                 lain = [(c, n) for n, c, box in kandidat if _iou(d["box"], box) >= 0.5]
                 if lain and max(lain)[1] != "rp1000":

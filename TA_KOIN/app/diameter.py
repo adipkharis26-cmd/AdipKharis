@@ -130,6 +130,24 @@ def cocokkan(kal, d_rel, x, y):
     return nama, selisih[nama]
 
 
+def dari_patokan(frame, deteksi, nama):
+    """Kalibrasi sesaat dari koin patokan (sisi angka) yang ikut terfoto, sehingga jarak kamera bebas.
+
+    `nama` = nominal patokan menurut pengguna ("rp100", "rp200", "rp500"). Kembalikan None bila tidak ada deteksi
+    sisi angka dengan nominal itu yang bisa diukur. Tanpa koreksi posisi: kamera harus tegak lurus dari atas.
+    """
+    H, W = frame.shape[:2]
+    calon = [d for d in deteksi if d["nama"] == nama and not d.get("garuda") and d["status"] == "hitung"]
+    for d in sorted(calon, key=lambda d: -d["conf"]):
+        x1, y1, x2, y2 = d["box"]
+        if x1 <= 2 or y1 <= 2 or x2 >= W - 2 or y2 >= H - 2:
+            continue
+        u = ukur(frame, d["box"])
+        if u:
+            return dict(d500=u[0] / max(W, H) / RASIO[nama], kx=0.0, ky=0.0, aspek=W / H)
+    return None
+
+
 def terapkan(kal, frame, deteksi, conf_hitung):
     """Tentukan nominal tiap deteksi sisi Garuda (d['garuda']) dari diameternya.
 

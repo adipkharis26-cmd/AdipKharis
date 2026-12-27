@@ -55,6 +55,8 @@
     <button id="kamera" class="tombol sembunyi">Kembali ke kamera</button>
     <input id="fGambar" type="file" accept="image/*" class="sembunyi">
     <input id="fVideo" type="file" accept="video/*" class="sembunyi">
+    <label class="opsi">Koin patokan (sisi angka, ikut difoto):
+      <select id="patokan"><option value="">tidak dipakai</option><option value="rp500">Rp500</option><option value="rp200">Rp200</option><option value="rp100">Rp100</option></select></label>
     <label class="opsi"><input type="checkbox" id="kameraSama"> Berkas direkam dengan kamera dan jarak yang sama seperti kalibrasi</label>
     <div id="statusKal"></div>
   </div>
@@ -166,7 +168,7 @@ async function ambil() {
   k.getContext('2d').drawImage(v, 0, 0, w, h);
   const blob = await new Promise(r => k.toBlob(r, 'image/jpeg', 0.92));
   try {
-    const r = await fetch('/baca', { method: 'POST', body: blob });
+    const r = await fetch('/baca?patokan=' + $('patokan').value, { method: 'POST', body: blob });
     const j = await r.json();
     if (j.galat) throw new Error(j.galat);
     if (s === sesi) tampil(j);
@@ -186,13 +188,15 @@ function tampil(j) {
   if (j.skala_terbaca) rinci += ' | skala: penanda terbaca';
   $('rinci').textContent = rinci;
   $('pesan').textContent = ''; $('sub').textContent = '';
-  if (j.kalibrasi_beda) { $('sub').textContent = 'Orientasi kamera berbeda dari kalibrasi. Kalibrasi ulang.'; }
+  if (j.patokan_gagal) { $('sub').textContent = pesanPatokan(); }
+  else if (j.kalibrasi_beda) { $('sub').textContent = 'Orientasi kamera berbeda dari kalibrasi. Kalibrasi ulang.'; }
   else if (j.melebihi_batas) { $('sub').textContent = 'Lebih dari ' + j.batas + ' koin: di luar cakupan.'; }
   else if (j.ragu) { $('sub').textContent = 'Ada koin yang tidak yakin. Geser koin lalu baca lagi.'; }
   warna = j.melebihi_batas || j.ragu ? '#ffc107' : '#5cc95c';
   $('bar').classList.add('sembunyi'); $('hasil').classList.remove('sembunyi'); $('lagi').classList.remove('sembunyi'); $('baca').classList.add('sembunyi');
 }
 
+function pesanPatokan() { return 'Koin patokan ' + $('patokan').selectedOptions[0].text + ' (sisi angka) tidak terbaca.'; }
 function ulang() { hasil = null; sebelum = null; tMulaiGerak = 0; setTahap('arahkan'); }
 
 // ----- kalibrasi diameter: satu koin Rp500 di lima posisi -----
@@ -239,7 +243,7 @@ function modeBerkas(on) {
   if (!on) { if (aliran) { v.srcObject = aliran; v.play(); } setTahap('arahkan'); }
 }
 async function kirim(blob) {
-  const j = await (await fetch('/baca?diameter=' + ($('kameraSama').checked ? 1 : 0), { method: 'POST', body: blob })).json();
+  const j = await (await fetch('/baca?diameter=' + ($('kameraSama').checked ? 1 : 0) + '&patokan=' + $('patokan').value, { method: 'POST', body: blob })).json();
   if (j.galat) throw new Error(j.galat);
   return j;
 }
@@ -249,7 +253,7 @@ function tulisHasil(j, ket) {
   hasil = t.pas ? j : { ...j, koin: j.koin.map(k => ({ ...k, tolak: true })) };
   $('total').textContent = t.pas ? 'TOTAL ' + j.total_teks : 'DITOLAK';
   $('rinci').textContent = t.pas ? j.koin.filter(k => k.status === 'hitung').length + ' koin terbaca' + (j.ragu ? ', ' + j.ragu + ' tidak yakin' : '') : 'posisi koin harus pas di dalam lingkaran';
-  $('pesan').textContent = t.pesan; $('sub').textContent = j.kalibrasi_beda ? 'Ukuran berkas beda dari kalibrasi: hilangkan centang.' : ket;
+  $('pesan').textContent = t.pesan; $('sub').textContent = j.patokan_gagal && t.pas ? pesanPatokan() : j.kalibrasi_beda ? 'Ukuran berkas beda dari kalibrasi: hilangkan centang.' : ket;
   $('hasil').classList.remove('sembunyi');
 }
 // templat yang sama untuk berkas: posisi diambil dari kotak hasil server

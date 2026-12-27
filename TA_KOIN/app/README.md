@@ -69,6 +69,15 @@ Dengan model 5 kelas (E6): koin sisi Garuda ditandai `sisi_garuda`, lalu nominal
 "BALIK koin" dan tidak dijumlahkan. Dengan model 4 kelas (E1 sampai E5): peluang model digabung dengan peluang dari ukuran; model yang sangat yakin tetap menang.
 Matikan dengan `--tanpa-skala`. Ketelitian: selisih ukuran hanya sekitar 8%, jadi koin harus terlihat utuh (tidak terpotong tepi) dan kamera tegak lurus.
 
+## C3. Koin patokan (web): jarak bebas, tanpa cetak
+1. Di web, pilih **Koin patokan** (Rp500, Rp200, atau Rp100).
+2. Foto koin patokan dengan **sisi angka** menghadap atas, bersama koin yang dibaca, tegak lurus dari atas.
+3. Nominal sisi Garuda ditentukan dari perbandingan diameter dengan patokan. Patokan ikut dijumlahkan dan
+   ikut dihitung dalam batas 3 koin.
+
+Keterbatasan: semua koin harus satu bidang, kamera miring merusak perbandingan, dan bila patokan salah dibaca
+model maka hasil koin lain ikut salah. Selisih Rp100, Rp200, dan Rp500 hanya sekitar 8%.
+
 ## D. HP sebagai kamera
 
 Laptop dan HP harus **satu Wi-Fi**. Wi-Fi kampus kadang memblokir antarperangkat. Cadangannya: hotspot dari HP lain.
