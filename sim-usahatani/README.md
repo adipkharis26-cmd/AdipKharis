@@ -23,7 +23,6 @@ Perancangan Sistem Informasi Manajemen Keuangan Usaha Tani Padi, Jagung, dan Pis
 - [x] Tahap 1 — Judul, batasan masalah, metode
 - [x] Tahap 2 — Referensi jurnal 2021–2026 (terverifikasi DOI)
 - [x] Tahap 3 — BAB I Pendahuluan (draf v3 ringkas, ada [isi nanti])
-- [x] Audit celah proyek (`laporan/03-audit-celah.md`)
 - [x] Tahap 4 — BAB II Landasan Teori (draf v1)
 - [x] Tahap 5 — BAB III Metodologi (draf v1, gambar 3.1 + lampiran pedoman wawancara)
 - [x] Tahap 6 — BAB IV Perancangan: 4.1 use case, 4.2 activity (5 dibahas, 8 di Lampiran 2), 4.3 antarmuka (11 gambar dari web)
@@ -75,4 +74,3 @@ Diagram disimpan sebagai file `.drawio` di folder `diagram/` (activity diagram d
 **Membuat ulang semua gambar dengan skrip:**
 - Diagram: `python tools/make_drawio.py --force --png-dir <folder>` lalu ekspor tiap `.drawio` dengan `tools/export_drawio.js` (butuh `DRAWIO_WEBAPP`).
 - Tangkapan layar BAB IV: jalankan web dengan basis data baru, lalu `node tools/tangkap_layar.js http://localhost:5077 assets`.
-- Pratinjau diagram tanpa draw.io: `python tools/render_referensi.py` (hasil di `diagram/referensi/`).

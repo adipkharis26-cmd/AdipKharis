@@ -47,7 +47,6 @@ Dokumen ini adalah **satu-satunya acuan** nama, menu, alur, dan istilah. Web, *u
 
 - Huruf: Inter. Ikon: garis tipis (tanpa emoji). Ikon tanaman khusus: padi, jagung, pisang.
 - Hiasan: garis halus batang padi di pojok kartu saldo.
-- Contoh tampilan: `mockup/CatatTuai_F_1_HP_beranda_catat.png`, `mockup/CatatTuai_F_2_HP_panen_laporan.png`, `mockup/CatatTuai_F_3_Komputer.png`.
 
 ## 4. Daftar use case (nama di diagram = tombol/judul di web)
 
