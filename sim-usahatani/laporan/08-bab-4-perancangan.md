@@ -2,7 +2,7 @@
 
 Sistem yang dirancang dalam penelitian ini diberi nama *Catat Tuai*. Kata *tuai* berarti memetik hasil panen, sehingga nama ini menggambarkan kegunaan sistem, yaitu mencatat biaya dan hasil panen sampai terlihat untung atau ruginya.
 
-## 4.1 Diagram Use Case
+## 4.1 Use Case Diagram
 
 *Use case diagram* dipakai untuk menunjukkan siapa yang memakai sistem dan apa saja yang bisa mereka lakukan. Ada dua pengguna (aktor), yaitu Admin dan Pemilik Kebun. Tugas keduanya dipisah supaya jelas, sehingga diagramnya juga dibuat sendiri-sendiri. Kotak batas sistem pada kedua diagram diberi label *Catat Tuai*, dan nama setiap *use case* dibuat sama dengan nama tombol atau menu di web agar mudah dicocokkan.
 
@@ -39,7 +39,7 @@ Penjelasan *use case* Pemilik Kebun:
 11. **Ubah Catatan** («*extend*»). Pilihan tambahan di Riwayat untuk memperbaiki catatan yang salah. Formulir sudah berisi data lama, dan untung rugi dihitung ulang setelah disimpan.
 12. **Hapus Catatan** («*extend*»). Pilihan tambahan di Riwayat untuk membuang catatan yang salah setelah pemilik menyetujui pertanyaan konfirmasi.
 
-## 4.2 Diagram Activity
+## 4.2 Activity Diagram
 
 *Activity diagram* memperlihatkan alur kerja di dalam sebuah *use case* secara berurutan, dari tindakan pengguna hingga tanggapan sistem. Setiap diagram dibagi menjadi dua lajur: lajur kiri berisi kegiatan pengguna, sedangkan lajur kanan berisi proses yang dijalankan sistem. Ada tiga belas *activity diagram*, yaitu satu untuk setiap *use case* pada Gambar 4.1 dan Gambar 4.2. *Use case* Hitung Untung Rugi Otomatis tidak digambar tersendiri karena prosesnya sudah tampak di dalam diagram Lihat Beranda dan Lihat Laporan Untung Rugi. Lima diagram utama dibahas di bawah ini.
 

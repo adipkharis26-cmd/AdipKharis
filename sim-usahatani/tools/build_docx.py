@@ -139,8 +139,17 @@ def caption(doc, text, align=WD_ALIGN_PARAGRAPH.CENTER, **kw):
     r = p.add_run(num)
     f.append(r._r)
     p._p.append(f)
-    p.add_run(" " + judul)
+    add_runs(p, " " + miring(judul))
     return p
+
+
+ASING = re.compile(r"(?<![*\w])(Unified Modeling Language|Activity on Node|Use Case Diagram|Activity Diagram|"
+                   r"Use Case|Prototyping)(?![*\w])")
+
+
+def miring(text):
+    """Istilah Inggris pada judul subbab, gambar, dan lampiran dicetak miring."""
+    return ASING.sub(r"*\1*", text)
 
 
 def heading(doc, text, level, numbered=True):
@@ -150,7 +159,7 @@ def heading(doc, text, level, numbered=True):
         p._p.get_or_add_pPr().insert(0, parse_xml(f'<w:numPr {nsdecls("w")}><w:ilvl w:val="0"/><w:numId w:val="0"/></w:numPr>'))
     elif level == 1:
         p.add_run().add_break()  # "BAB I" di baris pertama, judul bab di baris kedua
-    p.add_run(text)
+    add_runs(p, miring(text))
     return p
 
 
@@ -570,7 +579,9 @@ def build(pages=None):
                             ("Lampiran 4. Dokumentasi Kegiatan", "17-lampiran-dokumentasi.md")]:
         p = para(doc, "", WD_ALIGN_PARAGRAPH.LEFT, space_after=6, keep_next=True)
         p.paragraph_format.page_break_before = True
-        p.add_run(judul_l).bold = True
+        add_runs(p, miring(judul_l))
+        for r in p.runs:
+            r.bold = True
         render_bab(doc, parse_bab(os.path.join(LAPORAN, berkas)), [], numbered=False)
 
     # Sisipkan daftar isi di bagian romawi

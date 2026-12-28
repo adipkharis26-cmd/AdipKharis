@@ -88,7 +88,7 @@ Flask adalah alat pembuat web berbasis bahasa Python yang bertumpu pada tiga kom
 
 Data disimpan memakai SQLite, yaitu basis data relasional yang ringan dan tidak membutuhkan server sendiri. SQLite dipilih karena mudah dipindahkan, mudah diatur, dan cocok untuk aplikasi skala usaha kecil atau prototipe awal. Bagian belakang (*backend*) yang dibuat dengan Flask memakai perintah (*query*) SQL untuk menambah, mengubah, mengambil, dan menghapus data (Ariferdinand dkk., 2026).
 
-### 2.1.10 Penelitian Terdahulu
+## 2.2 Penelitian Terdahulu
 
 Perbandingan penelitian terdahulu dengan penelitian ini disajikan pada Tabel 2.1.
 
