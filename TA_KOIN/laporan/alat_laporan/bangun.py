@@ -5,7 +5,7 @@ from docx.oxml import OxmlElement as OE
 from docx.oxml.ns import qn
 from docx.text.paragraph import Paragraph
 from isi import BAB4,BAB5
-R='/home/user/AdipKharis/'; L=R+'TA_KOIN/laporan/'; SRC=L+'draf/Laporan_TA_Koin_bertahap asi_v7.docx'; OUT=L+'draf/Laporan_TA_Koin_bertahap asi_v8.docx'
+R='/home/user/AdipKharis/'; L=R+'TA_KOIN/laporan/'; SRC=L+'draf/Laporan_TA_Koin_bertahap asi_v7.docx'; OUT=L+'draf/Laporan_TA_Koin_bertahap asi_v9.docx'
 d=docx.Document(SRC); body=d.element.body; P=list(d.paragraphs); hal=json.load(open('hal.json')) if len(sys.argv)>1 else {}
 U=json.load(open('uji15.json')); rp=lambda v:'Rp'+f'{v:,}'.replace(',','.'); sty={s.name:s for s in d.styles}
 toc=[];gb=[];tb=[];bid=[2000]
@@ -107,13 +107,13 @@ def di(i,buang=True):
 gb.append(('3',1,'Gambar 3.1 Tahapan penelitian','_Toc26129201'))
 w=di(188); q=w.p('[Tempel di sini: foto saat merekam koin (ponsel, lampu, dan kertas HVS)]',kuning=True); ind(q); ket(w,'Gambar','3',2,'Proses perekaman koin',True); P[188]._p.getparent().remove(P[188]._p)
 w=di(190); w.p('Contoh foto untuk setiap kelas ditunjukkan pada Gambar 3.3. Foto dipotong di sekitar koin agar gambar koin terlihat jelas.'); gambar(w,'contoh_kelas.png',12.5); ket(w,'Gambar','3',3,'Contoh foto koin untuk setiap kelas'); P[190]._p.getparent().remove(P[190]._p)
-w=di(210); w.p('Contoh hasil anotasi ditunjukkan pada Gambar 3.4. Kotak dan nama kelas pada gambar tersebut digambar ulang dari label yang tersimpan di Roboflow.'); gambar(w,'contoh_anotasi.png',14); ket(w,'Gambar','3',4,'Contoh hasil anotasi koin'); P[210]._p.getparent().remove(P[210]._p)
+w=di(210); w.p('Contoh hasil anotasi ditunjukkan pada Gambar 3.4.'); q=w.p('[Tempel di sini: tangkapan layar Roboflow yang menampilkan kotak dan kelas koin]',kuning=True); ind(q); ket(w,'Gambar','3',4,'Contoh hasil anotasi koin',True); P[210]._p.getparent().remove(P[210]._p)
 ubah(224,'Aplikasi dibuat dengan Python dan berjalan sebagai web lokal. *Server* dijalankan di laptop, kemudian aplikasi dibuka melalui *browser* pada alamat http://localhost:8000. Gambar koin diproses di laptop dan tidak dikirim ke internet. Alur kerja aplikasi ditunjukkan pada Gambar 3.5.')
 for t in P[226]._p.iter(qn('w:t')):
     if t.text=='2': t.text='5'
 gb.append(('3',5,'Gambar 3.5 Alur kerja aplikasi',P[226]._p.find(qn('w:bookmarkStart')).get(qn('w:name'))))
 w=di(228); w.p('Pengguna juga dapat membuka *file* foto atau video. Foto dibaca satu kali, sedangkan video dibaca satu bingkai setiap 1 detik. Semua koin harus berada di dalam lingkaran. Jika ada koin yang melewati garis lingkaran, hasil ditolak dan aplikasi menampilkan arah geser. Benda yang seluruhnya berada di luar lingkaran diabaikan. Tampilan halaman aplikasi ditunjukkan pada Gambar 3.6.')
-gambar(w,'halaman.png',8.5); ket(w,'Gambar','3',6,'Tampilan halaman aplikasi')
+q=w.p('[Tempel di sini: tangkapan layar halaman aplikasi di laptop atau ponsel Anda]',kuning=True); ind(q); ket(w,'Gambar','3',6,'Tampilan halaman aplikasi',True)
 w.p('Nominal sisi Garuda secara bawaan ditentukan oleh model kedua. Aplikasi juga menyediakan pilihan koin patokan, yaitu koin sisi nominal yang difoto bersama koin sisi Garuda. Diameter koin patokan dipakai sebagai pembanding, sehingga jarak kamera tidak perlu diketahui. Dari foto koin milik peneliti, diameter Rp100 adalah 0,849 kali dan Rp200 adalah 0,925 kali diameter Rp500. Nominal sisi Garuda ditentukan dari perbandingan yang paling dekat.',kuning=True)
 w.p('[Perlu persetujuan dosen: ukuran koin sebagai pilihan tambahan untuk sisi Garuda]',kuning=True)
 P[231]._p.getparent().remove(P[231]._p)
@@ -146,7 +146,7 @@ for f in('ringkas','_di_luar_lingkaran'):
         if i<m.count('\n'): r.add_break()
 judul(w,'Lampiran 3. Dokumentasi Pengujian',2)
 w.p('Hasil pembacaan semua foto uji ditunjukkan pada gambar berikut. Nilai di bawah foto adalah total dari aplikasi.')
-for i,(f,cm,t) in enumerate([('lampA.jpg',14,'Hasil pembacaan foto kelompok A'),('lampB1.jpg',14,'Hasil pembacaan foto kelompok B nomor 1 sampai 8'),('lampB2.jpg',14,'Hasil pembacaan foto kelompok B nomor 9 sampai 15'),('cm_kedua.png',9,'Confusion matrix model kedua (E1) pada foto uji asli')],1): gambar(w,f,cm); ket(w,'Gambar','L',i,t)
+for i,(f,cm,t) in enumerate([('lampA.jpg',14,'Hasil pembacaan foto kelompok A'),('lampB1.jpg',14,'Hasil pembacaan foto kelompok B nomor 1 sampai 8'),('lampB2.jpg',14,'Hasil pembacaan foto kelompok B nomor 9 sampai 15'),('cm_kedua.png',13,'Confusion matrix model kedua (E1) pada foto uji asli')],1): gambar(w,f,cm); ket(w,'Gambar','L',i,t)
 q=w.p('[Tempel di sini: foto kegiatan pengujian dengan laptop dan ponsel]',kuning=True); ind(q); ket(w,'Gambar','L',5,'Kegiatan pengujian aplikasi',True)
 # ---- daftar isi, gambar, tabel
 def hyper(tmpl,t,nm):
