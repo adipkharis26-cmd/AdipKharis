@@ -118,6 +118,8 @@ class Penghitung:
         self.kalibrasi = None                         # hasil kalibrasi diameter (lihat diameter.py)
         self.patokan = None                           # "rp100"/"rp200"/"rp500": ukur dari koin patokan di foto yang sama
         self.patokan_gagal = False                    # ada sisi Garuda tetapi koin patokan tidak terbaca
+        self.hanya_lingkaran = False                  # web: abaikan benda di luar lingkaran panduan
+        self.di_luar = 0                              # banyaknya benda yang diabaikan pada gambar terakhir
         self.samakan_jarak = False                    # baca koin yang terlalu jauh/dekat (lihat _samakan_jarak)
 
     def _kotak_kasar(self, frame, imgsz):
@@ -196,6 +198,11 @@ class Penghitung:
             for d in deteksi:
                 x1, y1, x2, y2 = d["box"]
                 d["box"] = (max(0, x1 + x0), max(0, y1 + y0), min(W, x2 + x0), min(H, y2 + y0))
+        self.di_luar = 0
+        if self.hanya_lingkaran:
+            H, W = frame.shape[:2]
+            dalam = [d for d in deteksi if not _di_luar_lingkaran(d["box"], W, H)]
+            self.di_luar, deteksi = len(deteksi) - len(dalam), dalam
         if self.pakai_skala and deteksi:
             skala_mod.koreksi(deteksi, frame, self.ref, self.marka_mm)       # gabung peluang model dengan ukuran koin
             for d in deteksi:
@@ -235,6 +242,13 @@ class Penghitung:
             if cocok:
                 c, n = max(cocok)
                 d.update(nama=n, conf=c, status="hitung" if c >= self.conf_hitung else "ragu")
+
+
+def _di_luar_lingkaran(box, W, H) -> bool:
+    """True bila benda sama sekali tidak menyentuh lingkaran panduan web (tengah gambar, jari-jari 0,45 sisi pendek)."""
+    x1, y1, x2, y2 = box
+    r = max(x2 - x1, y2 - y1) / 2
+    return ((x1 + x2 - W) ** 2 + (y1 + y2 - H) ** 2) ** 0.5 / 2 - r > 0.45 * min(W, H)
 
 
 def _iou(a, b) -> float:

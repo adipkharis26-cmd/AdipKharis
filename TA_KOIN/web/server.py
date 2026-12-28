@@ -90,7 +90,7 @@ def kalibrasi(data: bytes, langkah: int) -> dict:
     return dict(selesai=True, sisa_persen=kal["sisa_persen"])
 
 
-def baca(data: bytes, pakai_diameter: bool = True, patokan: str | None = None) -> dict:
+def baca(data: bytes, pakai_diameter: bool = True, patokan: str | None = None, lingkaran: bool = False) -> dict:
     frame = _gambar(data)
     h, w = frame.shape[:2]
     t0 = time.perf_counter()
@@ -100,11 +100,12 @@ def baca(data: bytes, pakai_diameter: bool = True, patokan: str | None = None) -
         if not pakai_diameter:            # berkas dari kamera lain: kalibrasi diameter tidak berlaku
             pc.kalibrasi = None
         pc.patokan = patokan if patokan in dm.RASIO else None
+        pc.hanya_lingkaran = lingkaran
         try:
             det = pc.proses(frame)
-            patokan_gagal = pc.patokan_gagal
+            patokan_gagal, di_luar = pc.patokan_gagal, pc.di_luar
         finally:
-            pc.kalibrasi, pc.patokan = lama, None
+            pc.kalibrasi, pc.patokan, pc.hanya_lingkaran = lama, None, False
     ms = (time.perf_counter() - t0) * 1000
     r = ak.ringkas(det)
     koin = []
@@ -118,7 +119,7 @@ def baca(data: bytes, pakai_diameter: bool = True, patokan: str | None = None) -
     n = sum(r["jumlah"].values()) + r["ragu"]
     return dict(total=r["total"], total_teks=ak.rupiah(r["total"]), jumlah=r["jumlah"], ragu=r["ragu"],
                 koin=koin, lebar=w, tinggi=h, ms=round(ms), skala_terbaca=any("d_mm" in k and k["d_mm"] for k in koin),
-                melebihi_batas=n > ak.BATAS_KOIN, batas=ak.BATAS_KOIN, kalibrasi_beda=kal_beda, patokan_gagal=patokan_gagal)
+                melebihi_batas=n > ak.BATAS_KOIN, batas=ak.BATAS_KOIN, kalibrasi_beda=kal_beda, di_luar=di_luar, patokan_gagal=patokan_gagal)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -153,7 +154,7 @@ class Handler(BaseHTTPRequestHandler):
                 hasil = kalibrasi(data, int(tanya.partition("=")[2]))
             else:
                 q = parse_qs(tanya)
-                hasil = baca(data, q.get("diameter") != ["0"], q.get("patokan", [None])[0])
+                hasil = baca(data, q.get("diameter") != ["0"], q.get("patokan", [None])[0], q.get("lingkaran") == ["1"])
             self._kirim(200, "application/json", json.dumps(hasil).encode())
         except Exception as e:                                         # noqa: BLE001
             self._kirim(400, "application/json", json.dumps(dict(galat=str(e))).encode())

@@ -210,7 +210,11 @@ function rincian(j) {
   return ada.length ? ada.map(k => k.nominal + (k.tebakan ? ' (tebakan)' : '')).join(' + ') : 'tidak ada koin yang dihitung';
 }
 function catatan(j) {
-  if (!j.koin.length) return 'Tidak ada koin yang terlihat.';
+  const luar = j.di_luar ? j.di_luar + ' benda di luar lingkaran diabaikan. ' : '';
+  return luar + catatanKoin(j);
+}
+function catatanKoin(j) {
+  if (!j.koin.length) return 'Tidak ada koin yang terlihat di lingkaran.';
   if (j.patokan_gagal) return 'Koin patokan ' + $('cara').value.toUpperCase().replace('RP', 'Rp') + ' sisi angka tidak terbaca.';
   if (j.kalibrasi_beda) return 'Posisi HP beda dari kalibrasi (tegak/miring). Samakan lalu foto ulang.';
   if (j.melebihi_batas) return 'Lebih dari ' + j.batas + ' koin: di luar cakupan.';
@@ -293,7 +297,7 @@ function modeBerkas(on) {
   else tombol();
 }
 async function kirim(blob) {
-  const cara = $('cara').value, q = '?diameter=' + (cara === 'tetap' ? 1 : 0) + '&patokan=' + (cara.startsWith('rp') ? cara : '');
+  const cara = $('cara').value, q = '?diameter=' + (cara === 'tetap' ? 1 : 0) + '&patokan=' + (cara.startsWith('rp') ? cara : '') + '&lingkaran=1';
   const r = await fetch('/baca' + q, { method: 'POST', body: blob });
   const j = await r.json();
   if (j.galat) throw new Error(j.galat);
