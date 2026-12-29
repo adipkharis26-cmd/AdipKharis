@@ -39,6 +39,30 @@ def alur(langkah, nama, lebar=5.0, tinggi_kotak=0.46, jarak=0.2):
     plt.close(fig)
 
 
+def segitiga(nama):
+    """Kesamaan segitiga antara koin dan bayangannya pada kamera (BAB II)."""
+    fig, ax = plt.subplots(figsize=(6.2, 2.5))
+    gaya = dict(color="black", lw=1.2)
+    ax.plot([0, 0], [-1, 1], color="black", lw=4)                # koin
+    ax.plot([8, 8], [-0.375, 0.375], color="black", lw=4)        # bayangan pada sensor
+    ax.plot([0, 8], [1, -1 / 3], **gaya)
+    ax.plot([0, 8], [-1, 1 / 3], **gaya)
+    ax.plot([0, 8], [0, 0], color="gray", lw=0.9, ls="--")
+    ax.plot([6], [0], "o", color="black", ms=5)
+    tulis = dict(family="DejaVu Serif", fontsize=10, va="center")
+    ax.text(-0.2, 0, "Koin\n(diameter W)", ha="right", **tulis)
+    ax.text(8.2, 0, "Gambar koin\n(lebar P piksel)", ha="left", **tulis)
+    ax.text(6, 0.42, "Lensa", ha="center", **tulis)
+    for x0, x1, t in ((0, 6, "Jarak D"), (6, 8, "Fokus F")):
+        ax.annotate("", xy=(x0, -1.3), xytext=(x1, -1.3), arrowprops=dict(arrowstyle="<->", color="black", lw=1.1))
+        ax.text((x0 + x1) / 2, -1.6, t, ha="center", **tulis)
+    ax.set_xlim(-2.4, 11.2)
+    ax.set_ylim(-1.85, 1.15)
+    ax.axis("off")
+    fig.savefig(G / nama, dpi=200, bbox_inches="tight")
+    plt.close(fig)
+
+
 def main():
     G.mkdir(exist_ok=True)
     alur([
@@ -58,16 +82,18 @@ def main():
     ], "alur_penelitian.png")
     alur([
         ("Mulai", "ujung"),
-        ("Muat model best.pt (YOLOv13-S, 5 kelas)", "kotak"),
-        ("Ambil frame dari kamera, video, atau foto", "kotak"),
-        ("Deteksi koin (keyakinan >= 0,25)\ndengan NMS lintas kelas", "kotak"),
-        ("Status tiap kotak: hitung (>= 0,50),\nragu (0,25 s.d. < 0,50), balik (sisi_garuda)", "kotak"),
-        ("Jumlahkan nilai koin berstatus hitung", "kotak"),
-        ("Haluskan total dengan median 5 frame terakhir", "kotak"),
-        ("Tampilkan kotak, label, total, dan FPS", "kotak"),
-        ("Tombol Q ditekan atau jendela ditutup?\nYa: selesai. Tidak: ambil frame berikutnya", "kotak"),
+        ("Ambil gambar dari kamera, video, atau foto", "kotak"),
+        ("Deteksi koin dengan YOLOv13-S (5 kelas, 960 piksel)", "kotak"),
+        ("Ukur diameter setiap koin dalam piksel", "kotak"),
+        ("Tentukan jarak: dari jarak yang dikunci,\natau dari koin Rp100/Rp200/Rp500 sisi angka", "kotak"),
+        ("Hitung diameter asli setiap koin (mm)", "kotak"),
+        ("Sisi Garuda: nominal dari diameter terdekat.\nSisi angka: nominal diperiksa dengan diameter", "kotak"),
+        ("Cocok (selisih paling besar 4%): dihitung.\nTidak cocok atau jarak belum ada: ditandai ragu", "kotak"),
+        ("Jumlahkan koin yang dihitung", "kotak"),
+        ("Tampilkan jarak, nominal, diameter, dan total", "kotak"),
         ("Selesai", "ujung"),
     ], "alur_aplikasi.png", lebar=6.0, tinggi_kotak=0.6)
+    segitiga("kesamaan_segitiga.png")
     print("Diagram tersimpan di", G)
 
 

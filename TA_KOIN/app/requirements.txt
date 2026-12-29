@@ -16,3 +16,5 @@ seaborn
 timm
 huggingface_hub
 ultralytics-thop
+
+# opsional, mempercepat web sekitar 3 kali di prosesor Intel: pip install --no-deps openvino openvino-telemetry

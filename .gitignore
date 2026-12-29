@@ -65,3 +65,6 @@ yolov13/
 
 # kalibrasi diameter: khusus tiap kamera
 TA_KOIN/app/kalibrasi.json
+
+# model hasil ubah ke OpenVINO, dibuat otomatis
+model_7020/cache_openvino/
