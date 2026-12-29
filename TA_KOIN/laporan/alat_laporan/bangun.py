@@ -5,7 +5,7 @@ from docx.oxml import OxmlElement as OE
 from docx.oxml.ns import qn
 from docx.text.paragraph import Paragraph
 from isi import BAB4,BAB5
-R='/home/user/AdipKharis/'; L=R+'TA_KOIN/laporan/'; SRC=L+'draf/Laporan_TA_Koin_bertahap asi_v7.docx'; OUT=L+'draf/Laporan_TA_Koin_bertahap asi_v9.docx'
+R='/home/user/AdipKharis/'; L=R+'TA_KOIN/laporan/'; SRC=L+'draf/Laporan_TA_Koin_bertahap asi_v7.docx'; OUT=L+'draf/Laporan_TA_Koin_bertahap asi_v10.docx'
 d=docx.Document(SRC); body=d.element.body; P=list(d.paragraphs); hal=json.load(open('hal.json')) if len(sys.argv)>1 else {}
 U=json.load(open('uji15.json')); rp=lambda v:'Rp'+f'{v:,}'.replace(',','.'); sty={s.name:s for s in d.styles}
 toc=[];gb=[];tb=[];bid=[2000]
@@ -107,7 +107,7 @@ def di(i,buang=True):
 gb.append(('3',1,'Gambar 3.1 Tahapan penelitian','_Toc26129201'))
 w=di(188); q=w.p('[Tempel di sini: foto saat merekam koin (ponsel, lampu, dan kertas HVS)]',kuning=True); ind(q); ket(w,'Gambar','3',2,'Proses perekaman koin',True); P[188]._p.getparent().remove(P[188]._p)
 w=di(190); w.p('Contoh foto untuk setiap kelas ditunjukkan pada Gambar 3.3. Foto dipotong di sekitar koin agar gambar koin terlihat jelas.'); gambar(w,'contoh_kelas.png',12.5); ket(w,'Gambar','3',3,'Contoh foto koin untuk setiap kelas'); P[190]._p.getparent().remove(P[190]._p)
-w=di(210); w.p('Contoh hasil anotasi ditunjukkan pada Gambar 3.4.'); q=w.p('[Tempel di sini: tangkapan layar Roboflow yang menampilkan kotak dan kelas koin]',kuning=True); ind(q); ket(w,'Gambar','3',4,'Contoh hasil anotasi koin',True); P[210]._p.getparent().remove(P[210]._p)
+w=di(210); w.p('Contoh hasil anotasi ditunjukkan pada Gambar 3.4.'); gambar(w,'anotasi_asli.jpg',14); ket(w,'Gambar','3',4,'Contoh hasil anotasi koin'); P[210]._p.getparent().remove(P[210]._p)
 ubah(224,'Aplikasi dibuat dengan Python dan berjalan sebagai web lokal. *Server* dijalankan di laptop, kemudian aplikasi dibuka melalui *browser* pada alamat http://localhost:8000. Gambar koin diproses di laptop dan tidak dikirim ke internet. Alur kerja aplikasi ditunjukkan pada Gambar 3.5.')
 for t in P[226]._p.iter(qn('w:t')):
     if t.text=='2': t.text='5'
