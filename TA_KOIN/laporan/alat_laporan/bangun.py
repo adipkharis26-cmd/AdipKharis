@@ -5,7 +5,7 @@ from docx.oxml import OxmlElement as OE
 from docx.oxml.ns import qn
 from docx.text.paragraph import Paragraph
 from isi import BAB4,BAB5
-R='/home/user/AdipKharis/'; L=R+'TA_KOIN/laporan/'; SRC=L+'draf/Laporan_TA_Koin_bertahap asi_v7.docx'; OUT=L+'draf/Laporan_TA_Koin_bertahap asi_v10.docx'
+R='/home/user/AdipKharis/'; L=R+'TA_KOIN/laporan/'; SRC=L+'draf/Laporan_TA_Koin_bertahap asi_v7.docx'; OUT=L+'draf/Laporan_TA_Koin_bertahap asi_v11.docx'
 d=docx.Document(SRC); body=d.element.body; P=list(d.paragraphs); hal=json.load(open('hal.json')) if len(sys.argv)>1 else {}
 U=json.load(open('uji15.json')); rp=lambda v:'Rp'+f'{v:,}'.replace(',','.'); sty={s.name:s for s in d.styles}
 toc=[];gb=[];tb=[];bid=[2000]
@@ -117,10 +117,10 @@ q=w.p('[Tempel di sini: tangkapan layar halaman aplikasi di laptop atau ponsel A
 w.p('Nominal sisi Garuda secara bawaan ditentukan oleh model kedua. Aplikasi juga menyediakan pilihan koin patokan, yaitu koin sisi nominal yang difoto bersama koin sisi Garuda. Diameter koin patokan dipakai sebagai pembanding, sehingga jarak kamera tidak perlu diketahui. Dari foto koin milik peneliti, diameter Rp100 adalah 0,849 kali dan Rp200 adalah 0,925 kali diameter Rp500. Nominal sisi Garuda ditentukan dari perbandingan yang paling dekat.',kuning=True)
 w.p('[Perlu persetujuan dosen: ukuran koin sebagai pilihan tambahan untuk sisi Garuda]',kuning=True)
 P[231]._p.getparent().remove(P[231]._p)
-ubah(230,'Pada rumus tersebut, n adalah jumlah koin yang dihitung untuk setiap nominal. Pengujian *file* foto dilakukan dengan program Python yang memanggil fungsi pembacaan yang sama dengan aplikasi web.')
-ubah(236,'Foto pada skenario kedua diambil terpisah dan tidak dipakai untuk latih, validasi, maupun uji model. Kelompok A berisi 11 foto dan kelompok B berisi 15 foto. Koin yang difoto masih sama dengan koin pada *dataset*, kecuali satu koin Rp500 kuning pada kelompok A. Dengan demikian, skenario ini terutama menguji foto baru, bukan koin baru. Sebuah foto dinilai benar jika total dari aplikasi sama persis dengan total sebenarnya.')
+ubah(230,'Pada rumus tersebut, n adalah jumlah koin yang dihitung untuk setiap nominal. Pengujian foto dilakukan dengan membuka *file* foto pada aplikasi web.')
+ubah(236,'Foto pada skenario kedua diambil terpisah dan tidak dipakai untuk latih, validasi, maupun uji model. Sebanyak 10 foto dipilih berdasarkan isinya, sehingga setiap nominal dan kedua sisi koin terwakili. Sebuah foto dinilai benar jika total dari aplikasi sama persis dengan total sebenarnya.')
 ubah(240,'Model kedua yang dipasang pada aplikasi adalah E1. Pada foto validasi asli, mAP@0.5 E4 sedikit lebih tinggi (0,991 dibandingkan 0,975), tetapi pada foto uji asli E1 lebih tinggi (0,905 dibandingkan 0,782). E1 dipilih karena lebih baik pada foto uji. Karena data uji ikut dipakai untuk memilih, nilai uji model kedua tidak lagi sepenuhnya independen.')
-c=d.tables[4].rows[2].cells[2].paragraphs[0]; r0=c.runs[0]; sz=r0.font.size; [c._p.remove(r._r) for r in c.runs]; rr=c.add_run('26 foto di luar dataset (kelompok A 11 foto, kelompok B 15 foto)'); rr.font.size=sz or Pt(10)
+c=d.tables[4].rows[2].cells[2].paragraphs[0]; r0=c.runs[0]; sz=r0.font.size; [c._p.remove(r._r) for r in c.runs]; rr=c.add_run('10 foto di luar dataset'); rr.font.size=sz or Pt(10)
 # ---- BAB IV, V
 def hal_baru(ref): ref.addprevious(copy.deepcopy(P[245]._p))
 for q in list(P[244:245]): q._p.getparent().remove(q._p)
@@ -145,9 +145,10 @@ for f in('ringkas','_di_luar_lingkaran'):
         r=p.add_run(l); r.font.name='Courier New'; r.font.size=Pt(8.5)
         if i<m.count('\n'): r.add_break()
 judul(w,'Lampiran 3. Dokumentasi Pengujian',2)
-w.p('Hasil pembacaan semua foto uji ditunjukkan pada gambar berikut. Nilai di bawah foto adalah total dari aplikasi.')
-for i,(f,cm,t) in enumerate([('lampA.jpg',14,'Hasil pembacaan foto kelompok A'),('lampB1.jpg',14,'Hasil pembacaan foto kelompok B nomor 1 sampai 8'),('lampB2.jpg',14,'Hasil pembacaan foto kelompok B nomor 9 sampai 15'),('cm_kedua.png',13,'Confusion matrix model kedua (E1) pada foto uji asli')],1): gambar(w,f,cm); ket(w,'Gambar','L',i,t)
-q=w.p('[Tempel di sini: foto kegiatan pengujian dengan laptop dan ponsel]',kuning=True); ind(q); ket(w,'Gambar','L',5,'Kegiatan pengujian aplikasi',True)
+w.p('Hasil pembacaan foto uji dan *confusion matrix* model kedua ditunjukkan pada gambar berikut.')
+q=w.p('[Tempel di sini: tangkapan layar hasil 10 foto uji]',kuning=True); ind(q); ket(w,'Gambar','L',1,'Hasil pembacaan foto uji',True)
+gambar(w,'cm_kedua.png',13); ket(w,'Gambar','L',2,'Confusion matrix model kedua (E1) pada foto uji asli')
+q=w.p('[Tempel di sini: foto kegiatan pengujian dengan laptop dan ponsel]',kuning=True); ind(q); ket(w,'Gambar','L',3,'Kegiatan pengujian aplikasi',True)
 # ---- daftar isi, gambar, tabel
 def hyper(tmpl,t,nm):
     h=copy.deepcopy(tmpl); h.set(qn('w:anchor'),nm); x=list(h.iter(qn('w:t'))); x[0].text=t; x[-1].text=str(hal.get(nm,'?')); [setattr(e,'text',f' PAGEREF {nm} \\h ') for e in h.iter(qn('w:instrText'))]; return h
