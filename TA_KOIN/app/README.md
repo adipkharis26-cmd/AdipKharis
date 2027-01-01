@@ -69,27 +69,18 @@ Dengan model 5 kelas (E6): koin sisi Garuda ditandai `sisi_garuda`, lalu nominal
 "BALIK koin" dan tidak dijumlahkan. Dengan model 4 kelas (E1 sampai E5): peluang model digabung dengan peluang dari ukuran; model yang sangat yakin tetap menang.
 Matikan dengan `--tanpa-skala`. Ketelitian: selisih ukuran hanya sekitar 8%, jadi koin harus terlihat utuh (tidak terpotong tepi) dan kamera tegak lurus.
 
-## C3. Koin patokan (web): jarak bebas, tanpa cetak
-1. Di web, pada **Cara membaca sisi Garuda**, pilih koin patokan Rp500, Rp200, atau Rp100.
-2. Foto koin patokan dengan **sisi angka** menghadap atas, bersama koin yang dibaca, tegak lurus dari atas.
-3. Nominal sisi Garuda ditentukan dari perbandingan diameter dengan patokan. Patokan ikut dijumlahkan dan
-   ikut dihitung dalam batas 3 koin.
+## C3. Web: jarak kamera langsung
+Web menghitung jarak kamera ke koin terus-menerus, lalu memakai jarak itu untuk menentukan nominal sisi Garuda.
+Cara kerja, referensi, dan tanya jawab: `../docs/11_referensi_dan_tanya_jawab.md`.
 
-Keterbatasan: semua koin harus satu bidang, kamera miring merusak perbandingan, dan bila patokan salah dibaca
-model maka hasil koin lain ikut salah. Selisih Rp100, Rp200, dan Rp500 hanya sekitar 8%.
+1. Pasang kamera di dudukan, tegak lurus ke bawah, tanpa zoom, sekitar 14 sampai 21 cm dari koin.
+2. Taruh Rp500 sisi angka, lalu tekan **Kunci jarak**.
+3. Ganti dengan koin apa pun. Bila kamera berpindah, tekan **Ulangi dari awal**.
 
-## C4. Jarak bebas (web)
-Model dilatih pada satu jarak (diameter koin sekitar 11% dari sisi panjang foto). Di web, bila koin di foto jauh lebih
-kecil atau besar dari itu, aplikasi mencari koinnya dulu lalu memotong atau memberi tepi supaya ukurannya seperti data
-latih. Pembacaan jadi lebih lambat (beberapa kali lipat di CPU) pada jarak yang tidak sama dengan data latih.
-Uji simulasi (11 foto diubah ukurannya, bukan difoto ulang): benar lebih banyak di jarak jauh dan dekat, tetapi
-tetap tidak sempurna. Jarak terbaik masih sekitar 15 cm.
+Opsional, di menu **Lainnya**: **Kalibrasi** supaya angka cm sama dengan penggaris. Nominal tetap terbaca tanpa kalibrasi.
 
-## C5. Kalibrasi dari foto (web di HP)
-1. Pasang HP di dudukan (misalnya 15 cm), tanpa zoom.
-2. Foto satu Rp500 lima kali: tengah, atas, bawah, kiri, kanan (geser koinnya, HP tetap).
-3. Di web tekan **Kalibrasi dari 5 foto**, pilih kelima foto sekaligus.
-4. Foto koin yang mau dibaca dengan dudukan yang sama. Pilihan "Cara membaca sisi Garuda" = jarak tetap.
+Tanpa kunci pun sisi Garuda terbaca, asal ada Rp100, Rp200, atau Rp500 sisi angka di gambar yang sama.
+Uji: `python uji_jarak.py` (tambahkan `--lengkap` untuk uji gelap, buram, dan diputar).
 
 ## D. HP sebagai kamera
 
@@ -125,7 +116,7 @@ Dengan kamera, FPS tidak bisa melebihi kecepatan kamera itu sendiri (sering 15 s
 
 Dipakai bila kamera diam pada jarak tetap (15 cm). Kalibrasi berlaku untuk satu kamera dan satu posisi; bila kamera bergeser, ulangi.
 
-- Web: tekan **Kalibrasi**, lalu foto satu koin Rp500 di lima posisi (tengah, atas, bawah, kiri, kanan).
+- Hanya untuk aplikasi desktop. Web memakai cara di bagian C3.
 - Aplikasi desktop: `python app_koin.py --imgsz 1280 --kalibrasi tengah.jpg atas.jpg bawah.jpg kiri.jpg kanan.jpg` (pakai `--imgsz 1280` juga saat membaca)
 - Hasil tersimpan di `kalibrasi.json`. Untuk mematikan: hapus berkas itu (atau `--tanpa-diameter`).
 

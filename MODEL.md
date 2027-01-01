@@ -3,7 +3,7 @@
 | File | Isi | Dipakai untuk |
 |---|---|---|
 | `model_7020/E4.pt` | 5 kelas (rp100, rp1000, rp200, rp500, sisi_garuda) | **model utama** web app dan uji terbaik (8 dari 11 foto) |
-| `E1/best.pt` | 4 kelas, E1 dari `04_model_4kelas` | **model kedua**: menebak nominal koin sisi Garuda |
+| `E1/best.pt` | 4 kelas, E1 dari `04_model_4kelas` | **model kedua** aplikasi desktop: menebak nominal sisi Garuda. Web tidak memakainya lagi, nominal sisi Garuda ditentukan dari jarak dan diameter |
 | `model_7020/E1.pt` | 5 kelas, E1 dari `04_model_7020` | pembanding |
 | `E5/train/weights/best.pt` | 4 kelas, E5 (scale 0.05 + data internet Garuda) | pembanding (1 dari 11 foto) |
 

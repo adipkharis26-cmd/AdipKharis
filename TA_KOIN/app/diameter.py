@@ -30,7 +30,7 @@ def _lingkaran(q):
     return s[:2], math.sqrt(max(0.0, s[2] + (s[:2] ** 2).sum()))
 
 
-def ukur(frame, box):
+def ukur(frame, box, ulangan=1500):
     """Kembalikan (diameter piksel, cx, cy) koin di dalam kotak deteksi, atau None bila tepinya tidak jelas."""
     x1, y1, x2, y2 = box
     r0 = max(x2 - x1, y2 - y1) / 2.0
@@ -59,7 +59,7 @@ def ukur(frame, box):
     p = np.array(titik, dtype=np.float64)
     tol = max(1.5, 0.02 * r0)
     rng, terbaik = np.random.default_rng(0), None
-    for _ in range(1500):                         # RANSAC: buang titik dari bayangan atau motif koin
+    for _ in range(ulangan):                         # RANSAC: buang titik dari bayangan atau motif koin
         c, r = _lingkaran(p[rng.choice(len(p), 3, replace=False)])
         if not 0.85 * r0 < r < 1.2 * r0:
             continue
