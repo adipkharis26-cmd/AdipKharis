@@ -23,7 +23,7 @@ import numpy as np
 from diameter import ukur
 
 # Diameter asli (mm): Rp100, Rp200, Rp500 (aluminium), Rp1000 (2010 dan 2016). Cek ulang dengan jangka sorong.
-DIAMETER_MM = {"rp100": 23.0, "rp200": 25.0, "rp500": 27.2, "rp1000": 24.1}
+DIAMETER_MM = {"rp100": 23.0, "rp200": 25.0, "rp500": 27.0, "rp1000": 24.15}
 GARUDA = ("rp100", "rp200", "rp500")   # nominal yang sisi Garudanya mirip
 DIAMETER_KUNING = 24.0                 # Rp500 kuning lama: ukurannya hampir sama dengan Rp1000, jadi dibedakan dari warna
 BATAS_KUNING = 1.7                     # pada foto uji: koin kuning 2,4 dan koin putih paling tinggi 1,3

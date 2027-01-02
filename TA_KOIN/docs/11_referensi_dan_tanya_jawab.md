@@ -29,20 +29,20 @@ Dari satu persamaan itu didapat tiga rumus:
 
 "Piksel" di sini adalah diameter koin dibagi sisi panjang gambar.
 
-**Contoh hitung.** Fokus kamera 0,64. Koin Rp500 (27,2 mm) terlihat 134 piksel pada gambar 1280 piksel, jadi 134 / 1280 = 0,1047.
+**Contoh hitung.** Fokus kamera 0,64. Koin Rp500 (27 mm) terlihat 134 piksel pada gambar 1280 piksel, jadi 134 / 1280 = 0,1047.
 
-- Jarak = 27,2 x 0,64 / 0,1047 = 166 mm = 16,6 cm.
+- Jarak = 27 x 0,64 / 0,1047 = 165 mm = 16,5 cm.
 - Pada jarak yang sama, koin sisi Garuda terlihat 114 piksel, jadi 0,0891.
-- Diameternya = 0,0891 x 166 / 0,64 = 23,1 mm. Yang paling dekat adalah Rp100 (23 mm).
+- Diameternya = 0,0891 x 165 / 0,64 = 23,0 mm. Yang paling dekat adalah Rp100 (23 mm).
 
 | Koin | Diameter |
 |---|---|
 | Rp100 aluminium | 23,0 mm |
-| Rp1000 | 24,1 mm |
+| Rp1000 | 24,15 mm |
 | Rp200 aluminium | 25,0 mm |
-| Rp500 aluminium | 27,2 mm |
+| Rp500 aluminium | 27 mm |
 
-Sumber: Bank Indonesia (Rp100), Wikipedia (Rp200, Rp1000), OCBC (Rp500 dan Rp1000). **Ukur ulang koin Anda dengan jangka sorong** dan catat hasilnya, supaya ada data sendiri.
+Sumber: situs Bank Indonesia, halaman Gambar Uang (Rp100 emisi 1999, Rp200 dan Rp500 emisi 2003, Rp1000 emisi 2010), diakses 2 Januari 2027. Hasil ukur penggaris peneliti: 23, 25, 27, dan 24 mm.
 
 ## 3. Referensi kode dan yang diubah
 
